@@ -6,3 +6,4 @@ jupytext
 jupyterquiz
 docutils<0.22
 qrcode
+ghp-import
