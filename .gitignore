@@ -10,3 +10,4 @@ __pycache__/*
 _build/*
 _build/.doctrees/*
 *.svg
+.venv/*
