@@ -186,7 +186,7 @@ with schemdraw.Drawing(file='super-example-current-supply-sub1.svg') as d:
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n10Ω', loc='top'))
     d += elm.Line().dot().down().length(d.unit/4)
     d += (Is := elm.Gap().down().length(d.unit/2))
-    d += elm.Line().dot().down().length(d.unit/4).reverse()
+    d += elm.Line().idot().down().length(d.unit/4).reverse()
     d += (LineB := elm.Line().left().tox(R1.start))
     d += (GndSig := elm.GroundSignal())
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n10Ω', loc='top').label(('+','$V_O^{(1)}$','-'),loc='bottom'))
@@ -300,7 +300,7 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub1.svg') as d:
 
     d += elm.Line().dot().right().length(d.unit/4)
     d += elm.Gap().right().length(d.unit/2)
-    d += elm.Line().dot().right().length(d.unit/4).reverse()
+    d += elm.Line().idot().right().length(d.unit/4).reverse()
 
     d += (R3 := elm.Resistor().down().label('$R_{3}$\n4kΩ', loc='bottom'))
     d += (LineB := elm.Line().left().tox(R1.start))
@@ -311,7 +311,7 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub1.svg') as d:
 
     d += elm.Line().dot().right().length(d.unit/4)
     d += elm.Line().right().length(d.unit/2)
-    d += elm.Line().dot().right().length(d.unit/4).reverse()
+    d += elm.Line().idot().right().length(d.unit/4).reverse()
 
     d += (LineR := elm.Line().down())
     d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R1).label('$I_O^{(1)}$')
@@ -323,13 +323,13 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub1.svg') as d:
 with schemdraw.Drawing(file='super-example-3-supplies-sub2.svg') as d:
     d += elm.Line().dot().up().length(d.unit/4)
     d += elm.Line().up().length(d.unit/2)
-    d += elm.Line().dot().up().length(d.unit/4).reverse()
+    d += elm.Line().idot().up().length(d.unit/4).reverse()
 
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n4kΩ', loc='top'))
 
     d += elm.Line().dot().right().length(d.unit/4)
     d += elm.Gap().right().length(d.unit/2)
-    d += elm.Line().dot().right().length(d.unit/4).reverse()
+    d += elm.Line().idot().right().length(d.unit/4).reverse()
 
     d += (R3 := elm.Resistor().down().label('$R_{3}$\n4kΩ', loc='bottom'))
     d += (LineB := elm.Line().left().tox(R1.start))
@@ -348,7 +348,7 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub2.svg') as d:
 with schemdraw.Drawing(file='super-example-3-supplies-sub3.svg') as d:
     d += elm.Line().dot().up().length(d.unit/4)
     d += elm.Line().up().length(d.unit/2)
-    d += elm.Line().dot().up().length(d.unit/4).reverse()
+    d += elm.Line().idot().up().length(d.unit/4).reverse()
 
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n4kΩ', loc='top'))
     d += (Is := elm.SourceI().right().label('$I_{S}$\n6mA', loc='top'))
@@ -361,7 +361,7 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub3.svg') as d:
 
     d += elm.Line().dot().right().length(d.unit/4)
     d += elm.Line().right().length(d.unit/2)
-    d += elm.Line().dot().right().length(d.unit/4).reverse()
+    d += elm.Line().idot().right().length(d.unit/4).reverse()
 
     d += (LineR := elm.Line().down())
     d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R1).label('$I_O^{(3)}$')
@@ -501,7 +501,7 @@ with schemdraw.Drawing(file='super-example-dependent-sub2.svg') as d:
 
     d += elm.Line().dot().at(R1.end).down().length(d.unit/4)
     d += (Is := elm.Gap().down().length(d.unit/2))
-    d += elm.Line().dot().down().length(d.unit/4).reverse()
+    d += elm.Line().idot().down().length(d.unit/4).reverse()
 
     d += elm.CurrentLabelInline(direction='out', ofst=.9).at(R2).label('$I_O^{(2)}$')
 ```
