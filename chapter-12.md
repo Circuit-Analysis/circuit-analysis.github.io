@@ -73,8 +73,8 @@ $$ 4 \cos(10000t+45^\circ) = R i(t) + L \frac{d~i(t)}{dt}$$
 
 Now, we need to solve this linear, first order differential equation ({cite:ts}`paul_dawkins_math_notes`).
 
-```{note} Dawkins' approach
-:class: dropdown
+```{admonition} Dawkins' approach
+:class: note, dropdown
 
 {cite:ts}`paul_dawkins_math_notes` says to:
 

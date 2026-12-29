@@ -117,9 +117,9 @@ with schemdraw.Drawing(file='thevenin-toy-load-removed.svg') as d:
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='bottom'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='bottom'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Gap().down().label(('+','$V_{OC}$','-'), loc='bottom').length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))
@@ -150,16 +150,16 @@ There are three methods to determine Thevenin resistance. All three will be demo
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='thevenin-toy-Rth-method-1.svg') as d:
-    d += elm.LineDot().up().length(d.unit/6)
+    d += elm.Line().dot().up().length(d.unit/6)
     d += (Vs := elm.Line().up().length(4*d.unit/6))
-    d += elm.LineDot().up().length(d.unit/6).reverse()
+    d += elm.Line().dot().up().length(d.unit/6).reverse()
 
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='bottom'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='bottom'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Gap().down().length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))
@@ -199,9 +199,9 @@ with schemdraw.Drawing(file='thevenin-toy-Rth-method-2.svg') as d:
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='top'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='top'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Line().down().length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))
@@ -226,9 +226,9 @@ with schemdraw.Drawing(file='thevenin-toy-Rth-method-2-mesh.svg') as d:
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='top'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='top'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Line().down().length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))
@@ -273,16 +273,16 @@ Let's try it. I picked 42~V for the voltage source.
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='thevenin-toy-Rth-method-3-mesh.svg') as d:
-    d += elm.LineDot().up().length(d.unit/6)
+    d += elm.Line().dot().up().length(d.unit/6)
     d += (Vs := elm.Line().up().length(4*d.unit/6))
-    d += elm.LineDot().up().length(d.unit/6).reverse()
+    d += elm.Line().dot().up().length(d.unit/6).reverse()
 
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='top'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='top'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.SourceV().down().length(4*d.unit/6).label('$V_{NEW}$\n42V',loc='bottom').reverse())
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(1.5))
@@ -395,9 +395,9 @@ with schemdraw.Drawing(file='thevenin-dependent-and-independent-Rth-2.svg') as d
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='thevenin-dependent-and-independent-Rth-3.svg') as d:
-    d += (LineL := elm.LineDot().up().length(d.unit/6))
+    d += (LineL := elm.Line().dot().up().length(d.unit/6))
     d += (Vs1 := elm.Line().up().length(4*d.unit/6))
-    d += elm.LineDot().up().length(d.unit/6).reverse()
+    d += elm.Line().dot().up().length(d.unit/6).reverse()
 
     d += (R1 := elm.Resistor().right().label('4Ω', loc='top'))
     d += (Vs2 := elm.SourceControlledV().right().label('$2I_x$', loc='top'))
@@ -861,9 +861,9 @@ with schemdraw.Drawing(file='norton-toy-Isc.svg') as d:
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='top'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='top'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Line().down().length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))
@@ -882,16 +882,16 @@ name: norton-toy-Isc
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='norton-toy-Rth-method-1.svg') as d:
-    d += elm.LineDot().up().length(d.unit/6)
+    d += elm.Line().dot().up().length(d.unit/6)
     d += (Vs := elm.Line().up().length(4*d.unit/6))
-    d += elm.LineDot().up().length(d.unit/6).reverse()
+    d += elm.Line().dot().up().length(d.unit/6).reverse()
 
     d += (R1 := elm.Resistor().right().label('$R_{1}$\n3Ω', loc='bottom'))
     d += (R3 := elm.Resistor().right().label('$R_{3}$\n5Ω', loc='bottom'))
     d += (LineT := elm.Line().right().length(1))
-    d += elm.LineDot().down().length(d.unit/6)
+    d += elm.Line().dot().down().length(d.unit/6)
     d += (Rl := elm.Gap().down().length(4*d.unit/6))
-    d += elm.LineDot().down().length(d.unit/6).reverse()
+    d += elm.Line().dot().down().length(d.unit/6).reverse()
     d += (LineB := elm.Line().left().tox(Vs.start))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n6Ω', loc='bottom'))
     d += (G1 := elm.Gap().at(Rl.center).right().length(0.5))

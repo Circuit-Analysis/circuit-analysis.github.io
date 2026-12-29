@@ -1,8 +1,8 @@
-jupyter-book
+jupyter-book<2
 matplotlib
 numpy
 schemdraw==0.18
 jupytext
 jupyterquiz
-docutils>=0.23.1
+docutils<0.22
 qrcode
