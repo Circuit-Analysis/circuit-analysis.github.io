@@ -1,121 +1,244 @@
 
 <!DOCTYPE html>
 
-<html>
+
+<html lang="en" data-content_root="./" >
+
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Alternating Current: Phasors &#8212; Circuit Analysis</title>
-    
   
-  <link href="_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-<link href="_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-
-    
-  <link rel="stylesheet"
-    href="_static/vendor/fontawesome/5.13.0/css/all.min.css">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
-
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
-    
   
-  <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
-    <script src="_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-98DZSDJ29K"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                });
+                gtag('js', new Date());
+                gtag('config', 'G-98DZSDJ29K');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                });
+                gtag('js', new Date());
+                gtag('config', 'G-98DZSDJ29K');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"tss": ["_{\\mathrm{#1}}", 1], "textss": ["_{\\mbox{#1}}", 1], "Deg": "^\\circ", "green": ["{\\color{green} #1}", 1], "blue": ["{\\color{blue} #1}", 1], "red": ["{\\color{red} #1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="shortcut icon" href="_static/logo.png"/>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapter-13';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Power in Alternating Current Circuits" href="chapter-14.html" />
     <link rel="prev" title="Alternating Current: Differential Equation Approach" href="chapter-12.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="docsearch:language" content="None">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
     
-
-    
-    
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-98DZSDJ29K"></script>
-<script>
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){ dataLayer.push(arguments); }
-                    gtag('js', new Date());
-                    gtag('config', 'G-98DZSDJ29K');
-                </script>
-
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
   </head>
-  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
-<label class="overlay overlay-navbar" for="__navigation">
-    <div class="visually-hidden">Toggle navigation sidebar</div>
-</label>
-
-<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
-<label class="overlay overlay-pagetoc" for="__page-toc">
-    <div class="visually-hidden">Toggle in-page Table of Contents</div>
-</label>
-
-<div class="announcement header-item noprint"></div>
-<div class="header header-item noprint"></div>
-
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
     
-    <div class="container-fluid" id="banner"></div>
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
     
-
-    <div class="container-xl">
-      <div class="row">
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
           
 
-<div class="bd-sidebar noprint" id="site-navigation">
-    <div class="bd-sidebar__content">
-        <div class="bd-sidebar__top"><div class="navbar-brand-box">
-    <a class="navbar-brand text-wrap" href="index.html">
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
       
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
-        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
       
-      
-      <img src="_static/logo.png" class="logo" alt="logo">
-      
-      
-      <h1 class="site-logo" id="site-title">Circuit Analysis</h1>
-      
-    </a>
-</div><form class="bd-search d-flex align-items-center" action="search.html" method="get">
-  <i class="icon fas fa-search"></i>
-  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
-</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
-    <div class="bd-toc-item active">
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Circuit Analysis - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="Circuit Analysis - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
@@ -125,836 +248,349 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-1.html">
-   Fundamentals
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-2.html">
-   Anatomy of a Circuit
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-3.html">
-   Equivalent Components
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-4.html">
-   Dividers
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-5.html">
-   A Sloppy Approach to Circuit Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-6.html">
-   Review of Solving Linear Systems
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-7.html">
-   Mesh Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-8-prelude.html">
-   More Anatomy of a Circuit
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-8.html">
-   Nodal Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-9.html">
-   Superposition
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-10.html">
-   Equivalent Circuits
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-11.html">
-   Other Passive Components
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-12.html">
-   Alternating Current: Differential Equation Approach
-  </a>
- </li>
- <li class="toctree-l1 current active">
-  <a class="current reference internal" href="#">
-   Alternating Current: Phasors
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-14.html">
-   Power in Alternating Current Circuits
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-15.html">
-   Transients in Capacitors and Inductors
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-16.html">
-   More Complex Circuits using the “Step-by-step Method”
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="appendix-maths.html">
-   Mathematical Identities
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="genindex.html">
-   Index
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-1.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-2.html">Anatomy of a Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-3.html">Equivalent Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-4.html">Dividers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-5.html">A Sloppy Approach to Circuit Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-6.html">Review of Solving Linear Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-7.html">Mesh Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-8-prelude.html">More Anatomy of a Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-8.html">Nodal Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-9.html">Superposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-10.html">Equivalent Circuits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Alternating Current: Phasors</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix-maths.html">Mathematical Identities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
 </ul>
 
     </div>
 </nav></div>
-        <div class="bd-sidebar__bottom">
-             
-            
-            <div class="navbar_extra_footer">
-            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
-            </div>
-            
-        </div>
     </div>
-    <div id="rtd-footer-container"></div>
-</div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
 
 
-          
-
-
-          
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
 
 <div class="sbt-scroll-pixel-helper"></div>
 
-<div class="col py-0 content-container">
-    
-    <div class="header-article row sticky-top noprint">
-        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
 
 
 
-<div class="col py-1 d-flex header-article-main">
-    <div class="header-article__left">
-        
-        <label for="__navigation"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="right"
-title="Toggle navigation"
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
-  <i class="fas fa-bars"></i>
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
   </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io/issues/new?title=Issue%20on%20page%20%2Fchapter-13.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
 
-</label>
-
-        
-    </div>
-    <div class="header-article__right">
-<div class="menu-dropdown menu-dropdown-launch-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Launch interactive content">
-      <i class="fas fa-rocket"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-    </ul>
-  </div>
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
 </div>
 
-<button onclick="toggleFullScreen()"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="bottom"
-title="Fullscreen mode"
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chapter-13.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
   <i class="fas fa-expand"></i>
   </span>
 
 </button>
 
-<div class="menu-dropdown menu-dropdown-repository-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Source repositories">
-      <i class="fab fa-github"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Source repository"
->
-  
 
-<span class="headerbtn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="headerbtn__text-container">repository</span>
-</a>
 
-      </li>
-      
-      <li>
-        <a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io/issues/new?title=Issue%20on%20page%20%2Fchapter-13.html&body=Your%20issue%20content%20here."
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Open an issue"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="headerbtn__text-container">open issue</span>
-</a>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-
-<div class="menu-dropdown menu-dropdown-download-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Download this page">
-      <i class="fas fa-download"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="_sources/chapter-13.ipynb"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download notebook file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-code"></i>
-  </span>
-<span class="headerbtn__text-container">.ipynb</span>
-</a>
-
-      </li>
-      
-      <li>
-        <a href="_sources/chapter-13.md"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download source file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file"></i>
-  </span>
-<span class="headerbtn__text-container">.md</span>
-</a>
-
-      </li>
-      
-      <li>
-        
-<button onclick="printPdf(this)"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="left"
-title="Print to PDF"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file-pdf"></i>
-  </span>
-<span class="headerbtn__text-container">.pdf</span>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
 </button>
 
-      </li>
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
       
-    </ul>
-  </div>
-</div>
-<label for="__page-toc"
-  class="headerbtn headerbtn-page-toc"
+    </div>
   
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-list"></i>
-  </span>
-
-</label>
-
-    </div>
 </div>
-
-
-<div class="col-md-3 bd-toc show noprint">
-    <div class="tocsection onthispage pt-5 pb-3">
-        <i class="fas fa-list"></i> Contents
-    </div>
-    <nav id="bd-toc-nav" aria-label="Page">
-        <ul class="visible nav section-nav flex-column">
- <li class="toc-h1 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#">
-   Alternating Current: Phasors
-  </a>
-  <ul class="visible nav section-nav flex-column">
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#sinusoidal-functions-as-rotating-vectors">
-     Sinusoidal Functions as Rotating Vectors
-    </a>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#review-of-complex-numbers">
-     Review of Complex Numbers
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#other-complex-number-forms">
-       Other Complex Number Forms
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#polar-form">
-       Polar Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#rectangular-form">
-       Rectangular Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#exponential-form">
-       Exponential Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#conversion-between-complex-forms">
-       Conversion Between Complex Forms
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#polar-exponential-to-rectangular">
-       Polar/Exponential to Rectangular
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id1">
-       Polar/Exponential to Rectangular
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#extending-operations-into-2d-plane">
-       Extending Operations into 2D Plane
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#addition">
-       Addition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#negation">
-       Negation
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#subtraction">
-       Subtraction
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#multiplication">
-       Multiplication
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#inverse">
-       Inverse
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#division">
-       Division
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#so-what-s-the-deal-with-j-sqrt-1">
-       So what’s the deal with
-       <span class="math notranslate nohighlight">
-        \(j=\sqrt{-1}\)
-       </span>
-       ?
-      </a>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#impedance">
-     Impedance
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#resistive-component">
-       Resistive Component
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#reactive-components">
-       Reactive Components
-      </a>
-      <ul class="nav section-nav flex-column">
-       <li class="toc-h4 nav-item toc-entry">
-        <a class="reference internal nav-link" href="#capacitor">
-         Capacitor
-        </a>
-       </li>
-       <li class="toc-h4 nav-item toc-entry">
-        <a class="reference internal nav-link" href="#inductor">
-         Inductor
-        </a>
-       </li>
-      </ul>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#equivalent-impedances">
-     Equivalent Impedances
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#equivalent-impedance-series">
-       Equivalent Impedance: Series
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#equivalent-impedance-parallel">
-       Equivalent Impedance: Parallel
-      </a>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#analysis-methods-and-theorems-with-alternating-current">
-     Analysis Methods and Theorems with Alternating Current
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#voltage-divider">
-       Voltage Divider
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#current-divider">
-       Current Divider
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#mesh-analysis">
-       Mesh Analysis
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#nodal-analysis">
-       Nodal Analysis
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#superposition">
-       Superposition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#thevenin-s-theorem">
-       Thevenin’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#norton-s-theorem">
-       Norton’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#source-conversions">
-       Source Conversions
-      </a>
-     </li>
-    </ul>
-   </li>
-  </ul>
- </li>
- <li class="toc-h1 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#note-below-may-be-a-duplicate-of-above">
-   NOTE: Below may be a duplicate of above!
-  </a>
-  <ul class="visible nav section-nav flex-column">
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#this-is-here-to-stop-non-consecutive-error">
-     This is here to stop non-consecutive error.
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id2">
-       Superposition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id3">
-       Thevenin’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id4">
-       Norton’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#index-10">
-       Source Conversions
-      </a>
-     </li>
-    </ul>
-   </li>
-  </ul>
- </li>
-</ul>
-
-    </nav>
 </div>
-    </div>
-    <div class="article row">
-        <div class="col pl-md-3 pl-lg-5 content-container">
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Alternating Current: Phasors</h1>
+    
+    <div id="print-main-content">
+        <div id="jb-print-toc">
             
-            <div id="jb-print-docs-body" class="onlyprint">
-                <h1>Alternating Current: Phasors</h1>
-                
-                <div id="print-main-content">
-                    <div id="jb-print-toc">
-                        
-                        <div>
-                            <h2> Contents </h2>
-                        </div>
-                        <nav aria-label="Page">
-                            <ul class="visible nav section-nav flex-column">
- <li class="toc-h1 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#">
-   Alternating Current: Phasors
-  </a>
-  <ul class="visible nav section-nav flex-column">
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#sinusoidal-functions-as-rotating-vectors">
-     Sinusoidal Functions as Rotating Vectors
-    </a>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#review-of-complex-numbers">
-     Review of Complex Numbers
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#other-complex-number-forms">
-       Other Complex Number Forms
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#polar-form">
-       Polar Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#rectangular-form">
-       Rectangular Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#exponential-form">
-       Exponential Form
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#conversion-between-complex-forms">
-       Conversion Between Complex Forms
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#polar-exponential-to-rectangular">
-       Polar/Exponential to Rectangular
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id1">
-       Polar/Exponential to Rectangular
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#extending-operations-into-2d-plane">
-       Extending Operations into 2D Plane
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#addition">
-       Addition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#negation">
-       Negation
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#subtraction">
-       Subtraction
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#multiplication">
-       Multiplication
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#inverse">
-       Inverse
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#division">
-       Division
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#so-what-s-the-deal-with-j-sqrt-1">
-       So what’s the deal with
-       <span class="math notranslate nohighlight">
-        \(j=\sqrt{-1}\)
-       </span>
-       ?
-      </a>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#impedance">
-     Impedance
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#resistive-component">
-       Resistive Component
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#reactive-components">
-       Reactive Components
-      </a>
-      <ul class="nav section-nav flex-column">
-       <li class="toc-h4 nav-item toc-entry">
-        <a class="reference internal nav-link" href="#capacitor">
-         Capacitor
-        </a>
-       </li>
-       <li class="toc-h4 nav-item toc-entry">
-        <a class="reference internal nav-link" href="#inductor">
-         Inductor
-        </a>
-       </li>
-      </ul>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#equivalent-impedances">
-     Equivalent Impedances
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#equivalent-impedance-series">
-       Equivalent Impedance: Series
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#equivalent-impedance-parallel">
-       Equivalent Impedance: Parallel
-      </a>
-     </li>
-    </ul>
-   </li>
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#analysis-methods-and-theorems-with-alternating-current">
-     Analysis Methods and Theorems with Alternating Current
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#voltage-divider">
-       Voltage Divider
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#current-divider">
-       Current Divider
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#mesh-analysis">
-       Mesh Analysis
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#nodal-analysis">
-       Nodal Analysis
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#superposition">
-       Superposition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#thevenin-s-theorem">
-       Thevenin’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#norton-s-theorem">
-       Norton’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#source-conversions">
-       Source Conversions
-      </a>
-     </li>
-    </ul>
-   </li>
-  </ul>
- </li>
- <li class="toc-h1 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#note-below-may-be-a-duplicate-of-above">
-   NOTE: Below may be a duplicate of above!
-  </a>
-  <ul class="visible nav section-nav flex-column">
-   <li class="toc-h2 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#this-is-here-to-stop-non-consecutive-error">
-     This is here to stop non-consecutive error.
-    </a>
-    <ul class="nav section-nav flex-column">
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id2">
-       Superposition
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id3">
-       Thevenin’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#id4">
-       Norton’s Theorem
-      </a>
-     </li>
-     <li class="toc-h3 nav-item toc-entry">
-      <a class="reference internal nav-link" href="#index-10">
-       Source Conversions
-      </a>
-     </li>
-    </ul>
-   </li>
-  </ul>
- </li>
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Alternating Current: Phasors</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sinusoidal-functions-as-rotating-vectors">Sinusoidal Functions as Rotating Vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-of-complex-numbers">Review of Complex Numbers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-complex-number-forms">Other Complex Number Forms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-form">Polar Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rectangular-form">Rectangular Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-form">Exponential Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conversion-between-complex-forms">Conversion Between Complex Forms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-exponential-to-rectangular">Polar/Exponential to Rectangular</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Polar/Exponential to Rectangular</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-operations-into-2d-plane">Extending Operations into 2D Plane</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition">Addition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#negation">Negation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#subtraction">Subtraction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication">Multiplication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse">Inverse</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#division">Division</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#so-what-s-the-deal-with-j-sqrt-1">So what’s the deal with <span class="math notranslate nohighlight">\(j=\sqrt{-1}\)</span> ?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#impedance">Impedance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resistive-component">Resistive Component</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactive-components">Reactive Components</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#capacitor">Capacitor</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inductor">Inductor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedances">Equivalent Impedances</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedance-series">Equivalent Impedance: Series</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedance-parallel">Equivalent Impedance: Parallel</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-methods-and-theorems-with-alternating-current">Analysis Methods and Theorems with Alternating Current</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#voltage-divider">Voltage Divider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-analysis">Mesh Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nodal-analysis">Nodal Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#superposition">Superposition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-s-theorem">Thevenin’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#norton-s-theorem">Norton’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-conversions">Source Conversions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#note-below-may-be-a-duplicate-of-above">NOTE: Below may be a duplicate of above!</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#this-is-here-to-stop-non-consecutive-error">This is here to stop non-consecutive error.</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Superposition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Thevenin’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Norton’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#index-10">Source Conversions</a></li>
+</ul>
+</li>
+</ul>
+</li>
 </ul>
 
-                        </nav>
-                    </div>
-                </div>
-            </div>
-            <main id="main-content" role="main">
-                
-              <div>
-                
-  <section class="tex2jax_ignore mathjax_ignore" id="alternating-current-phasors">
-<span id="content-chapter-phasors"></span><h1>Alternating Current: Phasors<a class="headerlink" href="#alternating-current-phasors" title="Permalink to this headline">#</a></h1>
-<div class="cell tag_remove-input tag_remove-output docutils container">
+            </nav>
+        </div>
+    </div>
 </div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="alternating-current-phasors">
+<span id="content-chapter-phasors"></span><h1>Alternating Current: Phasors<a class="headerlink" href="#alternating-current-phasors" title="Link to this heading">#</a></h1>
 <section id="sinusoidal-functions-as-rotating-vectors">
-<span id="index-0"></span><h2>Sinusoidal Functions as Rotating Vectors<a class="headerlink" href="#sinusoidal-functions-as-rotating-vectors" title="Permalink to this headline">#</a></h2>
+<span id="index-0"></span><h2>Sinusoidal Functions as Rotating Vectors<a class="headerlink" href="#sinusoidal-functions-as-rotating-vectors" title="Link to this heading">#</a></h2>
 <figure class="align-default" id="sinecurveunitcircle">
-<a class="reference internal image-reference" href="_images/SineCurveUnitCircle.gif"><img alt="_images/SineCurveUnitCircle.gif" src="_images/SineCurveUnitCircle.gif" style="height: 450px;" /></a>
+<a class="reference internal image-reference" href="_images/SineCurveUnitCircle.gif"><img alt="_images/SineCurveUnitCircle.gif" src="_images/SineCurveUnitCircle.gif" style="height: 450px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 53 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 53 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="align-default" id="label-0">
-<span id="index-1"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<span id="index-1"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-1">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-2">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-3">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-4">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-5">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-6">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-7">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-8b">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-9">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-10">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <figure class="align-default" id="label-11">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </section>
 <section id="review-of-complex-numbers">
-<h2>Review of Complex Numbers<a class="headerlink" href="#review-of-complex-numbers" title="Permalink to this headline">#</a></h2>
+<h2>Review of Complex Numbers<a class="headerlink" href="#review-of-complex-numbers" title="Link to this heading">#</a></h2>
 <p>The first thing you learned about numbers was how to count: 1,2,3,4,… Then you learned what 0 was and then that there are numbers less than zero: -1,-2,-3,-4,… All of these numbers allow you to locate points on a numbers line. The numbers indicate two things:</p>
 <ul class="simple">
 <li><p>How many ``steps’’ or units away from the origin, indicated by the magnitude of the number</p></li>
@@ -962,40 +598,46 @@ title="Print to PDF"
 </ul>
 <p>For instance, the number +2 locates a point on a 1D number line that is 2 units to the right of the origin</p>
 <figure class="align-default" id="label-12">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>and the number -3 locates a point that is three units to the left of the origin</p>
 <figure class="align-default" id="label-13">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>These numbers are often referred to as scalars.</p>
 <p>A complex, or ``imaginary’’, number accomplishes the same thing as a scalar number. It locates a point in space by giving an indication of the distance from the origin, and the direction away from the origin. However, there is a difference. A scalar locates a point on 1D line and a complex number locates a point on a 2D plane.</p>
 <p>For example, the number +2 can be expressed as a complex number by indicating the distance from the origin and direction in a type of complex number called a polar number. The scalar +2 is equal to (2<span class="math notranslate nohighlight">\(\angle\)</span>0<span class="math notranslate nohighlight">\(^\circ\)</span>) in polar form.  The value before the angle symbol indicates the distance from the origin and the angle indicates the direction away from the positive real axis.  A positive angle is measured in the counter-clockwise direction.  (2<span class="math notranslate nohighlight">\(\angle\)</span>0<span class="math notranslate nohighlight">\(^\circ\)</span>) is shown on the complex plane below in blue.  -3 can be represented in polar form as (3<span class="math notranslate nohighlight">\(\angle\)</span>180<span class="math notranslate nohighlight">\(^\circ\)</span>) and is shown in red.</p>
 <p>The real advantage of complex numbers is the ability to locate numbers that are not on the real number line. For instance, to locate a point 4 units from the origin in the 125<span class="math notranslate nohighlight">\(^\circ\)</span> direction we can draw (4<span class="math notranslate nohighlight">\(\angle\)</span>125<span class="math notranslate nohighlight">\(^\circ\)</span>) in orange.</p>
 <figure class="align-default" id="label-14">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>In all instances we are locating a point with a distance from the origin and a direction. This is consistent whether we are locating the point on a number line or the 2D complex plane.</p>
 <section id="other-complex-number-forms">
-<h3>Other Complex Number Forms<a class="headerlink" href="#other-complex-number-forms" title="Permalink to this headline">#</a></h3>
+<h3>Other Complex Number Forms<a class="headerlink" href="#other-complex-number-forms" title="Link to this heading">#</a></h3>
 <p>The form we have been using so far in this section is known as polar form. There are two other commonly used forms for complex numbers . In all cases the complex number represents a point on the complex plane. So let’s pick a point on a plane:</p>
 <figure class="align-default" id="label-15">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We can represent the location of the black dot shown on the plane above in three forms.</p>
 </section>
 <section id="polar-form">
-<h3>Polar Form<a class="headerlink" href="#polar-form" title="Permalink to this headline">#</a></h3>
+<h3>Polar Form<a class="headerlink" href="#polar-form" title="Link to this heading">#</a></h3>
 <p>This is the form introduced earlier in this section. It specifies a direction and distance from the origin to the point.</p>
 <figure class="align-default" id="label-16">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </section>
 <section id="rectangular-form">
-<h3>Rectangular Form<a class="headerlink" href="#rectangular-form" title="Permalink to this headline">#</a></h3>
+<h3>Rectangular Form<a class="headerlink" href="#rectangular-form" title="Link to this heading">#</a></h3>
 <p>We can use the rectangular form to represent the same point. This form specifies a distance from the origin along the real (horizontal) axis and a distance from the real axis parallel to the imaginary (vertical) axis.</p>
 <figure class="align-default" id="label-17">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>The same type of information is included in this form: direction and distance. Direction is taken from the real and imaginary axes and distance is specified as scalar values. Ultimately we use this new form to locate the same point on the complex plane. Therefore we can correctly state that</p>
 <div class="math notranslate nohighlight">
@@ -1005,7 +647,7 @@ title="Print to PDF"
 <p>The complex numbers look different but they locate the same point on the plane.</p>
 </section>
 <section id="exponential-form">
-<h3>Exponential Form<a class="headerlink" href="#exponential-form" title="Permalink to this headline">#</a></h3>
+<h3>Exponential Form<a class="headerlink" href="#exponential-form" title="Link to this heading">#</a></h3>
 <p>The last form we will discuss if the exponential form. This form shares the same information as polar but in a different format. The format change can be explained by a Swiss mathematician named Euler. I’ll restate his identity here. I encourage you to read more about his work if you are interested but will not require you to understand the details of the identity.</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1018,7 +660,8 @@ Ae^{j\theta}=A\cos\theta+jA\sin\theta
 \]</div>
 <p>Euler specified the angle of the complex value using radians rather than degrees. In the example we’ve been using <span class="math notranslate nohighlight">\(36.86^\circ\)</span> is approximately <span class="math notranslate nohighlight">\(0.643\)</span>~radians. Therefore we can locate the same point on the plane shown below</p>
 <figure class="align-default" id="label-18">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Notice that the information contained with in the exponential form <span class="math notranslate nohighlight">\(5e^{j0.643}\)</span> contains a distance from the origin and an angle just as in the polar form. We can correctly state that</p>
 <div class="math notranslate nohighlight">
@@ -1032,11 +675,11 @@ Ae^{j\theta}=A\cos\theta+jA\sin\theta
 \]</div>
 </section>
 <section id="conversion-between-complex-forms">
-<h3>Conversion Between Complex Forms<a class="headerlink" href="#conversion-between-complex-forms" title="Permalink to this headline">#</a></h3>
+<h3>Conversion Between Complex Forms<a class="headerlink" href="#conversion-between-complex-forms" title="Link to this heading">#</a></h3>
 <p>Since all of the complex forms introduced above can specify the same point it is possible to convert any complex form to any of the others. If we reexamine the complex planes in this section it should become clear that the vectors of the different forms create a right triangle. Therefore, conversion between the types is an application of trigonometry and Pythagoras’ theorem.</p>
 </section>
 <section id="polar-exponential-to-rectangular">
-<h3>Polar/Exponential to Rectangular<a class="headerlink" href="#polar-exponential-to-rectangular" title="Permalink to this headline">#</a></h3>
+<h3>Polar/Exponential to Rectangular<a class="headerlink" href="#polar-exponential-to-rectangular" title="Link to this heading">#</a></h3>
 <p>If a polar value is given as</p>
 <div class="math notranslate nohighlight">
 \[ A\angle\theta \]</div>
@@ -1056,7 +699,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <p>again respecting the units of <span class="math notranslate nohighlight">\(\theta\)</span>. (Check your calculator mode!)</p>
 </section>
 <section id="id1">
-<h3>Polar/Exponential to Rectangular<a class="headerlink" href="#id1" title="Permalink to this headline">#</a></h3>
+<h3>Polar/Exponential to Rectangular<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
 <p>if a rectangular value is given as</p>
 <div class="math notranslate nohighlight">
 \[ a+jb \]</div>
@@ -1072,15 +715,11 @@ Either of those two forms can be converted to the rectangular form</p>
 <p>once more, respecting the units of <span class="math notranslate nohighlight">\(\theta\)</span>. (Check your calculator mode again… just to be sure!) You must also consider that the angle <span class="math notranslate nohighlight">\(\theta\)</span> is measured from the real axis in the counter-clockwise direction. If the complex number is in the second or third quadrant you must find the supplementary angle of theta before writing the converted complex value.</p>
 </section>
 <section id="extending-operations-into-2d-plane">
-<h3>Extending Operations into 2D Plane<a class="headerlink" href="#extending-operations-into-2d-plane" title="Permalink to this headline">#</a></h3>
+<h3>Extending Operations into 2D Plane<a class="headerlink" href="#extending-operations-into-2d-plane" title="Link to this heading">#</a></h3>
 <p>Now that we can locate points on a 2D plane instead of a simple 1D number line we should reconsider the operations we perform on these new numbers. What we will find is that the operations are the same regardless of the type of number we are using. Stated differently, the scalar operations reviewed below are equivalent to complex operations on a 2D plane.</p>
 <p>Different operations are easier in different complex forms. When performing operations by hand I suggest converting the number to the following forms:</p>
-<table class="table" id="table-operations">
-<caption><span class="caption-number">Table 10 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-operations">
+<caption><span class="caption-number">Table 10 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Rectangular</p></th>
 <th class="head"><p>Polar or Exponential</p></th>
@@ -1101,9 +740,10 @@ Either of those two forms can be converted to the rectangular form</p>
 </tr>
 </tbody>
 </table>
+</div>
 </section>
 <section id="addition">
-<h3>Addition<a class="headerlink" href="#addition" title="Permalink to this headline">#</a></h3>
+<h3>Addition<a class="headerlink" href="#addition" title="Link to this heading">#</a></h3>
 <p>With operations we can begin to visualize and represent more realistic problems. Since we’re relearning how to add let’s revisit some problem you may have heard when you were learning addition the first time such as
 \begin{quote}
 \textit{Colin walks 2 meters in one direction. Now he walks 3 meters in the same direction. How far is Colin from where he started?}
@@ -1115,19 +755,17 @@ or
 These problems are simplistic but allows us to illustrate the familiar operations we learned early in life. The problems also hint at the fact that these number represent something; physical distance in the first example and number of apples in the second. This seems natural to us when using scalar numbers. The same is true with complex numbers: the numbers still mean something and should have an appropriate unit assigned. Complex numbers can represent physical distance in the same way as scalars just with another dimension. Complex numbers can also represent voltage, current, force, torque, apples, etc.</p>
 <p>Let’s consider the first problem by showing the implied addition operation on a number line. The first move to the right can be represented by +2 and the second can be represent by +3. To add them together (2+3=5) on the number line we draw both vectors placing them ``tip-to-tail’’.</p>
 <figure class="align-default" id="label-19">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>The result of the operation is the location that the combination points to, in this case +5.</p>
 <figure class="align-default" id="label-20">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>If we must express these quantities as complex numbers the imaginary components will be zero indicating that the number are on the real axis. The operation can be described as</p>
-<table class="table" id="table-complex-addition">
-<caption><span class="caption-number">Table 11 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition">
+<caption><span class="caption-number">Table 11 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>2+j0</p></td>
@@ -1140,18 +778,16 @@ These problems are simplistic but allows us to illustrate the familiar operation
 </tr>
 </tbody>
 </table>
+</div>
 <p>The result, <span class="math notranslate nohighlight">\(5+j0\)</span>, can be rewritten as simply 5 since <span class="math notranslate nohighlight">\(0\times j=0\)</span></p>
 <p>We can take the same approach in the complex plane. Given two rectangular complex numbers, say <span class="math notranslate nohighlight">\(4+j3\)</span> and <span class="math notranslate nohighlight">\(-2+j1\)</span>, we can add them together by placing them tip-to-tail on the complex plane.</p>
 <figure class="align-default" id="label-21">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>The result is shown in orange on the plane and is equal to a vector with value 2+j4. We can arrive at this result mathematically rather than relying on the picture. In this case the real components add separately from the imaginary components.</p>
-<table class="table" id="table-complex-addition-non-zero">
-<caption><span class="caption-number">Table 12 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition-non-zero">
+<caption><span class="caption-number">Table 12 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>4+j3</p></td>
@@ -1164,13 +800,10 @@ These problems are simplistic but allows us to illustrate the familiar operation
 </tr>
 </tbody>
 </table>
+</div>
 <p>This operation is straight-forward if the complex values are in rectangular form. That is less true if they are in polar or exponential form. The plot above does not change but the calculation is less clear</p>
-<table class="table" id="table-complex-operations">
-<caption><span class="caption-number">Table 13 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-complex-operations">
+<caption><span class="caption-number">Table 13 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p><span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span></p></td>
@@ -1183,18 +816,21 @@ These problems are simplistic but allows us to illustrate the familiar operation
 </tr>
 </tbody>
 </table>
+</div>
 <p>This is why I prefer rectangular form for addition.</p>
 </section>
 <section id="negation">
-<h3>Negation<a class="headerlink" href="#negation" title="Permalink to this headline">#</a></h3>
+<h3>Negation<a class="headerlink" href="#negation" title="Link to this heading">#</a></h3>
 <p>A scalar value has the same two pieces of information as a polar number. The distance from the origin is clearly the magnitude (absolute value) of the number. The direction may not be immediately obvious. The sign of the scalar number tells us whether it is located to the left or right of the origin.</p>
 <p>When we negate a number (multiply by -1) we simply switch the side of the origin the number is located on. The distance from the origin remains the same.</p>
 <figure class="align-default" id="label-22">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We can also consider these numbers in polar form. We are constrained to the real numbers for now. The negative sign can be replaced with the angle as we would if the numbers were not constrained to the real axis.</p>
 <figure class="align-default" id="label-23">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>So <span class="math notranslate nohighlight">\(-2\angle 0^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> and <span class="math notranslate nohighlight">\(-2\angle 180^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span>. This rotation by <span class="math notranslate nohighlight">\(180^\circ\)</span> extends to the complex plane. Negating <span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span> is shown graphically here resulting in <span class="math notranslate nohighlight">\(5\angle 216.86^\circ\)</span></p>
 <p>Mathematically we can find the negative of a complex number in either form. In polar form, we rotate by <span class="math notranslate nohighlight">\(180^\circ\)</span> modulo 360 (never exceeding a magnitude of the angle of <span class="math notranslate nohighlight">\(360^\circ\)</span>). So</p>
@@ -1214,20 +850,17 @@ These problems are simplistic but allows us to illustrate the familiar operation
 \[ -(4+j3)=-4-j3 \]</div>
 <p>Which we can see graphically as</p>
 <figure class="align-default" id="label-24">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We can also see graphically that the negation of the rectangular form matches the negation of the polar form. So
 $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</span>$</p>
 </section>
 <section id="subtraction">
-<h3>Subtraction<a class="headerlink" href="#subtraction" title="Permalink to this headline">#</a></h3>
+<h3>Subtraction<a class="headerlink" href="#subtraction" title="Link to this heading">#</a></h3>
 <p>Subtraction is a simple combination of negation and addition. For instance to perform</p>
-<table class="table" id="table-complex-subtraction">
-<caption><span class="caption-number">Table 14 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction">
+<caption><span class="caption-number">Table 14 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -1240,13 +873,10 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 </tr>
 </tbody>
 </table>
+</div>
 <p>Recall that the negative sign distributes to both terms before an addition is performed.</p>
-<table class="table" id="table-complex-subtraction-distributes">
-<caption><span class="caption-number">Table 15 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Permalink to this table">#</a></caption>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
+<div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction-distributes">
+<caption><span class="caption-number">Table 15 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -1259,23 +889,27 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 </tr>
 </tbody>
 </table>
+</div>
 <p>Negate the second term, add it to the first. Let’s consider this subtraction graphically.</p>
 <p>Start with the second term, <span class="math notranslate nohighlight">\(3+j2\)</span> in this case.</p>
 <figure class="align-default" id="label-25">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Next, negate it.</p>
 <figure class="align-default" id="label-26">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Finally, add the first operand, <span class="math notranslate nohighlight">\(1+j4\)</span> in this case, by placing the vectors tip-to-tail.</p>
 <figure class="align-default" id="label-27">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>The result is shown in orange on the previous plot, <span class="math notranslate nohighlight">\(-2+j2\)</span>.</p>
 </section>
 <section id="multiplication">
-<h3>Multiplication<a class="headerlink" href="#multiplication" title="Permalink to this headline">#</a></h3>
+<h3>Multiplication<a class="headerlink" href="#multiplication" title="Link to this heading">#</a></h3>
 <p>Multiplication stretches and rotates a value. This is true whether you are multiplying two scalar numbers or two complex numbers. When multiplying two numbers the result can be found using</p>
 <div class="math notranslate nohighlight">
 \[
@@ -1284,24 +918,28 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 <p>One magnitude is stretched by the other. One angle is rotated by the other.</p>
 <p>Lets’s multiply two scalars. You were likely taught that a negative times a positive is a negative and a negative time a negative is a positive. This works fine for a single dimension but it is more general if restated as a stretch and a rotate. 2 times -3 can be shown on the number line though the vectors have been labeled in polar form.</p>
 <figure class="align-default" id="label-28">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 180^\circ\)</span> also know as -6.</p>
 <div class="math notranslate nohighlight">
 \[ (2\times 3)\angle (0^\circ +180^\circ)=6\angle 180^\circ=-6 \]</div>
 <figure class="align-default" id="label-29">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>This result is consistent with the ``negative times a positive is a negative’’ adage you were taught in grade school.</p>
 <p>We can examine another case, -2 times -3, shown on the number line below with the value expressed as polar numbers.</p>
 <figure class="align-default" id="label-30">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 360^\circ\)</span> which can be written as <span class="math notranslate nohighlight">\(6\angle 0^\circ\)</span> also know as +6.</p>
 <div class="math notranslate nohighlight">
 \[ (2\times 3)\angle (180^\circ +180^\circ)=6\angle 360^\circ=6\angle 0^\circ=+6 \]</div>
 <figure class="align-default" id="label-31">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>This result is consistent with the ``negative times a negative is a positive’’ adage you were taught in grade school. So in polar form multiplication looks consistent with what you already know about multiplication of 1D values. The benefit of restating multiplication as stretching and rotating comes from extending it onto the 2D complex plane.</p>
 <p>If we consider the example</p>
@@ -1312,21 +950,24 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 \[ (2\times3)\angle(125^\circ+(-45^\circ))=6\angle 80^\circ \]</div>
 <p>Graphically the two operands and the product are shown here</p>
 <figure class="align-default" id="label-32">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </section>
 <section id="inverse">
-<h3>Inverse<a class="headerlink" href="#inverse" title="Permalink to this headline">#</a></h3>
+<h3>Inverse<a class="headerlink" href="#inverse" title="Link to this heading">#</a></h3>
 <p>When a number is multiplied by its inverse the result is real valued 1 also known as <span class="math notranslate nohighlight">\(1\angle 0^\circ\)</span>. With scalars, the inverse of 2 is <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span>. Multiplying the two values results in</p>
 <div class="math notranslate nohighlight">
 \[ \frac{2}{1}\times\frac{1}{2}=\frac{2}{2}=1=1\angle 0^\circ \]</div>
 <p>Graphically, the two vectors shown here</p>
 <figure class="align-default" id="label-33">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>results in</p>
 <figure class="align-default" id="label-34">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>when multiplied together.</p>
 <p>We can find the inverse of the polar number <span class="math notranslate nohighlight">\(r\angle\theta\)</span> by asking 1) what magnitude will result in 1 when multiplied with <span class="math notranslate nohighlight">\(r\)</span> and 2) what angle will result in <span class="math notranslate nohighlight">\(0^\circ\)</span> when added to <span class="math notranslate nohighlight">\(\theta\)</span>? The answer to both questions is</p>
@@ -1337,12 +978,13 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 \[ {2\angle25^\circ}\times(2\angle25^\circ)^{-1}=(2\times\frac{1}{2})\angle(25^\circ+(-25^\circ))=1\angle 0^\circ=1 \]</div>
 <p>Graphically, <span class="math notranslate nohighlight">\(2\angle25^\circ\)</span>, its inverse, and the result of the multiplication are all shown here</p>
 <figure class="align-default" id="label-35">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Once again, the operation is consistent whether performed on a 1D number line or 2D complex plane.</p>
 </section>
 <section id="division">
-<h3>Division<a class="headerlink" href="#division" title="Permalink to this headline">#</a></h3>
+<h3>Division<a class="headerlink" href="#division" title="Link to this heading">#</a></h3>
 <p>Division is a simple combination of inversion and multiplication. For instance to perform</p>
 <div class="math notranslate nohighlight">
 \[ 6\div2=3 \]</div>
@@ -1354,37 +996,43 @@ $<span class="math notranslate nohighlight">\( -4-j3=5\angle 216.86^\circ \)</sp
 \[ (6\angle75^\circ)\div(2\angle10^\circ)=(3\angle65^\circ) \]</div>
 <p>take the second operand</p>
 <figure class="align-default" id="label-36">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Invert it.</p>
 <figure class="align-default" id="label-37">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Finally, multiply it by the first operand</p>
 <figure class="align-default" id="label-38">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>In general, complex division is performed as
 $<span class="math notranslate nohighlight">\( (r_1\angle\theta_1)\div(r_2\angle\theta_2)=\frac{r_1}{r_2}\angle(\theta_1-\theta_2) \)</span>$</p>
 </section>
 <section id="so-what-s-the-deal-with-j-sqrt-1">
-<h3>So what’s the deal with <span class="math notranslate nohighlight">\(j=\sqrt{-1}\)</span> ?<a class="headerlink" href="#so-what-s-the-deal-with-j-sqrt-1" title="Permalink to this headline">#</a></h3>
+<h3>So what’s the deal with <span class="math notranslate nohighlight">\(j=\sqrt{-1}\)</span> ?<a class="headerlink" href="#so-what-s-the-deal-with-j-sqrt-1" title="Link to this heading">#</a></h3>
 <p>You were undoubtedly taught the fact the the square root of a negative number does not exist and therefore it is labeled ``imaginary’’. This is one of the greatest disservices that is done in math classrooms. Is it true the <span class="math notranslate nohighlight">\(\sqrt{-1}=j\)</span>? Yes. Is it the most important fact about imaginary (complex) numbers? No. It is a mere consequence of everything that we’ve discussed in this section. It is far more important that the operations performed on 1D scalar numbers are the same as the operations performed on 2D complex numbers. This is what should be taught. This should be the one thing most students remember about complex numbers. But it is not.</p>
 <p>I said it was true so I will briefly demonstrate that using the operations and complex forms discussed in this section. But please remember that it is a consequence of the important concepts, not the important concept itself.</p>
 <p>The complex value <span class="math notranslate nohighlight">\(j\)</span> can be plotted as</p>
 <figure class="align-default" id="label-39">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>To locate that same point we can express it as <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span></p>
 <figure class="align-default" id="label-40">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Squaring that value we find</p>
 <div class="math notranslate nohighlight">
 \[ (1\angle90^\circ)\times(1\angle90^\circ)=(1\times1)\angle(90^\circ+90^\circ)=1\angle180^\circ \]</div>
 <p><span class="math notranslate nohighlight">\(1\angle180^\circ\)</span> can also be expressed as -1</p>
 <figure class="align-default" id="label-41">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Reverting back to using <span class="math notranslate nohighlight">\(j\)</span> for <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span> and -1 for <span class="math notranslate nohighlight">\(1\angle180^\circ\)</span> we can state that</p>
 <div class="math notranslate nohighlight">
@@ -1396,16 +1044,17 @@ $<span class="math notranslate nohighlight">\( (r_1\angle\theta_1)\div(r_2\angle
 </section>
 </section>
 <section id="impedance">
-<h2>Impedance<a class="headerlink" href="#impedance" title="Permalink to this headline">#</a></h2>
+<h2>Impedance<a class="headerlink" href="#impedance" title="Link to this heading">#</a></h2>
 <p>I’ve hopefully impressed upon you that all of circuit analysis is built on the three fundamental laws: Ohm’s law, KVL, and KCL. We have to revisit Ohm’s law as we begin to consider the new passive circuit elements. Ohm’s law relates the voltage and current across and through a resistor. We can develop a similar relationship for capacitors and inductor using complex numbers.</p>
 <section id="resistive-component">
-<h3>Resistive Component<a class="headerlink" href="#resistive-component" title="Permalink to this headline">#</a></h3>
+<h3>Resistive Component<a class="headerlink" href="#resistive-component" title="Link to this heading">#</a></h3>
 <p>Let’s consider a sinusoidal voltage placed across a resistor. That voltage takes the form of</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~V \]</div>
 <p>Notice that even though the voltage is a time variant function it still has the appropriate unit of volts assigned to it. The voltage source is connected to the resistor as shown here</p>
 <figure class="align-default" id="label-01">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We need to find i(t) using what we know about the voltage/current relationship of a resistor. Ohm’s law can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1425,16 +1074,17 @@ $<span class="math notranslate nohighlight">\( (r_1\angle\theta_1)\div(r_2\angle
 <p>The impedance of a resistor is just its resistance. It may seem strange to say that <span class="math notranslate nohighlight">\(R~\Omega\)</span> is a complex number but it does locate a point on the complex plane. It just happens that the point is on the real axis with no imaginary component. In other words it could be expressed as <span class="math notranslate nohighlight">\(R+j0~\Omega\)</span>.</p>
 </section>
 <section id="reactive-components">
-<h3>Reactive Components<a class="headerlink" href="#reactive-components" title="Permalink to this headline">#</a></h3>
+<h3>Reactive Components<a class="headerlink" href="#reactive-components" title="Link to this heading">#</a></h3>
 <p>We can now consider the other two passive elements using the same thought process as we did for the resistor.</p>
 <section id="capacitor">
-<span id="content-subsubsub-capacitor"></span><h4>Capacitor<a class="headerlink" href="#capacitor" title="Permalink to this headline">#</a></h4>
+<span id="content-subsubsub-capacitor"></span><h4>Capacitor<a class="headerlink" href="#capacitor" title="Link to this heading">#</a></h4>
 <p>Let’s consider a sinusoidal voltage placed across a capacitor. That voltage again takes the form of</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~V \]</div>
 <p>The voltage source is connected to the capacitor as shown here</p>
 <figure class="align-default" id="label-110">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We need to find i(t) using what we know about the voltage/current relationship of a capacitor. The capacitor equation can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1469,13 +1119,14 @@ $<span class="math notranslate nohighlight">\( (r_1\angle\theta_1)\div(r_2\angle
 <p>These forms also match the definition of impedance, a complex number that relates sinusoidal voltages and currents for a capacitor. Notice it is purely imaginary and results in a <span class="math notranslate nohighlight">\(90^\circ\)</span> phase shift.</p>
 </section>
 <section id="inductor">
-<span id="content-subsubsub-inductor"></span><h4>Inductor<a class="headerlink" href="#inductor" title="Permalink to this headline">#</a></h4>
+<span id="content-subsubsub-inductor"></span><h4>Inductor<a class="headerlink" href="#inductor" title="Link to this heading">#</a></h4>
 <p>Last one! Let’s consider a sinusoidal voltage placed across an inductor. That voltage again takes the form of</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~V \]</div>
 <p>The voltage source is connected to the inductor as shown here</p>
 <figure class="align-default" id="label-211">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>We need to find i(t) using what we know about the voltage/current relationship of a inductor. The inductor equation can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1519,27 +1170,31 @@ Capacitor&amp;0&amp;<span class="math notranslate nohighlight">\(-\frac{1}{\omeg
 </section>
 </section>
 <section id="equivalent-impedances">
-<h2>Equivalent Impedances<a class="headerlink" href="#equivalent-impedances" title="Permalink to this headline">#</a></h2>
+<h2>Equivalent Impedances<a class="headerlink" href="#equivalent-impedances" title="Link to this heading">#</a></h2>
 <section id="equivalent-impedance-series">
-<h3>Equivalent Impedance: Series<a class="headerlink" href="#equivalent-impedance-series" title="Permalink to this headline">#</a></h3>
+<h3>Equivalent Impedance: Series<a class="headerlink" href="#equivalent-impedance-series" title="Link to this heading">#</a></h3>
 <p>Two elements connected in series share one node <strong>exclusively</strong>.</p>
 <figure class="align-default" id="label-311">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>When two impedances are in series they can be redrawn as a single impedance</p>
 <figure class="align-default" id="label-411">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </section>
 <section id="equivalent-impedance-parallel">
-<h3>Equivalent Impedance: Parallel<a class="headerlink" href="#equivalent-impedance-parallel" title="Permalink to this headline">#</a></h3>
+<h3>Equivalent Impedance: Parallel<a class="headerlink" href="#equivalent-impedance-parallel" title="Link to this heading">#</a></h3>
 <p>Two elements are in parallel when they are connected to the same two nodes.</p>
 <figure class="align-default" id="label-511">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>When two impedances are in parallel they can be redrawn as a single impedance</p>
 <figure class="align-default" id="label-611">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p id="index-2">The admittances add. Admittance is defined as the complex inverse of impedance</p>
 <div class="math notranslate nohighlight">
@@ -1556,63 +1211,70 @@ Capacitor&amp;0&amp;<span class="math notranslate nohighlight">\(-\frac{1}{\omeg
 </section>
 </section>
 <section id="analysis-methods-and-theorems-with-alternating-current">
-<h2>Analysis Methods and Theorems with Alternating Current<a class="headerlink" href="#analysis-methods-and-theorems-with-alternating-current" title="Permalink to this headline">#</a></h2>
+<h2>Analysis Methods and Theorems with Alternating Current<a class="headerlink" href="#analysis-methods-and-theorems-with-alternating-current" title="Link to this heading">#</a></h2>
 <figure class="align-default" id="label-42">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <section id="voltage-divider">
-<h3>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Permalink to this headline">#</a></h3>
+<h3>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-4">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-71">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Find v<span class="math notranslate nohighlight">\(_O\)</span>(t) given that v<span class="math notranslate nohighlight">\(_I\)</span>(t)=4~cos(10000t+45<span class="math notranslate nohighlight">\(^\circ\)</span>)~V</p>
 </div>
 </section>
 <section id="current-divider">
-<h3>Current Divider<a class="headerlink" href="#current-divider" title="Permalink to this headline">#</a></h3>
+<h3>Current Divider<a class="headerlink" href="#current-divider" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-81">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Find i<span class="math notranslate nohighlight">\(_O\)</span>(t) given that i<span class="math notranslate nohighlight">\(_I\)</span>(t)=400~cos(1000t-30<span class="math notranslate nohighlight">\(^\circ\)</span>)~mA</p>
 </div>
 </section>
 <section id="mesh-analysis">
-<h3>Mesh Analysis<a class="headerlink" href="#mesh-analysis" title="Permalink to this headline">#</a></h3>
+<h3>Mesh Analysis<a class="headerlink" href="#mesh-analysis" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-5">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-91">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </div>
 </section>
 <section id="nodal-analysis">
-<h3>Nodal Analysis<a class="headerlink" href="#nodal-analysis" title="Permalink to this headline">#</a></h3>
+<h3>Nodal Analysis<a class="headerlink" href="#nodal-analysis" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-101">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-111">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </div>
 </section>
 <section id="superposition">
-<h3>Superposition<a class="headerlink" href="#superposition" title="Permalink to this headline">#</a></h3>
+<h3>Superposition<a class="headerlink" href="#superposition" title="Link to this heading">#</a></h3>
 </section>
 <section id="thevenin-s-theorem">
-<h3>Thevenin’s Theorem<a class="headerlink" href="#thevenin-s-theorem" title="Permalink to this headline">#</a></h3>
+<h3>Thevenin’s Theorem<a class="headerlink" href="#thevenin-s-theorem" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-6">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-121">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Find the Thevenin equivalent of the circuit above.</p>
 <p>\Solution
@@ -1628,7 +1290,8 @@ Find <span class="math notranslate nohighlight">\(V\tss{OC}\)</span> first. The 
 \[ V_L=(5\angle{-60^\circ}~A)(j20~\Omega)=(100\angle{30^\circ}~V)\text{~and~}V_C=(5\angle{-60^\circ}~A)(-j10~\Omega)=(50\angle{-150^\circ}~V) \]</div>
 <p>There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltage on the schematic</p>
 <figure class="align-default" id="label-131">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Now we can write a KVL that includes the unknown $V_{OC}$. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included $V_{OC}$.
 </pre></div>
@@ -1641,42 +1304,48 @@ Find <span class="math notranslate nohighlight">\(V\tss{OC}\)</span> first. The 
 <p>which is the Thevenin voltage.</p>
 <p>Next, we find Z\tss{TH}. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method #1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.</p>
 <figure class="align-default" id="label-141">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>For this circuit</p>
 <div class="math notranslate nohighlight">
 \[ Z\tss{TH}=R+(L||C)=10-j20~\Omega \]</div>
 <p>We can now draw the Thevenin equivalent circuit since we have both <span class="math notranslate nohighlight">\(V\tss{TH}\)</span> and <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>.</p>
 <figure class="align-default" id="label-151">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </div>
 </section>
 <section id="norton-s-theorem">
-<h3>Norton’s Theorem<a class="headerlink" href="#norton-s-theorem" title="Permalink to this headline">#</a></h3>
+<h3>Norton’s Theorem<a class="headerlink" href="#norton-s-theorem" title="Link to this heading">#</a></h3>
 </section>
 <section id="source-conversions">
-<span id="index-7"></span><h3>Source Conversions<a class="headerlink" href="#source-conversions" title="Permalink to this headline">#</a></h3>
+<span id="index-7"></span><h3>Source Conversions<a class="headerlink" href="#source-conversions" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-8">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-161">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span></p>
 <p>\Solution
 First, look for any impedances that are in series/parallel. The <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the left and the <span class="math notranslate nohighlight">\(j1~\Omega\)</span> inductor are in series. Also, the <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the right and the <span class="math notranslate nohighlight">\(-j1~\Omega\)</span> capacitor are in series. Both combinations are shown in the schematic below as a generic impedance. They appear as a box with an impedance label.</p>
 <p>Second look for, voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.</p>
 <figure class="align-default" id="label-171">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.</p>
 <figure class="align-default" id="label-181">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Note that the current of the Norton equivalent is <span class="math notranslate nohighlight">\((8+j2~V)/(1+j1~\Omega)\)</span>=<span class="math notranslate nohighlight">\((5-j3~A)\)</span></p>
 <p>After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> and <span class="math notranslate nohighlight">\(1-j1~\Omega\)</span> impedances are in parallel. They are not next to each other but they are connected to the same two nodes.</p>
 <figure class="align-default" id="label-191">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Those two impedances combine to a <span class="math notranslate nohighlight">\(1~\Omega\)</span> impedance.</p>
 <p>From this point we can use a simple current divider to find <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
@@ -1687,27 +1356,27 @@ First, look for any impedances that are in series/parallel. The <span class="mat
 </section>
 </section>
 <section class="tex2jax_ignore mathjax_ignore" id="note-below-may-be-a-duplicate-of-above">
-<h1>NOTE: Below may be a duplicate of above!<a class="headerlink" href="#note-below-may-be-a-duplicate-of-above" title="Permalink to this headline">#</a></h1>
+<h1>NOTE: Below may be a duplicate of above!<a class="headerlink" href="#note-below-may-be-a-duplicate-of-above" title="Link to this heading">#</a></h1>
 <section id="this-is-here-to-stop-non-consecutive-error">
-<h2>This is here to stop non-consecutive error.<a class="headerlink" href="#this-is-here-to-stop-non-consecutive-error" title="Permalink to this headline">#</a></h2>
+<h2>This is here to stop non-consecutive error.<a class="headerlink" href="#this-is-here-to-stop-non-consecutive-error" title="Link to this heading">#</a></h2>
 <section id="id2">
-<h3>Superposition<a class="headerlink" href="#id2" title="Permalink to this headline">#</a></h3>
+<h3>Superposition<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
 </section>
 <section id="id3">
-<h3>Thevenin’s Theorem<a class="headerlink" href="#id3" title="Permalink to this headline">#</a></h3>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
+<h3>Thevenin’s Theorem<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-9">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="thevenin-differential-equations">
-<a class="reference internal image-reference" href="_images/thevenin-differential-equations.svg"><img alt="_images/thevenin-differential-equations.svg" height="300px" src="_images/thevenin-differential-equations.svg" /></a>
+<a class="reference internal image-reference" href="_images/thevenin-differential-equations.svg"><img alt="_images/thevenin-differential-equations.svg" src="_images/thevenin-differential-equations.svg" style="height: 300px;" />
+</a>
 </figure>
 <p>Find the Thevenin equivalent of the circuit above.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Find <span class="math notranslate nohighlight">\(V\tss{OC}\)</span> first. The load is already removed in this example so there is already an open circuit where the load will connect. Find the voltage across that open.</p>
 <figure class="align-default" id="thevenin-differential-equations-mesh">
-<a class="reference internal image-reference" href="_images/thevenin-differential-equations-mesh.svg"><img alt="_images/thevenin-differential-equations-mesh.svg" height="300px" src="_images/thevenin-differential-equations-mesh.svg" /></a>
+<a class="reference internal image-reference" href="_images/thevenin-differential-equations-mesh.svg"><img alt="_images/thevenin-differential-equations-mesh.svg" src="_images/thevenin-differential-equations-mesh.svg" style="height: 300px;" />
+</a>
 </figure>
 <p>We can find I using mesh analysis on the single mesh.</p>
 <div class="math notranslate nohighlight">
@@ -1723,7 +1392,8 @@ First, look for any impedances that are in series/parallel. The <span class="mat
 \[ V_C=(5\angle{-60^\circ}~A)(-j10~\Omega)=(50\angle{-150^\circ}~V) \]</div>
 <p>There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltage on the schematic</p>
 <figure class="align-default" id="thevenin-differential-equations-voltages">
-<a class="reference internal image-reference" href="_images/thevenin-differential-equations-voltages.svg"><img alt="_images/thevenin-differential-equations-voltages.svg" height="300px" src="_images/thevenin-differential-equations-voltages.svg" /></a>
+<a class="reference internal image-reference" href="_images/thevenin-differential-equations-voltages.svg"><img alt="_images/thevenin-differential-equations-voltages.svg" src="_images/thevenin-differential-equations-voltages.svg" style="height: 300px;" />
+</a>
 </figure>
 <p>Now we can write a KVL that includes the unknown <span class="math notranslate nohighlight">\(V_{OC}\)</span>. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -1734,27 +1404,30 @@ First, look for any impedances that are in series/parallel. The <span class="mat
 <p>which is the Thevenin voltage.
 Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method #1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.</p>
 <figure class="align-default" id="label-8a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>For this circuit</p>
 <div class="math notranslate nohighlight">
 \[ Z\tss{TH}=R+(L||C)=10-j20~\Omega \]</div>
 <p>We can now draw the Thevenin equivalent circuit since we have both <span class="math notranslate nohighlight">\(V\tss{TH}\)</span> and <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>.</p>
 <figure class="align-default" id="label-9a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 </div>
 </div>
 </section>
 <section id="id4">
-<h3>Norton’s Theorem<a class="headerlink" href="#id4" title="Permalink to this headline">#</a></h3>
+<h3>Norton’s Theorem<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
 </section>
 <section id="index-10">
-<span id="id5"></span><h3>Source Conversions<a class="headerlink" href="#index-10" title="Permalink to this headline">#</a></h3>
+<span id="id5"></span><h3>Source Conversions<a class="headerlink" href="#index-10" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-11">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="label-10a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span></p>
 <div class="tip dropdown admonition">
@@ -1762,16 +1435,19 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <p>First, look for any impedances that are in series/parallel. The <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the left and the <span class="math notranslate nohighlight">\(j1~\Omega\)</span> inductor are in series. Also, the <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the right and the <span class="math notranslate nohighlight">\(-j1~\Omega\)</span> capacitor are in series. Both combinations are shown in the schematic below as a generic impedance. They appear as a box with an impedance label.</p>
 <p>Second look for, voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.</p>
 <figure class="align-default" id="label-11a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.</p>
 <figure class="align-default" id="label-12a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Note that the current of the Norton equivalent is <span class="math notranslate nohighlight">\((8+j2~V)/(1+j1~\Omega)\)</span>=<span class="math notranslate nohighlight">\((5-j3~A)\)</span></p>
 <p>After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> and <span class="math notranslate nohighlight">\(1-j1~\Omega\)</span> impedances are in parallel. They are not next to each other but they are connected to the same two nodes.</p>
 <figure class="align-default" id="label-13a">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" /></a>
+<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+</a>
 </figure>
 <p>Those two impedances combine to a <span class="math notranslate nohighlight">\(1~\Omega\)</span> impedance.</p>
 <p>From this point we can use a simple current divider to find <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
@@ -1795,7 +1471,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
             mode: "python"
         },
         kernelOptions: {
-            kernelName: "python3",
+            name: "python3",
             path: "./."
         },
         predefinedOutput: true
@@ -1803,61 +1479,168 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
     </script>
     <script>kernelName = 'python3'</script>
 
-              </div>
+                </article>
               
-            </main>
-            <footer class="footer-article noprint">
-                
-    
-<div class='prev-next-area'>
-    <a class='left-prev' id="prev-link" href="chapter-12.html" title="previous page">
-        <i class="fas fa-angle-left"></i>
-        <div class="prev-next-info">
-            <p class="prev-next-subtitle">previous</p>
-            <p class="prev-next-title">Alternating Current: Differential Equation Approach</p>
-        </div>
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chapter-12.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Alternating Current: Differential Equation Approach</p>
+      </div>
     </a>
-    <a class='right-next' id="next-link" href="chapter-14.html" title="next page">
-    <div class="prev-next-info">
+    <a class="right-next"
+       href="chapter-14.html"
+       title="next page">
+      <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
         <p class="prev-next-title">Power in Alternating Current Circuits</p>
-    </div>
-    <i class="fas fa-angle-right"></i>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
-            </footer>
-        </div>
-    </div>
-    <div class="footer-content row">
-        <footer class="col footer"><p>
-  
-    By David J. Broderick &amp; Peter J. Kootsookos<br/>
-  
-      &copy; Copyright 2023.<br/>
-    <div class="extra_footer">
-      <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://circuit-analysis.github.io">Circuit Analysis</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/djbrod">David J. Broderick</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/kootsoop">Peter J. Kootsookos</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-    </div>
-</p>
-        </footer>
-    </div>
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#">Alternating Current: Phasors</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#sinusoidal-functions-as-rotating-vectors">Sinusoidal Functions as Rotating Vectors</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#review-of-complex-numbers">Review of Complex Numbers</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#other-complex-number-forms">Other Complex Number Forms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-form">Polar Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rectangular-form">Rectangular Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exponential-form">Exponential Form</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#conversion-between-complex-forms">Conversion Between Complex Forms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#polar-exponential-to-rectangular">Polar/Exponential to Rectangular</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Polar/Exponential to Rectangular</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#extending-operations-into-2d-plane">Extending Operations into 2D Plane</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#addition">Addition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#negation">Negation</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#subtraction">Subtraction</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#multiplication">Multiplication</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#inverse">Inverse</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#division">Division</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#so-what-s-the-deal-with-j-sqrt-1">So what’s the deal with <span class="math notranslate nohighlight">\(j=\sqrt{-1}\)</span> ?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#impedance">Impedance</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#resistive-component">Resistive Component</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#reactive-components">Reactive Components</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#capacitor">Capacitor</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#inductor">Inductor</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedances">Equivalent Impedances</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedance-series">Equivalent Impedance: Series</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#equivalent-impedance-parallel">Equivalent Impedance: Parallel</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#analysis-methods-and-theorems-with-alternating-current">Analysis Methods and Theorems with Alternating Current</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#voltage-divider">Voltage Divider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-analysis">Mesh Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#nodal-analysis">Nodal Analysis</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#superposition">Superposition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-s-theorem">Thevenin’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#norton-s-theorem">Norton’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#source-conversions">Source Conversions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h1 nav-item toc-entry"><a class="reference internal nav-link" href="#note-below-may-be-a-duplicate-of-above">NOTE: Below may be a duplicate of above!</a><ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#this-is-here-to-stop-non-consecutive-error">This is here to stop non-consecutive error.</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Superposition</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Thevenin’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Norton’s Theorem</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#index-10">Source Conversions</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
     
+<p class="component-author">
+By David J. Broderick &amp; Peter J. Kootsookos
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://circuit-analysis.github.io">Circuit Analysis</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/djbrod">David J. Broderick</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/kootsoop">Peter J. Kootsookos</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
+
 </div>
+  </div>
+  
+</div>
+          </footer>
+        
 
-
-      </div>
+      </main>
     </div>
+  </div>
   
   
-  <script src="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
-
+  <footer class="bd-footer">
+  </footer>
   </body>
 </html>
 
-
-
-
-
-
-<!-- 1667debd7c7111266faf442942293c114ff91ddb -->
+<!-- ac240c0a840704887eea6be5bc5c2f5bc143335a -->

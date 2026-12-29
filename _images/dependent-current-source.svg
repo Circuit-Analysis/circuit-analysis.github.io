@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="83.525pt" height="126pt" viewBox="0 0 83.525 126" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="83.65pt" height="126pt" viewBox="0 0 83.65 126" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2024-03-15T17:35:42.821957</dc:date>
+    <dc:date>2026-12-29T18:28:08.456955</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
-      <dc:title>Matplotlib v3.8.2, https://matplotlib.org/</dc:title>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
      </cc:Agent>
     </dc:creator>
    </cc:Work>
@@ -22,8 +22,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M -0 126 
-L 83.525 126 
-L 83.525 0 
+L 83.65 126 
+L 83.65 0 
 L -0 0 
 L -0 126 
 z
@@ -39,25 +39,25 @@ L 52.325 63
 L 34.325 81 
 M 34.325 45 
 L 34.325 9 
-" clip-path="url(#pfa3c6bd61b)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe0479ba1c1)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 34.325 72 
 L 34.325 63 
-" clip-path="url(#pfa3c6bd61b)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe0479ba1c1)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_2">
     <path d="M 31.625 63 
 L 34.325 54 
 L 37.025 63 
 z
-" clip-path="url(#pfa3c6bd61b)"/>
+" clip-path="url(#pe0479ba1c1)"/>
    </g>
    <g id="text_1">
     <!-- $I_S$ -->
-    <g transform="translate(3.6 66.449219) scale(0.125 -0.125)">
+    <g transform="translate(3.6 66.24707) scale(0.125 -0.125)">
      <defs>
-      <path id="STIXGeneral-Italic-49" d="M 2458 4179 
+      <path id="STIXGeneral-Italic-2c" d="M 2458 4179 
 L 2458 4077 
 Q 2189 4045 2102 3961 
 Q 2016 3878 1933 3584 
@@ -78,7 +78,7 @@ L 877 4179
 L 2458 4179 
 z
 " transform="scale(0.015625)"/>
-      <path id="STIXGeneral-Italic-53" d="M 3251 4269 
+      <path id="STIXGeneral-Italic-36" d="M 3251 4269 
 L 2995 2989 
 L 2880 3008 
 Q 2880 3539 2720 3795 
@@ -119,15 +119,15 @@ L 3251 4269
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#STIXGeneral-Italic-49" transform="translate(0 0.703125)"/>
-     <use xlink:href="#STIXGeneral-Italic-53" transform="translate(33.299988 -12.525) scale(0.7)"/>
+     <use xlink:href="#STIXGeneral-Italic-2c" transform="translate(0 0.703125)"/>
+     <use xlink:href="#STIXGeneral-Italic-36" transform="translate(33.299973 -14.296875) scale(0.7)"/>
     </g>
    </g>
    <g id="text_2">
     <!-- 4 $V_x$ -->
-    <g transform="translate(55.925 66.449219) scale(0.125 -0.125)">
+    <g transform="translate(55.925 66.24707) scale(0.125 -0.125)">
      <defs>
-      <path id="DejaVuSans-34" d="M 2419 4116 
+      <path id="DejaVuSans-17" d="M 2419 4116 
 L 825 1625 
 L 2419 1625 
 L 2419 4116 
@@ -146,8 +146,8 @@ L 313 1709
 L 2253 4666 
 z
 " transform="scale(0.015625)"/>
-      <path id="DejaVuSans-20" transform="scale(0.015625)"/>
-      <path id="STIXGeneral-Italic-56" d="M 4403 4179 
+      <path id="DejaVuSans-3" transform="scale(0.015625)"/>
+      <path id="STIXGeneral-Italic-39" d="M 4403 4179 
 L 4403 4077 
 Q 4198 4070 4045 3821 
 L 1658 -115 
@@ -169,7 +169,7 @@ L 3219 4179
 L 4403 4179 
 z
 " transform="scale(0.015625)"/>
-      <path id="STIXGeneral-Italic-78" d="M 1555 2272 
+      <path id="STIXGeneral-Italic-5b" d="M 1555 2272 
 L 1632 1907 
 Q 1971 2426 2179 2624 
 Q 2387 2822 2598 2822 
@@ -217,16 +217,16 @@ Q 1491 2592 1555 2272
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#DejaVuSans-34" transform="translate(0 0.09375)"/>
-     <use xlink:href="#DejaVuSans-20" transform="translate(63.623047 0.09375)"/>
-     <use xlink:href="#STIXGeneral-Italic-56" transform="translate(95.410156 0.09375)"/>
-     <use xlink:href="#STIXGeneral-Italic-78" transform="translate(156.510147 -13.134375) scale(0.7)"/>
+     <use xlink:href="#DejaVuSans-17" transform="translate(0 0.09375)"/>
+     <use xlink:href="#DejaVuSans-3" transform="translate(63.623047 0.09375)"/>
+     <use xlink:href="#STIXGeneral-Italic-39" transform="translate(95.410156 0.09375)"/>
+     <use xlink:href="#STIXGeneral-Italic-5b" transform="translate(156.510101 -14.90625) scale(0.7)"/>
     </g>
    </g>
   </g>
  </g>
  <defs>
-  <clipPath id="pfa3c6bd61b">
+  <clipPath id="pe0479ba1c1">
    <rect x="14.525" y="3.6" width="39.6" height="118.8"/>
   </clipPath>
  </defs>

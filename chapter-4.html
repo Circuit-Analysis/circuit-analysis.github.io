@@ -1,121 +1,244 @@
 
 <!DOCTYPE html>
 
-<html>
+
+<html lang="en" data-content_root="./" >
+
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
     <title>Dividers &#8212; Circuit Analysis</title>
-    
   
-  <link href="_static/styles/theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-<link href="_static/styles/pydata-sphinx-theme.css?digest=1999514e3f237ded88cf" rel="stylesheet">
-
-    
-  <link rel="stylesheet"
-    href="_static/vendor/fontawesome/5.13.0/css/all.min.css">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-solid-900.woff2">
-  <link rel="preload" as="font" type="font/woff2" crossorigin
-    href="_static/vendor/fontawesome/5.13.0/webfonts/fa-brands-400.woff2">
-
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
-    <link rel="stylesheet" href="_static/styles/sphinx-book-theme.css?digest=5115cc725059bd94278eecd172e13a965bf8f5a9" type="text/css" />
-    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/copybutton.css" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.css" />
-    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css" />
-    <link rel="stylesheet" type="text/css" href="_static/design-style.b7bb847fb20b106c3d81b95245e65545.min.css" />
-    
   
-  <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf">
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
 
-    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
-    <script src="_static/jquery.js"></script>
-    <script src="_static/underscore.js"></script>
-    <script src="_static/doctools.js"></script>
-    <script src="_static/clipboard.min.js"></script>
-    <script src="_static/copybutton.js"></script>
-    <script src="_static/scripts/sphinx-book-theme.js?digest=9c920249402e914e316237a7dbc6769907cce411"></script>
+    </style>
+  </noscript>
+  
+  
+  <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+  
+  
+  <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
     <script>let toggleHintShow = 'Click to show';</script>
     <script>let toggleHintHide = 'Click to hide';</script>
     <script>let toggleOpenOnPrint = 'true';</script>
-    <script src="_static/togglebutton.js"></script>
-    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown, .tag_hide_input div.cell_input, .tag_hide-input div.cell_input, .tag_hide_output div.cell_output, .tag_hide-output div.cell_output, .tag_hide_cell.cell, .tag_hide-cell.cell';</script>
-    <script src="_static/design-tabs.js"></script>
-    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"
-const thebe_selector = ".thebe,.cell"
-const thebe_selector_input = "pre"
-const thebe_selector_output = ".output, .cell_output"
-</script>
-    <script async="async" src="_static/sphinx-thebe.js"></script>
+    <script src="_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script async="async" src="https://www.googletagmanager.com/gtag/js?id=G-98DZSDJ29K"></script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                });
+                gtag('js', new Date());
+                gtag('config', 'G-98DZSDJ29K');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){ dataLayer.push(arguments); }
+                gtag('consent', 'default', {
+                    'ad_storage': 'denied',
+                    'ad_user_data': 'denied',
+                    'ad_personalization': 'denied',
+                    'analytics_storage': 'denied'
+                });
+                gtag('js', new Date());
+                gtag('config', 'G-98DZSDJ29K');
+            </script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
     <script>window.MathJax = {"tex": {"macros": {"tss": ["_{\\mathrm{#1}}", 1], "textss": ["_{\\mbox{#1}}", 1], "Deg": "^\\circ", "green": ["{\\color{green} #1}", 1], "blue": ["{\\color{blue} #1}", 1], "red": ["{\\color{red} #1}", 1]}}, "options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
     <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="shortcut icon" href="_static/logo.png"/>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'chapter-4';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="_static/logo.png"/>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="A Sloppy Approach to Circuit Analysis" href="chapter-5.html" />
     <link rel="prev" title="Equivalent Components" href="chapter-3.html" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="docsearch:language" content="None">
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  
     
-
-    
-    
-<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-98DZSDJ29K"></script>
-<script>
-                    window.dataLayer = window.dataLayer || [];
-                    function gtag(){ dataLayer.push(arguments); }
-                    gtag('js', new Date());
-                    gtag('config', 'G-98DZSDJ29K');
-                </script>
-
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
   </head>
-  <body data-spy="scroll" data-target="#bd-toc-nav" data-offset="60">
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
 
-<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle navigation sidebar">
-<label class="overlay overlay-navbar" for="__navigation">
-    <div class="visually-hidden">Toggle navigation sidebar</div>
-</label>
-
-<input type="checkbox" class="sidebar-toggle" name="__page-toc" id="__page-toc" aria-label="Toggle in-page Table of Contents">
-<label class="overlay overlay-pagetoc" for="__page-toc">
-    <div class="visually-hidden">Toggle in-page Table of Contents</div>
-</label>
-
-<div class="announcement header-item noprint"></div>
-<div class="header header-item noprint"></div>
-
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
     
-    <div class="container-fluid" id="banner"></div>
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
 
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
     
-
-    <div class="container-xl">
-      <div class="row">
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
           
 
-<div class="bd-sidebar noprint" id="site-navigation">
-    <div class="bd-sidebar__content">
-        <div class="bd-sidebar__top"><div class="navbar-brand-box">
-    <a class="navbar-brand text-wrap" href="index.html">
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
       
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
         
-        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="intro.html">
+  
+  
+  
+  
+  
+    
+    
       
-      
-      <img src="_static/logo.png" class="logo" alt="logo">
-      
-      
-      <h1 class="site-logo" id="site-title">Circuit Analysis</h1>
-      
-    </a>
-</div><form class="bd-search d-flex align-items-center" action="search.html" method="get">
-  <i class="icon fas fa-search"></i>
-  <input type="search" class="form-control" name="q" id="search-input" placeholder="Search this book..." aria-label="Search this book..." autocomplete="off" >
-</form><nav class="bd-links" id="bd-docs-nav" aria-label="Main">
-    <div class="bd-toc-item active">
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Circuit Analysis - Home"/>
+    <img src="_static/logo.png" class="logo__image only-dark pst-js-only" alt="Circuit Analysis - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
         
         <ul class="nav bd-sidenav bd-sidenav__home-link">
             <li class="toctree-l1">
@@ -125,469 +248,260 @@ const thebe_selector_output = ".output, .cell_output"
             </li>
         </ul>
         <ul class="current nav bd-sidenav">
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-1.html">
-   Fundamentals
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-2.html">
-   Anatomy of a Circuit
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-3.html">
-   Equivalent Components
-  </a>
- </li>
- <li class="toctree-l1 current active">
-  <a class="current reference internal" href="#">
-   Dividers
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-5.html">
-   A Sloppy Approach to Circuit Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-6.html">
-   Review of Solving Linear Systems
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-7.html">
-   Mesh Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-8-prelude.html">
-   More Anatomy of a Circuit
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-8.html">
-   Nodal Analysis
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-9.html">
-   Superposition
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-10.html">
-   Equivalent Circuits
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-11.html">
-   Other Passive Components
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-12.html">
-   Alternating Current: Differential Equation Approach
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-13.html">
-   Alternating Current: Phasors
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-14.html">
-   Power in Alternating Current Circuits
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-15.html">
-   Transients in Capacitors and Inductors
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="chapter-16.html">
-   More Complex Circuits using the “Step-by-step Method”
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="appendix-maths.html">
-   Mathematical Identities
-  </a>
- </li>
- <li class="toctree-l1">
-  <a class="reference internal" href="genindex.html">
-   Index
-  </a>
- </li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-1.html">Fundamentals</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-2.html">Anatomy of a Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-3.html">Equivalent Components</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Dividers</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-5.html">A Sloppy Approach to Circuit Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-6.html">Review of Solving Linear Systems</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-7.html">Mesh Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-8-prelude.html">More Anatomy of a Circuit</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-8.html">Nodal Analysis</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-9.html">Superposition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-10.html">Equivalent Circuits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
+
+<li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix-maths.html">Mathematical Identities</a></li>
+<li class="toctree-l1"><a class="reference internal" href="genindex.html">Index</a></li>
 </ul>
 
     </div>
 </nav></div>
-        <div class="bd-sidebar__bottom">
-             
-            
-            <div class="navbar_extra_footer">
-            Powered by <a href="https://jupyterbook.org">Jupyter Book</a>
-            </div>
-            
-        </div>
     </div>
-    <div id="rtd-footer-container"></div>
-</div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
 
 
-          
-
-
-          
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
 
 <div class="sbt-scroll-pixel-helper"></div>
 
-<div class="col py-0 content-container">
-    
-    <div class="header-article row sticky-top noprint">
-        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
 
 
 
-<div class="col py-1 d-flex header-article-main">
-    <div class="header-article__left">
-        
-        <label for="__navigation"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="right"
-title="Toggle navigation"
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
-  <i class="fas fa-bars"></i>
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
   </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io/issues/new?title=Issue%20on%20page%20%2Fchapter-4.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
 
-</label>
-
-        
-    </div>
-    <div class="header-article__right">
-<div class="menu-dropdown menu-dropdown-launch-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Launch interactive content">
-      <i class="fas fa-rocket"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-    </ul>
-  </div>
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
 </div>
 
-<button onclick="toggleFullScreen()"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="bottom"
-title="Fullscreen mode"
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/chapter-4.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
 >
   
 
-<span class="headerbtn__icon-container">
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
   <i class="fas fa-expand"></i>
   </span>
 
 </button>
 
-<div class="menu-dropdown menu-dropdown-repository-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Source repositories">
-      <i class="fab fa-github"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Source repository"
->
-  
 
-<span class="headerbtn__icon-container">
-  <i class="fab fa-github"></i>
-  </span>
-<span class="headerbtn__text-container">repository</span>
-</a>
 
-      </li>
-      
-      <li>
-        <a href="https://github.com/Circuit-Analysis/circuit-analysis.github.io/issues/new?title=Issue%20on%20page%20%2Fchapter-4.html&body=Your%20issue%20content%20here."
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Open an issue"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-lightbulb"></i>
-  </span>
-<span class="headerbtn__text-container">open issue</span>
-</a>
-
-      </li>
-      
-    </ul>
-  </div>
-</div>
-
-<div class="menu-dropdown menu-dropdown-download-buttons">
-  <button class="headerbtn menu-dropdown__trigger"
-      aria-label="Download this page">
-      <i class="fas fa-download"></i>
-  </button>
-  <div class="menu-dropdown__content">
-    <ul>
-      <li>
-        <a href="_sources/chapter-4.ipynb"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download notebook file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-code"></i>
-  </span>
-<span class="headerbtn__text-container">.ipynb</span>
-</a>
-
-      </li>
-      
-      <li>
-        <a href="_sources/chapter-4.md"
-   class="headerbtn"
-   data-toggle="tooltip"
-data-placement="left"
-title="Download source file"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file"></i>
-  </span>
-<span class="headerbtn__text-container">.md</span>
-</a>
-
-      </li>
-      
-      <li>
-        
-<button onclick="printPdf(this)"
-  class="headerbtn"
-  data-toggle="tooltip"
-data-placement="left"
-title="Print to PDF"
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-file-pdf"></i>
-  </span>
-<span class="headerbtn__text-container">.pdf</span>
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
 </button>
 
-      </li>
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
       
-    </ul>
-  </div>
-</div>
-<label for="__page-toc"
-  class="headerbtn headerbtn-page-toc"
+    </div>
   
->
-  
-
-<span class="headerbtn__icon-container">
-  <i class="fas fa-list"></i>
-  </span>
-
-</label>
-
-    </div>
 </div>
-
-
-<div class="col-md-3 bd-toc show noprint">
-    <div class="tocsection onthispage pt-5 pb-3">
-        <i class="fas fa-list"></i> Contents
-    </div>
-    <nav id="bd-toc-nav" aria-label="Page">
-        <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#voltage-divider">
-   Voltage Divider
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#can-i-apply-the-voltage-divider">
-     Can I Apply the Voltage Divider?
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#current-divider">
-   Current Divider
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#can-i-apply-the-current-divider">
-     Can I Apply the Current Divider?
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#a-look-at-power">
-   A Look at Power
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#power-in-voltage-dividers">
-     Power in Voltage Dividers
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#power-in-current-dividers">
-     Power in Current Dividers
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#kirchhoff-s-laws">
-   Kirchhoff’s Laws
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#kirchhoff-s-voltage-law">
-     Kirchhoff’s Voltage Law
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#kirchhoff-s-current-law">
-     Kirchhoff’s Current Law
-    </a>
-   </li>
-  </ul>
- </li>
-</ul>
-
-    </nav>
 </div>
-    </div>
-    <div class="article row">
-        <div class="col pl-md-3 pl-lg-5 content-container">
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Dividers</h1>
+    
+    <div id="print-main-content">
+        <div id="jb-print-toc">
             
-            <div id="jb-print-docs-body" class="onlyprint">
-                <h1>Dividers</h1>
-                
-                <div id="print-main-content">
-                    <div id="jb-print-toc">
-                        
-                        <div>
-                            <h2> Contents </h2>
-                        </div>
-                        <nav aria-label="Page">
-                            <ul class="visible nav section-nav flex-column">
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#voltage-divider">
-   Voltage Divider
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#can-i-apply-the-voltage-divider">
-     Can I Apply the Voltage Divider?
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#current-divider">
-   Current Divider
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#can-i-apply-the-current-divider">
-     Can I Apply the Current Divider?
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#a-look-at-power">
-   A Look at Power
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#power-in-voltage-dividers">
-     Power in Voltage Dividers
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#power-in-current-dividers">
-     Power in Current Dividers
-    </a>
-   </li>
-  </ul>
- </li>
- <li class="toc-h2 nav-item toc-entry">
-  <a class="reference internal nav-link" href="#kirchhoff-s-laws">
-   Kirchhoff’s Laws
-  </a>
-  <ul class="nav section-nav flex-column">
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#kirchhoff-s-voltage-law">
-     Kirchhoff’s Voltage Law
-    </a>
-   </li>
-   <li class="toc-h3 nav-item toc-entry">
-    <a class="reference internal nav-link" href="#kirchhoff-s-current-law">
-     Kirchhoff’s Current Law
-    </a>
-   </li>
-  </ul>
- </li>
-</ul>
-
-                        </nav>
-                    </div>
-                </div>
+            <div>
+                <h2> Contents </h2>
             </div>
-            <main id="main-content" role="main">
-                
-              <div>
-                
-  <section class="tex2jax_ignore mathjax_ignore" id="dividers">
-<h1>Dividers<a class="headerlink" href="#dividers" title="Permalink to this headline">#</a></h1>
-<div class="cell tag_remove-input tag_remove-output docutils container">
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#voltage-divider">Voltage Divider</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-apply-the-voltage-divider">Can I Apply the Voltage Divider?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-apply-the-current-divider">Can I Apply the Current Divider?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-look-at-power">A Look at Power</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-in-voltage-dividers">Power in Voltage Dividers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-in-current-dividers">Power in Current Dividers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-laws">Kirchhoff’s Laws</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-voltage-law">Kirchhoff’s Voltage Law</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-current-law">Kirchhoff’s Current Law</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
 </div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="dividers">
+<h1>Dividers<a class="headerlink" href="#dividers" title="Link to this heading">#</a></h1>
 <p id="index-0">Equivalent resistances and Ohm’s law allows us to analyze to small, but important, circuits</p>
 <section id="voltage-divider">
-<h2>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Permalink to this headline">#</a></h2>
+<h2>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h2>
 <p id="index-1">The voltage divider relates voltage across multiple resistors connected in series to the voltage across an individual resistor.</p>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="voltage-divider-1">
-<a class="reference internal image-reference" href="_images/voltage-divider-1.svg"><img alt="_images/voltage-divider-1.svg" height="250px" src="_images/voltage-divider-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/voltage-divider-1.svg"><img alt="_images/voltage-divider-1.svg" src="_images/voltage-divider-1.svg" style="height: 250px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 39 </span><span class="caption-text">The first voltage divider example.</span><a class="headerlink" href="#voltage-divider-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 39 </span><span class="caption-text">The first voltage divider example.</span><a class="headerlink" href="#voltage-divider-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(V_{R_1}\)</span> and <span class="math notranslate nohighlight">\(V_{R_2}\)</span>.</p>
@@ -595,9 +509,10 @@ title="Print to PDF"
 <p class="admonition-title">Solution</p>
 <p>Right now we are only equipped with Ohm’s law and that ability to combine resistors when they are in parallel or series. <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> are connected in series in this circuit as they share a single node exclusively and carry the same current.</p>
 <figure class="align-default" id="voltage-divider-2">
-<a class="reference internal image-reference" href="_images/voltage-divider-2.svg"><img alt="_images/voltage-divider-2.svg" height="250px" src="_images/voltage-divider-2.svg" /></a>
+<a class="reference internal image-reference" href="_images/voltage-divider-2.svg"><img alt="_images/voltage-divider-2.svg" src="_images/voltage-divider-2.svg" style="height: 250px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Find the equivalent resistance of <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> in series.</span><a class="headerlink" href="#voltage-divider-2" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 40 </span><span class="caption-text">Find the equivalent resistance of <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> in series.</span><a class="headerlink" href="#voltage-divider-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>With the combination of the resistors depicted above we have lost the node between the two resistors. We can’t find the voltages across the two resistors as each of those voltages is measured using the node that disappeared between the resistors. However, we can find the current with a simple application of Ohm’s law. Since the resistors were connected in series, the current we find from this redrawn circuit is equivalent to the current in the original circuit. <span class="math notranslate nohighlight">\(I\)</span> is calculated as</p>
@@ -616,7 +531,7 @@ title="Print to PDF"
 </div>
 </div>
 <section id="can-i-apply-the-voltage-divider">
-<h3>Can I Apply the Voltage Divider?<a class="headerlink" href="#can-i-apply-the-voltage-divider" title="Permalink to this headline">#</a></h3>
+<h3>Can I Apply the Voltage Divider?<a class="headerlink" href="#can-i-apply-the-voltage-divider" title="Link to this heading">#</a></h3>
 <p>Before you commit to using the voltage divider formula, ask yourself these questions:</p>
 <ul class="simple">
 <li><p>Are the two resistors really in series? Do they share a common node, just with each other?</p></li>
@@ -625,18 +540,15 @@ title="Print to PDF"
 </section>
 </section>
 <section id="current-divider">
-<h2>Current Divider<a class="headerlink" href="#current-divider" title="Permalink to this headline">#</a></h2>
-<div class="cell tag_remove-input tag_remove-output docutils container" id="index-2">
-</div>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
-<p>The current divider relates current into multiple branches connected in parallel to the current through an individual branch.</p>
+<h2>Current Divider<a class="headerlink" href="#current-divider" title="Link to this heading">#</a></h2>
+<p id="index-2">The current divider relates current into multiple branches connected in parallel to the current through an individual branch.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="current-divider-1">
-<a class="reference internal image-reference" href="_images/current-divider-1.svg"><img alt="_images/current-divider-1.svg" height="250px" src="_images/current-divider-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/current-divider-1.svg"><img alt="_images/current-divider-1.svg" src="_images/current-divider-1.svg" style="height: 250px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 41 </span><span class="caption-text">The first current divider example.</span><a class="headerlink" href="#current-divider-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 41 </span><span class="caption-text">The first current divider example.</span><a class="headerlink" href="#current-divider-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_{R_1}\)</span> and <span class="math notranslate nohighlight">\(I_{R_2}\)</span>.</p>
@@ -647,9 +559,10 @@ title="Print to PDF"
 \[R_{1\parallel 2}=\frac{R_1R_2}{R_1+R_2}\]</div>
 <p>and we redraw the circuit as</p>
 <figure class="align-default" id="current-divider-2">
-<a class="reference internal image-reference" href="_images/current-divider-2.svg"><img alt="_images/current-divider-2.svg" height="250px" src="_images/current-divider-2.svg" /></a>
+<a class="reference internal image-reference" href="_images/current-divider-2.svg"><img alt="_images/current-divider-2.svg" src="_images/current-divider-2.svg" style="height: 250px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Redrawing the circuit using the equivalent resistance of <span class="math notranslate nohighlight">\(R_1\)</span> in parallel with <span class="math notranslate nohighlight">\(R_2\)</span>.</span><a class="headerlink" href="#current-divider-2" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 42 </span><span class="caption-text">Redrawing the circuit using the equivalent resistance of <span class="math notranslate nohighlight">\(R_1\)</span> in parallel with <span class="math notranslate nohighlight">\(R_2\)</span>.</span><a class="headerlink" href="#current-divider-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>With the combination of the resistors depicted above we have lost the individual branches. We can’t find the current through the individual branches. However, we can find the voltage with a simple application of Ohm’s law. Since the resistors were connected in parallel the voltage we find from this redrawn circuit is equivalent to the voltage in the original circuit. <span class="math notranslate nohighlight">\(V\)</span> is calculated as</p>
@@ -675,7 +588,7 @@ title="Print to PDF"
 </div>
 </div>
 <section id="can-i-apply-the-current-divider">
-<h3>Can I Apply the Current Divider?<a class="headerlink" href="#can-i-apply-the-current-divider" title="Permalink to this headline">#</a></h3>
+<h3>Can I Apply the Current Divider?<a class="headerlink" href="#can-i-apply-the-current-divider" title="Link to this heading">#</a></h3>
 <p>Before you commit to using the current divider formula, ask yourself these questions:</p>
 <ul class="simple">
 <li><p>Are the two resistors really in parallel? Do they connect the same two nodes electrically?</p></li>
@@ -685,11 +598,9 @@ title="Print to PDF"
 </section>
 </section>
 <section id="a-look-at-power">
-<h2>A Look at Power<a class="headerlink" href="#a-look-at-power" title="Permalink to this headline">#</a></h2>
+<h2>A Look at Power<a class="headerlink" href="#a-look-at-power" title="Link to this heading">#</a></h2>
 <section id="power-in-voltage-dividers">
-<h3>Power in Voltage Dividers<a class="headerlink" href="#power-in-voltage-dividers" title="Permalink to this headline">#</a></h3>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
+<h3>Power in Voltage Dividers<a class="headerlink" href="#power-in-voltage-dividers" title="Link to this heading">#</a></h3>
 <p>Let’s look at the power dissipated in the case of a voltage divider.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
@@ -699,9 +610,10 @@ title="Print to PDF"
 P_{R_{1+2}} = P_{R_1} + P_{R_2}.
 \]</div>
 <figure class="align-default" id="voltage-divider-power-1">
-<a class="reference internal image-reference" href="_images/voltage-divider-power-1.svg"><img alt="_images/voltage-divider-power-1.svg" height="250px" src="_images/voltage-divider-power-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/voltage-divider-power-1.svg"><img alt="_images/voltage-divider-power-1.svg" src="_images/voltage-divider-power-1.svg" style="height: 250px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 43 </span><span class="caption-text">The two circuits used above in the voltage divider example.</span><a class="headerlink" href="#voltage-divider-power-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 43 </span><span class="caption-text">The two circuits used above in the voltage divider example.</span><a class="headerlink" href="#voltage-divider-power-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -744,9 +656,7 @@ P_{R_2} &amp;= (15~\text{V})\left(\frac{R_2}{R_1+R_2} \frac{\Omega}{\Omega} \rig
 </div>
 </section>
 <section id="power-in-current-dividers">
-<h3>Power in Current Dividers<a class="headerlink" href="#power-in-current-dividers" title="Permalink to this headline">#</a></h3>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
+<h3>Power in Current Dividers<a class="headerlink" href="#power-in-current-dividers" title="Link to this heading">#</a></h3>
 <p>Let’s look at the power dissipated in the case of a current divider.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
@@ -756,9 +666,10 @@ P_{R_2} &amp;= (15~\text{V})\left(\frac{R_2}{R_1+R_2} \frac{\Omega}{\Omega} \rig
 P_{R_{1\parallel 2}} = P_{R_1} + P_{R_2}
 \]</div>
 <figure class="align-default" id="current-divider-power-1">
-<a class="reference internal image-reference" href="_images/current-divider-power-1.svg"><img alt="_images/current-divider-power-1.svg" height="500px" src="_images/current-divider-power-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/current-divider-power-1.svg"><img alt="_images/current-divider-power-1.svg" src="_images/current-divider-power-1.svg" style="height: 500px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 44 </span><span class="caption-text">The two circuits used above in the current divider example.</span><a class="headerlink" href="#current-divider-power-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 44 </span><span class="caption-text">The two circuits used above in the current divider example.</span><a class="headerlink" href="#current-divider-power-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -792,16 +703,15 @@ P_{1+2} = P_{R_1} + P_{R_2} = 30~\text{mW}.
 </section>
 </section>
 <section id="kirchhoff-s-laws">
-<h2>Kirchhoff’s Laws<a class="headerlink" href="#kirchhoff-s-laws" title="Permalink to this headline">#</a></h2>
+<h2>Kirchhoff’s Laws<a class="headerlink" href="#kirchhoff-s-laws" title="Link to this heading">#</a></h2>
 <section id="kirchhoff-s-voltage-law">
-<h3>Kirchhoff’s Voltage Law<a class="headerlink" href="#kirchhoff-s-voltage-law" title="Permalink to this headline">#</a></h3>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
+<h3>Kirchhoff’s Voltage Law<a class="headerlink" href="#kirchhoff-s-voltage-law" title="Link to this heading">#</a></h3>
 <p>The algebraic sum of voltages around a loop in a circuit is zero. <strong>Pay attention to the polarities.</strong></p>
 <figure class="align-default" id="kvl-1">
-<a class="reference internal image-reference" href="_images/kvl-1.svg"><img alt="_images/kvl-1.svg" height="500px" src="_images/kvl-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/kvl-1.svg"><img alt="_images/kvl-1.svg" src="_images/kvl-1.svg" style="height: 500px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Kirchhoff’s Voltage Law circuit.</span><a class="headerlink" href="#kvl-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 45 </span><span class="caption-text">Kirchhoff’s Voltage Law circuit.</span><a class="headerlink" href="#kvl-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we consider the voltages around the loop starting and ending at node E we can write a KVL equation for the loop:</p>
@@ -814,23 +724,21 @@ P_{1+2} = P_{R_1} + P_{R_2} = 30~\text{mW}.
 <div class="math notranslate nohighlight">
 \[V_{AD}=V_{AB}+V_{BC}+V_{CD}\]</div>
 <figure class="align-default" id="kvl-2">
-<a class="reference internal image-reference" href="_images/kvl-2.svg"><img alt="_images/kvl-2.svg" height="500px" src="_images/kvl-2.svg" /></a>
+<a class="reference internal image-reference" href="_images/kvl-2.svg"><img alt="_images/kvl-2.svg" src="_images/kvl-2.svg" style="height: 500px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 46 </span><span class="caption-text">Showing how <span class="math notranslate nohighlight">\(V_{AD}\)</span> is composed.</span><a class="headerlink" href="#kvl-2" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 46 </span><span class="caption-text">Showing how <span class="math notranslate nohighlight">\(V_{AD}\)</span> is composed.</span><a class="headerlink" href="#kvl-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
 </section>
 <section id="kirchhoff-s-current-law">
-<h3>Kirchhoff’s Current Law<a class="headerlink" href="#kirchhoff-s-current-law" title="Permalink to this headline">#</a></h3>
-<div class="cell tag_remove-input tag_remove-output docutils container">
-</div>
+<h3>Kirchhoff’s Current Law<a class="headerlink" href="#kirchhoff-s-current-law" title="Link to this heading">#</a></h3>
 <p>The algebraic sum of currents into a node in a circuit is zero. <strong>Pay attention to the direction of current flow.</strong></p>
 <figure class="align-default" id="kcl-1">
-<a class="reference internal image-reference" href="_images/kcl-1.svg"><img alt="_images/kcl-1.svg" height="500px" src="_images/kcl-1.svg" /></a>
+<a class="reference internal image-reference" href="_images/kcl-1.svg"><img alt="_images/kcl-1.svg" src="_images/kcl-1.svg" style="height: 500px;" />
+</a>
 <figcaption>
-<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Kirchhoff’s Current Law, illustrated.</span><a class="headerlink" href="#kcl-1" title="Permalink to this image">#</a></p>
+<p><span class="caption-number">Fig. 47 </span><span class="caption-text">Kirchhoff’s Current Law, illustrated.</span><a class="headerlink" href="#kcl-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we consider the currents flowing <strong>into</strong> the central node we can write a KCL equation for that node:</p>
@@ -855,7 +763,7 @@ P_{1+2} = P_{R_1} + P_{R_2} = 30~\text{mW}.
             mode: "python"
         },
         kernelOptions: {
-            kernelName: "python3",
+            name: "python3",
             path: "./."
         },
         predefinedOutput: true
@@ -863,61 +771,128 @@ P_{1+2} = P_{R_1} + P_{R_2} = 30~\text{mW}.
     </script>
     <script>kernelName = 'python3'</script>
 
-              </div>
+                </article>
               
-            </main>
-            <footer class="footer-article noprint">
-                
-    
-<div class='prev-next-area'>
-    <a class='left-prev' id="prev-link" href="chapter-3.html" title="previous page">
-        <i class="fas fa-angle-left"></i>
-        <div class="prev-next-info">
-            <p class="prev-next-subtitle">previous</p>
-            <p class="prev-next-title">Equivalent Components</p>
-        </div>
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="chapter-3.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Equivalent Components</p>
+      </div>
     </a>
-    <a class='right-next' id="next-link" href="chapter-5.html" title="next page">
-    <div class="prev-next-info">
+    <a class="right-next"
+       href="chapter-5.html"
+       title="next page">
+      <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
         <p class="prev-next-title">A Sloppy Approach to Circuit Analysis</p>
-    </div>
-    <i class="fas fa-angle-right"></i>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
     </a>
 </div>
-            </footer>
-        </div>
-    </div>
-    <div class="footer-content row">
-        <footer class="col footer"><p>
-  
-    By David J. Broderick &amp; Peter J. Kootsookos<br/>
-  
-      &copy; Copyright 2023.<br/>
-    <div class="extra_footer">
-      <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://circuit-analysis.github.io">Circuit Analysis</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/djbrod">David J. Broderick</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/kootsoop">Peter J. Kootsookos</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
-    </div>
-</p>
-        </footer>
-    </div>
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#voltage-divider">Voltage Divider</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-apply-the-voltage-divider">Can I Apply the Voltage Divider?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#can-i-apply-the-current-divider">Can I Apply the Current Divider?</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-look-at-power">A Look at Power</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-in-voltage-dividers">Power in Voltage Dividers</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#power-in-current-dividers">Power in Current Dividers</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-laws">Kirchhoff’s Laws</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-voltage-law">Kirchhoff’s Voltage Law</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kirchhoff-s-current-law">Kirchhoff’s Current Law</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
     
+<p class="component-author">
+By David J. Broderick &amp; Peter J. Kootsookos
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://circuit-analysis.github.io">Circuit Analysis</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/djbrod">David J. Broderick</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/kootsoop">Peter J. Kootsookos</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
+
 </div>
+  </div>
+  
+</div>
+          </footer>
+        
 
-
-      </div>
+      </main>
     </div>
+  </div>
   
   
-  <script src="_static/scripts/pydata-sphinx-theme.js?digest=1999514e3f237ded88cf"></script>
+  <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
-
+  <footer class="bd-footer">
+  </footer>
   </body>
 </html>
 
-
-
-
-
-
-<!-- 1667debd7c7111266faf442942293c114ff91ddb -->
+<!-- ac240c0a840704887eea6be5bc5c2f5bc143335a -->

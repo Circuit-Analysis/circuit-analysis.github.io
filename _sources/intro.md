@@ -30,5 +30,5 @@ YouTubeVideo("CBDcXlyYNcI", width=500)
 ## Credits
 
 - [David J. Broderick](mailto:broderick@ccsu.edu), author.
-- [Peter J. Kootsookos](mailto:pkootsookos@mxcc.commnet.edu), author.
-- [Daniel Nocera](https://mxcc.edu/bios/dan-nocera/), video producer
+- [Peter J. Kootsookos](mailto:peter.kootsookos@ctstate.edu), author.
+- [Daniel Nocera](https://ctstate.edu/locations/middlesex/cnm), video producer
