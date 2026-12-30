@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -39,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -451,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Equivalent Circuits</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -494,7 +494,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-intro.svg"><img alt="_images/thevenin-intro.svg" src="_images/thevenin-intro.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.1 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-intro" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 144 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-intro" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The two theorems that will help us answer this question, Thevenin’s and Norton’s theorems, are detailed in this chapter. I’ll revisit this example as I introduce Thevenin’s theorem in the next section.</p>
@@ -505,7 +505,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-canonical.svg"><img alt="_images/thevenin-canonical.svg" src="_images/thevenin-canonical.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.2 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-canonical" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 145 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-canonical" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We need two values to draw the Thevenin equivalent: the Thevenin voltage, <span class="math notranslate nohighlight">\(V_{TH}\)</span>, and the Thevenin resistance, <span class="math notranslate nohighlight">\(R_{TH}\)</span>. We’ll find each of them for the same toy problem.</p>
@@ -516,7 +516,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy.svg"><img alt="_images/thevenin-toy.svg" src="_images/thevenin-toy.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.3 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 146 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Look back at the Thevenin equivalent and imagine removing the load. No current can flow, so there is no voltage across <span class="math notranslate nohighlight">\(R_{TH}\)</span>. The voltage between the two open nodes is <span class="math notranslate nohighlight">\(V_{TH}\)</span>. The original circuit has to do the same thing. That tells us how to find <span class="math notranslate nohighlight">\(V_{TH}\)</span>: remove the load and find the voltage between the nodes where it was connected. This is called the open circuit voltage, <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
@@ -524,7 +524,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy-load-removed.svg"><img alt="_images/thevenin-toy-load-removed.svg" src="_images/thevenin-toy-load-removed.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.4 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-load-removed" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 147 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-load-removed" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>With the load removed there is no current through <span class="math notranslate nohighlight">\(R_3\)</span> and the voltage across it is <span class="math notranslate nohighlight">\(0~\text{V}\)</span>. That means <span class="math notranslate nohighlight">\(V_{OC}\)</span> is the same as the voltage across <span class="math notranslate nohighlight">\(R_2\)</span>. The same current flows through <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span>, so we can use a voltage divider</p>
@@ -548,7 +548,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy-Rth-method-1.svg"><img alt="_images/thevenin-toy-Rth-method-1.svg" src="_images/thevenin-toy-Rth-method-1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.5 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 148 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -569,7 +569,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy-Rth-method-2.svg"><img alt="_images/thevenin-toy-Rth-method-2.svg" src="_images/thevenin-toy-Rth-method-2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.6 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 149 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Use any method of analysis that you are confident in. I used mesh here:</p>
@@ -577,7 +577,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy-Rth-method-2-mesh.svg"><img alt="_images/thevenin-toy-Rth-method-2-mesh.svg" src="_images/thevenin-toy-Rth-method-2-mesh.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.7 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-2-mesh" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 150 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-2-mesh" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -607,7 +607,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-toy-Rth-method-3-mesh.svg"><img alt="_images/thevenin-toy-Rth-method-3-mesh.svg" src="_images/thevenin-toy-Rth-method-3-mesh.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.8 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-3-mesh" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 151 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-toy-rth-method-3-mesh" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Again, I chose mesh to find the current through the new supply. You don’t need to use mesh. Use a method that you are comfortable with.</p>
@@ -630,7 +630,7 @@
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent.svg"><img alt="_images/thevenin-dependent-and-independent.svg" src="_images/thevenin-dependent-and-independent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.9 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 152 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -641,7 +641,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent-Voc.svg"><img alt="_images/thevenin-dependent-and-independent-Voc.svg" src="_images/thevenin-dependent-and-independent-Voc.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.10 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-voc" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 153 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-voc" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The single KVL equation for this circuit is</p>
@@ -658,7 +658,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent-voltages.svg"><img alt="_images/thevenin-dependent-and-independent-voltages.svg" src="_images/thevenin-dependent-and-independent-voltages.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.11 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-voltages" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 154 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-voltages" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can now write a KVL around the right side of the circuit including the drop across <span class="math notranslate nohighlight">\(V_{OC}\)</span></p>
@@ -675,7 +675,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent-Rth-2.svg"><img alt="_images/thevenin-dependent-and-independent-Rth-2.svg" src="_images/thevenin-dependent-and-independent-Rth-2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.12 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-rth-2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 155 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-rth-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The two KVL equations for this circuit are developed here</p>
@@ -710,7 +710,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent-Rth-3.svg"><img alt="_images/thevenin-dependent-and-independent-Rth-3.svg" src="_images/thevenin-dependent-and-independent-Rth-3.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.13 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-rth-3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 156 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-rth-3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The two KVL equations for this circuit are developed here</p>
@@ -747,7 +747,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-and-independent-Thevenin.svg"><img alt="_images/thevenin-dependent-and-independent-Thevenin.svg" src="_images/thevenin-dependent-and-independent-Thevenin.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.14 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-thevenin" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 157 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-and-independent-thevenin" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>A load connected to the original circuit between nodes A and B will see the same voltage, current, and power as a load connected across the output of the Thevenin equivalent.</p>
@@ -760,7 +760,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-only.svg"><img alt="_images/thevenin-dependent-only.svg" src="_images/thevenin-dependent-only.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.15 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 158 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This circuit has no independent supplies leading us to apply a voltage source where the load will be connected (method #3 described above). The other two methods will not work according to their limitations.</p>
@@ -777,7 +777,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-only-method-3.svg"><img alt="_images/thevenin-dependent-only-method-3.svg" src="_images/thevenin-dependent-only-method-3.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.16 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only-method-3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 159 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only-method-3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The controlling current is</p>
@@ -818,7 +818,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-dependent-only-equivalent.svg"><img alt="_images/thevenin-dependent-only-equivalent.svg" src="_images/thevenin-dependent-only-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.17 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 160 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-dependent-only-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The dependent supplies change the resistance that a load sees. If we had ignored them, replaced them with opens, and combined the resistors we would have found <span class="math notranslate nohighlight">\(29.1~\Omega\)</span> instead.</p>
@@ -831,7 +831,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-2-equivalents.svg"><img alt="_images/thevenin-2-equivalents.svg" src="_images/thevenin-2-equivalents.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.18 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 161 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Analyzing the whole circuit</strong></p>
@@ -853,7 +853,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-2-equivalents-blue.svg"><img alt="_images/thevenin-2-equivalents-blue.svg" src="_images/thevenin-2-equivalents-blue.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.19 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-blue" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 162 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-blue" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Find the equivalent for the red circuit</strong></p>
@@ -861,7 +861,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-2-equivalents-red.svg"><img alt="_images/thevenin-2-equivalents-red.svg" src="_images/thevenin-2-equivalents-red.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.20 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-red" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 163 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-red" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Working with the equivalent circuits</strong></p>
@@ -869,7 +869,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-2-equivalents-thevenins.svg"><img alt="_images/thevenin-2-equivalents-thevenins.svg" src="_images/thevenin-2-equivalents-thevenins.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.21 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-thevenins" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 164 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-2-equivalents-thevenins" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Only one loop is left, so a single KVL equation gives us <span class="math notranslate nohighlight">\(I_O\)</span></p>
@@ -897,7 +897,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-intro-equivalent.svg"><img alt="_images/thevenin-intro-equivalent.svg" src="_images/thevenin-intro-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.22 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-intro-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 165 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-intro-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>What is left is another voltage divider</p>
@@ -942,7 +942,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-canonical.svg"><img alt="_images/norton-canonical.svg" src="_images/norton-canonical.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.23 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-canonical" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 166 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-canonical" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Once again we need two values: the Norton current, <span class="math notranslate nohighlight">\(I_N\)</span>, and the Norton resistance, <span class="math notranslate nohighlight">\(R_N\)</span>. Let’s use the same toy problem so that we can compare the results.</p>
@@ -950,7 +950,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-toy.svg"><img alt="_images/norton-toy.svg" src="_images/norton-toy.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.24 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 167 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Find <span class="math notranslate nohighlight">\(I_N\)</span></strong></p>
@@ -959,7 +959,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-toy-Isc.svg"><img alt="_images/norton-toy-Isc.svg" src="_images/norton-toy-Isc.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.25 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy-isc" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 168 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy-isc" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We already found this current for method #2 of the Thevenin resistance</p>
@@ -971,7 +971,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-toy-Rth-method-1.svg"><img alt="_images/norton-toy-Rth-method-1.svg" src="_images/norton-toy-Rth-method-1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.26 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy-rth-method-1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 169 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-toy-rth-method-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -982,7 +982,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-equivalent.svg"><img alt="_images/norton-equivalent.svg" src="_images/norton-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.27 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 170 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The load current is a current divider</p>
@@ -1010,7 +1010,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/max-power.svg"><img alt="_images/max-power.svg" src="_images/max-power.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.28 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 171 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We want to select the value of <span class="math notranslate nohighlight">\(R_{L}\)</span> in order to maximize the power dissipated by that same resistor, <span class="math notranslate nohighlight">\(P_{RL}\)</span>. To do that, we need the relationship between the power and the value of <span class="math notranslate nohighlight">\(R_{L}\)</span>. This relationship can be stated mathematically using the function <span class="math notranslate nohighlight">\(P_{RL}(R_L)\)</span>. Don’t confuse this notation with multiplication. One variable is a function of the other. Before we develop this function, let’s play some mind games and look at some common answers that I get from students.</p>
@@ -1048,7 +1048,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/max-power-example.svg"><img alt="_images/max-power-example.svg" src="_images/max-power-example.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.29 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 172 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-example" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We’ll vary the value of <span class="math notranslate nohighlight">\(R_{L}\)</span> along the horizontal of a plot to demonstrate how the other values of interest are affected.</p>
@@ -1056,7 +1056,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/max-power-plot.svg"><img alt="_images/max-power-plot.svg" src="_images/max-power-plot.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.30 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-plot" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 173 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-plot" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now we can graphically look at the values of <span class="math notranslate nohighlight">\(R_{L}\)</span> and see how they affect the power dissipated by the load, the green plot above. When <span class="math notranslate nohighlight">\(R_{L}\)</span> is <span class="math notranslate nohighlight">\(0~\Omega\)</span>, the left extreme of the graph, we see the greatest amount of current flowing, <span class="math notranslate nohighlight">\(5~\text{A}\)</span> for this circuit. However, at that same value of <span class="math notranslate nohighlight">\(R_{L}\)</span> we see that <span class="math notranslate nohighlight">\(V_{RL}\)</span> is <span class="math notranslate nohighlight">\(0~\text{V}\)</span>. Thus the <span class="math notranslate nohighlight">\(P_{RL}\)</span> is <span class="math notranslate nohighlight">\(0~\text{W}\)</span> as shown by the green line in the plot above.</p>
@@ -1070,7 +1070,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/max-power-limit.svg"><img alt="_images/max-power-limit.svg" src="_images/max-power-limit.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.31 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-limit" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 174 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-limit" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>To answer this we can redraw the circuit as its Thevenin equivalent. Thevenizing around <span class="math notranslate nohighlight">\(R_{L}\)</span> gives us a Thevenin voltage of <span class="math notranslate nohighlight">\(24~\text{V}\)</span> and Thevenin resistance of <span class="math notranslate nohighlight">\(3~\Omega\)</span>. Take a moment to confirm these values. You’re an expert now. You’ve read the first part of this chapter. The equivalent circuit looks like</p>
@@ -1078,7 +1078,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/max-power-limit-equivalent.svg"><img alt="_images/max-power-limit-equivalent.svg" src="_images/max-power-limit-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.32 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-limit-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 175 </span><span class="caption-text">​</span><a class="headerlink" href="#max-power-limit-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>I’ve specified the value of <span class="math notranslate nohighlight">\(R_{L}\)</span> that we know will result in the maximum power dissipated by that resistor, <span class="math notranslate nohighlight">\(3~\Omega\)</span>. In this case we can find <span class="math notranslate nohighlight">\(V_{RL}\)</span> as</p>
@@ -1102,7 +1102,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-of-thevenin-current.svg"><img alt="_images/norton-of-thevenin-current.svg" src="_images/norton-of-thevenin-current.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.33 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin-current" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 176 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin-current" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Calculating the short circuit current is a simple application of Ohm’s law</p>
@@ -1113,7 +1113,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-of-thevenin-resistance.svg"><img alt="_images/norton-of-thevenin-resistance.svg" src="_images/norton-of-thevenin-resistance.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.34 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin-resistance" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 177 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin-resistance" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The relationship between <span class="math notranslate nohighlight">\(R_{N}\)</span> and <span class="math notranslate nohighlight">\(R_{TH}\)</span> is simple given there is only a single resistor to consider.</p>
@@ -1128,7 +1128,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-of-norton-voltage.svg"><img alt="_images/thevenin-of-norton-voltage.svg" src="_images/thevenin-of-norton-voltage.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.35 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton-voltage" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 178 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton-voltage" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Finding <span class="math notranslate nohighlight">\(V_{OC}\)</span> is once again a simple application of Ohm’s Law.</p>
@@ -1139,7 +1139,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-of-norton-resistance.svg"><img alt="_images/thevenin-of-norton-resistance.svg" src="_images/thevenin-of-norton-resistance.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.36 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton-resistance" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 179 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton-resistance" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The relationship between <span class="math notranslate nohighlight">\(R_{TH}\)</span> and <span class="math notranslate nohighlight">\(R_{N}\)</span> is again simple given there is only a single resistor to consider.</p>
@@ -1153,14 +1153,14 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/norton-of-thevenin.svg"><img alt="_images/norton-of-thevenin.svg" src="_images/norton-of-thevenin.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.37 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 180 </span><span class="caption-text">​</span><a class="headerlink" href="#norton-of-thevenin" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="no-caption align-default" id="thevenin-of-norton">
 <a class="reference internal image-reference" href="_images/thevenin-of-norton.svg"><img alt="_images/thevenin-of-norton.svg" src="_images/thevenin-of-norton.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.38 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 181 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-of-norton" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1175,7 +1175,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-00.svg"><img alt="_images/source-conversion-example-00.svg" src="_images/source-conversion-example-00.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.39 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 182 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -1184,28 +1184,28 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-00-step-01.svg"><img alt="_images/source-conversion-example-00-step-01.svg" src="_images/source-conversion-example-00-step-01.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.40 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-01" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 183 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-01" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="no-caption align-default" id="source-conversion-example-00-step-02">
 <a class="reference internal image-reference" href="_images/source-conversion-example-00-step-02.svg"><img alt="_images/source-conversion-example-00-step-02.svg" src="_images/source-conversion-example-00-step-02.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.41 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-02" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 184 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-02" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="no-caption align-default" id="source-conversion-example-00-step-03">
 <a class="reference internal image-reference" href="_images/source-conversion-example-00-step-03.svg"><img alt="_images/source-conversion-example-00-step-03.svg" src="_images/source-conversion-example-00-step-03.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.42 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-03" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 185 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-03" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="no-caption align-default" id="source-conversion-example-00-step-04">
 <a class="reference internal image-reference" href="_images/source-conversion-example-00-step-04.svg"><img alt="_images/source-conversion-example-00-step-04.svg" src="_images/source-conversion-example-00-step-04.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.43 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-04" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 186 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-00-step-04" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>What is left is a single loop and Ohm’s Law</p>
@@ -1220,7 +1220,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-01.svg"><img alt="_images/source-conversion-example-01.svg" src="_images/source-conversion-example-01.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.44 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 187 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -1231,7 +1231,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-01-step-01.svg"><img alt="_images/source-conversion-example-01-step-01.svg" src="_images/source-conversion-example-01-step-01.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.45 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-01" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 188 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-01" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The <span class="math notranslate nohighlight">\(5~\text{A}\)</span> supply and the <span class="math notranslate nohighlight">\(2~\Omega\)</span> resistor are a Norton equivalent. Convert them to a Thevenin equivalent with a voltage of <span class="math notranslate nohighlight">\((5~\text{A})(2~\Omega)=10~\text{V}\)</span>.</p>
@@ -1239,7 +1239,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-01-step-02.svg"><img alt="_images/source-conversion-example-01-step-02.svg" src="_images/source-conversion-example-01-step-02.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.46 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-02" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 189 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-02" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now the two voltage supplies and the <span class="math notranslate nohighlight">\(2~\Omega\)</span> resistor are in series. The supplies have the same polarity so they add up to <span class="math notranslate nohighlight">\(15~\text{V}\)</span>. Convert the <span class="math notranslate nohighlight">\(15~\text{V}\)</span> and <span class="math notranslate nohighlight">\(2~\Omega\)</span> back to a Norton equivalent with a current of <span class="math notranslate nohighlight">\(15~\text{V}/2~\Omega=7.5~\text{A}\)</span>.</p>
@@ -1247,7 +1247,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-01-step-03.svg"><img alt="_images/source-conversion-example-01-step-03.svg" src="_images/source-conversion-example-01-step-03.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.47 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-03" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 190 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-03" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Everything is in parallel. The current supplies both point up and add to <span class="math notranslate nohighlight">\(7.5~\text{A}+3~\text{A}=10.5~\text{A}\)</span>. The <span class="math notranslate nohighlight">\(2~\Omega\)</span> and <span class="math notranslate nohighlight">\(5~\Omega\)</span> resistors combine to <span class="math notranslate nohighlight">\(1.43~\Omega\)</span>.</p>
@@ -1255,7 +1255,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-01-step-04.svg"><img alt="_images/source-conversion-example-01-step-04.svg" src="_images/source-conversion-example-01-step-04.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.48 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-04" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 191 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-01-step-04" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The last step is a current divider</p>
@@ -1271,7 +1271,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-02.svg"><img alt="_images/source-conversion-example-02.svg" src="_images/source-conversion-example-02.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.49 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 192 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -1282,7 +1282,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-02-step-01.svg"><img alt="_images/source-conversion-example-02-step-01.svg" src="_images/source-conversion-example-02-step-01.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.50 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-01" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 193 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-01" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The two current supplies point in opposite directions. They combine to <span class="math notranslate nohighlight">\(4~\text{A}-2~\text{A}=2~\text{A}\)</span> pointing up. The <span class="math notranslate nohighlight">\(6~\Omega\)</span> and <span class="math notranslate nohighlight">\(3~\Omega\)</span> resistors are in parallel and combine to <span class="math notranslate nohighlight">\(2~\Omega\)</span>.</p>
@@ -1290,7 +1290,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-02-step-02.svg"><img alt="_images/source-conversion-example-02-step-02.svg" src="_images/source-conversion-example-02-step-02.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.51 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-02" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 194 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-02" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>One more conversion gives a Thevenin equivalent with a voltage of <span class="math notranslate nohighlight">\((2~\text{A})(2~\Omega)=4~\text{V}\)</span>.</p>
@@ -1298,7 +1298,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-02-step-03.svg"><img alt="_images/source-conversion-example-02-step-03.svg" src="_images/source-conversion-example-02-step-03.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.52 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-03" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 195 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-example-02-step-03" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The last step is a voltage divider</p>
@@ -1314,7 +1314,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-dependent.svg"><img alt="_images/source-conversion-dependent.svg" src="_images/source-conversion-dependent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.53 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 196 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -1328,7 +1328,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-dependent-step-01.svg"><img alt="_images/source-conversion-dependent-step-01.svg" src="_images/source-conversion-dependent-step-01.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.54 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent-step-01" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 197 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent-step-01" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The <span class="math notranslate nohighlight">\(4~\Omega\)</span> and <span class="math notranslate nohighlight">\(3~\Omega\)</span> resistors are in parallel and combine to <span class="math notranslate nohighlight">\(1.71~\Omega\)</span>. The two current supplies are in parallel and both point up, so together they provide <span class="math notranslate nohighlight">\(6~\text{A}+2I_x\)</span>.</p>
@@ -1336,7 +1336,7 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-dependent-step-02.svg"><img alt="_images/source-conversion-dependent-step-02.svg" src="_images/source-conversion-dependent-step-02.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 10.55 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent-step-02" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 198 </span><span class="caption-text">​</span><a class="headerlink" href="#source-conversion-dependent-step-02" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The current divider gives us an equation with <span class="math notranslate nohighlight">\(I_x\)</span> on both sides</p>
@@ -1506,7 +1506,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
 
   <p class="copyright">
     
-      © Copyright 2023.
+      © Copyright 2026.
       <br/>
     
   </p>
@@ -1533,7 +1533,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1541,8 +1541,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-
-<!-- d7ebcb78ce36634642ce0f90ff70e9cce4e1e8b8 -->

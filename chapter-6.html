@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -39,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -451,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Review of Solving Linear Systems</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -489,7 +489,7 @@
 <p class="admonition-title">Example 6.1</p>
 <p>For example, the equations:</p>
 <div class="math notranslate nohighlight" id="equation-eq-lin1">
-<span class="eqno">(6.1)<a class="headerlink" href="#equation-eq-lin1" title="Link to this equation">#</a></span>\[\begin{split}\begin{align*}
+<span class="eqno">(4)<a class="headerlink" href="#equation-eq-lin1" title="Link to this equation">#</a></span>\[\begin{split}\begin{align*}
 \green{x} + \green{y} + \green{z} &amp;= \blue{1}\\
 2\green{x} + 3\green{y} + 4\green{z} &amp;= \blue{2}\\
 6\green{x} + 7\green{y} + 8\green{z} &amp;= \blue{3}
@@ -508,7 +508,7 @@
 </section>
 <section id="why-are-we-interested">
 <h2>Why are we interested?<a class="headerlink" href="#why-are-we-interested" title="Link to this heading">#</a></h2>
-<p>Linear equations like <a class="reference internal" href="#equation-eq-lin1">(6.1)</a> are useful in circuit analysis, because they crop up when applying the Mesh Analysis and Nodal Analysis techniques we will meet shortly in Chapters <a class="reference internal" href="chapter-7.html#content-chapter-mesh"><span class="std std-ref">Mesh Analysis</span></a> and <a class="reference internal" href="chapter-8.html#content-chapter-nodal"><span class="std std-ref">Nodal Analysis</span></a>.</p>
+<p>Linear equations like <a class="reference internal" href="#equation-eq-lin1">(4)</a> are useful in circuit analysis, because they crop up when applying the Mesh Analysis and Nodal Analysis techniques we will meet shortly in Chapters <a class="reference internal" href="chapter-7.html#content-chapter-mesh"><span class="std std-ref">Mesh Analysis</span></a> and <a class="reference internal" href="chapter-8.html#content-chapter-nodal"><span class="std std-ref">Nodal Analysis</span></a>.</p>
 <p>However, many real world problems (outside of circuit analysis) can be solved by applying linear systems.</p>
 <div class="admonition-example admonition" id="ex-lumber1">
 <p class="admonition-title">Example 6.2</p>
@@ -992,7 +992,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
 
   <p class="copyright">
     
-      © Copyright 2023.
+      © Copyright 2026.
       <br/>
     
   </p>
@@ -1019,7 +1019,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1027,8 +1027,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-
-<!-- d7ebcb78ce36634642ce0f90ff70e9cce4e1e8b8 -->

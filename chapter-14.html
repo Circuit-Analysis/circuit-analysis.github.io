@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -39,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -451,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Power in Alternating Current Circuits</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -514,7 +514,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/instantaneous-power.svg"><img alt="_images/instantaneous-power.svg" src="_images/instantaneous-power.svg" style="height: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.1 </span><span class="caption-text">​</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 284 </span><span class="caption-text">​</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We are often more concerned with the energy supplied or consumed over a period of time. This would require the integration of the instantaneous power over a period of time which is tedious considering our signals are always sinusoidal in the AC case. To characterize the power consumption of a component we will begin to develop alternate means of describing the power supplied or dissipated in AC circuits.</p>
@@ -622,14 +622,14 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/rms-ac-circuit.svg"><img alt="_images/rms-ac-circuit.svg" src="_images/rms-ac-circuit.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.2 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-ac-circuit" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 285 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-ac-circuit" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <figure class="no-caption align-default" id="rms-dc-circuit">
 <a class="reference internal image-reference" href="_images/rms-dc-circuit.svg"><img alt="_images/rms-dc-circuit.svg" src="_images/rms-dc-circuit.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.3 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-dc-circuit" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 286 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-dc-circuit" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Our goal is to find values for <span class="math notranslate nohighlight">\(V_{eff}\)</span> and <span class="math notranslate nohighlight">\(I_{eff}\)</span> such that the resistor in the AC circuit dissipates the same power as the resistor in the DC circuit. In other words, the two circuits will be <strong>effectively</strong> the same with regards to the power dissipated by the resistor.</p>
@@ -712,7 +712,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/ac-power-example.svg"><img alt="_images/ac-power-example.svg" src="_images/ac-power-example.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.4 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-power-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 287 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-power-example" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -744,7 +744,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/reactive-power-parts.svg"><img alt="_images/reactive-power-parts.svg" src="_images/reactive-power-parts.svg" style="height: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.5 </span><span class="caption-text">​</span><a class="headerlink" href="#reactive-power-parts" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 288 </span><span class="caption-text">​</span><a class="headerlink" href="#reactive-power-parts" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The first part is never negative. Its average is <span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\cos\theta\)</span>, which is the average power, <span class="math notranslate nohighlight">\(P\)</span>. In a series circuit like this one, it is the power dissipated by the resistor.</p>
@@ -848,7 +848,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-triangle.svg"><img alt="_images/power-triangle.svg" src="_images/power-triangle.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.6 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 289 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Pythagoras’ theorem connects the three sides</p>
@@ -875,7 +875,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-triangle-lagging.svg"><img alt="_images/power-triangle-lagging.svg" src="_images/power-triangle-lagging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.7 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-lagging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 290 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-lagging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The same current flows through both components, so use <span class="math notranslate nohighlight">\(S=I_{RMS}^2Z\)</span> for each one</p>
@@ -907,7 +907,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-triangle-leading.svg"><img alt="_images/power-triangle-leading.svg" src="_images/power-triangle-leading.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.8 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-leading" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 291 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-leading" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The complex power is</p>
@@ -961,7 +961,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-factor-lagging.svg"><img alt="_images/power-factor-lagging.svg" src="_images/power-factor-lagging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.9 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-lagging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 292 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-lagging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -994,7 +994,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-factor-triangle.svg"><img alt="_images/power-factor-triangle.svg" src="_images/power-factor-triangle.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.10 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-triangle" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 293 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-triangle" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The new apparent power and supply current are</p>
@@ -1016,7 +1016,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/power-factor-leading.svg"><img alt="_images/power-factor-leading.svg" src="_images/power-factor-leading.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.11 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-leading" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 294 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-leading" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -1041,7 +1041,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <a class="reference internal image-reference" href="_images/ac-maximum-power.svg"><img alt="_images/ac-maximum-power.svg" src="_images/ac-maximum-power.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 14.12 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-maximum-power" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 295 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-maximum-power" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Only the resistance of the load, <span class="math notranslate nohighlight">\(R_L\)</span>, dissipates power. The average power is</p>
@@ -1247,7 +1247,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
 
   <p class="copyright">
     
-      © Copyright 2023.
+      © Copyright 2026.
       <br/>
     
   </p>
@@ -1274,7 +1274,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1282,8 +1282,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-
-<!-- d7ebcb78ce36634642ce0f90ff70e9cce4e1e8b8 -->
