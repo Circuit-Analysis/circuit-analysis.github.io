@@ -1,0 +1,11 @@
+/* Figures keep their padding when a "Click to show" box is closed,
+   which shows up as a blank strip under the title (issue #3). */
+.admonition.toggle-hidden .admonition-title ~ * {
+    padding: 0;
+}
+
+/* Figures with a number but no caption (see _ext/numbering.py): keep the
+   hidden link next to the number instead of on a second, blank line. */
+figure.no-caption figcaption {
+    white-space: nowrap;
+}

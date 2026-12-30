@@ -11,3 +11,4 @@ _build/*
 _build/.doctrees/*
 *.svg
 .venv/*
+_ext/__pycache__/
