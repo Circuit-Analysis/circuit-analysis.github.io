@@ -262,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -463,6 +462,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-s-theorem">Thevenin’s Theorem</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-voltage">Thevenin Voltage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-resistance-three-methods">Thevenin Resistance: Three Methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#back-to-the-microcontroller">Back to the Microcontroller</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#norton-s-theorem">Norton’s Theorem</a></li>
@@ -496,20 +496,28 @@
 <p>The two theorems that will help us answer this question, Thevenin’s and Norton’s theorems, are detailed in this chapter. I’ll revisit this example as I introduce Thevenin’s theorem in the next section.</p>
 <section id="thevenin-s-theorem">
 <h2>Thevenin’s Theorem<a class="headerlink" href="#thevenin-s-theorem" title="Link to this heading">#</a></h2>
+<p>Thevenin’s theorem tells us that any linear circuit, no matter how complicated, can be replaced by a single voltage supply in series with a single resistor. It only works from the point of view of two nodes. Anything we connect between those two nodes, called the <strong>load</strong>, will have the same voltage and current with the simple circuit as it did with the original one.</p>
 <figure class="align-default" id="thevenin-canonical">
 <a class="reference internal image-reference" href="_images/thevenin-canonical.svg"><img alt="_images/thevenin-canonical.svg" src="_images/thevenin-canonical.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We need two values to draw the Thevenin equivalent: the Thevenin voltage, <span class="math notranslate nohighlight">\(V_{TH}\)</span>, and the Thevenin resistance, <span class="math notranslate nohighlight">\(R_{TH}\)</span>. We’ll find each of them for the same toy problem.</p>
 <section id="thevenin-voltage">
 <h3>Thevenin Voltage<a class="headerlink" href="#thevenin-voltage" title="Link to this heading">#</a></h3>
+<p>In the circuit below everything inside the box is fixed. The load, <span class="math notranslate nohighlight">\(R_L\)</span>, is outside of the box because we might want to change it. Without an equivalent circuit we would have to analyze the whole circuit again for each new value of <span class="math notranslate nohighlight">\(R_L\)</span>.</p>
 <figure class="align-default" id="thevenin-toy">
 <a class="reference internal image-reference" href="_images/thevenin-toy.svg"><img alt="_images/thevenin-toy.svg" src="_images/thevenin-toy.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>Look back at the Thevenin equivalent and imagine removing the load. No current can flow, so there is no voltage across <span class="math notranslate nohighlight">\(R_{TH}\)</span>. The voltage between the two open nodes is <span class="math notranslate nohighlight">\(V_{TH}\)</span>. The original circuit has to do the same thing. That tells us how to find <span class="math notranslate nohighlight">\(V_{TH}\)</span>: remove the load and find the voltage between the nodes where it was connected. This is called the open circuit voltage, <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
 <figure class="align-default" id="thevenin-toy-load-removed">
 <a class="reference internal image-reference" href="_images/thevenin-toy-load-removed.svg"><img alt="_images/thevenin-toy-load-removed.svg" src="_images/thevenin-toy-load-removed.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>With the load removed there is no current through <span class="math notranslate nohighlight">\(R_3\)</span> and the voltage across it is <span class="math notranslate nohighlight">\(0~\text{V}\)</span>. That means <span class="math notranslate nohighlight">\(V_{OC}\)</span> is the same as the voltage across <span class="math notranslate nohighlight">\(R_2\)</span>. The same current flows through <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span>, so we can use a voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ V_{TH}=V_{OC}=(12~\text{V})\left[\frac{6~\Omega}{3~\Omega+6~\Omega}\right]=8~\text{V} \]</div>
+<p>This circuit only needed a voltage divider. For other circuits use any method of analysis you like to find <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
 </section>
 <section id="thevenin-resistance-three-methods">
 <h3>Thevenin Resistance: Three Methods<a class="headerlink" href="#thevenin-resistance-three-methods" title="Link to this heading">#</a></h3>
@@ -710,6 +718,59 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 </a>
 </figure>
 <p>This circuit has no independent supplies leading us to apply a voltage source where the load will be connected (method #3 described above). The other two methods will not work according to their limitations.</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(V_{TH}\)</span></strong></p>
+<p>Nothing in this circuit can start a current flowing. The dependent supplies only produce a current when <span class="math notranslate nohighlight">\(I_x\)</span> is not zero, and with nothing connected between A and B the only solution is <span class="math notranslate nohighlight">\(I_x=0~\text{A}\)</span>. Every voltage in the circuit is zero and so</p>
+<div class="math notranslate nohighlight">
+\[ V_{TH}=V_{OC}=0~\text{V} \]</div>
+<p>The short circuit current is <span class="math notranslate nohighlight">\(0~\text{A}\)</span> for the same reason. That is why method #2 fails. It would have us divide zero by zero.</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(R_{TH}\)</span> (Method #3)</strong></p>
+<p>There are no independent supplies to replace. Place a voltage supply between nodes A and B. I picked <span class="math notranslate nohighlight">\(10~\text{V}\)</span>. This time I chose nodal analysis because there are three unknown node voltages but four mesh currents.</p>
+<figure class="align-default" id="thevenin-dependent-only-method-3">
+<a class="reference internal image-reference" href="_images/thevenin-dependent-only-method-3.svg"><img alt="_images/thevenin-dependent-only-method-3.svg" src="_images/thevenin-dependent-only-method-3.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The controlling current is</p>
+<div class="math notranslate nohighlight">
+\[ I_x=\frac{V_2}{25~\Omega} \]</div>
+<p>Now write a KCL equation at each node. The currents leaving each node add up to zero</p>
+<div class="math notranslate nohighlight">
+\[ \frac{V_1}{30}+\frac{V_1-V_2}{8}-6\frac{V_2}{25}=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ \frac{V_2-V_1}{8}+\frac{V_2}{25}+\frac{V_2-V_3}{10}=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ \frac{V_3-V_2}{10}+10\frac{V_2}{25}+\frac{V_3-10}{4}=0 \]</div>
+<p>Notice that <span class="math notranslate nohighlight">\(R_5\)</span> does not appear in the last equation. It is in series with a current supply, so the current through that branch is <span class="math notranslate nohighlight">\(10I_x\)</span> no matter what the value of <span class="math notranslate nohighlight">\(R_5\)</span> is.</p>
+<p>Multiply the equations by 600, 200, and 20 to clear the fractions and then group like terms</p>
+<div class="math notranslate nohighlight">
+\[ 95V_1-219V_2=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ -25V_1+53V_2-20V_3=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ 6V_2+7V_3=50 \]</div>
+<p>Solving the system yields</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}
+\left[ \begin{array}{ccc}
+95&amp;-219&amp;0\\
+-25&amp;53&amp;-20\\
+0&amp;6&amp;7
+\end{array} \right]^{-1}\left[\begin{array}{c}0\\0\\50\end{array}\right]=\left[\begin{array}{c}V_1\\V_2\\V_3\end{array}\right]=\left[\begin{array}{c}26.32~\text{V}\\11.42~\text{V}\\-2.644~\text{V}\end{array}\right]
+\end{split}\]</div>
+<p>The current through the new supply is the current through <span class="math notranslate nohighlight">\(R_6\)</span></p>
+<div class="math notranslate nohighlight">
+\[ I_{NEW}=\frac{V_{NEW}-V_3}{R_6}=\frac{10~\text{V}-(-2.644~\text{V})}{4~\Omega}=3.161~\text{A} \]</div>
+<p>leading to</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{V_{NEW}}{I_{NEW}}=\frac{10~\text{V}}{3.161~\text{A}}=3.16~\Omega \]</div>
+<p>Since <span class="math notranslate nohighlight">\(V_{TH}\)</span> is <span class="math notranslate nohighlight">\(0~\text{V}\)</span> the Thevenin equivalent is only a resistor</p>
+<figure class="align-default" id="thevenin-dependent-only-equivalent">
+<a class="reference internal image-reference" href="_images/thevenin-dependent-only-equivalent.svg"><img alt="_images/thevenin-dependent-only-equivalent.svg" src="_images/thevenin-dependent-only-equivalent.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The dependent supplies change the resistance that a load sees. If we had ignored them, replaced them with opens, and combined the resistors we would have found <span class="math notranslate nohighlight">\(29.1~\Omega\)</span> instead.</p>
+</div>
 </div>
 <p>We often use Thevenin equivalent circuits to characterize sub-circuits without having to know the details of each sub-circuit. In this way we can determine what is happening at the nodes where the sub-circuits connect together. Examples of sub-circuits include stages of amplifiers, sections of a power distribution layout, sensors, and microcontrollers.</p>
 <div class="admonition-example admonition">
@@ -747,31 +808,111 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/thevenin-2-equivalents-thevenins.svg"><img alt="_images/thevenin-2-equivalents-thevenins.svg" src="_images/thevenin-2-equivalents-thevenins.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>Only one loop is left, so a single KVL equation gives us <span class="math notranslate nohighlight">\(I_O\)</span></p>
+<div class="math notranslate nohighlight">
+\[ -10-28I_O-6I_O-27=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ I_O=\frac{-10~\text{V}-27~\text{V}}{28~\Omega+6~\Omega}=-1.088~\text{A} \]</div>
+<p>The voltage <span class="math notranslate nohighlight">\(V_O\)</span> is the voltage of the red supply plus the voltage across its <span class="math notranslate nohighlight">\(6~\Omega\)</span> resistor</p>
+<div class="math notranslate nohighlight">
+\[ V_O=27~\text{V}+(6~\Omega)(-1.088~\text{A})=20.47~\text{V} \]</div>
+<p>Both values match the analysis of the whole circuit, but this time we didn’t need to solve a system of four equations.</p>
 </div>
+</section>
+<section id="back-to-the-microcontroller">
+<h3>Back to the Microcontroller<a class="headerlink" href="#back-to-the-microcontroller" title="Link to this heading">#</a></h3>
+<p>Now we can answer the question from the beginning of the chapter. How much does <span class="math notranslate nohighlight">\(V_\text{OUT}\)</span> change when we connect the voltage divider to the microcontroller?</p>
+<p>The microcontroller is the load, so we find the Thevenin equivalent of the voltage divider. With nothing connected the output is</p>
+<div class="math notranslate nohighlight">
+\[ V_{TH}=(12~\text{V})\left[\frac{42~\text{k}\Omega}{42~\text{k}\Omega+42~\text{k}\Omega}\right]=6~\text{V} \]</div>
+<p>Replacing the <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply with a short puts the two resistors in parallel</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=42~\text{k}\Omega||42~\text{k}\Omega=21~\text{k}\Omega \]</div>
+<p>We’ll treat the analog input as a single resistor to ground, <span class="math notranslate nohighlight">\(R_{IN}\)</span>, as it was drawn at the beginning of the chapter.</p>
+<figure class="align-default" id="thevenin-intro-equivalent">
+<a class="reference internal image-reference" href="_images/thevenin-intro-equivalent.svg"><img alt="_images/thevenin-intro-equivalent.svg" src="_images/thevenin-intro-equivalent.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>What is left is another voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ V_\text{OUT}=(6~\text{V})\left[\frac{R_{IN}}{21~\text{k}\Omega+R_{IN}}\right] \]</div>
+<p>The output is always less than <span class="math notranslate nohighlight">\(6~\text{V}\)</span>. How much less depends on how <span class="math notranslate nohighlight">\(R_{IN}\)</span> compares with <span class="math notranslate nohighlight">\(R_{TH}\)</span></p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-right"><p><span class="math notranslate nohighlight">\(R_{IN}\)</span></p></th>
+<th class="head text-right"><p><span class="math notranslate nohighlight">\(V_\text{OUT}\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(21~\text{k}\Omega\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(3.00~\text{V}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(210~\text{k}\Omega\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(5.45~\text{V}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-right"><p><span class="math notranslate nohighlight">\(1~\text{M}\Omega\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(5.88~\text{V}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-right"><p><span class="math notranslate nohighlight">\(10~\text{M}\Omega\)</span></p></td>
+<td class="text-right"><p><span class="math notranslate nohighlight">\(5.99~\text{V}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>When <span class="math notranslate nohighlight">\(R_{IN}\)</span> is much larger than <span class="math notranslate nohighlight">\(R_{TH}\)</span> the microcontroller hardly affects the voltage at all. If <span class="math notranslate nohighlight">\(R_{IN}\)</span> isn’t large enough we can choose smaller resistors for the voltage divider. That lowers <span class="math notranslate nohighlight">\(R_{TH}\)</span>, but it also draws more current from the <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply.</p>
+<p>It works the other way around too. Suppose we know nothing about the microcontroller, but we measure <span class="math notranslate nohighlight">\(V_\text{OUT}=5.8~\text{V}\)</span> after connecting it. The voltage across <span class="math notranslate nohighlight">\(R_{TH}\)</span> must be <span class="math notranslate nohighlight">\(0.2~\text{V}\)</span> and so</p>
+<div class="math notranslate nohighlight">
+\[ I=\frac{0.2~\text{V}}{21~\text{k}\Omega}=9.52~\mu\text{A} \]</div>
+<div class="math notranslate nohighlight">
+\[ R_{IN}=\frac{5.8~\text{V}}{9.52~\mu\text{A}}=609~\text{k}\Omega \]</div>
+<p>We found the resistance of the input without looking inside the microcontroller.</p>
 </section>
 </section>
 <section id="norton-s-theorem">
 <h2>Norton’s Theorem<a class="headerlink" href="#norton-s-theorem" title="Link to this heading">#</a></h2>
+<p>Norton’s theorem is the companion of Thevenin’s theorem. It tells us that the same linear circuit can also be replaced by a single current supply in <em>parallel</em> with a single resistor.</p>
 <figure class="align-default" id="norton-canonical">
 <a class="reference internal image-reference" href="_images/norton-canonical.svg"><img alt="_images/norton-canonical.svg" src="_images/norton-canonical.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>Once again we need two values: the Norton current, <span class="math notranslate nohighlight">\(I_N\)</span>, and the Norton resistance, <span class="math notranslate nohighlight">\(R_N\)</span>. Let’s use the same toy problem so that we can compare the results.</p>
 <figure class="align-default" id="norton-toy">
 <a class="reference internal image-reference" href="_images/norton-toy.svg"><img alt="_images/norton-toy.svg" src="_images/norton-toy.svg" style="height: 300px;" />
 </a>
 </figure>
+<p><strong>Find <span class="math notranslate nohighlight">\(I_N\)</span></strong></p>
+<p>This time imagine replacing the load of the Norton equivalent with a short. The voltage across <span class="math notranslate nohighlight">\(R_N\)</span> is <span class="math notranslate nohighlight">\(0~\text{V}\)</span>, so it has no current. All of the supply current, <span class="math notranslate nohighlight">\(I_N\)</span>, flows through the short. To find <span class="math notranslate nohighlight">\(I_N\)</span> we replace the load of the original circuit with a short and find the short circuit current, <span class="math notranslate nohighlight">\(I_{SC}\)</span>.</p>
 <figure class="align-default" id="norton-toy-isc">
 <a class="reference internal image-reference" href="_images/norton-toy-Isc.svg"><img alt="_images/norton-toy-Isc.svg" src="_images/norton-toy-Isc.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We already found this current for method #2 of the Thevenin resistance</p>
+<div class="math notranslate nohighlight">
+\[ I_N=I_{SC}=1.143~\text{A} \]</div>
+<p><strong>Find <span class="math notranslate nohighlight">\(R_N\)</span></strong></p>
+<p>The Norton resistance is found in exactly the same way as the Thevenin resistance. All three methods work, with the same limitations. This circuit has no dependent supplies, so we can use method #1. Remove the load, replace the supply with a short, and find the equivalent resistance.</p>
 <figure class="align-default" id="norton-toy-rth-method-1">
 <a class="reference internal image-reference" href="_images/norton-toy-Rth-method-1.svg"><img alt="_images/norton-toy-Rth-method-1.svg" src="_images/norton-toy-Rth-method-1.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="math notranslate nohighlight">
+\[ R_N=R_{TH}=(R_1||R_2)+R_3=7~\Omega \]</div>
+<p><strong>Use the equivalent</strong></p>
+<p>Now we can draw the Norton equivalent and connect any load we like. Here is a load of <span class="math notranslate nohighlight">\(42~\Omega\)</span>.</p>
 <figure class="align-default" id="norton-equivalent">
 <a class="reference internal image-reference" href="_images/norton-equivalent.svg"><img alt="_images/norton-equivalent.svg" src="_images/norton-equivalent.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>The load current is a current divider</p>
+<div class="math notranslate nohighlight">
+\[ I_L=(1.143~\text{A})\left[\frac{7~\Omega}{7~\Omega+42~\Omega}\right]=163~\text{mA} \]</div>
+<p>Let’s check that with the Thevenin equivalent of the same circuit</p>
+<div class="math notranslate nohighlight">
+\[ I_L=\frac{V_{TH}}{R_{TH}+R_L}=\frac{8~\text{V}}{7~\Omega+42~\Omega}=163~\text{mA} \]</div>
+<p>The load can’t tell the difference between the two. The two equivalents are related by Ohm’s Law</p>
+<div class="math notranslate nohighlight">
+\[ V_{TH}=I_NR_N \]</div>
+<p>If you know two of the values <span class="math notranslate nohighlight">\(V_{OC}\)</span>, <span class="math notranslate nohighlight">\(I_{SC}\)</span>, and <span class="math notranslate nohighlight">\(R_{TH}\)</span> you can find the third, and you can draw either equivalent circuit.</p>
 </section>
 <section id="maximum-power-transfer">
 <h2>Maximum Power Transfer<a class="headerlink" href="#maximum-power-transfer" title="Link to this heading">#</a></h2>
@@ -910,8 +1051,11 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 </section>
 <section id="circuit-analysis-and-reduction-of-complexity-with-source-conversions">
 <h3>Circuit Analysis and Reduction of Complexity with Source Conversions<a class="headerlink" href="#circuit-analysis-and-reduction-of-complexity-with-source-conversions" title="Link to this heading">#</a></h3>
+<p>Each conversion trades a series connection for a parallel one, or the other way around. That often puts two resistors or two supplies next to each other in a way that lets us combine them. Then we look for the next conversion. Every time we combine two components the circuit gets smaller, and there are fewer mesh currents or node voltages to solve for.</p>
+<p>There is one thing to be careful of. A resistor that has been converted or combined is no longer the same resistor. Its current and voltage are not the ones in the original circuit. Leave the component you are interested in alone until the end.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
+<p>Find <span class="math notranslate nohighlight">\(I_O\)</span> using source conversions.</p>
 <figure class="align-default" id="source-conversion-example-00">
 <a class="reference internal image-reference" href="_images/source-conversion-example-00.svg"><img alt="_images/source-conversion-example-00.svg" src="_images/source-conversion-example-00.svg" style="height: 300px;" />
 </a>
@@ -934,27 +1078,158 @@ In this case <span class="math notranslate nohighlight">\(V_{OC}\)</span> is acr
 <a class="reference internal image-reference" href="_images/source-conversion-example-00-step-04.svg"><img alt="_images/source-conversion-example-00-step-04.svg" src="_images/source-conversion-example-00-step-04.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>What is left is a single loop and Ohm’s Law</p>
+<div class="math notranslate nohighlight">
+\[ I_O=\frac{7.2~\text{V}}{5.4~\Omega}=1.33~\text{A} \]</div>
 </div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
+<p>Find <span class="math notranslate nohighlight">\(I_O\)</span> using source conversions.</p>
 <figure class="align-default" id="source-conversion-example-01">
 <a class="reference internal image-reference" href="_images/source-conversion-example-01.svg"><img alt="_images/source-conversion-example-01.svg" src="_images/source-conversion-example-01.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The <span class="math notranslate nohighlight">\(7~\Omega\)</span> resistor carries <span class="math notranslate nohighlight">\(I_O\)</span> so we leave it alone.</p>
+<p>Start by combining resistors. On the left <span class="math notranslate nohighlight">\(6~\Omega\)</span> and <span class="math notranslate nohighlight">\(3~\Omega\)</span> are in parallel, giving <span class="math notranslate nohighlight">\(2~\Omega\)</span>. On the right <span class="math notranslate nohighlight">\(1~\Omega\)</span> and <span class="math notranslate nohighlight">\(4~\Omega\)</span> are in series, giving <span class="math notranslate nohighlight">\(5~\Omega\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-01-step-01">
+<a class="reference internal image-reference" href="_images/source-conversion-example-01-step-01.svg"><img alt="_images/source-conversion-example-01-step-01.svg" src="_images/source-conversion-example-01-step-01.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The <span class="math notranslate nohighlight">\(5~\text{A}\)</span> supply and the <span class="math notranslate nohighlight">\(2~\Omega\)</span> resistor are a Norton equivalent. Convert them to a Thevenin equivalent with a voltage of <span class="math notranslate nohighlight">\((5~\text{A})(2~\Omega)=10~\text{V}\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-01-step-02">
+<a class="reference internal image-reference" href="_images/source-conversion-example-01-step-02.svg"><img alt="_images/source-conversion-example-01-step-02.svg" src="_images/source-conversion-example-01-step-02.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>Now the two voltage supplies and the <span class="math notranslate nohighlight">\(2~\Omega\)</span> resistor are in series. The supplies have the same polarity so they add up to <span class="math notranslate nohighlight">\(15~\text{V}\)</span>. Convert the <span class="math notranslate nohighlight">\(15~\text{V}\)</span> and <span class="math notranslate nohighlight">\(2~\Omega\)</span> back to a Norton equivalent with a current of <span class="math notranslate nohighlight">\(15~\text{V}/2~\Omega=7.5~\text{A}\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-01-step-03">
+<a class="reference internal image-reference" href="_images/source-conversion-example-01-step-03.svg"><img alt="_images/source-conversion-example-01-step-03.svg" src="_images/source-conversion-example-01-step-03.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>Everything is in parallel. The current supplies both point up and add to <span class="math notranslate nohighlight">\(7.5~\text{A}+3~\text{A}=10.5~\text{A}\)</span>. The <span class="math notranslate nohighlight">\(2~\Omega\)</span> and <span class="math notranslate nohighlight">\(5~\Omega\)</span> resistors combine to <span class="math notranslate nohighlight">\(1.43~\Omega\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-01-step-04">
+<a class="reference internal image-reference" href="_images/source-conversion-example-01-step-04.svg"><img alt="_images/source-conversion-example-01-step-04.svg" src="_images/source-conversion-example-01-step-04.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The last step is a current divider</p>
+<div class="math notranslate nohighlight">
+\[ I_O=(10.5~\text{A})\left[\frac{1.43~\Omega}{1.43~\Omega+7~\Omega}\right]=1.78~\text{A} \]</div>
+<p>Mesh analysis of the original circuit would have needed five mesh currents.</p>
+</div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
+<p>Find <span class="math notranslate nohighlight">\(V_O\)</span> using source conversions.</p>
 <figure class="align-default" id="source-conversion-example-02">
 <a class="reference internal image-reference" href="_images/source-conversion-example-02.svg"><img alt="_images/source-conversion-example-02.svg" src="_images/source-conversion-example-02.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The <span class="math notranslate nohighlight">\(8~\Omega\)</span> resistor has <span class="math notranslate nohighlight">\(V_O\)</span> across it so we leave it alone.</p>
+<p>The <span class="math notranslate nohighlight">\(4~\Omega\)</span> and <span class="math notranslate nohighlight">\(2~\Omega\)</span> resistors are in series and combine to <span class="math notranslate nohighlight">\(6~\Omega\)</span>. Together with the <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply they are a Thevenin equivalent, which we convert to a Norton equivalent with a current of <span class="math notranslate nohighlight">\(12~\text{V}/6~\Omega=2~\text{A}\)</span>. Look closely at the battery. Its positive terminal is at the bottom, so the current supply points <em>down</em>.</p>
+<figure class="align-default" id="source-conversion-example-02-step-01">
+<a class="reference internal image-reference" href="_images/source-conversion-example-02-step-01.svg"><img alt="_images/source-conversion-example-02-step-01.svg" src="_images/source-conversion-example-02-step-01.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The two current supplies point in opposite directions. They combine to <span class="math notranslate nohighlight">\(4~\text{A}-2~\text{A}=2~\text{A}\)</span> pointing up. The <span class="math notranslate nohighlight">\(6~\Omega\)</span> and <span class="math notranslate nohighlight">\(3~\Omega\)</span> resistors are in parallel and combine to <span class="math notranslate nohighlight">\(2~\Omega\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-02-step-02">
+<a class="reference internal image-reference" href="_images/source-conversion-example-02-step-02.svg"><img alt="_images/source-conversion-example-02-step-02.svg" src="_images/source-conversion-example-02-step-02.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>One more conversion gives a Thevenin equivalent with a voltage of <span class="math notranslate nohighlight">\((2~\text{A})(2~\Omega)=4~\text{V}\)</span>.</p>
+<figure class="align-default" id="source-conversion-example-02-step-03">
+<a class="reference internal image-reference" href="_images/source-conversion-example-02-step-03.svg"><img alt="_images/source-conversion-example-02-step-03.svg" src="_images/source-conversion-example-02-step-03.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The last step is a voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ V_O=(4~\text{V})\left[\frac{8~\Omega}{2~\Omega+8~\Omega}\right]=3.2~\text{V} \]</div>
 </div>
-<p>Highlight reduction in complexity
-Add Dependent supply example</p>
+</div>
+<p>Source conversions work with dependent supplies too. The conversion is the same, but the value of the new supply still depends on the controlling current or voltage. That means the component with the controlling current or voltage has to stay in the circuit. If you convert it or combine it with something else you lose track of the value that controls the supply.</p>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>Find <span class="math notranslate nohighlight">\(I_x\)</span> using source conversions.</p>
+<figure class="align-default" id="source-conversion-dependent">
+<a class="reference internal image-reference" href="_images/source-conversion-dependent.svg"><img alt="_images/source-conversion-dependent.svg" src="_images/source-conversion-dependent.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The <span class="math notranslate nohighlight">\(12~\Omega\)</span> resistor carries the controlling current so we leave it alone.</p>
+<p>Both of the supplies have a resistor in series. Convert the one on the left to a Norton equivalent with a current of <span class="math notranslate nohighlight">\(24~\text{V}/4~\Omega=6~\text{A}\)</span>. Convert the one on the right in the same way</p>
+<div class="math notranslate nohighlight">
+\[ \frac{6I_x}{3~\Omega}=2I_x \]</div>
+<p>It is still a dependent supply, but now it is a current supply.</p>
+<figure class="align-default" id="source-conversion-dependent-step-01">
+<a class="reference internal image-reference" href="_images/source-conversion-dependent-step-01.svg"><img alt="_images/source-conversion-dependent-step-01.svg" src="_images/source-conversion-dependent-step-01.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The <span class="math notranslate nohighlight">\(4~\Omega\)</span> and <span class="math notranslate nohighlight">\(3~\Omega\)</span> resistors are in parallel and combine to <span class="math notranslate nohighlight">\(1.71~\Omega\)</span>. The two current supplies are in parallel and both point up, so together they provide <span class="math notranslate nohighlight">\(6~\text{A}+2I_x\)</span>.</p>
+<figure class="align-default" id="source-conversion-dependent-step-02">
+<a class="reference internal image-reference" href="_images/source-conversion-dependent-step-02.svg"><img alt="_images/source-conversion-dependent-step-02.svg" src="_images/source-conversion-dependent-step-02.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The current divider gives us an equation with <span class="math notranslate nohighlight">\(I_x\)</span> on both sides</p>
+<div class="math notranslate nohighlight">
+\[ I_x=(6~\text{A}+2I_x)\left[\frac{1.71~\Omega}{1.71~\Omega+12~\Omega}\right]=\frac{6~\text{A}+2I_x}{8} \]</div>
+<p>Solve for <span class="math notranslate nohighlight">\(I_x\)</span></p>
+<div class="math notranslate nohighlight">
+\[ 8I_x=6~\text{A}+2I_x \]</div>
+<div class="math notranslate nohighlight">
+\[ I_x=1~\text{A} \]</div>
+<p>We can check this in the original circuit. The voltage across the <span class="math notranslate nohighlight">\(12~\Omega\)</span> resistor is <span class="math notranslate nohighlight">\(12~\text{V}\)</span>. The current from the left is <span class="math notranslate nohighlight">\((24~\text{V}-12~\text{V})/4~\Omega=3~\text{A}\)</span>, and the current leaving to the right is <span class="math notranslate nohighlight">\((12~\text{V}-6~\text{V})/3~\Omega=2~\text{A}\)</span>. The remaining <span class="math notranslate nohighlight">\(1~\text{A}\)</span> is <span class="math notranslate nohighlight">\(I_x\)</span>.</p>
+</div>
+</div>
+<p>Take a look at how much simpler these circuits became. The table shows the number of mesh currents we would need for the original circuit, and what was left to solve at the end.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Example</p></th>
+<th class="head text-center"><p>Mesh currents in the original circuit</p></th>
+<th class="head text-left"><p>What was left</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><a class="reference internal" href="#source-conversion-example-00"><span class="std std-ref">First</span></a></p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-left"><p>Ohm’s Law</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="#source-conversion-example-01"><span class="std std-ref">Second</span></a></p></td>
+<td class="text-center"><p>5</p></td>
+<td class="text-left"><p>Current divider</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><a class="reference internal" href="#source-conversion-example-02"><span class="std std-ref">Third</span></a></p></td>
+<td class="text-center"><p>3</p></td>
+<td class="text-left"><p>Voltage divider</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><a class="reference internal" href="#source-conversion-dependent"><span class="std std-ref">Dependent supply</span></a></p></td>
+<td class="text-center"><p>2</p></td>
+<td class="text-left"><p>Current divider and one equation</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="strategy-for-source-conversions">
 <h3>Strategy for Source Conversions<a class="headerlink" href="#strategy-for-source-conversions" title="Link to this heading">#</a></h3>
+<p>Source conversions don’t come with a fixed set of equations like mesh and nodal analysis do. You get to choose which conversion to do next, and a good choice makes the circuit smaller. These are the questions I ask when I look at a circuit.</p>
+<ol class="arabic">
+<li><p><strong>What am I looking for?</strong> Find the component that has the output current or voltage. Leave it alone until the end. If you convert it or combine it with something else, the value you want is no longer in the circuit.</p></li>
+<li><p><strong>Are there any dependent supplies?</strong> Look for diamond shaped supplies. Find the component with the control variable and leave that alone too. The supply itself can be converted like any other. If you have to leave a lot of components alone, mesh or nodal analysis may be a better choice.</p></li>
+<li><p><strong>Can anything be combined?</strong> Do this before every conversion.</p>
+<p>a. <strong>Are there resistors in series or parallel?</strong> Replace them with their equivalent resistance.</p>
+<p>b. <strong>Are there voltage supplies in series?</strong> Add them if they have the same polarity and subtract them if they don’t.</p>
+<p>c. <strong>Are there current supplies in parallel?</strong> Add them if they point in the same direction and subtract them if they don’t.</p>
+</li>
+<li><p><strong>Which supplies can be converted?</strong> A voltage supply needs a resistor in series. A current supply needs a resistor in parallel. A supply without that resistor can’t be converted.</p></li>
+<li><p><strong>Will the conversion help?</strong> Look at what is next to the supply. If its neighbors are in parallel, a current supply and parallel resistor will combine with them. If its neighbors are in series, a voltage supply and series resistor will. If you convert a supply and then can’t combine anything, you’ll probably end up converting it right back.</p></li>
+<li><p><strong>Which way does the new supply point?</strong> The arrow of the current supply points the same way you travel when you go through the voltage supply from its negative terminal to its positive terminal. This is the easiest place to make a mistake.</p></li>
+<li><p><strong>Repeat</strong> Go back to step 3 until only a voltage divider, a current divider, or a single loop is left. Then find your output.</p></li>
+</ol>
+<p>You don’t have to go all the way. If you run out of useful conversions, use mesh or nodal analysis on what is left. It will still be less work than the circuit you started with.</p>
 </section>
 </section>
 </section>
@@ -1028,6 +1303,7 @@ Add Dependent supply example</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-s-theorem">Thevenin’s Theorem</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-voltage">Thevenin Voltage</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#thevenin-resistance-three-methods">Thevenin Resistance: Three Methods</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#back-to-the-microcontroller">Back to the Microcontroller</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#norton-s-theorem">Norton’s Theorem</a></li>
@@ -1099,24 +1375,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- 92540e862212e3a60f2df972b398841176b44b86 -->
+<!-- 81f166bafab1c61b7271bbe0726f82d0f7bea255 -->

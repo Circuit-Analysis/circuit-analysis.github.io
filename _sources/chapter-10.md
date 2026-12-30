@@ -59,6 +59,8 @@ The two theorems that will help us answer this question, Thevenin's and Norton's
 
 ## Thevenin's Theorem
 
+Thevenin's theorem tells us that any linear circuit, no matter how complicated, can be replaced by a single voltage supply in series with a single resistor. It only works from the point of view of two nodes. Anything we connect between those two nodes, called the **load**, will have the same voltage and current with the simple circuit as it did with the original one.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -81,7 +83,11 @@ name: thevenin-canonical
 ---
 ```
 
+We need two values to draw the Thevenin equivalent: the Thevenin voltage, $V_{TH}$, and the Thevenin resistance, $R_{TH}$. We'll find each of them for the same toy problem.
+
 ### Thevenin Voltage
+
+In the circuit below everything inside the box is fixed. The load, $R_L$, is outside of the box because we might want to change it. Without an equivalent circuit we would have to analyze the whole circuit again for each new value of $R_L$.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -109,6 +115,8 @@ name: thevenin-toy
 ---
 ```
 
+Look back at the Thevenin equivalent and imagine removing the load. No current can flow, so there is no voltage across $R_{TH}$. The voltage between the two open nodes is $V_{TH}$. The original circuit has to do the same thing. That tells us how to find $V_{TH}$: remove the load and find the voltage between the nodes where it was connected. This is called the open circuit voltage, $V_{OC}$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -132,6 +140,12 @@ height: 300px
 name: thevenin-toy-load-removed
 ---
 ```
+
+With the load removed there is no current through $R_3$ and the voltage across it is $0~\text{V}$. That means $V_{OC}$ is the same as the voltage across $R_2$. The same current flows through $R_1$ and $R_2$, so we can use a voltage divider
+
+$$ V_{TH}=V_{OC}=(12~\text{V})\left[\frac{6~\Omega}{3~\Omega+6~\Omega}\right]=8~\text{V} $$
+
+This circuit only needed a voltage divider. For other circuits use any method of analysis you like to find $V_{OC}$.
 
 ### Thevenin Resistance: Three Methods
 
@@ -606,7 +620,41 @@ with schemdraw.Drawing(file='thevenin-dependent-only.svg') as d:
     d += elm.CurrentLabelInline(direction='in', ofst=-1.3).at(R3).label('$I_{x}$',loc='top')
 ```
 
-````{admonition} Example
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-dependent-only-method-3.svg') as d:
+    d += (Is1 := elm.SourceControlledI().up().label('$I_{S1}$\n$6I_x$').length(4))
+    d += (LineT := elm.Line().right())
+    d += (R2 := elm.Resistor().right().label('$R_{2}$\n8Ω', loc='top'))
+    d += (R4 := elm.Resistor().right().label('$R_{4}$\n10Ω', loc='top'))
+    d += (R6 := elm.Resistor().right().label('$R_{6}$\n4Ω', loc='top'))
+    d += (Vnew := elm.SourceV().down().label('$V_{NEW}$\n10V', loc='bottom').reverse().toy(Is1.start))
+    d += (LineB := elm.Line().at(Is1.start).right().tox(R6.end))
+    d += (R1 := elm.Resistor().at(LineT.end).down().label('$R_{1}$\n30Ω', loc='top').toy(Is1.start))
+    d += (R3 := elm.Resistor().at(R2.end).down().label('$R_{3}$\n25Ω', loc='top').toy(Is1.start))
+    d += (R5 := elm.Resistor().at(R4.end).down().label('$R_{5}$\n6Ω', loc='bottom').length(2))
+    d += (Is2 := elm.SourceControlledI().down().label('$I_{S2}$\n$10I_x$', loc='bottom').length(2))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.3).at(R3).label('$I_{x}$',loc='top')
+    d += elm.CurrentLabelInline(direction='out', ofst=-1).at(R6).label('$I_{NEW}$',loc='bottom')
+    d += elm.Dot().at(LineT.end).label('$V_1$', loc='top').color('blue')
+    d += elm.Dot().at(R2.end).label('$V_2$', loc='top').color('blue')
+    d += elm.Dot().at(R4.end).label('$V_3$', loc='top').color('blue')
+    d += elm.Ground().at(R3.end)
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-dependent-only-equivalent.svg') as d:
+    d += (LineL := elm.Line().up())
+    d += (Rth := elm.Resistor().right().label('$R_{TH}$\n3.16Ω', loc='top'))
+    d += (LineB := elm.Line().at(LineL.start).right().tox(Rth.end))
+    d += elm.Dot(open=True).at(Rth.end).label('A',loc='right')
+    d += elm.Dot(open=True).at(LineB.end).label('B',loc='right')
+```
+
+`````{admonition} Example
 
 Find the Thevenin equivalent for the circuit shown here between nodes A and B.
 
@@ -619,8 +667,81 @@ name: thevenin-dependent-only
 
 This circuit has no independent supplies leading us to apply a voltage source where the load will be connected (method \#3 described above). The other two methods will not work according to their limitations.
 
+````{admonition} Solution
+:class: tip, dropdown
 
+**Find $V_{TH}$**
+
+Nothing in this circuit can start a current flowing. The dependent supplies only produce a current when $I_x$ is not zero, and with nothing connected between A and B the only solution is $I_x=0~\text{A}$. Every voltage in the circuit is zero and so
+
+$$ V_{TH}=V_{OC}=0~\text{V} $$
+
+The short circuit current is $0~\text{A}$ for the same reason. That is why method \#2 fails. It would have us divide zero by zero.
+
+**Find $R_{TH}$ (Method \#3)**
+
+There are no independent supplies to replace. Place a voltage supply between nodes A and B. I picked $10~\text{V}$. This time I chose nodal analysis because there are three unknown node voltages but four mesh currents.
+
+```{figure} thevenin-dependent-only-method-3.svg
+---
+height: 300px
+name: thevenin-dependent-only-method-3
+---
+```
+
+The controlling current is
+
+$$ I_x=\frac{V_2}{25~\Omega} $$
+
+Now write a KCL equation at each node. The currents leaving each node add up to zero
+
+$$ \frac{V_1}{30}+\frac{V_1-V_2}{8}-6\frac{V_2}{25}=0 $$
+
+$$ \frac{V_2-V_1}{8}+\frac{V_2}{25}+\frac{V_2-V_3}{10}=0 $$
+
+$$ \frac{V_3-V_2}{10}+10\frac{V_2}{25}+\frac{V_3-10}{4}=0 $$
+
+Notice that $R_5$ does not appear in the last equation. It is in series with a current supply, so the current through that branch is $10I_x$ no matter what the value of $R_5$ is.
+
+Multiply the equations by 600, 200, and 20 to clear the fractions and then group like terms
+
+$$ 95V_1-219V_2=0 $$
+
+$$ -25V_1+53V_2-20V_3=0 $$
+
+$$ 6V_2+7V_3=50 $$
+
+Solving the system yields
+
+$$
+\left[ \begin{array}{ccc}
+95&-219&0\\
+-25&53&-20\\
+0&6&7
+\end{array} \right]^{-1}\left[\begin{array}{c}0\\0\\50\end{array}\right]=\left[\begin{array}{c}V_1\\V_2\\V_3\end{array}\right]=\left[\begin{array}{c}26.32~\text{V}\\11.42~\text{V}\\-2.644~\text{V}\end{array}\right]
+$$
+
+The current through the new supply is the current through $R_6$
+
+$$ I_{NEW}=\frac{V_{NEW}-V_3}{R_6}=\frac{10~\text{V}-(-2.644~\text{V})}{4~\Omega}=3.161~\text{A} $$
+
+leading to
+
+$$ R_{TH}=\frac{V_{NEW}}{I_{NEW}}=\frac{10~\text{V}}{3.161~\text{A}}=3.16~\Omega $$
+
+Since $V_{TH}$ is $0~\text{V}$ the Thevenin equivalent is only a resistor
+
+```{figure} thevenin-dependent-only-equivalent.svg
+---
+height: 300px
+name: thevenin-dependent-only-equivalent
+---
+```
+
+The dependent supplies change the resistance that a load sees. If we had ignored them, replaced them with opens, and combined the resistors we would have found $29.1~\Omega$ instead.
 ````
+
+`````
 
 We often use Thevenin equivalent circuits to characterize sub-circuits without having to know the details of each sub-circuit. In this way we can determine what is happening at the nodes where the sub-circuits connect together. Examples of sub-circuits include stages of amplifiers, sections of a power distribution layout, sensors, and microcontrollers.
 
@@ -796,10 +917,80 @@ name: thevenin-2-equivalents-thevenins
 ---
 ```
 
+Only one loop is left, so a single KVL equation gives us $I_O$
+
+$$ -10-28I_O-6I_O-27=0 $$
+
+$$ I_O=\frac{-10~\text{V}-27~\text{V}}{28~\Omega+6~\Omega}=-1.088~\text{A} $$
+
+The voltage $V_O$ is the voltage of the red supply plus the voltage across its $6~\Omega$ resistor
+
+$$ V_O=27~\text{V}+(6~\Omega)(-1.088~\text{A})=20.47~\text{V} $$
+
+Both values match the analysis of the whole circuit, but this time we didn't need to solve a system of four equations.
 
 ````
 
+### Back to the Microcontroller
+
+Now we can answer the question from the beginning of the chapter. How much does $V_\text{OUT}$ change when we connect the voltage divider to the microcontroller?
+
+The microcontroller is the load, so we find the Thevenin equivalent of the voltage divider. With nothing connected the output is
+
+$$ V_{TH}=(12~\text{V})\left[\frac{42~\text{k}\Omega}{42~\text{k}\Omega+42~\text{k}\Omega}\right]=6~\text{V} $$
+
+Replacing the $12~\text{V}$ supply with a short puts the two resistors in parallel
+
+$$ R_{TH}=42~\text{k}\Omega||42~\text{k}\Omega=21~\text{k}\Omega $$
+
+We'll treat the analog input as a single resistor to ground, $R_{IN}$, as it was drawn at the beginning of the chapter.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-intro-equivalent.svg') as d:
+    d += (Vth := elm.Battery().up().label('$V_{TH}$\n6V', loc='bottom').reverse())
+    d += (Rth := elm.Resistor().right().label('$R_{TH}$\n21kΩ', loc='bottom'))
+    d += (LineT := elm.Line().right().length(2))
+    d += (Rin := elm.Resistor().down().label('$R_{IN}$', loc='top').label(('+','$V_{OUT}$','-'), loc='bottom'))
+    d += (LineB := elm.Line().left().tox(Vth.start))
+    d += (divider := elm.EncircleBox([Vth, Rth],includelabels=False).linestyle('--').linewidth(1).color('blue'))
+    d += (Lbl1 := elm.Label().at((1.5,3.6)).label('Voltage Divider',loc='top').color('blue'))
+```
+
+```{figure} thevenin-intro-equivalent.svg
+---
+height: 300px
+name: thevenin-intro-equivalent
+---
+```
+
+What is left is another voltage divider
+
+$$ V_\text{OUT}=(6~\text{V})\left[\frac{R_{IN}}{21~\text{k}\Omega+R_{IN}}\right] $$
+
+The output is always less than $6~\text{V}$. How much less depends on how $R_{IN}$ compares with $R_{TH}$
+
+| $R_{IN}$ | $V_\text{OUT}$ |
+| ---: | ---: |
+| $21~\text{k}\Omega$ | $3.00~\text{V}$ |
+| $210~\text{k}\Omega$ | $5.45~\text{V}$ |
+| $1~\text{M}\Omega$ | $5.88~\text{V}$ |
+| $10~\text{M}\Omega$ | $5.99~\text{V}$ |
+
+When $R_{IN}$ is much larger than $R_{TH}$ the microcontroller hardly affects the voltage at all. If $R_{IN}$ isn't large enough we can choose smaller resistors for the voltage divider. That lowers $R_{TH}$, but it also draws more current from the $12~\text{V}$ supply.
+
+It works the other way around too. Suppose we know nothing about the microcontroller, but we measure $V_\text{OUT}=5.8~\text{V}$ after connecting it. The voltage across $R_{TH}$ must be $0.2~\text{V}$ and so
+
+$$ I=\frac{0.2~\text{V}}{21~\text{k}\Omega}=9.52~\mu\text{A} $$
+
+$$ R_{IN}=\frac{5.8~\text{V}}{9.52~\mu\text{A}}=609~\text{k}\Omega $$
+
+We found the resistance of the input without looking inside the microcontroller.
+
 ## Norton's Theorem
+
+Norton's theorem is the companion of Thevenin's theorem. It tells us that the same linear circuit can also be replaced by a single current supply in *parallel* with a single resistor.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -824,6 +1015,8 @@ height: 300px
 name: norton-canonical
 ---
 ```
+
+Once again we need two values: the Norton current, $I_N$, and the Norton resistance, $R_N$. Let's use the same toy problem so that we can compare the results.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -851,6 +1044,10 @@ name: norton-toy
 ---
 ```
 
+**Find $I_N$**
+
+This time imagine replacing the load of the Norton equivalent with a short. The voltage across $R_N$ is $0~\text{V}$, so it has no current. All of the supply current, $I_N$, flows through the short. To find $I_N$ we replace the load of the original circuit with a short and find the short circuit current, $I_{SC}$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -875,6 +1072,14 @@ height: 300px
 name: norton-toy-Isc
 ---
 ```
+
+We already found this current for method \#2 of the Thevenin resistance
+
+$$ I_N=I_{SC}=1.143~\text{A} $$
+
+**Find $R_N$**
+
+The Norton resistance is found in exactly the same way as the Thevenin resistance. All three methods work, with the same limitations. This circuit has no dependent supplies, so we can use method \#1. Remove the load, replace the supply with a short, and find the equivalent resistance.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -906,6 +1111,12 @@ name: norton-toy-Rth-method-1
 ---
 ```
 
+$$ R_N=R_{TH}=(R_1||R_2)+R_3=7~\Omega $$
+
+**Use the equivalent**
+
+Now we can draw the Norton equivalent and connect any load we like. Here is a load of $42~\Omega$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -926,6 +1137,20 @@ height: 300px
 name: norton-equivalent
 ---
 ```
+
+The load current is a current divider
+
+$$ I_L=(1.143~\text{A})\left[\frac{7~\Omega}{7~\Omega+42~\Omega}\right]=163~\text{mA} $$
+
+Let's check that with the Thevenin equivalent of the same circuit
+
+$$ I_L=\frac{V_{TH}}{R_{TH}+R_L}=\frac{8~\text{V}}{7~\Omega+42~\Omega}=163~\text{mA} $$
+
+The load can't tell the difference between the two. The two equivalents are related by Ohm's Law
+
+$$ V_{TH}=I_NR_N $$
+
+If you know two of the values $V_{OC}$, $I_{SC}$, and $R_{TH}$ you can find the third, and you can draw either equivalent circuit.
 
 ## Maximum Power Transfer
 
@@ -1321,6 +1546,10 @@ name: thevenin-of-norton
 
 ### Circuit Analysis and Reduction of Complexity with Source Conversions
 
+Each conversion trades a series connection for a parallel one, or the other way around. That often puts two resistors or two supplies next to each other in a way that lets us combine them. Then we look for the next conversion. Every time we combine two components the circuit gets smaller, and there are fewer mesh currents or node voltages to solve for.
+
+There is one thing to be careful of. A resistor that has been converted or combined is no longer the same resistor. Its current and voltage are not the ones in the original circuit. Leave the component you are interested in alone until the end.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -1440,6 +1669,8 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-04.svg') as d:
 ```
 
 `````{admonition} Example
+Find $I_O$ using source conversions.
+
 ```{figure} source-conversion-example-00.svg
 ---
 height: 300px
@@ -1473,6 +1704,10 @@ height: 300px
 name: source-conversion-example-00-step-04
 ---
 ```
+
+What is left is a single loop and Ohm's Law
+
+$$ I_O=\frac{7.2~\text{V}}{5.4~\Omega}=1.33~\text{A} $$
 ````
 `````
 
@@ -1496,14 +1731,127 @@ with schemdraw.Drawing(file='source-conversion-example-01.svg') as d:
     d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R3).label('$I_{O}$',loc='bottom')
 ```
 
-````{admonition} Example
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-01-step-01.svg') as d:
+    d += (I1 := elm.SourceI().up().label('5A', loc='top').color('blue'))
+    d += (Line1 := elm.Line().right().color('blue'))
+    d += (R2 := elm.Resistor().down().label('2Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right().length(1))
+    d += (Vs := elm.Battery().right().label('5V', loc='top').reverse())
+    d += (R7 := elm.Resistor().down().label('7Ω', loc='top'))
+    d += (Line3 := elm.Line().at(R7.start).right())
+    d += (I2 := elm.SourceI().down().label('3A', loc='top').reverse())
+    d += (Line4 := elm.Line().at(Line3.end).right())
+    d += (R5 := elm.Resistor().down().label('5Ω', loc='top').color('red'))
+    d += (LineB := elm.Line().left().tox(I1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R7).label('$I_{O}$',loc='bottom')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-01-step-02.svg') as d:
+    d += (V1 := elm.Battery().up().label('10V', loc='top').reverse().color('blue'))
+    d += (R2 := elm.Resistor().right().label('2Ω', loc='top').color('blue'))
+    d += (Vs := elm.Battery().right().label('5V', loc='top').reverse())
+    d += (R7 := elm.Resistor().down().label('7Ω', loc='top'))
+    d += (Line3 := elm.Line().at(R7.start).right())
+    d += (I2 := elm.SourceI().down().label('3A', loc='top').reverse())
+    d += (Line4 := elm.Line().at(Line3.end).right())
+    d += (R5 := elm.Resistor().down().label('5Ω', loc='top'))
+    d += (LineB := elm.Line().left().tox(V1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R7).label('$I_{O}$',loc='bottom')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-01-step-03.svg') as d:
+    d += (I1 := elm.SourceI().up().label('7.5A', loc='top').color('blue'))
+    d += (Line1 := elm.Line().right().color('blue'))
+    d += (R2 := elm.Resistor().down().label('2Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R7 := elm.Resistor().down().label('7Ω', loc='top'))
+    d += (Line3 := elm.Line().at(R7.start).right())
+    d += (I2 := elm.SourceI().down().label('3A', loc='top').reverse())
+    d += (Line4 := elm.Line().at(Line3.end).right())
+    d += (R5 := elm.Resistor().down().label('5Ω', loc='top'))
+    d += (LineB := elm.Line().left().tox(I1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R7).label('$I_{O}$',loc='bottom')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-01-step-04.svg') as d:
+    d += (I1 := elm.SourceI().up().label('10.5A', loc='top').color('blue'))
+    d += (Line1 := elm.Line().right())
+    d += (R2 := elm.Resistor().down().label('1.43Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R7 := elm.Resistor().down().label('7Ω', loc='top'))
+    d += (LineB := elm.Line().left().tox(I1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R7).label('$I_{O}$',loc='bottom')
+```
+
+`````{admonition} Example
+Find $I_O$ using source conversions.
+
 ```{figure} source-conversion-example-01.svg
 ---
 height: 300px
 name: source-conversion-example-01
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+The $7~\Omega$ resistor carries $I_O$ so we leave it alone.
+
+Start by combining resistors. On the left $6~\Omega$ and $3~\Omega$ are in parallel, giving $2~\Omega$. On the right $1~\Omega$ and $4~\Omega$ are in series, giving $5~\Omega$.
+
+```{figure} source-conversion-example-01-step-01.svg
+---
+height: 300px
+name: source-conversion-example-01-step-01
+---
+```
+
+The $5~\text{A}$ supply and the $2~\Omega$ resistor are a Norton equivalent. Convert them to a Thevenin equivalent with a voltage of $(5~\text{A})(2~\Omega)=10~\text{V}$.
+
+```{figure} source-conversion-example-01-step-02.svg
+---
+height: 300px
+name: source-conversion-example-01-step-02
+---
+```
+
+Now the two voltage supplies and the $2~\Omega$ resistor are in series. The supplies have the same polarity so they add up to $15~\text{V}$. Convert the $15~\text{V}$ and $2~\Omega$ back to a Norton equivalent with a current of $15~\text{V}/2~\Omega=7.5~\text{A}$.
+
+```{figure} source-conversion-example-01-step-03.svg
+---
+height: 300px
+name: source-conversion-example-01-step-03
+---
+```
+
+Everything is in parallel. The current supplies both point up and add to $7.5~\text{A}+3~\text{A}=10.5~\text{A}$. The $2~\Omega$ and $5~\Omega$ resistors combine to $1.43~\Omega$.
+
+```{figure} source-conversion-example-01-step-04.svg
+---
+height: 300px
+name: source-conversion-example-01-step-04
+---
+```
+
+The last step is a current divider
+
+$$ I_O=(10.5~\text{A})\left[\frac{1.43~\Omega}{1.43~\Omega+7~\Omega}\right]=1.78~\text{A} $$
+
+Mesh analysis of the original circuit would have needed five mesh currents.
 ````
+`````
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1520,16 +1868,219 @@ with schemdraw.Drawing(file='source-conversion-example-02.svg') as d:
     d += (R4 := elm.Resistor().at(Line2.end).down().label('3Ω', loc='top'))
 ```
 
-````{admonition} Example
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-02-step-01.svg') as d:
+    d += (I2 := elm.SourceI().up().label('2A', loc='top').reverse().color('blue'))
+    d += (Line1 := elm.Line().right().color('blue'))
+    d += (R1 := elm.Resistor().down().label('6Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R3 := elm.Resistor().down().label('8Ω', loc='top').label(('+','$V_{O}$','-'), loc='bottom'))
+    d += (Line3 := elm.Line().at(Line2.end).right())
+    d += (R4 := elm.Resistor().down().label('3Ω', loc='top'))
+    d += (Line4 := elm.Line().at(Line3.end).right())
+    d += (I1 := elm.SourceI().down().label('4A', loc='top').reverse())
+    d += (LineB := elm.Line().left().tox(I2.start))
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-02-step-02.svg') as d:
+    d += (I2 := elm.SourceI().up().label('2A', loc='top').color('blue'))
+    d += (Line1 := elm.Line().right().color('blue'))
+    d += (R1 := elm.Resistor().down().label('2Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R3 := elm.Resistor().down().label('8Ω', loc='top').label(('+','$V_{O}$','-'), loc='bottom'))
+    d += (LineB := elm.Line().left().tox(I2.start))
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-example-02-step-03.svg') as d:
+    d += (V1 := elm.Battery().up().label('4V', loc='top').reverse().color('blue'))
+    d += (R1 := elm.Resistor().right().label('2Ω', loc='top').color('blue'))
+    d += (R3 := elm.Resistor().down().label('8Ω', loc='top').label(('+','$V_{O}$','-'), loc='bottom'))
+    d += (LineB := elm.Line().left().tox(V1.start))
+```
+
+`````{admonition} Example
+Find $V_O$ using source conversions.
+
 ```{figure} source-conversion-example-02.svg
 ---
 height: 300px
 name: source-conversion-example-02
 ---
 ```
-````
 
-Highlight reduction in complexity
-Add Dependent supply example
+````{admonition} Solution
+:class: tip, dropdown
+The $8~\Omega$ resistor has $V_O$ across it so we leave it alone.
+
+The $4~\Omega$ and $2~\Omega$ resistors are in series and combine to $6~\Omega$. Together with the $12~\text{V}$ supply they are a Thevenin equivalent, which we convert to a Norton equivalent with a current of $12~\text{V}/6~\Omega=2~\text{A}$. Look closely at the battery. Its positive terminal is at the bottom, so the current supply points *down*.
+
+```{figure} source-conversion-example-02-step-01.svg
+---
+height: 300px
+name: source-conversion-example-02-step-01
+---
+```
+
+The two current supplies point in opposite directions. They combine to $4~\text{A}-2~\text{A}=2~\text{A}$ pointing up. The $6~\Omega$ and $3~\Omega$ resistors are in parallel and combine to $2~\Omega$.
+
+```{figure} source-conversion-example-02-step-02.svg
+---
+height: 300px
+name: source-conversion-example-02-step-02
+---
+```
+
+One more conversion gives a Thevenin equivalent with a voltage of $(2~\text{A})(2~\Omega)=4~\text{V}$.
+
+```{figure} source-conversion-example-02-step-03.svg
+---
+height: 300px
+name: source-conversion-example-02-step-03
+---
+```
+
+The last step is a voltage divider
+
+$$ V_O=(4~\text{V})\left[\frac{8~\Omega}{2~\Omega+8~\Omega}\right]=3.2~\text{V} $$
+````
+`````
+
+Source conversions work with dependent supplies too. The conversion is the same, but the value of the new supply still depends on the controlling current or voltage. That means the component with the controlling current or voltage has to stay in the circuit. If you convert it or combine it with something else you lose track of the value that controls the supply.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-dependent.svg') as d:
+    d += (V1 := elm.SourceV().up().label('24V', loc='top'))
+    d += (R1 := elm.Resistor().right().label('4Ω', loc='top'))
+    d += (R2 := elm.Resistor().down().label('12Ω', loc='top'))
+    d += (R3 := elm.Resistor().at(R1.end).right().label('3Ω', loc='top'))
+    d += (V2 := elm.SourceControlledV().down().label('$6I_x$', loc='bottom').reverse())
+    d += (LineB := elm.Line().left().tox(V1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R2).label('$I_{x}$',loc='bottom')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-dependent-step-01.svg') as d:
+    d += (I1 := elm.SourceI().up().label('6A', loc='top').color('blue'))
+    d += (Line1 := elm.Line().right().color('blue'))
+    d += (R1 := elm.Resistor().down().label('4Ω', loc='top').color('blue'))
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R2 := elm.Resistor().down().label('12Ω', loc='top'))
+    d += (Line3 := elm.Line().at(Line2.end).right())
+    d += (R3 := elm.Resistor().down().label('3Ω', loc='top').color('red'))
+    d += (Line4 := elm.Line().at(Line3.end).right().color('red'))
+    d += (I2 := elm.SourceControlledI().down().label('$2I_x$', loc='bottom').reverse().color('red'))
+    d += (LineB := elm.Line().left().tox(I1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R2).label('$I_{x}$',loc='bottom')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='source-conversion-dependent-step-02.svg') as d:
+    d += (I1 := elm.SourceI().up().label('6A', loc='top'))
+    d += (Line1 := elm.Line().right())
+    d += (I2 := elm.SourceControlledI().down().label('$2I_x$', loc='top').reverse())
+    d += (Line2 := elm.Line().at(Line1.end).right())
+    d += (R1 := elm.Resistor().down().label('1.71Ω', loc='top').color('blue'))
+    d += (Line3 := elm.Line().at(Line2.end).right())
+    d += (R2 := elm.Resistor().down().label('12Ω', loc='top'))
+    d += (LineB := elm.Line().left().tox(I1.start))
+    d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R2).label('$I_{x}$',loc='bottom')
+```
+
+`````{admonition} Example
+Find $I_x$ using source conversions.
+
+```{figure} source-conversion-dependent.svg
+---
+height: 300px
+name: source-conversion-dependent
+---
+```
+
+````{admonition} Solution
+:class: tip, dropdown
+The $12~\Omega$ resistor carries the controlling current so we leave it alone.
+
+Both of the supplies have a resistor in series. Convert the one on the left to a Norton equivalent with a current of $24~\text{V}/4~\Omega=6~\text{A}$. Convert the one on the right in the same way
+
+$$ \frac{6I_x}{3~\Omega}=2I_x $$
+
+It is still a dependent supply, but now it is a current supply.
+
+```{figure} source-conversion-dependent-step-01.svg
+---
+height: 300px
+name: source-conversion-dependent-step-01
+---
+```
+
+The $4~\Omega$ and $3~\Omega$ resistors are in parallel and combine to $1.71~\Omega$. The two current supplies are in parallel and both point up, so together they provide $6~\text{A}+2I_x$.
+
+```{figure} source-conversion-dependent-step-02.svg
+---
+height: 300px
+name: source-conversion-dependent-step-02
+---
+```
+
+The current divider gives us an equation with $I_x$ on both sides
+
+$$ I_x=(6~\text{A}+2I_x)\left[\frac{1.71~\Omega}{1.71~\Omega+12~\Omega}\right]=\frac{6~\text{A}+2I_x}{8} $$
+
+Solve for $I_x$
+
+$$ 8I_x=6~\text{A}+2I_x $$
+
+$$ I_x=1~\text{A} $$
+
+We can check this in the original circuit. The voltage across the $12~\Omega$ resistor is $12~\text{V}$. The current from the left is $(24~\text{V}-12~\text{V})/4~\Omega=3~\text{A}$, and the current leaving to the right is $(12~\text{V}-6~\text{V})/3~\Omega=2~\text{A}$. The remaining $1~\text{A}$ is $I_x$.
+````
+`````
+
+Take a look at how much simpler these circuits became. The table shows the number of mesh currents we would need for the original circuit, and what was left to solve at the end.
+
+| Example | Mesh currents in the original circuit | What was left |
+| :--- | :---: | :--- |
+| [First](source-conversion-example-00) | 2 | Ohm's Law |
+| [Second](source-conversion-example-01) | 5 | Current divider |
+| [Third](source-conversion-example-02) | 3 | Voltage divider |
+| [Dependent supply](source-conversion-dependent) | 2 | Current divider and one equation |
 
 ### Strategy for Source Conversions
+
+Source conversions don't come with a fixed set of equations like mesh and nodal analysis do. You get to choose which conversion to do next, and a good choice makes the circuit smaller. These are the questions I ask when I look at a circuit.
+
+1. **What am I looking for?** Find the component that has the output current or voltage. Leave it alone until the end. If you convert it or combine it with something else, the value you want is no longer in the circuit.
+
+2. **Are there any dependent supplies?** Look for diamond shaped supplies. Find the component with the control variable and leave that alone too. The supply itself can be converted like any other. If you have to leave a lot of components alone, mesh or nodal analysis may be a better choice.
+
+3. **Can anything be combined?** Do this before every conversion.
+
+   a. **Are there resistors in series or parallel?** Replace them with their equivalent resistance.
+
+   b. **Are there voltage supplies in series?** Add them if they have the same polarity and subtract them if they don't.
+
+   c. **Are there current supplies in parallel?** Add them if they point in the same direction and subtract them if they don't.
+
+4. **Which supplies can be converted?** A voltage supply needs a resistor in series. A current supply needs a resistor in parallel. A supply without that resistor can't be converted.
+
+5. **Will the conversion help?** Look at what is next to the supply. If its neighbors are in parallel, a current supply and parallel resistor will combine with them. If its neighbors are in series, a voltage supply and series resistor will. If you convert a supply and then can't combine anything, you'll probably end up converting it right back.
+
+6. **Which way does the new supply point?** The arrow of the current supply points the same way you travel when you go through the voltage supply from its negative terminal to its positive terminal. This is the easiest place to make a mistake.
+
+7. **Repeat** Go back to step 3 until only a voltage divider, a current divider, or a single loop is left. Then find your output.
+
+You don't have to go all the way. If you run out of useful conversions, use mesh or nodal analysis on what is left. It will still be less work than the circuit you started with.
