@@ -1051,12 +1051,7 @@ with schemdraw.Drawing(file='mesh-super-3-super-loop.svg') as d:
     d += elm.LoopCurrent([R3,R5,LineB,R4],pad=1).label('$I_3$').color('orange')
 
 
-    d += elm.Line().linestyle('--').at(Vs.start,dx=0.5,dy=0.5).up().color('green').toy(7.5)
-    d += elm.Line().linestyle('--').right().color('green').tox(3)
-    d += elm.Line().linestyle('--').down().color('green').toy(3.75)
-    d += elm.Line().linestyle('--').right().color('green').tox(7.75)
-    d += elm.Line().linestyle('--').down().color('green').toy(0.25)
-    d += elm.Line(arrow='->').linestyle('--').left().color('green').tox(1.5)
+    d += LoopPath([LineT1,R1,R3,R5,LineB,V1],pad=[0.4,1,0.26,0.26,0.25,0.65],side=4,pos=0.88).linestyle('--').color('green')
 
 ```
 
@@ -1318,10 +1313,7 @@ with schemdraw.Drawing(file='mesh-dependent-supers-annotated-supermesh.svg') as 
     d += elm.LoopCurrent([R2,Is2,LineB,Is1],pad=0.7).label('$I_2$').color('red')
     d += elm.LoopCurrent([R3,Vs2,LineB,Is2],pad=0.7).label('$I_3$').color('orange')
 
-    d += elm.Line().linestyle('--').at(Vs.start,dx=0.6,dy=0.5).up().color('green').toy(3.65)
-    d += elm.Line().linestyle('--').right().color('green').tox(11.25)
-    d += elm.Line().linestyle('--').down().color('green').toy(0.25)
-    d += elm.Line(arrow='->').linestyle('--').left().color('green').tox(1)
+    d += LoopPath([R1,Vs2,LineB,Vs1],pad=[0.35,0.65,0.25,0.65],side=2,pos=0.92).linestyle('--').color('green')
 ```
 
 Dependent supplies can also affect the KCL equations. Here is an example of that case:
@@ -1858,10 +1850,7 @@ with schemdraw.Drawing(file='mesh-super-shortcut1.svg') as d:
     d += elm.LoopCurrent([R1,R2,LineB,Vs],pad=0.75).label('$I_1$').color('blue')
     d += elm.LoopCurrent([R3,R4,LineB,R2],pad=0.5).label('$I_2$').color('red')
 
-    d += elm.Line().linestyle('--').at(Vs.start,dx=0.6,dy=0.3).up().color('green').toy(3.6)
-    d += elm.Line().linestyle('--').right().color('green').tox(5.5)
-    d += elm.Line().linestyle('--').down().color('green').toy(0.3)
-    d += elm.Line(arrow='->').linestyle('--').left().color('green').tox(1)
+    d += LoopPath([R1,R4,LineB,V1],pad=[0.4,0.5,0.3,0.65],side=2,pos=0.85).linestyle('--').color('green')
 
 ```
 
@@ -1986,12 +1975,7 @@ with schemdraw.Drawing(file='mesh-super-3-super-loop-shortcut.svg') as d:
     d += elm.LoopCurrent([LineT2,R2,R3,R1],pad=0.5).label('$I_2$').color('red')
     d += elm.LoopCurrent([R3,R5,LineB,R4],pad=1).label('$I_3$').color('orange')
 
-    d += elm.Line().linestyle('--').at(Vs.start,dx=0.5,dy=0.5).up().color('green').toy(7.5)
-    d += elm.Line().linestyle('--').right().color('green').tox(3)
-    d += elm.Line().linestyle('--').down().color('green').toy(3.75)
-    d += elm.Line().linestyle('--').right().color('green').tox(7.75)
-    d += elm.Line().linestyle('--').down().color('green').toy(0.25)
-    d += elm.Line(arrow='->').linestyle('--').left().color('green').tox(1.5)
+    d += LoopPath([LineT1,R1,R3,R5,LineB,V1],pad=[0.4,1,0.26,0.26,0.25,0.65],side=4,pos=0.88).linestyle('--').color('green')
 
 ```
 
@@ -2245,10 +2229,7 @@ with schemdraw.Drawing(file='mesh-dependent-supers-annotated-supermesh-shortcut.
     d += elm.LoopCurrent([R2,Is2,LineB,Is1],pad=0.7).label('$I_2$').color('red')
     d += elm.LoopCurrent([R3,Vs2,LineB,Is2],pad=0.7).label('$I_3$').color('orange')
 
-    d += elm.Line().linestyle('--').at(Vs.start,dx=0.6,dy=0.5).up().color('green').toy(3.65)
-    d += elm.Line().linestyle('--').right().color('green').tox(11.25)
-    d += elm.Line().linestyle('--').down().color('green').toy(0.25)
-    d += elm.Line(arrow='->').linestyle('--').left().color('green').tox(1)
+    d += LoopPath([R1,Vs2,LineB,Vs1],pad=[0.35,0.65,0.25,0.65],side=2,pos=0.92).linestyle('--').color('green')
 ```
 
 `````{admonition} Example
