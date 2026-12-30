@@ -110,8 +110,8 @@ with schemdraw.Drawing(file='anatomy-loop.svg') as d:
     d += (R6 := elm.RBox().right().color('gray'))
     d += elm.Line().right().tox(R4.end).color('gray')
     d += (LR := elm.Line().down().toy(R4.start).color('gray'))
-    d += elm.LoopCurrent([R6,LR,LB,R1],pad=0.5).label('$I_4$').color('purple')
-    d += elm.LoopCurrent([R2,LR,LB,R1],pad=0.5).label('$I_5$').color('orange')
+    d += LoopPath([R6,LR,LB,R1],pad=0.4,side=1,pos=0.25).label('$I_4$').color('purple')
+    d += LoopPath([R2,LR,LB,R1],pad=0.9,side=2,pos=0.75).label('$I_5$').color('orange')
     d.pop()
     d.move(8,0)
     d += (R1 := elm.RBox().up().color('gray'))
@@ -125,8 +125,8 @@ with schemdraw.Drawing(file='anatomy-loop.svg') as d:
     d += (R6 := elm.RBox().right().color('gray'))
     d += elm.Line().right().tox(R4.end).color('gray')
     d += (LR := elm.Line().down().toy(R4.start).color('gray'))
-    d += elm.LoopCurrent([R6,R5,LB,R1],pad=0.5).label('$I_6$').color('cyan')
-    d += elm.LoopCurrent([R6,LR,LB,R5],pad=0.5).label('$I_7$').color('magenta')
+    d += LoopPath([R6,LR,R3,R5,LB,R1],pad=0.4,side=5,pos=0.7).label('$I_6$').color('cyan')
+    d += LoopPath([R6,LR,LB,R5,R2,LL],pad=0.8,side=1,pos=0.25).label('$I_7$').color('magenta')
 ```
 
 ```{figure} anatomy-loop.svg
