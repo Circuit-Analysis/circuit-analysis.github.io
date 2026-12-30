@@ -1879,6 +1879,83 @@ Notice that $R_3$ and the inductor do not appear in the solution. The voltage su
 
 ### Superposition
 
+```{index} Superposition
+
+```
+
+Superposition works the same way with phasors as it did in the {ref}`content:chapter:superposition` chapter. Select one independent supply at a time, replace the others with their ideal impedances (a short for a voltage supply and an open for a current supply), solve, and then add the results. The only difference is that the values are complex numbers.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-superposition-voltage.svg') as d:
+    d += (Vs := elm.SourceV().up().length(6).label('$V_S$\n$12\\angle 0^\\circ$ V'))
+    d += elm.Resistor().right().label('$R_1$\n$4~\\Omega$')
+    d.push()
+    d += elm.Capacitor().down().label('$C$\n$-j4~\\Omega$', loc='bottom')
+    d += elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='bottom').label(['+', '$V_O^{(1)}$', '-'], loc='top')
+    d.pop()
+    d += (L := elm.Inductor().right().label('$L$\n$j2~\\Omega$'))
+    d += elm.Line().down().length(2).dot(open=True)
+    d += elm.Line().at((L.end.x, Vs.start.y)).up().length(2).dot(open=True)
+    d += elm.Line().at(Vs.start).tox(L.end)
+
+with schemdraw.Drawing(file='ac-superposition-current.svg') as d:
+    d += (Short := elm.Line().up().length(6))
+    d += elm.Resistor().right().label('$R_1$\n$4~\\Omega$')
+    d.push()
+    d += elm.Capacitor().down().label('$C$\n$-j4~\\Omega$', loc='bottom')
+    d += elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='bottom').label(['+', '$V_O^{(2)}$', '-'], loc='top')
+    d.pop()
+    d += (L := elm.Inductor().right().label('$L$\n$j2~\\Omega$'))
+    d += elm.SourceI().up().length(6).at((L.end.x, Short.start.y)).label('$I_S$\n$4\\angle 90^\\circ$ A', loc='bottom')
+    d += elm.Line().at(Short.start).tox(L.end)
+```
+
+`````{admonition} Example
+Use superposition to find $V_O$ in the [circuit from the mesh analysis example](ac-mesh-example).
+
+````{admonition} Solution
+:class: tip, dropdown
+Start with the voltage supply. Replace the current supply with an open.
+
+```{figure} ac-superposition-voltage.svg
+---
+height: 330px
+name: ac-superposition-voltage
+---
+```
+
+No current flows through the inductor. That leaves a voltage divider made up of $R_1$, the capacitor and $R_2$
+
+$$ V_O^{(1)}=(12\angle{0^\circ}~\text{V})\left[\frac{2}{4+2-j4}\right]=2.769+j1.846~\text{V} $$
+
+Next, the current supply. Replace the voltage supply with a short.
+
+```{figure} ac-superposition-current.svg
+---
+height: 330px
+name: ac-superposition-current
+---
+```
+
+The current from the supply splits between $R_1$ and the branch with the capacitor and $R_2$. Use a current divider to find the current through $R_2$ and Ohm's law to find the voltage
+
+$$ V_O^{(2)}=(4\angle{90^\circ}~\text{A})\left[\frac{4}{4+2-j4}\right](2~\Omega)=-2.462+j3.692~\text{V} $$
+
+Both voltages have the polarity marked in the original circuit, so add them
+
+$$ V_O=V_O^{(1)}+V_O^{(2)}=0.308+j5.538~\text{V}=5.55\angle{86.8^\circ}~\text{V} $$
+
+This is the same answer we found using mesh analysis.
+````
+
+`````
+
+We had a choice of methods in this example because both supplies operate at the same frequency. When the supplies operate at *different* frequencies we must use superposition. The impedances of the capacitors and inductors depend on $\omega$, so the circuit has different impedances for each supply. Find the impedances again each time you select a supply with a different frequency.
+
+There is one more thing to watch for. Phasors can only be added if they have the same frequency. When the frequencies are different, convert each result back to a function of time first and then add the functions.
+
 ### Thevenin's Theorem
 
 ```{code-cell} ipython3
@@ -2043,6 +2120,84 @@ name: thevenin-differential-equations-equivalent
 ```{index} Norton's Theorem
 
 ```
+
+A Norton equivalent is a current supply in parallel with an impedance. The impedance is the same as the Thevenin impedance. The current is the short circuit current, $I_{SC}$, which is the current that flows from A to B when they are connected by a short.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-norton-short-circuit.svg') as d:
+    d += (Vs := elm.SourceV().up().label('$V_S$\n$50\\angle 30^\\circ$ V'))
+    d += elm.Inductor().right().label('$L$\n$j20~\\Omega$')
+    d += elm.Dot().color('red').label('$V_1$', color='red')
+    d.push()
+    d += elm.Capacitor().down().label('$C$\n$-j10~\\Omega$', loc='bottom')
+    d.pop()
+    d += (R := elm.Resistor().right().label('$R$\n$10~\\Omega$').dot().label('A', loc='right'))
+    d += (Short := elm.Line().down())
+    d += elm.CurrentLabelInline(direction='in', ofst=0).at(Short).label('$I_{SC}$', loc='bottom')
+    d += elm.Dot().label('B', loc='right')
+    d += elm.Line().left().tox(Vs.start)
+
+with schemdraw.Drawing(file='ac-norton-equivalent.svg') as d:
+    d += (In := elm.SourceI().up().label('$I_N$\n$2.24\\angle -86.6^\\circ$ A'))
+    d += elm.Line().right()
+    d.push()
+    d += elm.ResistorIEC().down().label('$Z_{TH}$\n$10-j20~\\Omega$', loc='bottom')
+    d.pop()
+    d += (LineT := elm.Line().right().dot().label('A', loc='right'))
+    d += elm.Line().at(In.start).tox(LineT.end).dot().label('B', loc='right')
+```
+
+`````{admonition} Example
+Find the Norton equivalent of the [circuit from the Thevenin example](thevenin-differential-equations).
+
+````{admonition} Solution
+:class: tip, dropdown
+Connect A to B with a short and label the current through it. Node B is the reference and $V_1$ is the only unknown node voltage.
+
+```{figure} ac-norton-short-circuit.svg
+---
+height: 300px
+name: ac-norton-short-circuit
+---
+```
+
+Write a KCL at $V_1$ using the currents leaving the node. With the short in place, $R$ is connected between $V_1$ and the reference
+
+$$ \frac{V_1-50\angle{30^\circ}}{j20~\Omega}+\frac{V_1}{-j10~\Omega}+\frac{V_1}{10~\Omega}=0 $$
+
+Collect the $V_1$ terms on the left
+
+$$ V_1(0.1+j0.05)=\frac{50\angle{30^\circ}}{20\angle{90^\circ}}=2.5\angle{-60^\circ} $$
+
+Solving for $V_1$
+
+$$ V_1=\frac{2.5\angle{-60^\circ}}{0.1118\angle{26.6^\circ}}=22.4\angle{-86.6^\circ}~\text{V} $$
+
+The short circuit current is the current through $R$
+
+$$ I_N=I_{SC}=\frac{V_1}{R}=\frac{22.4\angle{-86.6^\circ}~\text{V}}{10~\Omega}=2.24\angle{-86.6^\circ}~\text{A} $$
+
+We already found the impedance in the Thevenin example
+
+$$ Z_{TH}=10-j20~\Omega $$
+
+The Norton equivalent is
+
+```{figure} ac-norton-equivalent.svg
+---
+height: 300px
+name: ac-norton-equivalent
+---
+```
+
+We can check this result against the Thevenin equivalent. The two are related by Ohm's law
+
+$$ I_N=\frac{V_{TH}}{Z_{TH}}=\frac{50\angle{-150^\circ}~\text{V}}{10-j20~\Omega}=\frac{50\angle{-150^\circ}~\text{V}}{22.4\angle{-63.4^\circ}~\Omega}=2.24\angle{-86.6^\circ}~\text{A} $$
+````
+
+`````
 
 ### Source Conversions
 
