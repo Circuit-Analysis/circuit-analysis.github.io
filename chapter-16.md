@@ -140,7 +140,7 @@ $$ K_2=v_{OUT}(0^{+})-v_{OUT}(\infty)=12~\text{V} $$
 
 The capacitor is only connected to $R_2$, so $R_{TH}=5~\text{k}\Omega$ and
 
-$$ \tau=R_{TH}C=(5~\text{k}\Omega)(100~\mu\text{F})=0.5~\text{s} $$
+$$ \tau=R_{TH}C=(5~\text{k}\Omega)(100~\text{µF})=0.5~\text{s} $$
 
 **Answer**
 
@@ -206,11 +206,11 @@ The inductor sees $R_2$ and $R_3$ in series
 
 $$ R_{TH}=4~\text{k}\Omega+1~\text{k}\Omega=5~\text{k}\Omega $$
 
-$$ \tau=\frac{L}{R_{TH}}=\frac{10~\text{mH}}{5~\text{k}\Omega}=2~\mu\text{s} $$
+$$ \tau=\frac{L}{R_{TH}}=\frac{10~\text{mH}}{5~\text{k}\Omega}=2~\text{µs} $$
 
 **Answer**
 
-$$ v_{OUT}(t)=-\exp\left(\frac{-t}{2~\mu\text{s}}\right)~\text{V} $$
+$$ v_{OUT}(t)=-\exp\left(\frac{-t}{2~\text{µs}}\right)~\text{V} $$
 ````
 
 `````
@@ -480,7 +480,7 @@ From the capacitor, $R_2$ is in parallel with the series combination of $R_3$ an
 
 $$ R_{TH}=\frac{(4~\text{k}\Omega)(4~\text{k}\Omega+2~\text{k}\Omega)}{4~\text{k}\Omega+4~\text{k}\Omega+2~\text{k}\Omega}=2.4~\text{k}\Omega $$
 
-$$ \tau=R_{TH}C=(2.4~\text{k}\Omega)(100~\mu\text{F})=0.24~\text{s} $$
+$$ \tau=R_{TH}C=(2.4~\text{k}\Omega)(100~\text{µF})=0.24~\text{s} $$
 
 **Answer**
 

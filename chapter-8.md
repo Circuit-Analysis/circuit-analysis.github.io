@@ -1779,7 +1779,7 @@ The first assumption is only valid when the circuit has **negative feedback**, m
 
 with schemdraw.Drawing(file='opamp-dc-gain.svg') as d:
     d += (O1 := elm.Opamp(leads=True))
-    d += (R1 := elm.Resistor().left().label('$3~k\Omega$').at(O1.in1))
+    d += (R1 := elm.Resistor().left().label('$3~\mathrm{k}\Omega$').at(O1.in1))
     d += elm.SourceV().label('$10~V$').down().reverse()
     d += elm.GroundSignal()
     d += elm.Line().right()
@@ -1787,9 +1787,9 @@ with schemdraw.Drawing(file='opamp-dc-gain.svg') as d:
     d += elm.Line().up().length(1.75)
     d.pop()
     d += elm.Line().right().length(3.5)
-    d += (R2 := elm.Resistor().up().label(['-','$V_O$','+']).label('$5~k\Omega$', loc='bot').length(2.35))
+    d += (R2 := elm.Resistor().up().label(['-','$V_O$','+']).label('$5~\mathrm{k}\Omega$', loc='bot').length(2.35))
     d += elm.Line().up()
-    d += (R3 := elm.Resistor().left().label('$15~k\Omega$').length(3.5))
+    d += (R3 := elm.Resistor().left().label('$15~\mathrm{k}\Omega$').length(3.5))
     d += elm.Line().down().length(2.35)
 ```
 
@@ -1799,7 +1799,7 @@ with schemdraw.Drawing(file='opamp-dc-gain.svg') as d:
 with schemdraw.Drawing(file='opamp-dc-gain-currents.svg') as d:
     d += (O1 := elm.Opamp(leads=True).label('B', loc='in1', ofst=(-0.25,0.5)).label('C', loc='out', ofst=(0.25,0.5)))
     d += elm.Dot().color('red').at(O1.in1)
-    d += (R1 := elm.Resistor().left().label('$3~k\Omega$', loc='bot').at(O1.in1).label('A', loc='left', ofst=(-0.25,-0.5)))
+    d += (R1 := elm.Resistor().left().label('$3~\mathrm{k}\Omega$', loc='bot').at(O1.in1).label('A', loc='left', ofst=(-0.25,-0.5)))
     d += elm.Dot().color('red')
     d += elm.SourceV().label('$10~V$').down().reverse()
     d += elm.GroundSignal()
@@ -1808,10 +1808,10 @@ with schemdraw.Drawing(file='opamp-dc-gain-currents.svg') as d:
     d += elm.Line().up().length(1.75)
     d.pop()
     d += elm.Line().right().length(3.5)
-    d += (R2 := elm.Resistor().up().label(['-','$V_O$','+']).label('$5~k\Omega$', loc='bot').length(2.35))
+    d += (R2 := elm.Resistor().up().label(['-','$V_O$','+']).label('$5~\mathrm{k}\Omega$', loc='bot').length(2.35))
     d += elm.Dot().color('red')
     d += elm.Line().up()
-    d += (R3 := elm.Resistor().left().label('$15~k\Omega$').length(3.5))
+    d += (R3 := elm.Resistor().left().label('$15~\mathrm{k}\Omega$').length(3.5))
     d += elm.Line().down().length(2.35)
     d.move_from(R1.end, 1, 0.5)
     d += elm.Arrow().length(1).color('blue').right()
@@ -2225,7 +2225,7 @@ $$
 
 
 $$
-I_O=I_{R4}=\frac{V_D-V_B}{5k}=\frac{751.9~\text{mV}-1.278~\text{V}}{5k}=-105.3~\mu A
+I_O=I_{R4}=\frac{V_D-V_B}{5k}=\frac{751.9~\text{mV}-1.278~\text{V}}{5k}=-105.3~\text{µA}
 $$
 
 How will this change if we connect a load resistor to the output?

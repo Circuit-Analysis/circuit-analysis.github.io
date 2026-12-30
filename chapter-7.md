@@ -301,11 +301,11 @@ name: mesh-toy-problem-step2
 ```
 Now we must notice that the two resistors are in series with a voltage supply. In this case the voltage divider is used to find $V_A$
 
-$$V_A=V_S\left[\frac{(R_{3}+R_{4})\|R_{2}}{((R_{3}+R_{4})\|R_{2})+R_{1}}\right]=21V\left[\frac{12~\Omega}{12~\Omega+6~\Omega}\right]=14~\text{V}$$
+$$V_A=V_S\left[\frac{(R_{3}+R_{4})\|R_{2}}{((R_{3}+R_{4})\|R_{2})+R_{1}}\right]=21~\text{V}\left[\frac{12~\Omega}{12~\Omega+6~\Omega}\right]=14~\text{V}$$
 
 ````
 
-Seat of the pants analysis tells us that $V_A$ is 14 V. Let's keep this result in mind for the next few sections
+Seat of the pants analysis tells us that $V_A$ is $14~\text{V}$. Let's keep this result in mind for the next few sections
 
 ## The Steps
 
@@ -553,7 +553,7 @@ with schemdraw.Drawing(file='mesh-toy-problem-other-value-solution.svg') as d:
 ```
 
 `````{admonition} Example
-Find $V_B$ given $I_1$=1.167 A and $I_2$=583.3 mA.
+Find $V_B$ given $I_1=1.167~\text{A}$ and $I_2=583.3~\text{mA}$.
 ```{figure} mesh-toy-problem-other-value.svg
 ---
 height: 300px
@@ -571,7 +571,7 @@ name: mesh-toy-problem-other-value-solution
 ```
 Furthermore, we can see that $I_2$ flows in the positive direction according to the passive sign convention. Therefore,$V_B$ is simply
 
-$$V_B=I_2R_4=(583.3~\text{mA})(10~\Omega)=5.833\text{V}$$
+$$V_B=I_2R_4=(583.3~\text{mA})(10~\Omega)=5.833~\text{V}$$
 ````
 `````
 
@@ -665,13 +665,13 @@ and after substituting values
 Solving this linear system using matrices gives us the two mesh currents
 
 $$\left[ \begin{array}{cc}
-18\Omega&12\Omega\\
-12\Omega&24\Omega\\
-\end{array} \right]^{-1}\left[\begin{array}{c}12V\\8V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2/3~\text{A}\\0~\text{A}\end{array}\right]$$
+18~\Omega&12~\Omega\\
+12~\Omega&24~\Omega\\
+\end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\8~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2/3~\text{A}\\0~\text{A}\end{array}\right]$$
 
 Finally solving for $V_A$
 
-$$V_A=(I_1+I_2)R_2=(2/3~\text{A})(12\Omega)=8~\text{V}$$
+$$V_A=(I_1+I_2)R_2=(2/3~\text{A})(12~\Omega)=8~\text{V}$$
 
 Again, $I_1$ and $I_2$ have a positive direction that agrees with the polarity of $V_A$ as dictated by the passive sign convention. This can be seen mathematically in the equation directly above in the signs of the two currents, both positive.
 ````
@@ -681,8 +681,8 @@ A quick side note: Ohm's law can be seen if we examine the contents of the linea
 
 $$
 \underbrace{\left[ \begin{array}{cc}
-18\Omega&12\Omega\\
-12\Omega&24\Omega\\
+18~\Omega&12~\Omega\\
+12~\Omega&24~\Omega\\
 \end{array} \right]^{-1}}_{\boldsymbol{R}^{-1}}\underbrace{\left[\begin{array}{c}12~\text{V}\\8~\text{V}\end{array}\right]}_{\boldsymbol{V}}=\underbrace{\left[\begin{array}{c}I_1\\I_2\end{array}\right]}_{\boldsymbol{I}}=\left[\begin{array}{c}2/3~\text{A}\\0~\text{A}\end{array}\right]
 $$
 
@@ -787,11 +787,11 @@ $$\left[ \begin{array}{ccc}
 -15~\text{k}\Omega&6~\text{k}\Omega&0~\Omega\\
 6~\text{k}\Omega&-24~\text{k}\Omega&6~\text{k}\Omega\\
 0~\Omega&6~\text{k}\Omega&-10~\text{k}\Omega\\
-\end{array} \right]^{-1}\left[\begin{array}{c}-6~\text{V}\\0~\text{V}\\6~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}373.33~\mu\text{A}\\-66.67~\mu\text{A}\\-640.00~\mu\text{A}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}-6~\text{V}\\0~\text{V}\\6~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}373.33~\text{µA}\\-66.67~\text{µA}\\-640.00~\text{µA}\end{array}\right]$$
 
 **Finally solving for $V_{O}$**
 
-$$V_O=(I_3-I_2)R_4=(-640.00~\mu\text{A}+66.67~\mu\text{A})6~\text{k}\Omega=-3.44\text{V}$$
+$$V_O=(I_3-I_2)R_4=(-640.00~\text{µA}+66.67~\text{µA})6~\text{k}\Omega=-3.44~\text{V}$$
 
 
 
@@ -870,7 +870,7 @@ height: 300px
 name: mesh-current-supply-annotated
 ---
 ```
-Now let's set about writing the equations. Let's consider which mesh currents flow through the current supply in order to write the KCL equation. In this case the 5A supply is only part of the second mesh and therefore is only affected by $I_2$. The direction of the mesh current must also be considered. Since $I_2$ opposes the direction of the 5A supply (they flow in opposite directions) one will be the negative of the other. We describe this as:
+Now let's set about writing the equations. Let's consider which mesh currents flow through the current supply in order to write the KCL equation. In this case the $5~\text{A}$ supply is only part of the second mesh and therefore is only affected by $I_2$. The direction of the mesh current must also be considered. Since $I_2$ opposes the direction of the $5~\text{A}$ supply (they flow in opposite directions) one will be the negative of the other. We describe this as:
 
 $$\color{red} I_2=-5~\text{A}$$
 
@@ -972,7 +972,7 @@ name: mesh-super-annotated
 
 Two meshes contain the current supply, $I_1$ and $I_2$. We consider each in turn with respect to the current direction. $I_1$ flows against the supply and will therefore will be negative. $I_2$ flows with the current supply and therefore will be positive.
 
-$$-I_1+I_2=6\text{A}$$
+$$-I_1+I_2=6~\text{A}$$
 
 The KVL is then written using the loop around both meshes
 
@@ -1124,7 +1124,7 @@ $$\left[ \begin{array}{ccc}
 1&0&-1\\
 -2&6&-12\\
 2&-8&4\\
-\end{array} \right]^{-1}\left[\begin{array}{c}6\\-6\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}6.316\text{A}\\1.737\text{A}\\315.8\text{mA}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}6\\-6\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}6.316~\text{A}\\1.737~\text{A}\\315.8~\text{mA}\end{array}\right]$$
 ````
 `````
 
@@ -1245,7 +1245,7 @@ Solve using matrices to find the mesh currents:
 $$\left[ \begin{array}{cc}
 -12&4\\
 10&-16\\
-\end{array} \right]^{-1}\left[\begin{array}{c}12\\-12\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-947.4\text{mA}\\157.9\text{mA}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}12\\-12\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-947.4~\text{mA}\\157.9~\text{mA}\end{array}\right]$$
 
 ````
 `````
@@ -1400,7 +1400,7 @@ $$\left[ \begin{array}{ccc}
 -1&1&0\\
 -2&1&-1\\
 -4\text{k}&-8\text{k}&-2\text{k}\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\0\\-60\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}2\text{mA}\\6\text{mA}\\2\text{mA}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\0\\-60\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}2~\text{mA}\\6~\text{mA}\\2~\text{mA}\end{array}\right]$$
 
 
 ````
@@ -1743,7 +1743,7 @@ $$ \begin{array}{c}
 15\text{k}&-6\text{k}&0\\
 -6\text{k}&24\text{k}&-6\text{k}\\
 0&-6\text{k}&10\text{k}\\
-\end{array} \right]^{-1}\left[\begin{array}{c}6\\0\\-6\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]= \left[\begin{array}{c}373.33~\mu\text{A}\\-66.67~\mu\text{A}\\-640.00~\mu\text{A}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}6\\0\\-6\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]= \left[\begin{array}{c}373.33~\text{µA}\\-66.67~\text{µA}\\-640.00~\text{µA}\end{array}\right]$$
 ```
 ````
 
@@ -2045,7 +2045,7 @@ $$\begin{array}{c}
 1&0&-1\\
 2&-6&12\\
 -2&8&-4\\
-\end{array} \right]^{-1}\left[\begin{array}{c}6\\6\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}6.316A\\1.737A\\315.8mA\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}6\\6\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}6.316~\text{A}\\1.737~\text{A}\\315.8~\text{mA}\end{array}\right]$$
 
 ````
 `````
@@ -2154,7 +2154,7 @@ V_x\text{ expression}\\
 12&-4&0\\
 -4&16&-3\\
 2&0&-1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}-12\\+12\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\V_x\end{array}\right]=\left[\begin{array}{c}-947.4\text{mA}\\157.9\text{mA}\\-1.895V\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}-12\\+12\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\V_x\end{array}\right]=\left[\begin{array}{c}-947.4~\text{mA}\\157.9~\text{mA}\\-1.895~\text{V}\end{array}\right]$$
 
 Take a moment to compare these result against our earlier result.  You will find they are consistent.
 
@@ -2210,7 +2210,7 @@ $$\begin{array}{c}
 \end{array}\left[ \begin{array}{cc}
 12&-4\\
 10&-16\\
-\end{array} \right]^{-1}\left[\begin{array}{c}-12\\-12\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-947.4\text{mA}\\157.9\text{mA}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}-12\\-12\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-947.4~\text{mA}\\157.9~\text{mA}\end{array}\right]$$
 
 The mesh currents match our previous two solutions for this circuit.  I take this route since I have more confidence in the outcome.  Speed is good.  Accuracy is better.
 
@@ -2269,7 +2269,7 @@ I_x\text{ expression}\\
 4\text{k}&8\text{k}&2\text{k}&0\\
 ~&~&~&~\\
 ~&~&~&~\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\~\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\~\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
 
 Now for the equations involved with the dependent supply, the KCL for $I_{S2}$ and the expression for the control variable, $I_x$.  The currents are entered in the usual way, +1 for the $I_2$ column and -1 for the $I_3$ column.  Again, the gain is moved from the right side of the equation to the left with the other unknowns.  the gain will be negated and entered in the column corresponding to $I_x$, -2 in this case.
 
@@ -2283,7 +2283,7 @@ I_x\text{ expression}\\
 4\text{k}&8\text{k}&2\text{k}&0\\
 0&1&-1&-2\\
 ~&~&~&~\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\0A\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\0~\text{A}\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
 
 Finally we fill in the row for the control variable.  In this case it is a current.  Only $I_1$ touches $I_x$ and it flows in the same direction making the corresponding entry +1.  the other mesh currents do not touch $I_x$ so their entries are 0. $I_x$ would typically be on the other side of the equation but we move it to the side with the unknowns making it's entry -1.
 
@@ -2297,7 +2297,7 @@ I_x\text{ expression}\\
 4\text{k}&8\text{k}&2\text{k}&0\\
 0&1&-1&-2\\
 1&0&0&-1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\0A\\0A\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}~\\~\\~\\~\end{array}\right]$$
 
 Solving the system gives us
 
@@ -2311,7 +2311,7 @@ I_x\text{ expression}\\
 4\text{k}&8\text{k}&2\text{k}&0\\
 0&1&-1&-2\\
 1&0&0&-1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\0A\\0A\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}2\text{mA}\\6\text{mA}\\2\text{mA}\\2\text{mA}\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\\I_x\end{array}\right]=\left[\begin{array}{c}2~\text{mA}\\6~\text{mA}\\2~\text{mA}\\2~\text{mA}\end{array}\right]$$
 
 Compare this result to our earlier analysis and you'll find it is consistent.
 
@@ -2330,7 +2330,7 @@ $$\begin{array}{c}
 -1&1&0\\
 4\text{k}&8\text{k}&2\text{k}\\
 ~&~&~\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}~\\~\\~\end{array}\right]$$
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\~\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}~\\~\\~\end{array}\right]$$
 
 I then write the KCL for $I_{S2}$ in the usual manner
 The KCL for $I_{S2}$ involves the dependent supply for we need to perform the substitution for the control variable.  $I_x$ in terms of the mesh currents is
@@ -2356,7 +2356,7 @@ $$
 -1&1&0\\
 4\text{k}&8\text{k}&2\text{k}\\
 -2&1&-1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}4\text{mA}\\60\text{V}\\0\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}2\text{mA}\\6\text{mA}\\2\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}2~\text{mA}\\6~\text{mA}\\2~\text{mA}\end{array}\right]
 $$
 
 More consistent results!  Check against the previous to examples of analyzing this circuit.

@@ -1653,7 +1653,7 @@ $$ I_I=400\angle{-30^\circ}~\text{mA} $$
 
 The angular frequency is $\omega=1000~\text{rad/s}$, so the impedance of the capacitor is
 
-$$ Z_C=\frac{-j}{\omega{C}}=\frac{-j}{(1000~\text{rad/s})(1~\mu\text{F})}=-j1000~\Omega $$
+$$ Z_C=\frac{-j}{\omega{C}}=\frac{-j}{(1000~\text{rad/s})(1~\text{µF})}=-j1000~\Omega $$
 
 Use the current divider. As with two resistors, the impedance in the numerator is the one that $I_O$ does *not* flow through
 

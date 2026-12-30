@@ -144,7 +144,7 @@ i(t) &= \frac{4}{10^6 + 10^6} \big [ 1000 \sin(10000t+45^\circ)\\
 &= \frac{4}{10^6 + 10^6} 1000 \sqrt{2} \cos(10000 t) + \kappa e^{-\frac{R}{L} t}
 \end{align*}
 
-And after a long time ($t > 5 \frac{L}{R} = 500~\mu\text{s}$)
+And after a long time ($t > 5 \frac{L}{R} = 500~\text{µs}$)
 
 $$ i(t) = \frac{2 \sqrt{2}}{1000} \cos(10000 t)~\text{A}  $$
 
