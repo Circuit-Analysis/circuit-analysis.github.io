@@ -1114,10 +1114,21 @@ $$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 Notice that even though the voltage is a time variant function it still has the appropriate unit of volts assigned to it. The voltage source is connected to the resistor as shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-resistor.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$v(t)$', '+'], loc='top'))
+    d += elm.Line().right()
+    d += (Z := elm.Resistor().down().label('$R$', loc='bottom'))
+    d += elm.CurrentLabelInline(direction='in').at(Z).label('$i(t)$', loc='top')
+    d += elm.Line().left().tox(Vs.start)
+```
+
+```{figure} ac-resistor.svg
 ---
 height: 300px
-name: LABEL_01
+name: ac-resistor
 ---
 ```
 
@@ -1157,10 +1168,21 @@ $$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 The voltage source is connected to the capacitor as shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-capacitor.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$v(t)$', '+'], loc='top'))
+    d += elm.Line().right()
+    d += (Z := elm.Capacitor().down().label('$C$', loc='bottom'))
+    d += elm.CurrentLabelInline(direction='in').at(Z).label('$i(t)$', loc='top')
+    d += elm.Line().left().tox(Vs.start)
+```
+
+```{figure} ac-capacitor.svg
 ---
 height: 300px
-name: LABEL_110
+name: ac-capacitor
 ---
 ```
 
@@ -1216,10 +1238,21 @@ $$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 The voltage source is connected to the inductor as shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-inductor.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$v(t)$', '+'], loc='top'))
+    d += elm.Line().right()
+    d += (Z := elm.Inductor().down().label('$L$', loc='bottom'))
+    d += elm.CurrentLabelInline(direction='in').at(Z).label('$i(t)$', loc='top')
+    d += elm.Line().left().tox(Vs.start)
+```
+
+```{figure} ac-inductor.svg
 ---
 height: 300px
-name: LABEL_211
+name: ac-inductor
 ---
 ```
 
@@ -1275,19 +1308,34 @@ The impedances of the three passive elements are summarized in the table below.
 
 Two elements connected in series share one node **exclusively**.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='impedance-series.svg') as d:
+    d += elm.ResistorIEC().right().label('$Z_1$')
+    d += elm.ResistorIEC().right().label('$Z_2$')
+```
+
+```{figure} impedance-series.svg
 ---
-height: 300px
-name: LABEL_311
+height: 120px
+name: impedance-series
 ---
 ```
 
 When two impedances are in series they can be redrawn as a single impedance
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='impedance-series-equivalent.svg') as d:
+    d += elm.ResistorIEC().right().label('$Z_1+Z_2$')
+```
+
+```{figure} impedance-series-equivalent.svg
 ---
-height: 300px
-name: LABEL_411
+height: 120px
+name: impedance-series-equivalent
 ---
 ```
 
@@ -1295,19 +1343,36 @@ name: LABEL_411
 
 Two elements are in parallel when they are connected to the same two nodes.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='impedance-parallel.svg') as d:
+    d += (Z1 := elm.ResistorIEC().up().label('$Z_1$'))
+    d += elm.Line().right().length(2)
+    d += elm.ResistorIEC().down().label('$Z_2$', loc='bottom')
+    d += elm.Line().left().tox(Z1.start)
+```
+
+```{figure} impedance-parallel.svg
 ---
-height: 300px
-name: LABEL_511
+height: 240px
+name: impedance-parallel
 ---
 ```
 
 When two impedances are in parallel they can be redrawn as a single impedance
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='impedance-parallel-equivalent.svg') as d:
+    d += elm.ResistorIEC().up().label('$Y_1+Y_2$', loc='bottom')
+```
+
+```{figure} impedance-parallel-equivalent.svg
 ---
-height: 300px
-name: LABEL_611
+height: 240px
+name: impedance-parallel-equivalent
 ---
 ```
 
@@ -1339,10 +1404,31 @@ $$ Z_P=\frac{Z_1Z_2}{Z_1+Z_2} $$
 
 ## Analysis Methods and Theorems with Alternating Current
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+from schemdraw import flow
+
+with schemdraw.Drawing(file='phasor-domain-flowchart.svg') as d:
+    d.config(fontsize=15, unit=2)
+    d += (start := flow.Circle(r=0.8).label('Start'))
+    d += flow.Arrow().right().at(start.E).length(1.2)
+    d += (tp := flow.RoundBox(w=3.6, h=2).anchor('W').label('Time-domain\nProblem').fill('#cfe0f7'))
+    d += flow.Arrow().up().at(tp.N).length(2.4).label('Phasor\nTransformation', loc='top')
+    d += (pp := flow.RoundBox(w=3.6, h=2).anchor('S').label('Phasor-domain\nProblem').fill('#f8d3d3'))
+    d += flow.Arrow().right().at(pp.E).length(4).label('Algebra')
+    d += (ps := flow.RoundBox(w=3.6, h=2).anchor('W').label('Phasor-domain\nSolution').fill('#f8d3d3'))
+    d += flow.Arrow().down().at(ps.S).length(2.4).label('Inverse Phasor\nTransformation', loc='top')
+    d += (ts := flow.RoundBox(w=3.6, h=2).anchor('N').label('Time-domain\nSolution').fill('#cfe0f7'))
+    d += flow.Arrow().at(tp.E).to(ts.W).label('Differential\nEquations')
+    d += flow.Arrow().right().at(ts.E).length(1.2)
+    d += flow.Circle(r=0.8).anchor('W').label('End')
+```
+
+```{figure} phasor-domain-flowchart.svg
 ---
 height: 300px
-name: LABEL_42
+name: phasor-domain-flowchart
 ---
 ```
 
@@ -1352,13 +1438,23 @@ name: LABEL_42
 
 ```
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-voltage-divider.svg') as d:
+    d += (Vs := elm.SourceV().up().label('$v_I(t)$'))
+    d += elm.Resistor().right().label('$R$\n$1~\\mathrm{k\\Omega}$')
+    d += elm.Inductor().down().label('$L$\n$100~\\mathrm{mH}$', loc='bottom').label(['+', '$v_O(t)$', '-'], loc='top')
+    d += elm.Line().left().tox(Vs.start)
+```
+
 ````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-voltage-divider.svg
 ---
 height: 300px
-name: LABEL_71
+name: ac-voltage-divider
 ---
 ```
 
@@ -1368,13 +1464,28 @@ Find $v_O(t)$ given that $v_I(t)=4\cos(10000t+45^\circ)~\text{V}$.
 
 ### Current Divider
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-current-divider.svg') as d:
+    d += (Is := elm.SourceI().up().label('$i_I(t)$'))
+    d += elm.Line().right()
+    d.push()
+    d += elm.Resistor().down().label('$R$\n$500~\\Omega$', loc='top')
+    d.pop()
+    d += elm.Line().right()
+    d += (C := elm.Capacitor().down().label('$C$\n$1~\\mathrm{\\mu F}$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in').at(C).label('$i_O(t)$', loc='bottom')
+    d += elm.Line().left().tox(Is.start)
+```
+
 ````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-current-divider.svg
 ---
 height: 300px
-name: LABEL_81
+name: ac-current-divider
 ---
 ```
 
@@ -1388,13 +1499,28 @@ Find $i_O(t)$ given that $i_I(t)=400\cos(1000t-30^\circ)~\text{mA}$.
 
 ```
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-mesh-example.svg') as d:
+    d += (Vs := elm.SourceV().up().length(6).label('$V_S$\n$12\\angle 0^\\circ$ V'))
+    d += elm.Resistor().right().label('$R_1$\n$4~\\Omega$')
+    d.push()
+    d += elm.Capacitor().down().label('$C$\n$-j4~\\Omega$', loc='bottom')
+    d += elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='bottom').label(['+', '$V_O$', '-'], loc='top')
+    d.pop()
+    d += (L := elm.Inductor().right().label('$L$\n$j2~\\Omega$'))
+    d += elm.SourceI().up().length(6).at((L.end.x, Vs.start.y)).label('$I_S$\n$4\\angle 90^\\circ$ A', loc='bottom')
+    d += elm.Line().at(Vs.start).tox(L.end)
+```
+
 ````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-mesh-example.svg
 ---
-height: 300px
-name: LABEL_91
+height: 330px
+name: ac-mesh-example
 ---
 ```
 
@@ -1403,26 +1529,63 @@ name: LABEL_91
 
 ### Nodal Analysis
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-nodal-example-1.svg') as d:
+    d += (Vs := elm.SourceV().up().label('$V_S$\n$6\\angle 0^\\circ$ V'))
+    d += elm.Inductor().right().label('$L$\n$j2~\\Omega$')
+    d.push()
+    d += (Is := elm.SourceI().down().label('$I_S$\n$4\\angle 45^\\circ$ A', loc='top'))
+    d += elm.GroundSignal()
+    d.pop()
+    d += elm.Capacitor().right().label('$C$\n$-j1~\\Omega$')
+    d += elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='bottom').label(['+', '$V_O$', '-'], loc='top')
+    d += elm.Line().left().tox(Vs.start)
+```
+
 ````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-nodal-example-1.svg
 ---
 height: 300px
-name: LABEL_101
+name: ac-nodal-example-1
 ---
 ```
 
 
 ````
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-nodal-example-2.svg') as d:
+    d += (Left := elm.Line().up())
+    d.push()
+    d += elm.Line().up().length(2)
+    d += elm.SourceV().right().length(6).reverse().label('$V_S$\n$12\\angle 0^\\circ$ V')
+    d += elm.Line().down().length(2)
+    d.pop()
+    d += elm.Resistor().right().label('$R_1$\n$2~\\Omega$')
+    d.push()
+    d += (R2 := elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in', ofst=0.8).at(R2).reverse().label('$I_O$', loc='bottom')
+    d += elm.GroundSignal().at(R2.end)
+    d.pop()
+    d += elm.Capacitor().right().label('$C$\n$-j2~\\Omega$')
+    d += elm.Resistor().down().label('$R_3$\n$2~\\Omega$', loc='bottom')
+    d += elm.Inductor().left().label('$L$\n$j2~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(Left.start)
+```
+
 ````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-nodal-example-2.svg
 ---
-height: 300px
-name: LABEL_111
+height: 330px
+name: ac-nodal-example-2
 ---
 ```
 
@@ -1438,11 +1601,11 @@ name: LABEL_111
 
 with schemdraw.Drawing(file='thevenin-differential-equations.svg') as d:
     d += elm.SourceV().up().label('$v_S(t)$\n$50 \\angle 30^\circ$ V')
-    d += elm.Inductor().right().label('$L$')
+    d += elm.Inductor().right().label('$L$\n$j20~\\Omega$')
     d.push()
-    d += (R := elm.Resistor().right().label('$R$').dot().label('A', loc='right'))
+    d += (R := elm.Resistor().right().label('$R$\n$10~\\Omega$').dot().label('A', loc='right'))
     d.pop()
-    d += elm.Capacitor().down().label('$C$', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3))
+    d += elm.Capacitor().down().label('$C$\n$-j10~\\Omega$', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3))
     d.push()
     d += elm.Line().right().dot().label('B', loc='right')
     d.pop()
@@ -1451,11 +1614,11 @@ with schemdraw.Drawing(file='thevenin-differential-equations.svg') as d:
 
 with schemdraw.Drawing(file='thevenin-differential-equations-mesh.svg') as d:
     d += (VS := elm.SourceV().up().label('$v_S(t)$\n$50 \\angle 30^\circ$ V'))
-    d += (L := elm.Inductor().right().label('$L$'))
+    d += (L := elm.Inductor().right().label('$L$\n$j20~\\Omega$'))
     d.push()
-    d += (R := elm.Resistor().right().label('$R$').dot().label('A', loc='right'))
+    d += (R := elm.Resistor().right().label('$R$\n$10~\\Omega$').dot().label('A', loc='right'))
     d.pop()
-    d += (C := elm.Capacitor().down().label('$C$', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)))
+    d += (C := elm.Capacitor().down().label('$C$\n$-j10~\\Omega$', loc='bot').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)))
     d.push()
     d += elm.Line().right().dot().label('B', loc='right')
     d.pop()
@@ -1465,11 +1628,11 @@ with schemdraw.Drawing(file='thevenin-differential-equations-mesh.svg') as d:
 
 with schemdraw.Drawing(file='thevenin-differential-equations-voltages.svg') as d:
     d += (VS := elm.SourceV().up().label('$v_S(t)$\n$50 \\angle 30^\circ$ V'))
-    d += (L := elm.Inductor().right().label(['+', '-'])).label('$100 \\angle 30^\circ$ V', loc='bot').length(4)
+    d += (L := elm.Inductor().right().label(['+', '$L$\n$j20~\\Omega$', '-'])).label('$100 \\angle 30^\circ$ V', loc='bot').length(4)
     d.push()
-    d += (R := elm.Resistor().right().label(['+', '-']).label('$0 \\angle 0^\circ$ V', loc='bot').dot().label('A', loc='right'))
+    d += (R := elm.Resistor().right().label(['+', '$R$\n$10~\\Omega$', '-']).label('$0 \\angle 0^\circ$ V', loc='bot').dot().label('A', loc='right'))
     d.pop()
-    d += (C := elm.Capacitor().down().label('$50 \\angle -150^\circ$ V', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)).label(['+', '-'], loc='bot'))
+    d += (C := elm.Capacitor().down().label('$50 \\angle -150^\circ$ V', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)).label(['+', '$-j10~\\Omega$', '-'], loc='bot'))
     d.push()
     d += elm.Line().right().dot().label('B', loc='right')
     d.pop()
@@ -1481,6 +1644,30 @@ with schemdraw.Drawing(file='thevenin-differential-equations-voltages.svg') as d
 
 ```{index} Thevenin's Theorem
 
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-differential-equations-impedance.svg') as d:
+    d += (Short := elm.Line().up())
+    d += elm.Inductor().right().label('$L$\n$j20~\\Omega$')
+    d.push()
+    d += (R := elm.Resistor().right().label('$R$\n$10~\\Omega$').dot().label('A', loc='right'))
+    d.pop()
+    d += elm.Capacitor().down().label('$C$\n$-j10~\\Omega$', loc='bottom')
+    d += elm.Line().right().dot().label('B', loc='right')
+    d += elm.Line().at(Short.start).tox(R.start)
+    d += elm.Arrow().left().at((R.end.x + 1, R.end.y - 1.5)).length(1).label('$Z_{TH}$', loc='left')
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-differential-equations-equivalent.svg') as d:
+    d += (Vth := elm.SourceV().up().label('$V_{TH}$\n$50\\angle -150^\\circ$ V'))
+    d += (Zth := elm.ResistorIEC().right().length(4).label('$Z_{TH}$\n$10-j20~\\Omega$').dot().label('A', loc='right'))
+    d += elm.Line().at(Vth.start).tox(Zth.end).dot().label('B', loc='right')
 ```
 
 `````{admonition} Example
@@ -1542,10 +1729,10 @@ $$ V_{OC}=50\angle{-150^\circ}~\text{V}=V_{TH} $$
 which is the Thevenin voltage.
 Next, we find $Z\tss{TH}$. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method \#1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.
 
-```{figure} logo.png
+```{figure} thevenin-differential-equations-impedance.svg
 ---
 height: 300px
-name: LABEL_8A
+name: thevenin-differential-equations-impedance
 ---
 ```
 
@@ -1555,10 +1742,10 @@ $$ Z\tss{TH}=R+(L||C)=10-j20~\Omega $$
 
 We can now draw the Thevenin equivalent circuit since we have both $V\tss{TH}$ and $Z\tss{TH}$.
 
-```{figure} logo.png
+```{figure} thevenin-differential-equations-equivalent.svg
 ---
 height: 300px
-name: LABEL_9A
+name: thevenin-differential-equations-equivalent
 ---
 ```
 
@@ -1578,13 +1765,79 @@ name: LABEL_9A
 
 ```
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-source-conversion.svg') as d:
+    d += (V1 := elm.SourceV().up().label('$2+j2$ V'))
+    d += elm.Resistor().right().label('$1~\\Omega$')
+    d += elm.Inductor().right().label('$j1~\\Omega$')
+    d += elm.SourceV().right().label('$6\\angle 0^\\circ$ V')
+    d.push()
+    d += (RO := elm.Resistor().down().label('$1~\\Omega$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in').at(RO).label('$I_O$', loc='bottom')
+    d.pop()
+    d += elm.Resistor().right().label('$1~\\Omega$')
+    d += elm.Capacitor().down().label('$-j1~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(V1.start)
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-source-conversion-combined.svg') as d:
+    d += (V1 := elm.SourceV().up().label('$8+j2$ V'))
+    d += elm.ResistorIEC().right().label('$1+j1~\\Omega$')
+    d.push()
+    d += (RO := elm.Resistor().down().label('$1~\\Omega$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in').at(RO).label('$I_O$', loc='bottom')
+    d.pop()
+    d += elm.Line().right()
+    d += elm.ResistorIEC().down().label('$1-j1~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(V1.start)
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-source-conversion-norton.svg') as d:
+    d += (I1 := elm.SourceI().up().label('$5-j3$ A'))
+    d += elm.Line().right()
+    d.push()
+    d += elm.ResistorIEC().down().label('$1+j1~\\Omega$', loc='top')
+    d.pop()
+    d += elm.Line().right()
+    d.push()
+    d += (RO := elm.Resistor().down().label('$1~\\Omega$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in').at(RO).label('$I_O$', loc='bottom')
+    d.pop()
+    d += elm.Line().right()
+    d += elm.ResistorIEC().down().label('$1-j1~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(I1.start)
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-source-conversion-parallel.svg') as d:
+    d += (I1 := elm.SourceI().up().label('$5-j3$ A'))
+    d += elm.Line().right()
+    d.push()
+    d += elm.ResistorIEC().down().label('$1~\\Omega$', loc='top')
+    d.pop()
+    d += elm.Line().right()
+    d += (RO := elm.Resistor().down().label('$1~\\Omega$', loc='top'))
+    d += elm.CurrentLabelInline(direction='in').at(RO).label('$I_O$', loc='bottom')
+    d += elm.Line().at(RO.end).tox(I1.start)
+```
+
 `````{admonition} Example
 
 
-```{figure} logo.png
+```{figure} ac-source-conversion.svg
 ---
 height: 300px
-name: LABEL_10A
+name: ac-source-conversion
 ---
 ```
 
@@ -1596,19 +1849,19 @@ First, look for any impedances that are in series/parallel. The $1~\Omega$ resis
 
 Second, look for voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.
 
-```{figure} logo.png
+```{figure} ac-source-conversion-combined.svg
 ---
 height: 300px
-name: LABEL_11A
+name: ac-source-conversion-combined
 ---
 ```
 
 No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the $1+j1~\Omega$ impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.
 
-```{figure} logo.png
+```{figure} ac-source-conversion-norton.svg
 ---
 height: 300px
-name: LABEL_12A
+name: ac-source-conversion-norton
 ---
 ```
 
@@ -1616,10 +1869,10 @@ Note that the current of the Norton equivalent is $(8+j2~\text{V})/(1+j1~\Omega)
 
 After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The $1+j1~\Omega$ and $1-j1~\Omega$ impedances are in parallel. They are not next to each other but they are connected to the same two nodes.
 
-```{figure} logo.png
+```{figure} ac-source-conversion-parallel.svg
 ---
 height: 300px
-name: LABEL_13A
+name: ac-source-conversion-parallel
 ---
 ```
 
