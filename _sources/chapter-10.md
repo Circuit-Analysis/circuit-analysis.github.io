@@ -318,12 +318,6 @@ All three methods are applicable to this example and all three yield the same re
 
 Some examples will allow us to consider each of the three cases and their limitations.
 
-```{admonition} Example
-
-Find the Thevenin equivalent for the circuit shown here around the resistor, $R_{L}$.
-
-```
-
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 

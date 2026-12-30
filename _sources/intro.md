@@ -32,3 +32,4 @@ YouTubeVideo("CBDcXlyYNcI", width=500)
 - [David J. Broderick](mailto:broderick@ccsu.edu), author.
 - [Peter J. Kootsookos](mailto:peter.kootsookos@ctstate.edu), author.
 - [Daniel Nocera](https://ctstate.edu/locations/middlesex/cnm), video producer
+- [Claude AI](https://claude.ai/), review and management

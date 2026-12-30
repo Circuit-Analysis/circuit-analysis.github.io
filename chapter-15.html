@@ -262,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -470,13 +469,14 @@
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-inductor">Charging Inductor</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-constant">The Time Constant</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-solutions-using-laplace-transforms">Alternative Solutions using Laplace Transforms</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-laplace-transform-review">Brief Laplace Transform Review</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-partial-fraction-expansion-review">Brief Partial Fraction Expansion Review</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Discharging Capacitor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Charging Capacitor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Discharging Inductor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Charging Inductor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discharging-capacitor-using-laplace-transforms">Discharging Capacitor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-capacitor-using-laplace-transforms">Charging Capacitor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discharging-inductor-using-laplace-transforms">Discharging Inductor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-inductor-using-laplace-transforms">Charging Inductor using Laplace Transforms</a></li>
 </ul>
 </li>
 </ul>
@@ -492,32 +492,41 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="transients-in-capacitors-and-inductors">
 <span id="content-chapter-transients"></span><h1>Transients in Capacitors and Inductors<a class="headerlink" href="#transients-in-capacitors-and-inductors" title="Link to this heading">#</a></h1>
+<p>This chapter looks at four circuits: a capacitor and an inductor, each discharging and charging through a resistor. We solve each circuit twice. First, we solve the differential equation directly in the time domain. Later in the chapter, we solve the same four circuits using Laplace transforms. Both methods give the same answers, so you can use one to check the other.</p>
 <section id="capacitors-a-first-step">
 <h2>Capacitors: A First Step<a class="headerlink" href="#capacitors-a-first-step" title="Link to this heading">#</a></h2>
 <section id="discharging-capacitor">
 <h3>Discharging Capacitor<a class="headerlink" href="#discharging-capacitor" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-0">
-<span id="index-0"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<p id="index-0">Consider a capacitor with an initial voltage of <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a resistor and begins to discharge. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
+<figure class="align-default" id="capacitor-discharging">
+<a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KCL at the top node and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -i_C(t)-i_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ i_C(t)+i_R(t)=0 \]</div>
+<p>We know that the capacitor current is <span class="math notranslate nohighlight">\(C \frac{dv_C}{dt}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)=C\frac{dv_C(t)}{dt} \]</div>
+<p>so that</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)=\frac{v_C(t)}{R} \]</div>
+<p>Moving all terms to the left-hand side:</p>
 <div class="math notranslate nohighlight">
 \[ C\frac{dv_C(t)}{dt}+\frac{v_C(t)}{R}=0 \]</div>
+<p>Getting <span class="math notranslate nohighlight">\(v_C(t)\)</span> by itself:</p>
 <div class="math notranslate nohighlight">
 \[ RC\frac{dv_C(t)}{dt}+v_C(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ RC\frac{dv_C(t)}{dt}=-v_C(t) \]</div>
 <div class="math notranslate nohighlight">
 \[ RCdv_C(t)=-v_C(t)dt \]</div>
+<p>Rearranging:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{1}{v_C(t)}dv_C(t)=\frac{-1}{RC}dt \]</div>
+<p>Integrating:</p>
 <div class="math notranslate nohighlight">
 \[ \int_{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
@@ -535,10 +544,12 @@
 </section>
 <section id="charging-capacitor">
 <h3>Charging Capacitor<a class="headerlink" href="#charging-capacitor" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-1">
-<span id="index-1"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<p id="index-1">Now consider a capacitor, again with an initial voltage of <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span>, that is connected to a voltage supply through a resistor at <span class="math notranslate nohighlight">\(t=0\)</span>. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
+<figure class="align-default" id="capacitor-charging">
+<a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KCL at the node between the resistor and capacitor and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)-i_C(t)=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -577,10 +588,12 @@
 <h2>Inductors: A First Step<a class="headerlink" href="#inductors-a-first-step" title="Link to this heading">#</a></h2>
 <section id="discharging-inductor">
 <h3>Discharging Inductor<a class="headerlink" href="#discharging-inductor" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-2">
-<span id="index-2"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<p id="index-2">Consider an inductor with an initial current of <span class="math notranslate nohighlight">\(i_L(0^{-})\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a resistor and begins to discharge. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
+<figure class="align-default" id="inductor-discharging">
+<a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -v_L(t)-v_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -616,94 +629,192 @@
 </section>
 <section id="charging-inductor">
 <h3>Charging Inductor<a class="headerlink" href="#charging-inductor" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-3">
-<span id="index-3"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<p id="index-3">Now consider an inductor, again with an initial current of <span class="math notranslate nohighlight">\(i_L(0^{-})\)</span>, that is connected to a voltage supply through a resistor at <span class="math notranslate nohighlight">\(t=0\)</span>. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
+<figure class="align-default" id="inductor-charging">
+<a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ V_S-v_R(t)-v_L(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
-\[ v_R(t)=Ri(t) \]</div>
+\[ v_R(t)=Ri_L(t) \]</div>
 <div class="math notranslate nohighlight">
-\[ V_S-Ri(t)-L\frac{di_L(t)}{dt}=0 \]</div>
+\[ V_S-Ri_L(t)-L\frac{di_L(t)}{dt}=0 \]</div>
 <div class="math notranslate nohighlight">
-\[ \frac{V_S}{R}-i(t)-\frac{L}{R}\frac{di_L(t)}{dt}=0 \]</div>
+\[ \frac{V_S}{R}-i_L(t)-\frac{L}{R}\frac{di_L(t)}{dt}=0 \]</div>
 <div class="math notranslate nohighlight">
-\[ -\frac{L}{R}\frac{di_L(t)}{dt}=i(t)-\frac{V_S}{R} \]</div>
+\[ -\frac{L}{R}\frac{di_L(t)}{dt}=i_L(t)-\frac{V_S}{R} \]</div>
 <div class="math notranslate nohighlight">
-\[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
+\[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
-\[ \left.\ln~\left[i(\mathcal{T})-\frac{V_S}{R}\right]\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
+\[ \left.\ln~\left[i_L(\mathcal{T})-\frac{V_S}{R}\right]\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
 <div class="math notranslate nohighlight">
-\[ \ln~\left[i_L(t)-\frac{V_S}{R}\right]-\ln~\left[i_L(0)-\frac{V_S}{R}\right]=\frac{-t}{RC}-\frac{-0}{RC} \]</div>
+\[ \ln~\left[i_L(t)-\frac{V_S}{R}\right]-\ln~\left[i_L(0)-\frac{V_S}{R}\right]=\frac{-t}{\frac{L}{R}}-\frac{-0}{\frac{L}{R}} \]</div>
 <div class="math notranslate nohighlight">
-\[ \ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]=\frac{-t}{RC} \]</div>
+\[ \ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]=\frac{-t}{\frac{L}{R}} \]</div>
 <div class="math notranslate nohighlight">
-\[ \exp\left(\ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]\right)=\exp\left(\frac{-t}{RC}\right) \]</div>
+\[ \exp\left(\ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]\right)=\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 <div class="math notranslate nohighlight">
-\[ \frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}=\exp\left(\frac{-t}{RC}\right) \]</div>
+\[ \frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}=\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 <div class="math notranslate nohighlight">
-\[ i_L(t)-\frac{V_S}{R}=\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{RC}\right) \]</div>
+\[ i_L(t)-\frac{V_S}{R}=\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 <div class="math notranslate nohighlight">
-\[ i_L(t)=\frac{V_S}{R}+\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{RC}\right) \]</div>
+\[ i_L(t)=\frac{V_S}{R}+\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 </section>
+</section>
+<section id="the-time-constant">
+<h2>The Time Constant<a class="headerlink" href="#the-time-constant" title="Link to this heading">#</a></h2>
+<p id="index-4">All four of the solutions above contain the same exponential term. We can write that term as</p>
+<div class="math notranslate nohighlight">
+\[ \exp\left(\frac{-t}{\tau}\right) \]</div>
+<p>where <span class="math notranslate nohighlight">\(\tau\)</span> is called the <strong>time constant</strong>. Comparing this to the solutions above, the time constant for a circuit with a resistor and a capacitor is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=RC \]</div>
+<p>and for a circuit with a resistor and an inductor it is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R} \]</div>
+<p>In both cases <span class="math notranslate nohighlight">\(\tau\)</span> has units of seconds. For example, a <span class="math notranslate nohighlight">\(1~\text{k}\Omega\)</span> resistor and a <span class="math notranslate nohighlight">\(1~\mu\text{F}\)</span> capacitor have a time constant of</p>
+<div class="math notranslate nohighlight">
+\[ \tau=RC=(1~\text{k}\Omega)(1~\mu\text{F})=1~\text{ms} \]</div>
+<p>The time constant tells us how quickly the circuit responds. A larger time constant means a slower response. Notice that a larger resistance slows down the capacitor circuit but speeds up the inductor circuit.</p>
+<p>The figure below shows a capacitor discharging from an initial voltage of <span class="math notranslate nohighlight">\(V_0\)</span> and a capacitor charging from <span class="math notranslate nohighlight">\(0~\text{V}\)</span> to <span class="math notranslate nohighlight">\(V_S\)</span>. Time is shown in multiples of <span class="math notranslate nohighlight">\(\tau\)</span> so the plot applies to any values of <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(C\)</span>. The current in an inductor follows the same curves.</p>
+<figure class="align-default" id="time-constant">
+<a class="reference internal image-reference" href="_images/time-constant.svg"><img alt="_images/time-constant.svg" src="_images/time-constant.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The table below lists the values at each multiple of <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Time</p></th>
+<th class="head text-center"><p>Discharging, percent of <span class="math notranslate nohighlight">\(V_0\)</span></p></th>
+<th class="head text-center"><p>Charging, percent of <span class="math notranslate nohighlight">\(V_S\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(\tau\)</span></p></td>
+<td class="text-center"><p>36.8%</p></td>
+<td class="text-center"><p>63.2%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(2\tau\)</span></p></td>
+<td class="text-center"><p>13.5%</p></td>
+<td class="text-center"><p>86.5%</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(3\tau\)</span></p></td>
+<td class="text-center"><p>5.0%</p></td>
+<td class="text-center"><p>95.0%</p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(4\tau\)</span></p></td>
+<td class="text-center"><p>1.8%</p></td>
+<td class="text-center"><p>98.2%</p></td>
+</tr>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(5\tau\)</span></p></td>
+<td class="text-center"><p>0.7%</p></td>
+<td class="text-center"><p>99.3%</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The exponential never quite reaches its final value, but after <span class="math notranslate nohighlight">\(5\tau\)</span> it is within 1%. We usually consider the transient to be over at that point.</p>
 </section>
 <section id="alternative-solutions-using-laplace-transforms">
 <h2>Alternative Solutions using Laplace Transforms<a class="headerlink" href="#alternative-solutions-using-laplace-transforms" title="Link to this heading">#</a></h2>
+<p>In this section we solve the same four circuits again, this time using Laplace transforms. The Laplace transform turns each differential equation into an algebraic equation, which we can solve by rearranging. We then transform the result back to the time domain. The answers are the same as before.</p>
+<p>Before we start, we review the Laplace transform properties and the partial fraction expansion that we need.</p>
 <section id="brief-laplace-transform-review">
 <h3>Brief Laplace Transform Review<a class="headerlink" href="#brief-laplace-transform-review" title="Link to this heading">#</a></h3>
-<p id="index-4">This section covers the Laplace Transform properties and pairs necessary to solve the problems presented here. This is not intended to be a thorough review of Laplace Transforms in general or their derivation.</p>
+<p id="index-5">This section covers the Laplace Transform properties and pairs necessary to solve the problems presented here. This is not intended to be a thorough review of Laplace Transforms in general or their derivation.</p>
 <p>Given a time-domain function</p>
 <div class="math notranslate nohighlight">
 \[ x(t) \]</div>
 <p>we can transform it to the Laplace or s-domain</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[x(t)\right]=X(s) \]</div>
-<p>The Laplace transform is linear</p>
+<p>The Laplace transform is linear and so satisfies the superposition principle:</p>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L}\left[a_1x_1(t)+a_2x_2(t)\right]=a_1\mathcal{L}\left[x_1(t)\right]+a_1\mathcal{L}\left[x_1(t)\right]=a_1X_1(s)+a_2X_2(s) \]</div>
+\[ \mathcal{L}\left[a_1x_1(t)+a_2x_2(t)\right]=a_1\mathcal{L}\left[x_1(t)\right]+a_2\mathcal{L}\left[x_2(t)\right]=a_1X_1(s)+a_2X_2(s) \]</div>
+<p>The superposition principle means two things are true: the transform satisfies <strong>additivity</strong>:</p>
+<div class="math notranslate nohighlight">
+\[ \mathcal{L}\left[x_1(t)+x_2(t)\right]=\mathcal{L}\left[x_1(t)\right]+\mathcal{L}\left[x_2(t)\right]=X_1(s)+X_2(s) \]</div>
+<p>and the transform satisfies <strong>homogeneity</strong>:</p>
+<div class="math notranslate nohighlight">
+\[ \mathcal{L}\left[a_1x_1(t)\right]=a_1\mathcal{L}\left[x_1(t)\right]=a_1X_1(s)\]</div>
 <p>Differentiating a function can be performed in both the time and Laplace-domain</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\frac{dx(t)}{dt}\right]=sX(s)-x(0^{-}) \]</div>
-<p>Note the initial condition x(0) in the Laplace-domain.</p>
+<p>Note the initial condition <span class="math notranslate nohighlight">\(x(0^{-})\)</span> in the Laplace-domain.</p>
 <p>Integrating a function can be performed in both the time and Laplace-domain</p>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L}\left[\int{x(t)dt}\right]=\frac{X(s)}{s}+\frac{x(0^{-})}{s} \]</div>
-<p>Again, note the initial condition x(0) in the Laplace-domain.</p>
-<p>Using the properties reviewed above only two transform pairs are needed here. First,</p>
+\[ \mathcal{L}\left[\int_{0^{-}}^{t}x(\mathcal{T})d\mathcal{T}\right]=\frac{X(s)}{s} \]</div>
+<p>There is no initial condition here because the integral starts from zero.</p>
+<p>Using the properties reviewed above only two transform pairs are needed here, both for <span class="math notranslate nohighlight">\(t\geq 0\)</span>. First,</p>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L}\left[\frac{x(t)}{1}\right]=\frac{X(s)}{\frac{1}{s}} \]</div>
+\[ \mathcal{L}\left[1\right]=\frac{1}{s} \]</div>
 <p>and,</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\exp(-\alpha{t})\right]=\frac{1}{s+\alpha} \]</div>
-<p>\begin{tabular}{|l|l||c|c|}
-\hline
-<strong>Property</strong>&amp;<strong>Description</strong>&amp;<strong>Time-domain</strong>&amp;<strong>S-domain</strong>\
-\hline
-Linearity&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[a_1x_1(t)+a_2x_2(t)\right]=a_1X_1(s)+a_2X_2(s)\)</span>&amp;<span class="math notranslate nohighlight">\(\frac{x(t)}{1}\)</span>&amp;<span class="math notranslate nohighlight">\(\frac{X(s)}{\frac{1}{s}}\)</span>\
-Differentiation&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\frac{dx(t)}{dt}\right]=sX(s)-x(0^{-})\)</span>&amp;<span class="math notranslate nohighlight">\(\exp(-\alpha{t})\)</span>&amp;<span class="math notranslate nohighlight">\(\frac{1}{s+\alpha}\)</span>\
-Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\int{x(t)dt}\right]=\frac{X(s)}{s}+\frac{x(0^{-})}{s}\)</span>&amp;&amp;\
-\hline
-\end{tabular}</p>
+<p>These are summarized in the tables below.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Property</p></th>
+<th class="head text-left"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Linearity</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{L}\left[a_1x_1(t)+a_2x_2(t)\right]=a_1X_1(s)+a_2X_2(s)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Additivity</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{L}\left[x_1(t)+x_2(t)\right]=X_1(s)+X_2(s)\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Homogeneity</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{L}\left[a_1x_1(t)\right]=a_1X_1(s)\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Differentiation</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{L}\left[\frac{dx(t)}{dt}\right]=sX(s)-x(0^{-})\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Integration</p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(\mathcal{L}\left[\int_{0^{-}}^{t}x(\mathcal{T})d\mathcal{T}\right]=\frac{X(s)}{s}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-center"><p>Time-domain, <span class="math notranslate nohighlight">\(x(t)\)</span></p></th>
+<th class="head text-center"><p>S-domain, <span class="math notranslate nohighlight">\(X(s)\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-center"><p><span class="math notranslate nohighlight">\(1\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\frac{1}{s}\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-center"><p><span class="math notranslate nohighlight">\(\exp(-\alpha{t})\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\frac{1}{s+\alpha}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 <section id="brief-partial-fraction-expansion-review">
 <h3>Brief Partial Fraction Expansion Review<a class="headerlink" href="#brief-partial-fraction-expansion-review" title="Link to this heading">#</a></h3>
-<p id="index-5">This section covers partial fraction expansion as it will be performed here. This is not intended to be a thorough review.</p>
+<p id="index-6">This section covers partial fraction expansion as it will be performed here. This is not intended to be a thorough review.</p>
 <p>Given a function over a polynomial, the fraction may be expanded into the form</p>
 <div class="math notranslate nohighlight">
 \[ \frac{X(s)}{(s+a)(s+b)}=\frac{A}{s+a}+\frac{B}{s+b} \]</div>
 <p>with</p>
 <div class="math notranslate nohighlight">
-\[ A=\left.\frac{X(s)}{s+b}\right|_{s=-a}\text{~and~}B=\left.\frac{X(s)}{s+s}\right|_{s=-b} \]</div>
+\[ A=\left.\frac{X(s)}{s+b}\right|_{s=-a}\quad\text{and}\quad B=\left.\frac{X(s)}{s+a}\right|_{s=-b} \]</div>
 <p>Here are two examples worked in different ways. I don’t always remember how to use the formulas shown above as I will demonstrate in the first example. I can always remember how to derive it as I will show you in the second example.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{2s}{s^2+4s+3} \]</div>
-<p>\Solution</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{A}{s+3}+\frac{B}{s+1} \]</div>
 <div class="math notranslate nohighlight">
@@ -713,12 +824,14 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{3}{s+3}+\frac{-1}{s+1} \]</div>
 </div>
+</div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{1}{s^2+2s-3} \]</div>
-<p>\Solution</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
 <div class="math notranslate nohighlight">
 \[ \frac{1}{s^2+2s-3}=\frac{A}{s+3}+\frac{B}{s-1} \]</div>
 <div class="math notranslate nohighlight">
@@ -740,20 +853,23 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ 1=A((-3)-1)+B((-3)+3)=A(-4)+B(0) \]</div>
 <div class="math notranslate nohighlight">
-\[ 1=-4A=-0.25 \]</div>
+\[ 1=-4A \]</div>
 <div class="math notranslate nohighlight">
 \[ A=-\frac{1}{4} \]</div>
 <p>so,</p>
 <div class="math notranslate nohighlight">
-\[ F(s)=\frac{-0.25}{s+3}+\frac{0.25}{s+1} \]</div>
+\[ F(s)=\frac{-0.25}{s+3}+\frac{0.25}{s-1} \]</div>
+</div>
 </div>
 </section>
-<section id="id1">
-<h3>Discharging Capacitor<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-4">
-<span id="index-6"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<section id="discharging-capacitor-using-laplace-transforms">
+<h3>Discharging Capacitor using Laplace Transforms<a class="headerlink" href="#discharging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
+<p id="index-7">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
+<figure class="align-default" id="capacitor-discharging-laplace">
+<a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KCL at the top node and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -i_C(t)-i_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -767,7 +883,7 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ \frac{dv_C(t)}{dt}+\frac{1}{RC}v_C(t)=0 \]</div>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L}\left[RC\frac{dv_C(t)}{dt}+v_C(t)\right]=\mathcal{L}\left[0\right] \]</div>
+\[ \mathcal{L}\left[\frac{dv_C(t)}{dt}+\frac{1}{RC}v_C(t)\right]=\mathcal{L}\left[0\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ sV_C(s)-v_C(0^{-})+\frac{V_C(s)}{RC}=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -781,12 +897,14 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ v_C(t)=v_C(0^{-})\exp\left(\frac{-t}{RC}\right) \]</div>
 </section>
-<section id="id2">
-<h3>Charging Capacitor<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-5">
-<span id="index-7"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<section id="charging-capacitor-using-laplace-transforms">
+<h3>Charging Capacitor using Laplace Transforms<a class="headerlink" href="#charging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
+<p id="index-8">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
+<figure class="align-default" id="capacitor-charging-laplace">
+<a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KCL at the node between the resistor and capacitor and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)-i_C(t)=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -826,12 +944,14 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ v_C(t)=V_S+\left[v_C(0^{-})-V_S\right]\exp\left(\frac{-t}{RC}\right) \]</div>
 </section>
-<section id="id3">
-<h3>Discharging Inductor<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-6">
-<span id="index-8"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<section id="discharging-inductor-using-laplace-transforms">
+<h3>Discharging Inductor using Laplace Transforms<a class="headerlink" href="#discharging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
+<p id="index-9">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
+<figure class="align-default" id="inductor-discharging-laplace">
+<a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -v_L(t)-v_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -861,24 +981,26 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ i_L(t)=i_L(0^{-})\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 </section>
-<section id="id4">
-<h3>Charging Inductor<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="label-7">
-<span id="index-9"></span><a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<section id="charging-inductor-using-laplace-transforms">
+<h3>Charging Inductor using Laplace Transforms<a class="headerlink" href="#charging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
+<p id="index-10">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
+<figure class="align-default" id="inductor-charging-laplace">
+<a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
 </figure>
+<p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ V_S-v_R(t)-v_L(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
-\[ v_R(t)=Ri(t) \]</div>
+\[ v_R(t)=Ri_L(t) \]</div>
 <div class="math notranslate nohighlight">
-\[ V_S-Ri(t)-L\frac{di_L(t)}{dt}=0 \]</div>
+\[ V_S-Ri_L(t)-L\frac{di_L(t)}{dt}=0 \]</div>
 <div class="math notranslate nohighlight">
-\[ \frac{V_S}{L}-\frac{R}{L}i(t)-\frac{di_L(t)}{dt}=0 \]</div>
+\[ \frac{V_S}{L}-\frac{R}{L}i_L(t)-\frac{di_L(t)}{dt}=0 \]</div>
 <div class="math notranslate nohighlight">
-\[ \mathcal{L}\left[\frac{V_S}{L}-\frac{R}{L}i(t)-\frac{di_L(t)}{dt}\right]=\mathcal{L}\left[0\right] \]</div>
+\[ \mathcal{L}\left[\frac{V_S}{L}-\frac{R}{L}i_L(t)-\frac{di_L(t)}{dt}\right]=\mathcal{L}\left[0\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sL}-\frac{R}{L}I(s)-sI(s)+i_L(0^{-})=0 \]</div>
 <div class="math notranslate nohighlight">
@@ -983,13 +1105,14 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-inductor">Charging Inductor</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-constant">The Time Constant</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-solutions-using-laplace-transforms">Alternative Solutions using Laplace Transforms</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-laplace-transform-review">Brief Laplace Transform Review</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-partial-fraction-expansion-review">Brief Partial Fraction Expansion Review</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Discharging Capacitor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">Charging Capacitor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">Discharging Inductor</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">Charging Inductor</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discharging-capacitor-using-laplace-transforms">Discharging Capacitor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-capacitor-using-laplace-transforms">Charging Capacitor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#discharging-inductor-using-laplace-transforms">Discharging Inductor using Laplace Transforms</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#charging-inductor-using-laplace-transforms">Charging Inductor using Laplace Transforms</a></li>
 </ul>
 </li>
 </ul>
@@ -1052,4 +1175,8 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </body>
 </html>
 
-<!-- 4cd74e69e06ad1620f705d93fed8d6b766e00004 -->
+
+
+
+
+<!-- 03b94d04bbafe55a4932ae54e1cdd1148c73d7ea -->

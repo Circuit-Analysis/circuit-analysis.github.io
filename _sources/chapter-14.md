@@ -179,11 +179,11 @@ From this, we can take away the following
 
 ## Effective Power (RMS)
 
-The average power suffers from an additional problem. That's not to say it isn't necessary or useful but we must identify and address this problem. The average power is simply the average of the instantaneous power as formulated in the previous section. The instantaneous power can be positive at times and negative at others. If we simply take the integral over a period we may not fully understand how much power is being dissipated as those two intervals of the function may cancel each other when integrated.
+The average power tells us how much power a component dissipates, but finding it for an AC circuit takes more work than for a DC circuit. For a DC circuit we can simply use $P=VI$, $P=I^2R$, or $P=V^2/R$. It would be convenient to use those same equations for a resistor in an AC circuit, but which values of voltage and current should we use? The voltage and current are always changing. Their peak values only occur for an instant, so using them would overstate the power. Their average values are no help either, because the average of a sinusoid over a full period is zero even though the resistor is clearly dissipating power.
 
 ### General Form of RMS Voltage and Current
 
-Instead we use the concept of effective power to avoid this. Effective power is often referred to as RMS power for reasons that will become apparent at the end of this section. To introduce effective power we will tell the story of two circuits: an AC circuit and a DC circuit. Those circuits are pictured here:
+Instead we look for the constant voltage and current that would deliver the same average power to the resistor. We call these the effective voltage and current, and this approach is known as effective power. Effective power is often referred to as RMS power for reasons that will become apparent at the end of this section. To introduce effective power we will tell the story of two circuits: an AC circuit and a DC circuit. Those circuits are pictured here:
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]

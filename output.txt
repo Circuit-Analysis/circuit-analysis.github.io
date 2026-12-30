@@ -1,4 +1,5 @@
+intro.md:35: [broken] https://claude.ai/: 403 Client Error: Forbidden for url: https://claude.ai/
 chapter-11.md:464: [broken] https://electronics.stackexchange.com/a/68361/4338: 403 Client Error: Forbidden for url: https://electronics.stackexchange.com/questions/68355/inductor-equivalent-of-capacitors-charge/68361#68361
 chapter-1.md:932: [redirected permanently] https://www.eversource.com/content/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates to https://www.eversource.com/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates
-chapter-1.md:932: [broken] https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/: 403 Client Error: Forbidden for url: https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/
 chapter-11.md:464: [broken] https://www.mitre.org/sites/default/files/pdf/06_0667.pdf: 403 Client Error: Forbidden for url: https://www.mitre.org/sites/default/files/pdf/06_0667.pdf
+chapter-1.md:932: [broken] https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/: 403 Client Error: Forbidden for url: https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/
