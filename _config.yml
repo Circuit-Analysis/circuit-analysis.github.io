@@ -3,7 +3,7 @@
 
 title: Circuit Analysis
 author: David J. Broderick &amp; Peter J. Kootsookos
-copyright: "2023"
+copyright: "2026"
 logo: logo.png
 
 exclude_patterns: [.git, animations/.venv, .venv, includes]
