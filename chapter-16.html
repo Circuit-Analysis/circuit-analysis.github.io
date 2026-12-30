@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -181,6 +181,10 @@
   
 
   
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -258,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -433,7 +436,9 @@
 <button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
     <i class="fa-solid fa-magnifying-glass fa-lg"></i>
 </button>
-
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
 </div></div>
       
     </div>
@@ -449,6 +454,16 @@
     <div id="print-main-content">
         <div id="jb-print-toc">
             
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-initial-and-final-conditions">Finding the Initial and Final Conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steps">The Steps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+            </nav>
         </div>
     </div>
 </div>
@@ -460,6 +475,40 @@
                   
   <section class="tex2jax_ignore mathjax_ignore" id="more-complex-circuits-using-the-step-by-step-method">
 <span id="content-chapter-stepbystep"></span><h1>More Complex Circuits using the “Step-by-step Method”<a class="headerlink" href="#more-complex-circuits-using-the-step-by-step-method" title="Link to this heading">#</a></h1>
+<p>In the <a class="reference internal" href="chapter-15.html#content-chapter-transients"><span class="std std-ref">Transients in Capacitors and Inductors</span></a> chapter we solved a differential equation for each circuit. Look back at the answers and you will see that they all have the same form. Every voltage and current is a constant plus a decaying exponential</p>
+<div class="math notranslate nohighlight">
+\[ x(t)=K_1+K_2\exp\left(\frac{-t}{\tau}\right) \]</div>
+<p>where <span class="math notranslate nohighlight">\(x(t)\)</span> is any voltage or current in the circuit. If we already know the form of the answer, we don’t need to solve the differential equation. We only need three numbers: <span class="math notranslate nohighlight">\(K_1\)</span>, <span class="math notranslate nohighlight">\(K_2\)</span> and <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
+<p>Two of them come from looking at the start and the end of the transient. After a long time the exponential is zero, so <span class="math notranslate nohighlight">\(K_1\)</span> is the final value</p>
+<div class="math notranslate nohighlight">
+\[ K_1=x(\infty) \]</div>
+<p>Just after <span class="math notranslate nohighlight">\(t=0\)</span> the exponential is equal to 1, so <span class="math notranslate nohighlight">\(x(0^{+})=K_1+K_2\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[ K_2=x(0^{+})-x(\infty) \]</div>
+<p>The third number, the time constant <span class="math notranslate nohighlight">\(\tau\)</span>, depends on the storage element and the resistance connected to it. The circuit around the storage element may have several resistors, so we use the Thevenin resistance seen by the storage element</p>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C\quad\text{or}\quad\tau=\frac{L}{R_{TH}} \]</div>
+<p>This method works when the supplies are DC and the circuit has a single capacitor or a single inductor. It also works if there are several that can be combined into one equivalent capacitor or inductor. These are called first-order circuits.</p>
+<div class="danger admonition">
+<p class="admonition-title">Note</p>
+<p>A circuit with both a capacitor and an inductor needs a different approach.</p>
+</div>
+<section id="finding-the-initial-and-final-conditions">
+<h2>Finding the Initial and Final Conditions<a class="headerlink" href="#finding-the-initial-and-final-conditions" title="Link to this heading">#</a></h2>
+<p id="index-1"><span id="index-0"></span>Two facts about capacitors and inductors are all we need.</p>
+<p><strong>When nothing is changing</strong>, the current through a capacitor is zero and the voltage across an inductor is zero. If a switch has been in one position for a long time we can replace</p>
+<ul class="simple">
+<li><p>a capacitor with an open, and</p></li>
+<li><p>an inductor with a short.</p></li>
+</ul>
+<p>What is left is a DC circuit with only supplies and resistors.</p>
+<p><strong>At the moment a switch moves</strong>, the voltage across a capacitor and the current through an inductor cannot jump. They have the same value just before the switch moves, <span class="math notranslate nohighlight">\(t=0^{-}\)</span>, and just after, <span class="math notranslate nohighlight">\(t=0^{+}\)</span></p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{+})=v_C(0^{-})\quad\text{and}\quad i_L(0^{+})=i_L(0^{-}) \]</div>
+<p>Be careful: this is only true for those two quantities. Every other voltage and current in the circuit <em>can</em> jump. That is why finding the initial condition usually takes two parts. First, find <span class="math notranslate nohighlight">\(v_C\)</span> or <span class="math notranslate nohighlight">\(i_L\)</span> just before the switch moves. Then use that value in the circuit <em>after</em> the switch has moved to find the voltage or current you were asked for.</p>
+</section>
+<section id="the-steps">
+<h2>The Steps<a class="headerlink" href="#the-steps" title="Link to this heading">#</a></h2>
 <div class="admonition-steps-for-first-order-transient-analysis admonition">
 <p class="admonition-title">Steps for First-order Transient Analysis</p>
 <ul class="simple">
@@ -471,78 +520,339 @@
 <li><p>Write time-domain voltage or current as <span class="math notranslate nohighlight">\(x(t)=K_1+K_2\exp(\frac{-t}{\tau})\)</span>.</p></li>
 </ul>
 </div>
+<p>In all of the examples below, assume that the switch has been in its original position for a long time before <span class="math notranslate nohighlight">\(t=0\)</span>.</p>
+</section>
+<section id="examples">
+<h2>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{OUT}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-0">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-capacitor-discharge">
+<a class="reference internal image-reference" href="_images/step-capacitor-discharge.svg"><img alt="_images/step-capacitor-discharge.svg" src="_images/step-capacitor-discharge.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch moves, the capacitor is connected to the supply through <span class="math notranslate nohighlight">\(R_1\)</span>. After a long time no current flows, so there is no voltage across <span class="math notranslate nohighlight">\(R_1\)</span> and the capacitor has charged to the full supply voltage</p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{-})=12~\text{V} \]</div>
+<p>The capacitor voltage cannot jump. Once the switch moves, the capacitor is connected directly across <span class="math notranslate nohighlight">\(R_2\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(0^{+})=v_C(0^{+})=12~\text{V} \]</div>
+<p><strong>Final condition</strong></p>
+<p>There is no supply in the circuit after the switch moves. The capacitor discharges completely</p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(\infty)=0~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=v_{OUT}(\infty)=0~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=v_{OUT}(0^{+})-v_{OUT}(\infty)=12~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>The capacitor is only connected to <span class="math notranslate nohighlight">\(R_2\)</span>, so <span class="math notranslate nohighlight">\(R_{TH}=5~\text{k}\Omega\)</span> and</p>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C=(5~\text{k}\Omega)(100~\mu\text{F})=0.5~\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(t)=12\exp\left(\frac{-t}{0.5}\right)~\text{V} \]</div>
+</div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{OUT}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-1">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-inductor-discharge">
+<a class="reference internal image-reference" href="_images/step-inductor-discharge.svg"><img alt="_images/step-inductor-discharge.svg" src="_images/step-inductor-discharge.svg" style="height: 360px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch moves, the inductor acts like a short. The current from the supply flows through <span class="math notranslate nohighlight">\(R_1\)</span>, <span class="math notranslate nohighlight">\(R_2\)</span> and down through the inductor</p>
+<div class="math notranslate nohighlight">
+\[ i_L(0^{-})=\frac{10~\text{V}}{6~\text{k}\Omega+4~\text{k}\Omega}=1~\text{mA} \]</div>
+<p>The inductor current cannot jump, so <span class="math notranslate nohighlight">\(1~\text{mA}\)</span> is still flowing <em>down</em> through the inductor just after the switch moves. Follow it around the new loop: it comes back <em>up</em> through <span class="math notranslate nohighlight">\(R_3\)</span>. That is opposite to the polarity marked for <span class="math notranslate nohighlight">\(v_{OUT}(t)\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(0^{+})=-(1~\text{mA})(1~\text{k}\Omega)=-1~\text{V} \]</div>
+<p><strong>Final condition</strong></p>
+<p>There is no supply in the circuit after the switch moves, so the current dies away</p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(\infty)=0~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=-1~\text{V}-0~\text{V}=-1~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>The inductor sees <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_3\)</span> in series</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=4~\text{k}\Omega+1~\text{k}\Omega=5~\text{k}\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R_{TH}}=\frac{10~\text{mH}}{5~\text{k}\Omega}=2~\mu\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_{OUT}(t)=-\exp\left(\frac{-t}{2~\mu\text{s}}\right)~\text{V} \]</div>
+</div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
-<p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{OUT}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-2">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<p>Write an expression for <span class="math notranslate nohighlight">\(v_C(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
+<figure class="align-default" id="step-capacitor-charge">
+<a class="reference internal image-reference" href="_images/step-capacitor-charge.svg"><img alt="_images/step-capacitor-charge.svg" src="_images/step-capacitor-charge.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch closes, the capacitor is only connected to <span class="math notranslate nohighlight">\(R_2\)</span>. Any charge it had is long gone</p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{+})=v_C(0^{-})=0~\text{V} \]</div>
+<p><strong>Final condition</strong></p>
+<p>After a long time the capacitor acts like an open. That leaves a voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ v_C(\infty)=(15~\text{V})\left[\frac{6~\text{k}\Omega}{3~\text{k}\Omega+6~\text{k}\Omega}\right]=10~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=10~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=0~\text{V}-10~\text{V}=-10~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>Replace the supply with a short. From the capacitor, <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> are in parallel</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{(3~\text{k}\Omega)(6~\text{k}\Omega)}{3~\text{k}\Omega+6~\text{k}\Omega}=2~\text{k}\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C=(2~\text{k}\Omega)(200~\text{nF})=0.4~\text{ms} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_C(t)=10-10\exp\left(\frac{-t}{0.4~\text{ms}}\right)~\text{V} \]</div>
 </div>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Write an expression for <span class="math notranslate nohighlight">\(i\tss{OUT}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-3">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
-</a>
-</figure>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-4">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-inductor-charge">
+<a class="reference internal image-reference" href="_images/step-inductor-charge.svg"><img alt="_images/step-inductor-charge.svg" src="_images/step-inductor-charge.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch closes, there is no supply connected and no current in the inductor</p>
+<div class="math notranslate nohighlight">
+\[ i_L(0^{+})=i_L(0^{-})=0~\text{A} \]</div>
+<p>With no current, the inductor acts like an open just after the switch closes. <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> form a voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ v_O(0^{+})=(12~\text{V})\left[\frac{4~\Omega}{3~\Omega+4~\Omega}\right]=6.86~\text{V} \]</div>
+<p>Notice that <span class="math notranslate nohighlight">\(v_O(t)\)</span> was zero before the switch closed. It is not a capacitor voltage, so it can jump.</p>
+<p><strong>Final condition</strong></p>
+<p>After a long time the inductor acts like a short. <span class="math notranslate nohighlight">\(R_2\)</span> is in parallel with that short, so</p>
+<div class="math notranslate nohighlight">
+\[ v_O(\infty)=0~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=6.86~\text{V}-0~\text{V}=6.86~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>Replace the supply with a short. From the inductor, <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> are in parallel</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{(3~\Omega)(4~\Omega)}{3~\Omega+4~\Omega}=1.714~\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R_{TH}}=\frac{2~\text{H}}{1.714~\Omega}=1.167~\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_O(t)=6.86\exp\left(\frac{-t}{1.167}\right)~\text{V} \]</div>
+</div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-5">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-two-supplies">
+<a class="reference internal image-reference" href="_images/step-two-supplies.svg"><img alt="_images/step-two-supplies.svg" src="_images/step-two-supplies.svg" style="height: 400px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch opens, both supplies are connected. Replace the capacitor with an open and find its voltage using nodal analysis. The bottom node is the reference. The voltage at the top of the capacitor is <span class="math notranslate nohighlight">\(v_C\)</span> and the voltage at the top of <span class="math notranslate nohighlight">\(R_4\)</span> is <span class="math notranslate nohighlight">\(v_O\)</span>. Using the currents leaving each node</p>
+<div class="math notranslate nohighlight">
+\[ \frac{v_C-12}{1~\Omega}+\frac{v_C-v_O}{2~\Omega}=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ \frac{v_O-v_C}{2~\Omega}+\frac{v_O-8}{2~\Omega}+\frac{v_O}{2~\Omega}=0 \]</div>
+<p>Solving these gives <span class="math notranslate nohighlight">\(v_C(0^{-})=10~\text{V}\)</span> and <span class="math notranslate nohighlight">\(v_O(0^{-})=6~\text{V}\)</span>.</p>
+<p>The capacitor voltage is still <span class="math notranslate nohighlight">\(10~\text{V}\)</span> just after the switch opens, but <span class="math notranslate nohighlight">\(v_O\)</span> is free to jump. With <span class="math notranslate nohighlight">\(R_3\)</span> and the <span class="math notranslate nohighlight">\(8~\text{V}\)</span> supply disconnected, <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span> form a voltage divider across the capacitor</p>
+<div class="math notranslate nohighlight">
+\[ v_O(0^{+})=(10~\text{V})\left[\frac{2~\Omega}{2~\Omega+2~\Omega}\right]=5~\text{V} \]</div>
+<p><strong>Final condition</strong></p>
+<p>Replace the capacitor with an open again. Now <span class="math notranslate nohighlight">\(R_1\)</span>, <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span> are in series with the <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply</p>
+<div class="math notranslate nohighlight">
+\[ v_O(\infty)=(12~\text{V})\left[\frac{2~\Omega}{1~\Omega+2~\Omega+2~\Omega}\right]=4.8~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=4.8~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=5~\text{V}-4.8~\text{V}=0.2~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>Replace the <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply with a short. From the capacitor, <span class="math notranslate nohighlight">\(R_1\)</span> is in parallel with the series combination of <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span></p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{(1~\Omega)(2~\Omega+2~\Omega)}{1~\Omega+2~\Omega+2~\Omega}=0.8~\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C=(0.8~\Omega)(2~\text{F})=1.6~\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_O(t)=4.8+0.2\exp\left(\frac{-t}{1.6}\right)~\text{V} \]</div>
+</div>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-6">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-shorting-switch">
+<a class="reference internal image-reference" href="_images/step-shorting-switch.svg"><img alt="_images/step-shorting-switch.svg" src="_images/step-shorting-switch.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch closes, replace the capacitor with an open. All four resistors are in series with the supply. The capacitor voltage is the voltage across <span class="math notranslate nohighlight">\(R_3\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span> together</p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{-})=(6~\text{V})\left[\frac{4~\text{k}\Omega+2~\text{k}\Omega}{2~\text{k}\Omega+4~\text{k}\Omega+4~\text{k}\Omega+2~\text{k}\Omega}\right]=3~\text{V} \]</div>
+<p>This does not change when the switch closes. The output is found with a voltage divider across the capacitor</p>
+<div class="math notranslate nohighlight">
+\[ v_O(0^{+})=(3~\text{V})\left[\frac{2~\text{k}\Omega}{4~\text{k}\Omega+2~\text{k}\Omega}\right]=1~\text{V} \]</div>
+<p><strong>Final condition</strong></p>
+<p>The closed switch connects the left side of <span class="math notranslate nohighlight">\(R_2\)</span> to the bottom node. The supply can no longer deliver any current to the right side of the circuit, so the capacitor discharges</p>
+<div class="math notranslate nohighlight">
+\[ v_O(\infty)=0~\text{V} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0~\text{V} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=1~\text{V}-0~\text{V}=1~\text{V} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>From the capacitor, <span class="math notranslate nohighlight">\(R_2\)</span> is in parallel with the series combination of <span class="math notranslate nohighlight">\(R_3\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span>. <span class="math notranslate nohighlight">\(R_1\)</span> is not included because the closed switch shorts it out of this part of the circuit</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{(4~\text{k}\Omega)(4~\text{k}\Omega+2~\text{k}\Omega)}{4~\text{k}\Omega+4~\text{k}\Omega+2~\text{k}\Omega}=2.4~\text{k}\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C=(2.4~\text{k}\Omega)(100~\mu\text{F})=0.24~\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_O(t)=\exp\left(\frac{-t}{0.24}\right)~\text{V} \]</div>
 </div>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-7">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
-</a>
-</figure>
 </div>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
 <p>Write an expression for <span class="math notranslate nohighlight">\(i\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
-<figure class="align-default" id="label-8">
-<a class="reference internal image-reference" href="_images/logo.png"><img alt="_images/logo.png" src="_images/logo.png" style="height: 300px;" />
+<figure class="align-default" id="step-inductor-current">
+<a class="reference internal image-reference" href="_images/step-inductor-current.svg"><img alt="_images/step-inductor-current.svg" src="_images/step-inductor-current.svg" style="height: 300px;" />
 </a>
 </figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch opens, replace the inductor with a short. <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_3\)</span> are in parallel, and that combination is in series with <span class="math notranslate nohighlight">\(R_1\)</span>. The current from the supply is</p>
+<div class="math notranslate nohighlight">
+\[ I=\frac{24~\text{V}}{4~\Omega+\frac{(12~\Omega)(6~\Omega)}{12~\Omega+6~\Omega}}=\frac{24~\text{V}}{8~\Omega}=3~\text{A} \]</div>
+<p>Use a current divider to find the part that flows through <span class="math notranslate nohighlight">\(R_3\)</span> and the inductor</p>
+<div class="math notranslate nohighlight">
+\[ i_L(0^{-})=(3~\text{A})\left[\frac{12~\Omega}{12~\Omega+6~\Omega}\right]=2~\text{A} \]</div>
+<p>The inductor current cannot jump, so <span class="math notranslate nohighlight">\(2~\text{A}\)</span> is still flowing down through the inductor just after the switch opens. The only path left for it is up through <span class="math notranslate nohighlight">\(R_2\)</span>. That is opposite to the direction marked for <span class="math notranslate nohighlight">\(i_O(t)\)</span></p>
+<div class="math notranslate nohighlight">
+\[ i_O(0^{+})=-2~\text{A} \]</div>
+<p>Notice that <span class="math notranslate nohighlight">\(i_O(t)\)</span> was <span class="math notranslate nohighlight">\(+1~\text{A}\)</span> just before the switch opened. It changed direction in an instant.</p>
+<p><strong>Final condition</strong></p>
+<p>There is no supply in the circuit after the switch opens, so the current dies away</p>
+<div class="math notranslate nohighlight">
+\[ i_O(\infty)=0~\text{A} \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0~\text{A} \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=-2~\text{A}-0~\text{A}=-2~\text{A} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>The inductor sees <span class="math notranslate nohighlight">\(R_2\)</span> and <span class="math notranslate nohighlight">\(R_3\)</span> in series</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=12~\Omega+6~\Omega=18~\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R_{TH}}=\frac{2~\text{H}}{18~\Omega}=0.111~\text{s} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ i_O(t)=-2\exp\left(\frac{-t}{0.111}\right)~\text{A} \]</div>
 </div>
+</div>
+<p>The last two examples have no component values. The steps are the same, but the answers are formulas that work for any circuit with the same layout.</p>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>Write an expression for <span class="math notranslate nohighlight">\(i\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
+<figure class="align-default" id="step-capacitor-symbolic">
+<a class="reference internal image-reference" href="_images/step-capacitor-symbolic.svg"><img alt="_images/step-capacitor-symbolic.svg" src="_images/step-capacitor-symbolic.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch moves, replace the capacitor with an open. The capacitor voltage is set by a voltage divider</p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{-})=V_S\left[\frac{R_2}{R_1+R_2}\right] \]</div>
+<p>The capacitor voltage cannot jump, and <span class="math notranslate nohighlight">\(R_2\)</span> is connected directly across the capacitor. Use Ohm’s law</p>
+<div class="math notranslate nohighlight">
+\[ i_O(0^{+})=\frac{v_C(0^{+})}{R_2}=\frac{V_S}{R_1+R_2} \]</div>
+<p><strong>Final condition</strong></p>
+<p>There is no supply in the circuit after the switch moves</p>
+<div class="math notranslate nohighlight">
+\[ i_O(\infty)=0 \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=\frac{V_S}{R_1+R_2} \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>The switch now connects the left side of <span class="math notranslate nohighlight">\(R_1\)</span> to the bottom node. From the capacitor, <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> are in parallel</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=\frac{R_1R_2}{R_1+R_2} \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=R_{TH}C=\frac{R_1R_2C}{R_1+R_2} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ i_O(t)=\frac{V_S}{R_1+R_2}\exp\left(\frac{-t(R_1+R_2)}{R_1R_2C}\right) \]</div>
+</div>
+</div>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>Write an expression for <span class="math notranslate nohighlight">\(v\tss{O}(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p>
+<figure class="align-default" id="step-inductor-symbolic">
+<a class="reference internal image-reference" href="_images/step-inductor-symbolic.svg"><img alt="_images/step-inductor-symbolic.svg" src="_images/step-inductor-symbolic.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Initial condition</strong></p>
+<p>Before the switch moves, all of the current from the supply flows through <span class="math notranslate nohighlight">\(R_1\)</span> and down through the inductor</p>
+<div class="math notranslate nohighlight">
+\[ i_L(0^{-})=I_S \]</div>
+<p>The inductor current cannot jump. Just after the switch moves, <span class="math notranslate nohighlight">\(I_S\)</span> is still flowing down through the inductor and returns up through <span class="math notranslate nohighlight">\(R_2\)</span>. That is opposite to the polarity marked for <span class="math notranslate nohighlight">\(v_O(t)\)</span>, so</p>
+<div class="math notranslate nohighlight">
+\[ v_O(0^{+})=-I_SR_2 \]</div>
+<p><strong>Final condition</strong></p>
+<p>There is no supply in the circuit after the switch moves</p>
+<div class="math notranslate nohighlight">
+\[ v_O(\infty)=0 \]</div>
+<p><strong>Solve for <span class="math notranslate nohighlight">\(K_1\)</span> and <span class="math notranslate nohighlight">\(K_2\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ K_1=0 \]</div>
+<div class="math notranslate nohighlight">
+\[ K_2=-I_SR_2 \]</div>
+<p><strong>Thevenin resistance and time constant</strong></p>
+<p>The inductor sees <span class="math notranslate nohighlight">\(R_1\)</span> and <span class="math notranslate nohighlight">\(R_2\)</span> in series</p>
+<div class="math notranslate nohighlight">
+\[ R_{TH}=R_1+R_2 \]</div>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R_{TH}}=\frac{L}{R_1+R_2} \]</div>
+<p><strong>Answer</strong></p>
+<div class="math notranslate nohighlight">
+\[ v_O(t)=-I_SR_2\exp\left(\frac{-t(R_1+R_2)}{L}\right) \]</div>
+</div>
+</div>
+</section>
 </section>
 
     <script type="text/x-thebe-config">
@@ -600,6 +910,25 @@
             
             
               
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-the-initial-and-final-conditions">Finding the Initial and Final Conditions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-steps">The Steps</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples">Examples</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
             
           </div>
           <footer class="bd-footer-content">
@@ -653,23 +982,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   <footer class="bd-footer">
   </footer>
   </body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- 03b94d04bbafe55a4932ae54e1cdd1148c73d7ea -->
+</html><!-- 72aa4efe9c92e4686f15e3025c8a22328565b765 -->

@@ -25,14 +25,24 @@ Before moving to phasor analysis of resistive, capacitive, and inductive circuit
 
 For an excellent review of the mathematics of solving linear, first order, constant coefficient differential equations, see {cite:ts}`paul_dawkins_math_notes`.
 
+In each example the solution has two parts. One is an exponential that dies away, such as $\kappa e^{-\frac{R}{L}t}$. It depends on what was happening in the circuit when the source was first connected. The other is a sinusoid at the same frequency as the source, and it continues for as long as the source does. 
+
+This second part is called the **steady-state** solution. 
+
+After about five time constants the exponential is less than 1% of its starting value, so we drop it. That is what the phrase "after a long time" means in the solutions below. The part that dies away is the subject of the {ref}`content:chapter:transients` chapter.
+
+```{index} Steady State
+
+```
+
 ## Voltage Divider
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 with schemdraw.Drawing(file='voltage-divider-resistor-inductor.svg') as d:
     d += elm.SourceV().label('$v_I(t)$').up()
-    d += elm.Resistor().label('$R$\n$1~k\Omega$').right()
-    d += elm.Inductor().label('$L$\n$100 mH$',loc='bot').down().label(['+', '$v_O(t)$','-'])
+    d += elm.Resistor().label('$R$\n$1~\\mathrm{k\\Omega}$').right()
+    d += elm.Inductor().label('$L$\n$100~\\mathrm{mH}$',loc='bot').down().label(['+', '$v_O(t)$','-'])
     d += elm.Line().left()
 ```
 
@@ -50,7 +60,7 @@ name: voltage-divider-resistor-inductor
 ---
 ```
 
-Find v$_O$(t) given that $v_I(t)=4 \cos(10000t+45^\circ)$ V
+Find $v_O(t)$ given that $v_I(t)=4 \cos(10000t+45^\circ)~\text{V}$.
 
 ````{admonition} Solution using differential equations
 :class: tip, dropdown
@@ -86,7 +96,7 @@ $$ \frac{d~i(t)}{dt} + p(t) i(t) = g(t) $$
 
 $$ \mu(t) = e^{\int p(t) dt} $$
 
-- Multiply everything in the differential equation by $\mu(t)$ and verify that the left side becomes the product rule $(\mu(t)y(t))^′$ and write it as such.
+- Multiply everything in the differential equation by $\mu(t)$ and verify that the left side becomes the product rule $(\mu(t)i(t))'$ and write it as such.
 
 - Integrate both sides, make sure you properly deal with the constant of integration.
 
@@ -134,9 +144,9 @@ i(t) &= \frac{4}{10^6 + 10^6} \big [ 1000 \sin(10000t+45^\circ)\\
 &= \frac{4}{10^6 + 10^6} 1000 \sqrt{2} \cos(10000 t) + \kappa e^{-\frac{R}{L} t}
 \end{align*}
 
-And after a long time ($t > 5 \frac{L}{R} = 500 \mu s$)
+And after a long time ($t > 5 \frac{L}{R} = 500~\mu\text{s}$)
 
-$$ i(t) = \frac{2 \sqrt{2}}{1000} \cos(10000 t)  $$
+$$ i(t) = \frac{2 \sqrt{2}}{1000} \cos(10000 t)~\text{A}  $$
 
 So
 
@@ -144,7 +154,7 @@ So
 v_O(t) &= L \frac{d~i(t)}{dt} \\
 &=  0.1 \times ( - 10000 \times \frac{2 \sqrt{2}}{1000}  \sin(10000t)  )\\
 &= -  2 \sqrt{2} \sin(10000t) \\
-&= 2 \sqrt{2} \cos(10000 t + 90^\circ)
+&= 2 \sqrt{2} \cos(10000 t + 90^\circ)~\text{V}
 \end{align*}
 
 ````
@@ -164,10 +174,10 @@ with schemdraw.Drawing(file='current-divider-resistor-capacitor.svg') as d:
     d += elm.Line().right()
     d.push()
     d += elm.Line().right()
-    d += (C:= elm.Capacitor().down().label('$C$\n$1 \mu F$'))
+    d += (C:= elm.Capacitor().down().label('$C$\n$1~\\mathrm{\\mu F}$'))
     d += elm.Line().left().length(6)
     d.pop()
-    d += elm.Resistor().down().label('$R$\n$500 \Omega$')
+    d += elm.Resistor().down().label('$R$\n$500~\\Omega$')
     d += elm.CurrentLabelInline(direction='in', ofst=0.3).at(C.end).label('$i_O(t)$')
 ```
 
@@ -181,7 +191,7 @@ name: current-divider-resistor-capacitor
 ---
 ```
 
-Find $i_O(t)$ given that $i_I(t)=400 \cos(1000t-30^\circ)$ mA.
+Find $i_O(t)$ given that $i_I(t)=400 \cos(1000t-30^\circ)~\text{mA}$.
 
 ````{admonition} Solution using differential equations
 :class: tip, dropdown
@@ -194,13 +204,17 @@ and applying Kirchhoff's Current Law (KCL) to the top node we get
 
 $$ i_I(t) = v_R(t) / R  + C \frac{d~v_C(t)}{dt} $$
 
-Rearranging this into Dawkins' preferred format, we get
+Rearranging this into Dawkins' preferred format means dividing by $C$. With $i_I(t)$ in amperes, the right-hand side becomes
 
-$$ \frac{1}{RC} v_R(t) + \frac{d~v_C(t)}{dt} = 400 \cos(1000t-30^\circ) $$
+$$ \frac{i_I(t)}{C} = \frac{0.4}{1 \times 10^{-6}} \cos(1000t-30^\circ) = 4 \times 10^5 \cos(1000t-30^\circ) $$
+
+so that
+
+$$ \frac{1}{RC} v_R(t) + \frac{d~v_C(t)}{dt} = 4 \times 10^5 \cos(1000t-30^\circ) $$
 
 and noting that $v_R(t) = v_C(t)$
 
-$$ \frac{1}{RC} v(t) + \frac{d~v(t)}{dt} = 400 \cos(1000t-30^\circ) $$
+$$ \frac{1}{RC} v(t) + \frac{d~v(t)}{dt} = 4 \times 10^5 \cos(1000t-30^\circ) $$
 
 For this example, our integrating factor $\mu(t)$ is now
 
@@ -208,29 +222,30 @@ $$ \mu(t) = e^{\frac{t}{RC}} $$
 
 and multiplying both sides of our differential equation by this factor yields
 
-$$ \frac{d}{dt} (\mu(t) v(t)) = \mu(t) 400 \cos(1000t-30^\circ ).$$
+$$ \frac{d}{dt} (\mu(t) v(t)) = \mu(t)~4 \times 10^5 \cos(1000t-30^\circ ).$$
 
 We can now integrate this as we did in the voltage divider example to give
 
 \begin{align*}
-\int \frac{d}{dt}  (e^{\frac{t}{RC}} v(t)) dt &=  \int e^{\frac{t}{RC}} 400 \cos(1000t-30^\circ) dt \\
-\int \frac{d}{dt} (e^{\frac{t}{5 \times 10^{-4}}} v(t)) dt &=  \int e^{\frac{t}{5 \times 10^{-4}}} 400 \cos(1000t-30^\circ) dt \\
-e^{2000 t} v(t) + c &= 0.178885 e^{2000 t} \sin(1000 t + 33.4^\circ ) + k\\
-v(t) &= 0.178885 \sin(1000 t + 33.4^\circ ) + \kappa e^{-2000 t}
+\int \frac{d}{dt}  (e^{\frac{t}{RC}} v(t)) dt &=  \int e^{\frac{t}{RC}}~4 \times 10^5 \cos(1000t-30^\circ) dt \\
+\int \frac{d}{dt} (e^{\frac{t}{5 \times 10^{-4}}} v(t)) dt &=  \int e^{\frac{t}{5 \times 10^{-4}}}~4 \times 10^5 \cos(1000t-30^\circ) dt \\
+e^{2000 t} v(t) + c &= 178.885 e^{2000 t} \sin(1000 t + 33.4^\circ ) + k\\
+v(t) &= 178.885 \sin(1000 t + 33.4^\circ ) + \kappa e^{-2000 t}
 \end{align*}
 
-And after a long time ($t > 5 RC = 2.5 ms$):
+And after a long time ($t > 5 RC = 2.5~\text{ms}$):
 
 $$
-v(t) = 0.178885 \sin(1000 t + 33.4^\circ )
+v(t) = 178.885 \sin(1000 t + 33.4^\circ )~\text{V}
 $$
 
 Then
 
 \begin{align*}
 i_O(t) &= C \frac{d~v(t)}{dt} \\
-&=  1 \times 10^{-6} \times (  178.885 \cos(1000 t + 33.4^\circ) )\\
-&= 178.885  \cos(1000 t + 33.4^\circ) \mu A
+&=  1 \times 10^{-6} \times (  178885 \cos(1000 t + 33.4^\circ) )\\
+&= 0.178885  \cos(1000 t + 33.4^\circ)~\text{A} \\
+&= 178.885  \cos(1000 t + 33.4^\circ)~\text{mA}
 \end{align*}
 
 ````
@@ -245,25 +260,25 @@ i_O(t) &= C \frac{d~v(t)}{dt} \\
 
 with schemdraw.Drawing(file='mesh-analysis-differential-equations.svg') as d:
     d += (VS := elm.SourceV().up().label('$v_S(t)$').length(6))
-    d += (R1 := elm.Resistor().right().label('$R_1$\n$4 \Omega$').length(6))
+    d += (R1 := elm.Resistor().right().label('$R_1$\n$4~\\Omega$').length(6))
     d.push()
-    d += (L := elm.Inductor().right().label('$L$\n$100$ mH').length(6))
+    d += (L := elm.Inductor().right().label('$L$\n$100~\\mathrm{mH}$').length(6))
     d += (IS := elm.SourceI().down().label('$i_S(t)$', loc='bot').length(6).reverse())
     d += (LN := elm.Line().length(12).left())
     d.pop()
-    d += (C := elm.Capacitor().down().label('$C$\n$1$ mF', loc='bot'))
-    d += (R2 := elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R_2$\n$5 \Omega$', loc='bot'))
+    d += (C := elm.Capacitor().down().label('$C$\n$1~\\mathrm{mF}$', loc='bot'))
+    d += (R2 := elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R_2$\n$5~\\Omega$', loc='bot'))
 
 with schemdraw.Drawing(file='mesh-analysis-differential-equations-meshes.svg') as d:
     d += (VS := elm.SourceV().up().label('$v_S(t)$').length(6))
-    d += (R1 := elm.Resistor().right().label('$R_1$\n$4 \Omega$').length(6))
+    d += (R1 := elm.Resistor().right().label('$R_1$\n$4~\\Omega$').length(6))
     d.push()
-    d += (L := elm.Inductor().right().label('$L$\n$100$ mH').length(6))
+    d += (L := elm.Inductor().right().label('$L$\n$100~\\mathrm{mH}$').length(6))
     d += (IS := elm.SourceI().down().label('$i_S(t)$', loc='bot').length(6).reverse())
     d += (LN := elm.Line().length(12).left())
     d.pop()
-    d += (C := elm.Capacitor().down().label('$C$\n$1$ mF', loc='bot'))
-    d += (R2 := elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R_2$\n$5 \Omega$', loc='bot'))
+    d += (C := elm.Capacitor().down().label('$C$\n$1~\\mathrm{mF}$', loc='bot'))
+    d += (R2 := elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R_2$\n$5~\\Omega$', loc='bot'))
     d += elm.LoopCurrent([R1,C,LN,VS], pad = 0.75).label('$I_1$').color('red')
     d += elm.LoopCurrent([L,IS,LN,C], pad = 0.75, direction = 'ccw').label('$I_2$').color('blue')
 ```
@@ -277,13 +292,13 @@ with schemdraw.Drawing(file='mesh-analysis-differential-equations-meshes.svg') a
 Solve for $v_O(t)$ using mesh analysis where
 
 $$
-v_S(t) = 12 \cos( 100 t) \mbox{V}
+v_S(t) = 12 \cos( 100 t)~\text{V}
 $$
 
 and
 
 $$
-i_S(t) = 4 \cos( 100 t + 90^\circ) \mbox{A}.
+i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 $$
 
 ```{figure} mesh-analysis-differential-equations.svg
@@ -330,7 +345,7 @@ Looking at the $I_2$ mesh, we see that there is a current source and that $I_2$ 
 This simplifies the analysis because it means
 
 $$
-I_2(t) = i_S(t) = 4 \cos( 100 t + 90^\circ) \mbox{A}.
+I_2(t) = i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 $$
 
 **Combining the $I_1$ and $I_2$ equations**
@@ -380,7 +395,7 @@ I_1(t) &= -2.55741 e^{t/0.009}  \sin(100 t + 173.54^\circ)  + \kappa e^{-t/0.009
 and then after more than $t \gg 5 \times 0.009$ we get
 
 \begin{align*}
-I_1(t) &= 2.55741 \cos(100t + 263.54^\circ) \mbox{A.}
+I_1(t) &= 2.55741 \cos(100t + 263.54^\circ)~\text{A}.
 \end{align*}
 
 **Solving for $v_O(t)$**
@@ -391,7 +406,7 @@ Then
 v_O(t) &= (I_1(t) + I_2(t)) R_2 \\
 &=  12.78705 \cos(100t + 263.54^\circ)   \\
 &+ 20 \cos( 100 t + 90^\circ) \\
-&= 7.4347 \cos(100 t + 101.16^\circ) \mbox{V.}
+&= 7.4347 \cos(100 t + 101.16^\circ)~\text{V}.
 \end{align*}
 ````
 `````
@@ -403,10 +418,10 @@ v_O(t) &= (I_1(t) + I_2(t)) R_2 \\
 
 with schemdraw.Drawing(file='nodal-analysis-differential-equations.svg') as d:
     d += elm.SourceV().up().label('$v_S(t)$')
-    d += elm.Inductor().right().label('$L$\n$100$ mH')
+    d += elm.Inductor().right().label('$L$\n$100~\\mathrm{mH}$')
     d.push()
-    d += elm.Capacitor().right().label('$C$\n$100 \mu$F')
-    d += elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R$\n$100 \Omega$', loc='bot')
+    d += elm.Capacitor().right().label('$C$\n$100~\\mathrm{\\mu F}$')
+    d += elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R$\n$100~\\Omega$', loc='bot')
     d += elm.Line().length(6).left()
     d.pop()
     d += elm.SourceI().down().label('$i_S(t)$')
@@ -414,12 +429,12 @@ with schemdraw.Drawing(file='nodal-analysis-differential-equations.svg') as d:
 with schemdraw.Drawing(file='nodal-analysis-differential-equations-nodes.svg') as d:
     d += elm.SourceV().up().label('$v_S(t)$')
     d += (NodeA := elm.Dot(color='red').label('X'))
-    d += elm.Inductor().right().label('$L$\n$100$ mH')
+    d += elm.Inductor().right().label('$L$\n$100~\\mathrm{mH}$')
     d += (NodeB := elm.Dot(color='green').label('Y'))
     d.push()
-    d += elm.Capacitor().right().label('$C$\n$100 \mu$F')
+    d += elm.Capacitor().right().label('$C$\n$100~\\mathrm{\\mu F}$')
     d += (NodeC := elm.Dot(color='blue').label('Z'))
-    d += elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R$\n$100 \Omega$', loc='bot')
+    d += elm.Resistor().down().label(['+', '$v_O(t)$', '-']).label('$R$\n$100~\\Omega$', loc='bot')
     d += elm.Line().length(6).left()
     d.pop()
     d += elm.SourceI().down().label('$i_S(t)$')
@@ -445,13 +460,13 @@ with schemdraw.Drawing(file='nodal-analysis-differential-equations-nodes.svg') a
 Find $v_O(t)$ using nodal analysis where
 
 $$
-v_S(t) = 6 \cos(100t) \mbox{V}
+v_S(t) = 6 \cos(100t)~\text{V}
 $$
 
 and
 
 $$
-i_S(t) = 4 \cos(100 t + 45^\circ) \mbox{A.}
+i_S(t) = 4 \cos(100 t + 45^\circ)~\text{A}.
 $$
 
 ```{figure} nodal-analysis-differential-equations.svg
@@ -597,34 +612,34 @@ Taking the derivative of the equation with respect to $t$ yields
 & + 40000 \cos(100 t + 45^\circ) \\
 &- \frac{1}{R} \frac{d^2 v_Z(t)}{dt^2}  \\
 &= 0\\
-& 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-&6000 \sin(100t) - 40000 \cos(100 t + 45^\circ)\\
-& 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-&-6000 \cos(100t + 90^\circ) - 40000 \cos(100 t + 45^\circ)\\
-& 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-& 44446 \cos(100 t - 129.5^\circ)
+& 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+&-6000 \sin(100t) + 40000 \cos(100 t + 45^\circ)\\
+& 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+&6000 \cos(100t + 90^\circ) + 40000 \cos(100 t + 45^\circ)\\
+& 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+& 44446 \cos(100 t + 50.5^\circ)
 \end{align*}
 
-We can then solve this using {cite:ts}`paul_dawkins_math_notes_second_order` to find the homogenous and particular solutions.
+We can then solve this using {cite:ts}`paul_dawkins_math_notes_second_order` to find the homogeneous and particular solutions.
 
-**Homogenous Solution**
+**Homogeneous Solution**
 
-The characteristic equation for the homogenous solutions is
+The characteristic equation for the homogeneous solutions is
 
-$$ 0.01 r^2 - 10 r - 1000 = 0$$
+$$ 0.01 r^2 + 10 r + 1000 = 0$$
 
 which has solutions
 
 \begin{align*}
-r &= \frac{ 10 \pm \sqrt{100 - 4 \times 0.01 \times -1000}}{2 \times 0.01}\\
-&= 1091.6 \mbox{ or  } -91.6
+r &= \frac{ -10 \pm \sqrt{100 - 4 \times 0.01 \times 1000}}{2 \times 0.01}\\
+&= -112.7 \text{ or } -887.3
 \end{align*}
 
-So the homogenous solution is
+So the homogeneous solution is
 \begin{align*}
-v_{Z_h}(t) = c_1 e^{1091.6 t} + c_2 e^{-91.6 t}
+v_{Z_h}(t) = c_1 e^{-112.7 t} + c_2 e^{-887.3 t}
 \end{align*}
-where $c_1$ and $c_2$ are constants that need to be determined by initial or other conditions on $v_{Z_h}(t)$.
+where $c_1$ and $c_2$ are constants that need to be determined by initial or other conditions on $v_{Z_h}(t)$. Both exponentials die away, so after a long time only the particular solution is left.
 
 **Particular Solution**
 
@@ -637,40 +652,39 @@ $$
 Substituting this into the left-hand side of the differential equation gives
 \begin{align*}
 &- 0.01 \times 100^2 A \cos(100 t + B)\\
-&- 10 \times (-100 A \sin( 100 t + B))\\
-& - 1000 A \cos(100 t + B)\\
+&+ 10 \times (-100 A \sin( 100 t + B))\\
+& + 1000 A \cos(100 t + B)\\
 &=\\
 &- 100 A \cos(100 t + B)\\
-&+ 1000 A \sin( 100 t + B)\\
-& - 1000 A \cos(100 t + B)\\
+&- 1000 A \sin( 100 t + B)\\
+& + 1000 A \cos(100 t + B)\\
 &=\\
-&- 100 A \cos(100 t + B)\\
-&- 1000 A \cos( 100 t + B + 90^\circ)\\
-& - 1000 A \cos(100 t + B)\\
-&= 1486 A \cos(100 t + B - 137^\circ)
+&900 A \cos(100 t + B)\\
+&+ 1000 A \cos( 100 t + B + 90^\circ)\\
+&= 1345.4 A \cos(100 t + B + 48.0^\circ)
 \end{align*}
 
 Equating the two sides of the equation
 \begin{align*}
-& 1486 A \cos(100 t + B - 137^\circ) \\
-& = 44446 \cos(100 t - 129.5^\circ)
+& 1345.4 A \cos(100 t + B + 48.0^\circ) \\
+& = 44446 \cos(100 t + 50.5^\circ)
 \end{align*}
 shows that
 
 $$
-A = 44446/1486 = 29.91
+A = 44446/1345.4 = 33.04
 $$
 
 and
 
 $$
-B = 7.5^\circ
+B = 50.5^\circ - 48.0^\circ = 2.5^\circ
 $$
 
 so that
 
 $$
-v_{Z_p}(t) = 29.91 \cos(100 t + 7.5^\circ) \mbox{V}
+v_{Z_p}(t) = 33.04 \cos(100 t + 2.5^\circ)~\text{V}
 $$
 
 **Finding $v_Y(t)$**
@@ -678,11 +692,11 @@ $$
 Then we can substitute $v_{Z_p}(t)$ into {eq}`node_z_equation` to get
 
 \begin{align*}
-v_Y(t) &=  29.91 \cos(100 t + 7.5^\circ) + \frac{1}{RC} \int 29.91 \cos(100 t + 7.5^\circ) dt + c\\
-&= 29.91 \cos(100 t + 7.5^\circ) + 100 \int 29.91 \cos(100 t + 7.5^\circ) dt + c\\
-&= 29.91 \cos(100 t + 7.5^\circ) +  29.91 \sin(100 t + 7.5^\circ) + c\\
-&= 29.91 \cos(100 t + 7.5^\circ) -  29.91 \cos(100 t + 97.5^\circ) + c\\
-&= 42.299 \cos(100 t - 37.5^\circ)
+v_Y(t) &=  33.04 \cos(100 t + 2.5^\circ) + \frac{1}{RC} \int 33.04 \cos(100 t + 2.5^\circ) dt + c\\
+&= 33.04 \cos(100 t + 2.5^\circ) + 100 \int 33.04 \cos(100 t + 2.5^\circ) dt + c\\
+&= 33.04 \cos(100 t + 2.5^\circ) +  33.04 \sin(100 t + 2.5^\circ) + c\\
+&= 33.04 \cos(100 t + 2.5^\circ) -  33.04 \cos(100 t + 92.5^\circ) + c\\
+&= 46.72 \cos(100 t - 42.5^\circ)~\text{V}
 \end{align*}
 
 **Finding $v_O(t)$**
@@ -690,11 +704,23 @@ v_Y(t) &=  29.91 \cos(100 t + 7.5^\circ) + \frac{1}{RC} \int 29.91 \cos(100 t + 
 Then
 
 $$
-v_O(t) = v_Z(t) = 29.91 \cos(100 t + 7.5^\circ) \mbox{V}.
+v_O(t) = v_Z(t) = 33.04 \cos(100 t + 2.5^\circ)~\text{V}.
 $$
 
 ````
 `````
+
+## Was It Worth It?
+
+Look back at how much work these four examples took. Even the voltage divider, a circuit with one resistor and one inductor, needed an integrating factor, an integral, and a derivative. The nodal analysis example needed a second order differential equation, and a single wrong sign along the way would have changed the answer completely.
+
+Now look at the answers. Every source was a sinusoid, and every steady-state voltage and current was a sinusoid at the same frequency. Only the amplitude and the phase angle changed. We did all of that calculus just to find two numbers.
+
+The next chapter shows how to find those two numbers directly. A sinusoid is written as a single complex number called a phasor, and each resistor, inductor and capacitor is described by another complex number called its impedance. Here is the voltage divider example again, solved using phasors
+
+$$ V_O=(4\angle{45^\circ}~\text{V})\left[\frac{j1000}{1000+j1000}\right]=2.83\angle{90^\circ}~\text{V} $$
+
+That one line gives the same answer as before: an amplitude of $2\sqrt{2}=2.83~\text{V}$ and a phase angle of $90^\circ$. Don't worry if the notation is unfamiliar. It is explained in the {ref}`content:chapter:phasors` chapter, where the voltage divider and current divider examples are both solved again.
 
 ## References
 

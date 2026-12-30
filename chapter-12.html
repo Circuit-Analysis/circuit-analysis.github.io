@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -262,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -464,6 +463,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-analysis">Mesh Analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nodal-analysis">Nodal Analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-it-worth-it">Was It Worth It?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
             </nav>
@@ -480,15 +480,18 @@
 <span id="content-chapter-differentialequations"></span><h1>Alternating Current: Differential Equation Approach<a class="headerlink" href="#alternating-current-differential-equation-approach" title="Link to this heading">#</a></h1>
 <p>Before moving to phasor analysis of resistive, capacitive, and inductive circuits, this chapter looks at analysis of such circuits using differential equations directly. The aim is to show that phasor analysis makes our lives <em>much</em> easier.</p>
 <p>For an excellent review of the mathematics of solving linear, first order, constant coefficient differential equations, see <span class="bibtex-citation" id="id1">Dawkins [<a class="reference internal" href="#id14" title="Paul Dawkins. Differential Equations - Linear Equations. https://tutorial.math.lamar.edu/classes/de/Linear.aspx, 2022. [Online; accessed 14-March-2023].">2022</a>]</span>.</p>
+<p>In each example the solution has two parts. One is an exponential that dies away, such as <span class="math notranslate nohighlight">\(\kappa e^{-\frac{R}{L}t}\)</span>. It depends on what was happening in the circuit when the source was first connected. The other is a sinusoid at the same frequency as the source, and it continues for as long as the source does.</p>
+<p>This second part is called the <strong>steady-state</strong> solution.</p>
+<p>After about five time constants the exponential is less than 1% of its starting value, so we drop it. That is what the phrase “after a long time” means in the solutions below. The part that dies away is the subject of the <a class="reference internal" href="chapter-15.html#content-chapter-transients"><span class="std std-ref">Transients in Capacitors and Inductors</span></a> chapter.</p>
 <section id="voltage-divider">
-<h2>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h2>
-<div class="admonition-example admonition" id="index-0">
+<span id="index-0"></span><h2>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h2>
+<div class="admonition-example admonition" id="index-1">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="voltage-divider-resistor-inductor">
 <a class="reference internal image-reference" href="_images/voltage-divider-resistor-inductor.svg"><img alt="_images/voltage-divider-resistor-inductor.svg" src="_images/voltage-divider-resistor-inductor.svg" style="height: 300px;" />
 </a>
 </figure>
-<p>Find v<span class="math notranslate nohighlight">\(_O\)</span>(t) given that <span class="math notranslate nohighlight">\(v_I(t)=4 \cos(10000t+45^\circ)\)</span> V</p>
+<p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> given that <span class="math notranslate nohighlight">\(v_I(t)=4 \cos(10000t+45^\circ)~\text{V}\)</span>.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution using differential equations</p>
 <p>First remember that</p>
@@ -518,7 +521,7 @@
 <div class="math notranslate nohighlight">
 \[ \mu(t) = e^{\int p(t) dt} \]</div>
 <ul class="simple">
-<li><p>Multiply everything in the differential equation by <span class="math notranslate nohighlight">\(\mu(t)\)</span> and verify that the left side becomes the product rule <span class="math notranslate nohighlight">\((\mu(t)y(t))^′\)</span> and write it as such.</p></li>
+<li><p>Multiply everything in the differential equation by <span class="math notranslate nohighlight">\(\mu(t)\)</span> and verify that the left side becomes the product rule <span class="math notranslate nohighlight">\((\mu(t)i(t))'\)</span> and write it as such.</p></li>
 <li><p>Integrate both sides, make sure you properly deal with the constant of integration.</p></li>
 <li><p>Solve for the solution <span class="math notranslate nohighlight">\(i(t)\)</span>.</p></li>
 </ul>
@@ -557,29 +560,29 @@ i(t) &amp;= \frac{4}{10^6 + 10^6} \big [ 1000 \sin(10000t+45^\circ)\\
 &amp;+ \kappa e^{-\frac{R}{L} t} \\
 &amp;= \frac{4}{10^6 + 10^6} 1000 \sqrt{2} \cos(10000 t) + \kappa e^{-\frac{R}{L} t}
 \end{align*}\]</div>
-<p>And after a long time (<span class="math notranslate nohighlight">\(t &gt; 5 \frac{L}{R} = 500 \mu s\)</span>)</p>
+<p>And after a long time (<span class="math notranslate nohighlight">\(t &gt; 5 \frac{L}{R} = 500~\mu\text{s}\)</span>)</p>
 <div class="math notranslate nohighlight">
-\[ i(t) = \frac{2 \sqrt{2}}{1000} \cos(10000 t)  \]</div>
+\[ i(t) = \frac{2 \sqrt{2}}{1000} \cos(10000 t)~\text{A}  \]</div>
 <p>So</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 v_O(t) &amp;= L \frac{d~i(t)}{dt} \\
 &amp;=  0.1 \times ( - 10000 \times \frac{2 \sqrt{2}}{1000}  \sin(10000t)  )\\
 &amp;= -  2 \sqrt{2} \sin(10000t) \\
-&amp;= 2 \sqrt{2} \cos(10000 t + 90^\circ)
+&amp;= 2 \sqrt{2} \cos(10000 t + 90^\circ)~\text{V}
 \end{align*}\]</div>
 </div>
 </div>
 </section>
 <section id="current-divider">
 <h2>Current Divider<a class="headerlink" href="#current-divider" title="Link to this heading">#</a></h2>
-<div class="admonition-example admonition" id="index-1">
+<div class="admonition-example admonition" id="index-2">
 <p class="admonition-title">Example</p>
 <figure class="align-default" id="current-divider-resistor-capacitor">
 <a class="reference internal image-reference" href="_images/current-divider-resistor-capacitor.svg"><img alt="_images/current-divider-resistor-capacitor.svg" src="_images/current-divider-resistor-capacitor.svg" style="height: 300px;" />
 </a>
 </figure>
-<p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400 \cos(1000t-30^\circ)\)</span> mA.</p>
+<p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400 \cos(1000t-30^\circ)~\text{mA}\)</span>.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution using differential equations</p>
 <p>Here</p>
@@ -588,54 +591,58 @@ v_O(t) &amp;= L \frac{d~i(t)}{dt} \\
 <p>and applying Kirchhoff’s Current Law (KCL) to the top node we get</p>
 <div class="math notranslate nohighlight">
 \[ i_I(t) = v_R(t) / R  + C \frac{d~v_C(t)}{dt} \]</div>
-<p>Rearranging this into Dawkins’ preferred format, we get</p>
+<p>Rearranging this into Dawkins’ preferred format means dividing by <span class="math notranslate nohighlight">\(C\)</span>. With <span class="math notranslate nohighlight">\(i_I(t)\)</span> in amperes, the right-hand side becomes</p>
 <div class="math notranslate nohighlight">
-\[ \frac{1}{RC} v_R(t) + \frac{d~v_C(t)}{dt} = 400 \cos(1000t-30^\circ) \]</div>
+\[ \frac{i_I(t)}{C} = \frac{0.4}{1 \times 10^{-6}} \cos(1000t-30^\circ) = 4 \times 10^5 \cos(1000t-30^\circ) \]</div>
+<p>so that</p>
+<div class="math notranslate nohighlight">
+\[ \frac{1}{RC} v_R(t) + \frac{d~v_C(t)}{dt} = 4 \times 10^5 \cos(1000t-30^\circ) \]</div>
 <p>and noting that <span class="math notranslate nohighlight">\(v_R(t) = v_C(t)\)</span></p>
 <div class="math notranslate nohighlight">
-\[ \frac{1}{RC} v(t) + \frac{d~v(t)}{dt} = 400 \cos(1000t-30^\circ) \]</div>
+\[ \frac{1}{RC} v(t) + \frac{d~v(t)}{dt} = 4 \times 10^5 \cos(1000t-30^\circ) \]</div>
 <p>For this example, our integrating factor <span class="math notranslate nohighlight">\(\mu(t)\)</span> is now</p>
 <div class="math notranslate nohighlight">
 \[ \mu(t) = e^{\frac{t}{RC}} \]</div>
 <p>and multiplying both sides of our differential equation by this factor yields</p>
 <div class="math notranslate nohighlight">
-\[ \frac{d}{dt} (\mu(t) v(t)) = \mu(t) 400 \cos(1000t-30^\circ ).\]</div>
+\[ \frac{d}{dt} (\mu(t) v(t)) = \mu(t)~4 \times 10^5 \cos(1000t-30^\circ ).\]</div>
 <p>We can now integrate this as we did in the voltage divider example to give</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-\int \frac{d}{dt}  (e^{\frac{t}{RC}} v(t)) dt &amp;=  \int e^{\frac{t}{RC}} 400 \cos(1000t-30^\circ) dt \\
-\int \frac{d}{dt} (e^{\frac{t}{5 \times 10^{-4}}} v(t)) dt &amp;=  \int e^{\frac{t}{5 \times 10^{-4}}} 400 \cos(1000t-30^\circ) dt \\
-e^{2000 t} v(t) + c &amp;= 0.178885 e^{2000 t} \sin(1000 t + 33.4^\circ ) + k\\
-v(t) &amp;= 0.178885 \sin(1000 t + 33.4^\circ ) + \kappa e^{-2000 t}
+\int \frac{d}{dt}  (e^{\frac{t}{RC}} v(t)) dt &amp;=  \int e^{\frac{t}{RC}}~4 \times 10^5 \cos(1000t-30^\circ) dt \\
+\int \frac{d}{dt} (e^{\frac{t}{5 \times 10^{-4}}} v(t)) dt &amp;=  \int e^{\frac{t}{5 \times 10^{-4}}}~4 \times 10^5 \cos(1000t-30^\circ) dt \\
+e^{2000 t} v(t) + c &amp;= 178.885 e^{2000 t} \sin(1000 t + 33.4^\circ ) + k\\
+v(t) &amp;= 178.885 \sin(1000 t + 33.4^\circ ) + \kappa e^{-2000 t}
 \end{align*}\]</div>
-<p>And after a long time (<span class="math notranslate nohighlight">\(t &gt; 5 RC = 2.5 ms\)</span>):</p>
+<p>And after a long time (<span class="math notranslate nohighlight">\(t &gt; 5 RC = 2.5~\text{ms}\)</span>):</p>
 <div class="math notranslate nohighlight">
 \[
-v(t) = 0.178885 \sin(1000 t + 33.4^\circ )
+v(t) = 178.885 \sin(1000 t + 33.4^\circ )~\text{V}
 \]</div>
 <p>Then</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 i_O(t) &amp;= C \frac{d~v(t)}{dt} \\
-&amp;=  1 \times 10^{-6} \times (  178.885 \cos(1000 t + 33.4^\circ) )\\
-&amp;= 178.885  \cos(1000 t + 33.4^\circ) \mu A
+&amp;=  1 \times 10^{-6} \times (  178885 \cos(1000 t + 33.4^\circ) )\\
+&amp;= 0.178885  \cos(1000 t + 33.4^\circ)~\text{A} \\
+&amp;= 178.885  \cos(1000 t + 33.4^\circ)~\text{mA}
 \end{align*}\]</div>
 </div>
 </div>
 </section>
 <section id="mesh-analysis">
 <h2>Mesh Analysis<a class="headerlink" href="#mesh-analysis" title="Link to this heading">#</a></h2>
-<div class="admonition-example admonition" id="index-2">
+<div class="admonition-example admonition" id="index-3">
 <p class="admonition-title">Example</p>
 <p>Solve for <span class="math notranslate nohighlight">\(v_O(t)\)</span> using mesh analysis where</p>
 <div class="math notranslate nohighlight">
 \[
-v_S(t) = 12 \cos( 100 t) \mbox{V}
+v_S(t) = 12 \cos( 100 t)~\text{V}
 \]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
 \[
-i_S(t) = 4 \cos( 100 t + 90^\circ) \mbox{A}.
+i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 \]</div>
 <figure class="align-default" id="mesh-analysis-differential-equations">
 <a class="reference internal image-reference" href="_images/mesh-analysis-differential-equations.svg"><img alt="_images/mesh-analysis-differential-equations.svg" src="_images/mesh-analysis-differential-equations.svg" style="height: 400px;" />
@@ -666,7 +673,7 @@ i_S(t) = 4 \cos( 100 t + 90^\circ) \mbox{A}.
 <p>This simplifies the analysis because it means</p>
 <div class="math notranslate nohighlight">
 \[
-I_2(t) = i_S(t) = 4 \cos( 100 t + 90^\circ) \mbox{A}.
+I_2(t) = i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 \]</div>
 <p><strong>Combining the <span class="math notranslate nohighlight">\(I_1\)</span> and <span class="math notranslate nohighlight">\(I_2\)</span> equations</strong></p>
 <p>Substituting this expression for <span class="math notranslate nohighlight">\(I_2\)</span> into <a class="reference internal" href="#equation-loop-1-mesh">(19)</a> gives</p>
@@ -709,7 +716,7 @@ I_1(t) &amp;= -2.55741 e^{t/0.009}  \sin(100 t + 173.54^\circ)  + \kappa e^{-t/0
 <p>and then after more than <span class="math notranslate nohighlight">\(t \gg 5 \times 0.009\)</span> we get</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-I_1(t) &amp;= 2.55741 \cos(100t + 263.54^\circ) \mbox{A.}
+I_1(t) &amp;= 2.55741 \cos(100t + 263.54^\circ)~\text{A}.
 \end{align*}\]</div>
 <p><strong>Solving for <span class="math notranslate nohighlight">\(v_O(t)\)</span></strong></p>
 <p>Then</p>
@@ -718,24 +725,24 @@ I_1(t) &amp;= 2.55741 \cos(100t + 263.54^\circ) \mbox{A.}
 v_O(t) &amp;= (I_1(t) + I_2(t)) R_2 \\
 &amp;=  12.78705 \cos(100t + 263.54^\circ)   \\
 &amp;+ 20 \cos( 100 t + 90^\circ) \\
-&amp;= 7.4347 \cos(100 t + 101.16^\circ) \mbox{V.}
+&amp;= 7.4347 \cos(100 t + 101.16^\circ)~\text{V}.
 \end{align*}\]</div>
 </div>
 </div>
 </section>
 <section id="nodal-analysis">
 <h2>Nodal Analysis<a class="headerlink" href="#nodal-analysis" title="Link to this heading">#</a></h2>
-<div class="admonition-example admonition" id="index-3">
+<div class="admonition-example admonition" id="index-4">
 <p class="admonition-title">Example</p>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> using nodal analysis where</p>
 <div class="math notranslate nohighlight">
 \[
-v_S(t) = 6 \cos(100t) \mbox{V}
+v_S(t) = 6 \cos(100t)~\text{V}
 \]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
 \[
-i_S(t) = 4 \cos(100 t + 45^\circ) \mbox{A.}
+i_S(t) = 4 \cos(100 t + 45^\circ)~\text{A}.
 \]</div>
 <figure class="align-default" id="nodal-analysis-differential-equations">
 <a class="reference internal image-reference" href="_images/nodal-analysis-differential-equations.svg"><img alt="_images/nodal-analysis-differential-equations.svg" src="_images/nodal-analysis-differential-equations.svg" style="height: 300px;" />
@@ -845,30 +852,30 @@ RC \left( v_Y(t) - v_Z(t) \right) - \int v_Z(t) dt + c &amp;= 0
 &amp; + 40000 \cos(100 t + 45^\circ) \\
 &amp;- \frac{1}{R} \frac{d^2 v_Z(t)}{dt^2}  \\
 &amp;= 0\\
-&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-&amp;6000 \sin(100t) - 40000 \cos(100 t + 45^\circ)\\
-&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-&amp;-6000 \cos(100t + 90^\circ) - 40000 \cos(100 t + 45^\circ)\\
-&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  - 10 \frac{d v_Z(t)}{dt} - 1000 v_Z(t) = \\
-&amp; 44446 \cos(100 t - 129.5^\circ)
+&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+&amp;-6000 \sin(100t) + 40000 \cos(100 t + 45^\circ)\\
+&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+&amp;6000 \cos(100t + 90^\circ) + 40000 \cos(100 t + 45^\circ)\\
+&amp; 0.01 \frac{d^2 v_Z(t)}{dt^2}  + 10 \frac{d v_Z(t)}{dt} + 1000 v_Z(t) = \\
+&amp; 44446 \cos(100 t + 50.5^\circ)
 \end{align*}\]</div>
-<p>We can then solve this using <span class="bibtex-citation" id="id4">Dawkins [<a class="reference internal" href="#id15" title="Paul Dawkins. Differential Equations - Second Order DEs. https://tutorial.math.lamar.edu/Classes/DE/SecondOrderConcepts.aspx, 2022. [Online; accessed 28-June-2023].">2022</a>]</span> to find the homogenous and particular solutions.</p>
-<p><strong>Homogenous Solution</strong></p>
-<p>The characteristic equation for the homogenous solutions is</p>
+<p>We can then solve this using <span class="bibtex-citation" id="id4">Dawkins [<a class="reference internal" href="#id15" title="Paul Dawkins. Differential Equations - Second Order DEs. https://tutorial.math.lamar.edu/Classes/DE/SecondOrderConcepts.aspx, 2022. [Online; accessed 28-June-2023].">2022</a>]</span> to find the homogeneous and particular solutions.</p>
+<p><strong>Homogeneous Solution</strong></p>
+<p>The characteristic equation for the homogeneous solutions is</p>
 <div class="math notranslate nohighlight">
-\[ 0.01 r^2 - 10 r - 1000 = 0\]</div>
+\[ 0.01 r^2 + 10 r + 1000 = 0\]</div>
 <p>which has solutions</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-r &amp;= \frac{ 10 \pm \sqrt{100 - 4 \times 0.01 \times -1000}}{2 \times 0.01}\\
-&amp;= 1091.6 \mbox{ or  } -91.6
+r &amp;= \frac{ -10 \pm \sqrt{100 - 4 \times 0.01 \times 1000}}{2 \times 0.01}\\
+&amp;= -112.7 \text{ or } -887.3
 \end{align*}\]</div>
-<p>So the homogenous solution is</p>
+<p>So the homogeneous solution is</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-v_{Z_h}(t) = c_1 e^{1091.6 t} + c_2 e^{-91.6 t}
+v_{Z_h}(t) = c_1 e^{-112.7 t} + c_2 e^{-887.3 t}
 \end{align*}\]</div>
-<p>where <span class="math notranslate nohighlight">\(c_1\)</span> and <span class="math notranslate nohighlight">\(c_2\)</span> are constants that need to be determined by initial or other conditions on <span class="math notranslate nohighlight">\(v_{Z_h}(t)\)</span>.</p>
+<p>where <span class="math notranslate nohighlight">\(c_1\)</span> and <span class="math notranslate nohighlight">\(c_2\)</span> are constants that need to be determined by initial or other conditions on <span class="math notranslate nohighlight">\(v_{Z_h}(t)\)</span>. Both exponentials die away, so after a long time only the particular solution is left.</p>
 <p><strong>Particular Solution</strong></p>
 <p>To find the particular solution, assume</p>
 <div class="math notranslate nohighlight">
@@ -879,57 +886,65 @@ v_{Z_p}(t) = A \cos(100 t + B)
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 &amp;- 0.01 \times 100^2 A \cos(100 t + B)\\
-&amp;- 10 \times (-100 A \sin( 100 t + B))\\
-&amp; - 1000 A \cos(100 t + B)\\
+&amp;+ 10 \times (-100 A \sin( 100 t + B))\\
+&amp; + 1000 A \cos(100 t + B)\\
 &amp;=\\
 &amp;- 100 A \cos(100 t + B)\\
-&amp;+ 1000 A \sin( 100 t + B)\\
-&amp; - 1000 A \cos(100 t + B)\\
+&amp;- 1000 A \sin( 100 t + B)\\
+&amp; + 1000 A \cos(100 t + B)\\
 &amp;=\\
-&amp;- 100 A \cos(100 t + B)\\
-&amp;- 1000 A \cos( 100 t + B + 90^\circ)\\
-&amp; - 1000 A \cos(100 t + B)\\
-&amp;= 1486 A \cos(100 t + B - 137^\circ)
+&amp;900 A \cos(100 t + B)\\
+&amp;+ 1000 A \cos( 100 t + B + 90^\circ)\\
+&amp;= 1345.4 A \cos(100 t + B + 48.0^\circ)
 \end{align*}\]</div>
 <p>Equating the two sides of the equation</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-&amp; 1486 A \cos(100 t + B - 137^\circ) \\
-&amp; = 44446 \cos(100 t - 129.5^\circ)
+&amp; 1345.4 A \cos(100 t + B + 48.0^\circ) \\
+&amp; = 44446 \cos(100 t + 50.5^\circ)
 \end{align*}\]</div>
 <p>shows that</p>
 <div class="math notranslate nohighlight">
 \[
-A = 44446/1486 = 29.91
+A = 44446/1345.4 = 33.04
 \]</div>
 <p>and</p>
 <div class="math notranslate nohighlight">
 \[
-B = 7.5^\circ
+B = 50.5^\circ - 48.0^\circ = 2.5^\circ
 \]</div>
 <p>so that</p>
 <div class="math notranslate nohighlight">
 \[
-v_{Z_p}(t) = 29.91 \cos(100 t + 7.5^\circ) \mbox{V}
+v_{Z_p}(t) = 33.04 \cos(100 t + 2.5^\circ)~\text{V}
 \]</div>
 <p><strong>Finding <span class="math notranslate nohighlight">\(v_Y(t)\)</span></strong></p>
 <p>Then we can substitute <span class="math notranslate nohighlight">\(v_{Z_p}(t)\)</span> into <a class="reference internal" href="#equation-node-z-equation">(21)</a> to get</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-v_Y(t) &amp;=  29.91 \cos(100 t + 7.5^\circ) + \frac{1}{RC} \int 29.91 \cos(100 t + 7.5^\circ) dt + c\\
-&amp;= 29.91 \cos(100 t + 7.5^\circ) + 100 \int 29.91 \cos(100 t + 7.5^\circ) dt + c\\
-&amp;= 29.91 \cos(100 t + 7.5^\circ) +  29.91 \sin(100 t + 7.5^\circ) + c\\
-&amp;= 29.91 \cos(100 t + 7.5^\circ) -  29.91 \cos(100 t + 97.5^\circ) + c\\
-&amp;= 42.299 \cos(100 t - 37.5^\circ)
+v_Y(t) &amp;=  33.04 \cos(100 t + 2.5^\circ) + \frac{1}{RC} \int 33.04 \cos(100 t + 2.5^\circ) dt + c\\
+&amp;= 33.04 \cos(100 t + 2.5^\circ) + 100 \int 33.04 \cos(100 t + 2.5^\circ) dt + c\\
+&amp;= 33.04 \cos(100 t + 2.5^\circ) +  33.04 \sin(100 t + 2.5^\circ) + c\\
+&amp;= 33.04 \cos(100 t + 2.5^\circ) -  33.04 \cos(100 t + 92.5^\circ) + c\\
+&amp;= 46.72 \cos(100 t - 42.5^\circ)~\text{V}
 \end{align*}\]</div>
 <p><strong>Finding <span class="math notranslate nohighlight">\(v_O(t)\)</span></strong></p>
 <p>Then</p>
 <div class="math notranslate nohighlight">
 \[
-v_O(t) = v_Z(t) = 29.91 \cos(100 t + 7.5^\circ) \mbox{V}.
+v_O(t) = v_Z(t) = 33.04 \cos(100 t + 2.5^\circ)~\text{V}.
 \]</div>
 </div>
 </div>
+</section>
+<section id="was-it-worth-it">
+<h2>Was It Worth It?<a class="headerlink" href="#was-it-worth-it" title="Link to this heading">#</a></h2>
+<p>Look back at how much work these four examples took. Even the voltage divider, a circuit with one resistor and one inductor, needed an integrating factor, an integral, and a derivative. The nodal analysis example needed a second order differential equation, and a single wrong sign along the way would have changed the answer completely.</p>
+<p>Now look at the answers. Every source was a sinusoid, and every steady-state voltage and current was a sinusoid at the same frequency. Only the amplitude and the phase angle changed. We did all of that calculus just to find two numbers.</p>
+<p>The next chapter shows how to find those two numbers directly. A sinusoid is written as a single complex number called a phasor, and each resistor, inductor and capacitor is described by another complex number called its impedance. Here is the voltage divider example again, solved using phasors</p>
+<div class="math notranslate nohighlight">
+\[ V_O=(4\angle{45^\circ}~\text{V})\left[\frac{j1000}{1000+j1000}\right]=2.83\angle{90^\circ}~\text{V} \]</div>
+<p>That one line gives the same answer as before: an amplitude of <span class="math notranslate nohighlight">\(2\sqrt{2}=2.83~\text{V}\)</span> and a phase angle of <span class="math notranslate nohighlight">\(90^\circ\)</span>. Don’t worry if the notation is unfamiliar. It is explained in the <a class="reference internal" href="chapter-13.html#content-chapter-phasors"><span class="std std-ref">Alternating Current: Phasors</span></a> chapter, where the voltage divider and current divider examples are both solved again.</p>
 </section>
 <section id="references">
 <h2>References<a class="headerlink" href="#references" title="Link to this heading">#</a></h2>
@@ -1019,6 +1034,7 @@ v_O(t) = v_Z(t) = 29.91 \cos(100 t + 7.5^\circ) \mbox{V}.
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#current-divider">Current Divider</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mesh-analysis">Mesh Analysis</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nodal-analysis">Nodal Analysis</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#was-it-worth-it">Was It Worth It?</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#references">References</a></li>
 </ul>
   </nav></div>
@@ -1082,19 +1098,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- 03b94d04bbafe55a4932ae54e1cdd1148c73d7ea -->
+<!-- 72aa4efe9c92e4686f15e3025c8a22328565b765 -->
