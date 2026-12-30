@@ -21,6 +21,130 @@ kernelspec:
 :load: includes/python_imports.py
 ```
 
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+# Helper functions for the number line and complex plane figures in this chapter.
+import numpy as np
+from matplotlib import pyplot as plt
+
+BLUE, RED, ORANGE = '#2a78d6', '#c4262e', '#eb8a1a'
+
+
+def polar(r, degrees):
+    """The complex number with magnitude r and angle in degrees."""
+    return r*np.exp(1j*np.radians(degrees))
+
+
+def draw_vector(ax, start, end, color):
+    ax.annotate('', xy=(end.real, end.imag), xytext=(start.real, start.imag),
+                arrowprops=dict(arrowstyle='-|>', color=color, linewidth=2.5,
+                                mutation_scale=18, shrinkA=0, shrinkB=0))
+
+
+def number_line(file, vectors, limits=(-7, 7)):
+    """Each vector is (start, end, color, label, height above the line)."""
+    fig, ax = plt.subplots(figsize=(9, 1.6))
+    ax.annotate('', xy=(limits[1] + 0.6, 0), xytext=(limits[0] - 0.6, 0),
+                arrowprops=dict(arrowstyle='<|-|>', color='k', linewidth=1))
+    for n in range(limits[0], limits[1] + 1):
+        ax.plot([n, n], [-0.12, 0.12], color='k', linewidth=1)
+        ax.text(n, -0.25, f'${n}$', ha='center', va='top', fontsize=14)
+    for start, end, color, label, height in vectors:
+        draw_vector(ax, complex(start, height), complex(end, height), color)
+        ax.plot(end, 0, 'o', color=color, markersize=7)
+        ax.text((start + end)/2, height + 0.12, label, ha='center', va='bottom', fontsize=15)
+    ax.set_xlim(limits[0] - 0.7, limits[1] + 0.7)
+    ax.set_ylim(-0.9, 2)
+    ax.axis('off')
+    fig.savefig(file, bbox_inches='tight')
+    plt.close(fig)
+
+
+def complex_plane(file, vectors, limits, angles=(), points=()):
+    """Each vector is (start, end, color, label, place). The place is the side of the vector
+    for its label (1 or -1), or the (x, y) position of the left end of the label.
+    Each angle is (start, end, radius, label), in degrees. Each point is (value, label)."""
+    left, right, bottom, top = limits
+    fig, ax = plt.subplots(figsize=(6, 6*(top - bottom)/(right - left)))
+    ax.set_xticks(range(left, right + 1))
+    ax.set_yticks(range(bottom, top + 1))
+    ax.grid(color='0.88', linewidth=0.8)
+    ax.axhline(0, color='k', linewidth=1)
+    ax.axvline(0, color='k', linewidth=1)
+    size = (right - left)/10
+    box = dict(facecolor='white', edgecolor='none', pad=1)
+    for start, end, color, label, place in vectors:
+        start, end = complex(start), complex(end)
+        draw_vector(ax, start, end, color)
+        if isinstance(place, tuple):
+            ax.text(*place, label, fontsize=16, bbox=box, ha='left', va='center')
+            continue
+        normal = 1j*(end - start)/abs(end - start)*place
+        at = (start + end)/2 + 0.25*size*normal
+        ax.text(at.real, at.imag, label, fontsize=16, bbox=box,
+                ha='center' if abs(normal.real) < 0.3 else ('left' if normal.real > 0 else 'right'),
+                va='center' if abs(normal.imag) < 0.3 else ('bottom' if normal.imag > 0 else 'top'))
+    for start, end, radius, label in angles:
+        arc = polar(radius, np.linspace(start, end, 100))
+        ax.plot(arc.real, arc.imag, color='k', linewidth=1.2)
+        at = polar(radius + 0.2*size, (start + end)/2)
+        ax.text(at.real, at.imag, label, fontsize=16, bbox=box,
+                ha='center' if abs(at.real) < 0.01 else ('left' if at.real > 0 else 'right'), va='bottom' if abs(at.real) < 0.01 else 'center')
+    for value, label in points:
+        value = complex(value)
+        ax.plot(value.real, value.imag, 'ko', markersize=9)
+        ax.text(value.real + 0.25*size, value.imag + 0.25*size, label, fontsize=16)
+    ax.set_xlim(left, right)
+    ax.set_ylim(bottom, top)
+    ax.set_aspect('equal')
+    ax.set_xlabel('Real', fontsize=15)
+    ax.set_ylabel('Imaginary', fontsize=15)
+    ax.tick_params(labelsize=13)
+    fig.savefig(file, bbox_inches='tight')
+    plt.close(fig)
+
+
+def rotating_vector(file, degrees):
+    """A unit vector at an angle, next to the cosine wave traced out by its real part."""
+    end = polar(1, degrees)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5))
+    circle = polar(1, np.linspace(0, 360, 200))
+    ax1.plot(circle.real, circle.imag, color='0.75', linewidth=1)
+    draw_vector(ax1, 0j, end, BLUE)
+    ax1.plot([end.real, end.real], [0, end.imag], color='k', linestyle='--', linewidth=1)
+    ax1.plot([0, end.real], [0, 0], color=RED, linewidth=5, alpha=0.6)
+    at = polar(1.25, degrees)
+    ax1.text(at.real, at.imag, rf'${degrees}^\circ$', fontsize=16, ha='center', va='center',
+             bbox=dict(facecolor='white', edgecolor='none', pad=1))
+    ax1.set_xlim(-1.5, 1.5)
+    ax1.set_xticks([-1, 0, 1])
+    ax1.set_yticks([-1, 0, 1], ['$-j$', '$0$', '$j$'])
+    ax1.set_aspect('equal')
+    ax1.set_xlabel('Real', fontsize=15)
+    ax1.set_ylabel('Imaginary', fontsize=15)
+    angle = np.linspace(0, degrees, 400)
+    ax2.plot(angle, np.cos(np.radians(angle)), color=BLUE, linewidth=2.5)
+    ax2.plot([degrees, degrees], [0, end.real], color=RED, linewidth=5, alpha=0.6)
+    ax2.plot(degrees, end.real, 'o', color=BLUE, markersize=9, clip_on=False)
+    value = round(end.real, 3) + 0.0
+    ax2.text(degrees + (15 if degrees < 360 else -15), end.real + (0.12 if end.real > -0.1 else -0.12),
+             f'${value:g}$', fontsize=16, va='center', ha='left' if degrees < 360 else 'right')
+    ax2.set_xlim(0, 370)
+    ax2.set_xticks(range(0, 361, 90), [rf'${n}^\circ$' for n in range(0, 361, 90)])
+    ax2.set_yticks([-1, 0, 1])
+    ax2.set_xlabel('Angle', fontsize=15)
+    ax2.set_ylabel('$v$', fontsize=16, rotation=0)
+    for ax in (ax1, ax2):
+        ax.set_ylim(-1.5, 1.5)
+        ax.grid(color='0.88', linewidth=0.8)
+        ax.axhline(0, color='k', linewidth=1)
+        ax.tick_params(labelsize=13)
+    ax1.axvline(0, color='k', linewidth=1)
+    fig.savefig(file, bbox_inches='tight')
+    plt.close(fig)
+```
+
 ```{index} Phasors
 
 ```
@@ -39,87 +163,81 @@ Converting from a rotating vector to a sine wave.
 
 ```
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-0.svg', 0)
+```
+
+```{figure} rotating-vector-0.svg
 ---
 height: 300px
-name: LABEL_0
+name: rotating-vector-0
 ---
 ```
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-45.svg', 45)
+```
+
+```{figure} rotating-vector-45.svg
 ---
 height: 300px
-name: LABEL_1
+name: rotating-vector-45
 ---
 ```
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-90.svg', 90)
+```
+
+```{figure} rotating-vector-90.svg
 ---
 height: 300px
-name: LABEL_2
+name: rotating-vector-90
 ---
 ```
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-180.svg', 180)
+```
+
+```{figure} rotating-vector-180.svg
 ---
 height: 300px
-name: LABEL_3
+name: rotating-vector-180
 ---
 ```
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-270.svg', 270)
+```
+
+```{figure} rotating-vector-270.svg
 ---
 height: 300px
-name: LABEL_4
+name: rotating-vector-270
 ---
 ```
 
-```{figure} logo.png
----
-height: 300px
-name: LABEL_5
----
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+rotating_vector('rotating-vector-360.svg', 360)
 ```
 
-```{figure} logo.png
+```{figure} rotating-vector-360.svg
 ---
 height: 300px
-name: LABEL_6
----
-```
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_7
----
-```
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_8B
----
-```
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_9
----
-```
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_10
----
-```
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_11
+name: rotating-vector-360
 ---
 ```
 
@@ -140,19 +258,31 @@ The first thing you learned about numbers was how to count: 1,2,3,4,... Then you
 
 For instance, the number +2 locates a point on a 1D number line that is 2 units to the right of the origin
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('number-line-positive.svg', [(0, 2, BLUE, '$+2$', 0.5)])
+```
+
+```{figure} number-line-positive.svg
 ---
-height: 300px
-name: LABEL_12
+height: 120px
+name: number-line-positive
 ---
 ```
 
 and the number -3 locates a point that is three units to the left of the origin
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('number-line-negative.svg', [(0, -3, RED, '$-3$', 0.5)])
+```
+
+```{figure} number-line-negative.svg
 ---
-height: 300px
-name: LABEL_13
+height: 120px
+name: number-line-negative
 ---
 ```
 
@@ -164,10 +294,20 @@ For example, the number +2 can be expressed as a complex number by indicating th
 
 The real advantage of complex numbers is the ability to locate numbers that are not on the real number line. For instance, to locate a point 4 units from the origin in the 125$^\circ$ direction we can draw $4\angle 125^\circ$ in orange.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('complex-plane-polar-examples.svg',
+              [(0, 2, BLUE, r'$2\angle 0^\circ$', -1),
+               (0, -3, RED, r'$3\angle 180^\circ$', 1),
+               (0, polar(4, 125), ORANGE, r'$4\angle 125^\circ$', 1)],
+              (-5, 5, -2, 5))
+```
+
+```{figure} complex-plane-polar-examples.svg
 ---
 height: 300px
-name: LABEL_14
+name: complex-plane-polar-examples
 ---
 ```
 
@@ -177,10 +317,18 @@ In all instances we are locating a point with a distance from the origin and a d
 
 The form we have been using so far in this section is known as polar form. There are two other commonly used forms for complex numbers. In all cases the complex number represents a point on the complex plane. So let's pick a point on a plane:
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('complex-plane-point.svg',
+              [],
+              (-1, 6, -1, 5), points=[(4+3j, '')])
+```
+
+```{figure} complex-plane-point.svg
 ---
 height: 300px
-name: LABEL_15
+name: complex-plane-point
 ---
 ```
 
@@ -190,10 +338,19 @@ We can represent the location of the black dot shown on the plane above in three
 
 This is the form introduced earlier in this section. It specifies a direction and distance from the origin to the point.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('complex-plane-polar-form.svg',
+              [(0, 4+3j, BLUE, '$5$', 1)],
+              (-1, 6, -1, 5), angles=[(0, 36.86, 1.5, r'$36.86^\circ$')],
+              points=[(4+3j, r'$5\angle 36.86^\circ$')])
+```
+
+```{figure} complex-plane-polar-form.svg
 ---
 height: 300px
-name: LABEL_16
+name: complex-plane-polar-form
 ---
 ```
 
@@ -201,10 +358,20 @@ name: LABEL_16
 
 We can use the rectangular form to represent the same point. This form specifies a distance from the origin along the real (horizontal) axis and a distance from the real axis parallel to the imaginary (vertical) axis.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('complex-plane-rectangular-form.svg',
+              [(0, 4+3j, BLUE, '', 1),
+               (0, 4, RED, '$4$', -1),
+               (4, 4+3j, ORANGE, '$j3$', -1)],
+              (-1, 6, -1, 5), points=[(4+3j, '$4+j3$')])
+```
+
+```{figure} complex-plane-rectangular-form.svg
 ---
 height: 300px
-name: LABEL_17
+name: complex-plane-rectangular-form
 ---
 ```
 
@@ -232,10 +399,19 @@ $$
 
 Euler specified the angle of the complex value using radians rather than degrees. In the example we've been using $36.86^\circ$ is approximately $0.643$ radians. Therefore we can locate the same point on the plane shown below
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('complex-plane-exponential-form.svg',
+              [(0, 4+3j, BLUE, '$5$', 1)],
+              (-1, 6, -1, 5), angles=[(0, 36.86, 1.5, r'$0.643~\mathrm{rad}$')],
+              points=[(4+3j, '$5e^{j0.643}$')])
+```
+
+```{figure} complex-plane-exponential-form.svg
 ---
 height: 300px
-name: LABEL_18
+name: complex-plane-exponential-form
 ---
 ```
 
@@ -338,19 +514,31 @@ These problems are simplistic but allow us to illustrate the familiar operations
 
 Let's consider the first problem by showing the implied addition operation on a number line. The first move to the right can be represented by +2 and the second can be represented by +3. To add them together (2+3=5) on the number line we draw both vectors placing them "tip-to-tail".
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('addition-number-line.svg', [(0, 2, BLUE, '2 m', 0.5), (2, 5, RED, '3 m', 0.5)])
+```
+
+```{figure} addition-number-line.svg
 ---
-height: 300px
-name: LABEL_19
+height: 120px
+name: addition-number-line
 ---
 ```
 
 The result of the operation is the location that the combination points to, in this case +5.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('addition-number-line-result.svg', [(0, 5, ORANGE, '5 m', 0.5)])
+```
+
+```{figure} addition-number-line-result.svg
 ---
-height: 300px
-name: LABEL_20
+height: 120px
+name: addition-number-line-result
 ---
 ```
 
@@ -372,10 +560,20 @@ The result, $5+j0$, can be rewritten as simply 5 since $0\times j=0$
 
 We can take the same approach in the complex plane. Given two rectangular complex numbers, say $4+j3$ and $-2+j1$, we can add them together by placing them tip-to-tail on the complex plane.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('addition-complex-plane.svg',
+              [(0, 4+3j, BLUE, '$4+j3$', -1),
+               (4+3j, 2+4j, RED, '$-2+j1$', -1),
+               (0, 2+4j, ORANGE, '$2+j4$', 1)],
+              (-2, 6, -1, 6))
+```
+
+```{figure} addition-complex-plane.svg
 ---
 height: 300px
-name: LABEL_21
+name: addition-complex-plane
 ---
 ```
 
@@ -415,25 +613,51 @@ A scalar value has the same two pieces of information as a polar number. The dis
 
 When we negate a number (multiply by -1) we simply switch the side of the origin the number is located on. The distance from the origin remains the same.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('negation-number-line.svg', [(0, 2, BLUE, '$2$', 0.5), (0, -2, RED, '$-2$', 0.5)])
+```
+
+```{figure} negation-number-line.svg
 ---
-height: 300px
-name: LABEL_22
+height: 120px
+name: negation-number-line
 ---
 ```
 
 We can also consider these numbers in polar form. We are constrained to the real numbers for now. The negative sign can be replaced with the angle as we would if the numbers were not constrained to the real axis.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('negation-number-line-polar.svg', [(0, 2, BLUE, r'$2\angle 0^\circ$', 0.5), (0, -2, RED, r'$2\angle 180^\circ$', 0.5)])
+```
+
+```{figure} negation-number-line-polar.svg
 ---
-height: 300px
-name: LABEL_23
+height: 120px
+name: negation-number-line-polar
 ---
 ```
 
 So $-2\angle 0^\circ$ is equivalent to $2\angle 180^\circ$ and $-2\angle 180^\circ$ is equivalent to $2\angle 0^\circ$. This rotation by $180^\circ$ extends to the complex plane. Negating $5\angle 36.86^\circ$ is shown graphically here resulting in $5\angle 216.86^\circ$
 
-% REMOVED PICTURE
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('negation-complex-plane-polar.svg',
+              [(0, polar(5, 36.86), BLUE, r'$5\angle 36.86^\circ$', (1.9, 0.9)),
+               (0, polar(5, 216.86), RED, r'$5\angle 216.86^\circ$', (-1.9, -2.2))],
+              (-5, 5, -4, 4), angles=[(0, 216.86, 1.3, r'$216.86^\circ$')])
+```
+
+```{figure} negation-complex-plane-polar.svg
+---
+height: 300px
+name: negation-complex-plane-polar
+---
+```
 
 Mathematically we can find the negative of a complex number in either form. In polar form, we rotate by $180^\circ$ modulo 360 (never exceeding a magnitude of the angle of $360^\circ$). So
 
@@ -457,10 +681,19 @@ $$ -(4+j3)=-4-j3 $$
 
 Which we can see graphically as
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('negation-complex-plane.svg',
+              [(0, 4+3j, BLUE, '$4+j3$', -1),
+               (0, -4-3j, RED, '$-4-j3$', -1)],
+              (-5, 5, -4, 4))
+```
+
+```{figure} negation-complex-plane.svg
 ---
 height: 300px
-name: LABEL_24
+name: negation-complex-plane
 ---
 ```
 
@@ -502,28 +735,54 @@ Negate the second term, add it to the first. Let's consider this subtraction gra
 
 Start with the second term, $3+j2$ in this case.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('subtraction-second-operand.svg',
+              [(0, 3+2j, RED, '$3+j2$', 1)],
+              (-4, 4, -3, 4))
+```
+
+```{figure} subtraction-second-operand.svg
 ---
 height: 300px
-name: LABEL_25
+name: subtraction-second-operand
 ---
 ```
 
 Next, negate it.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('subtraction-negate.svg',
+              [(0, -3-2j, RED, '$-3-j2$', -1)],
+              (-4, 4, -3, 4))
+```
+
+```{figure} subtraction-negate.svg
 ---
 height: 300px
-name: LABEL_26
+name: subtraction-negate
 ---
 ```
 
 Finally, add the first operand, $1+j4$ in this case, by placing the vectors tip-to-tail.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('subtraction-result.svg',
+              [(0, -3-2j, RED, '$-3-j2$', 1),
+               (-3-2j, -2+2j, BLUE, '$1+j4$', (-4.3, 0.5)),
+               (0, -2+2j, ORANGE, '$-2+j2$', -1)],
+              (-5, 4, -3, 4))
+```
+
+```{figure} subtraction-result.svg
 ---
 height: 300px
-name: LABEL_27
+name: subtraction-result
 ---
 ```
 
@@ -541,10 +800,16 @@ One magnitude is stretched by the other. One angle is rotated by the other.
 
 Let's multiply two scalars. You were likely taught that a negative times a positive is a negative and a negative times a negative is a positive. This works fine for a single dimension but it is more general if restated as a stretch and a rotate. 2 times -3 can be shown on the number line though the vectors have been labeled in polar form.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('multiplication-positive-negative.svg', [(0, 2, BLUE, r'$2\angle 0^\circ$', 0.5), (0, -3, RED, r'$3\angle 180^\circ$', 0.5)])
+```
+
+```{figure} multiplication-positive-negative.svg
 ---
-height: 300px
-name: LABEL_28
+height: 120px
+name: multiplication-positive-negative
 ---
 ```
 
@@ -552,10 +817,16 @@ $2\angle 0^\circ$ is stretched to 3 times its length and rotated by $180^\circ$.
 
 $$ (2\times 3)\angle (0^\circ +180^\circ)=6\angle 180^\circ=-6 $$
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('multiplication-positive-negative-result.svg', [(0, -6, ORANGE, r'$6\angle 180^\circ=-6$', 0.5)])
+```
+
+```{figure} multiplication-positive-negative-result.svg
 ---
-height: 300px
-name: LABEL_29
+height: 120px
+name: multiplication-positive-negative-result
 ---
 ```
 
@@ -563,10 +834,16 @@ This result is consistent with the "negative times a positive is a negative" ada
 
 We can examine another case, -2 times -3, shown on the number line below with the value expressed as polar numbers.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('multiplication-negative-negative.svg', [(0, -2, BLUE, r'$2\angle 180^\circ$', 0.4), (0, -3, RED, r'$3\angle 180^\circ$', 1.3)])
+```
+
+```{figure} multiplication-negative-negative.svg
 ---
-height: 300px
-name: LABEL_30
+height: 120px
+name: multiplication-negative-negative
 ---
 ```
 
@@ -574,10 +851,16 @@ $2\angle 180^\circ$ is stretched to 3 times its length and rotated by $180^\circ
 
 $$ (2\times 3)\angle (180^\circ +180^\circ)=6\angle 360^\circ=6\angle 0^\circ=+6 $$
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('multiplication-negative-negative-result.svg', [(0, 6, ORANGE, r'$6\angle 0^\circ=+6$', 0.5)])
+```
+
+```{figure} multiplication-negative-negative-result.svg
 ---
-height: 300px
-name: LABEL_31
+height: 120px
+name: multiplication-negative-negative-result
 ---
 ```
 
@@ -593,10 +876,20 @@ $$ (2\times3)\angle(125^\circ+(-45^\circ))=6\angle 80^\circ $$
 
 Graphically the two operands and the product are shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('multiplication-complex-plane.svg',
+              [(0, polar(2, 125), BLUE, r'$2\angle 125^\circ$', 1),
+               (0, polar(3, -45), RED, r'$3\angle -45^\circ$', 1),
+               (0, polar(6, 80), ORANGE, r'$6\angle 80^\circ$', -1)],
+              (-4, 4, -3, 7))
+```
+
+```{figure} multiplication-complex-plane.svg
 ---
 height: 300px
-name: LABEL_32
+name: multiplication-complex-plane
 ---
 ```
 
@@ -608,19 +901,31 @@ $$ \frac{2}{1}\times\frac{1}{2}=\frac{2}{2}=1=1\angle 0^\circ $$
 
 Graphically, the two vectors shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('inverse-number-line.svg', [(0, 2, BLUE, '$2$', 1.2), (0, 0.5, RED, r'$\frac{1}{2}$', 0.3)], limits=(-3, 3))
+```
+
+```{figure} inverse-number-line.svg
 ---
-height: 300px
-name: LABEL_33
+height: 120px
+name: inverse-number-line
 ---
 ```
 
 results in
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+number_line('inverse-number-line-result.svg', [(0, 1, ORANGE, '$1$', 0.5)], limits=(-3, 3))
+```
+
+```{figure} inverse-number-line-result.svg
 ---
-height: 300px
-name: LABEL_34
+height: 120px
+name: inverse-number-line-result
 ---
 ```
 
@@ -636,10 +941,20 @@ $$ {2\angle25^\circ}\times(2\angle25^\circ)^{-1}=(2\times\frac{1}{2})\angle(25^\
 
 Graphically, $2\angle25^\circ$, its inverse, and the result of the multiplication are all shown here
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('inverse-complex-plane.svg',
+              [(0, polar(2, 25), BLUE, r'$2\angle 25^\circ$', 1),
+               (0, polar(1/2, -25), RED, r'$\frac{1}{2}\angle -25^\circ$', (0.5, -0.35)),
+               (0, 1, ORANGE, r'$1\angle 0^\circ$', (1.08, -0.15))],
+              (-1, 3, -1, 2))
+```
+
+```{figure} inverse-complex-plane.svg
 ---
 height: 300px
-name: LABEL_35
+name: inverse-complex-plane
 ---
 ```
 
@@ -661,28 +976,54 @@ $$ (6\angle75^\circ)\div(2\angle10^\circ)=(3\angle65^\circ) $$
 
 take the second operand
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('division-second-operand.svg',
+              [(0, polar(2, 10), RED, r'$2\angle 10^\circ$', 1)],
+              (-1, 5, -1, 6))
+```
+
+```{figure} division-second-operand.svg
 ---
 height: 300px
-name: LABEL_36
+name: division-second-operand
 ---
 ```
 
 Invert it.
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('division-invert.svg',
+              [(0, polar(1/2, -10), RED, r'$\frac{1}{2}\angle -10^\circ$', (0.55, -0.4))],
+              (-1, 5, -1, 6))
+```
+
+```{figure} division-invert.svg
 ---
 height: 300px
-name: LABEL_37
+name: division-invert
 ---
 ```
 
 Finally, multiply it by the first operand
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('division-result.svg',
+              [(0, polar(6, 75), BLUE, r'$6\angle 75^\circ$', (1.45, 4.5)),
+               (0, polar(1/2, -10), RED, r'$\frac{1}{2}\angle -10^\circ$', (0.55, -0.4)),
+               (0, polar(3, 65), ORANGE, r'$3\angle 65^\circ$', -1)],
+              (-1, 5, -1, 6))
+```
+
+```{figure} division-result.svg
 ---
 height: 300px
-name: LABEL_38
+name: division-result
 ---
 ```
 
@@ -698,19 +1039,35 @@ I said it was true so I will briefly demonstrate that using the operations and c
 
 The complex value $j$ can be plotted as
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('j-rectangular.svg',
+              [(0, 1j, BLUE, '$j$', -1)],
+              (-2, 2, -1, 2))
+```
+
+```{figure} j-rectangular.svg
 ---
 height: 300px
-name: LABEL_39
+name: j-rectangular
 ---
 ```
 
 To locate that same point we can express it as $1\angle90^\circ$
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('j-polar.svg',
+              [(0, 1j, BLUE, r'$1\angle 90^\circ$', 1)],
+              (-2, 2, -1, 2), angles=[(0, 90, 0.4, r'$90^\circ$')])
+```
+
+```{figure} j-polar.svg
 ---
 height: 300px
-name: LABEL_40
+name: j-polar
 ---
 ```
 
@@ -720,10 +1077,18 @@ $$ (1\angle90^\circ)\times(1\angle90^\circ)=(1\times1)\angle(90^\circ+90^\circ)=
 
 $1\angle180^\circ$ can also be expressed as -1
 
-```{figure} logo.png
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+complex_plane('j-squared.svg',
+              [(0, -1, ORANGE, r'$1\angle 180^\circ$', 1)],
+              (-2, 2, -1, 2), angles=[(0, 180, 0.4, r'$180^\circ$')])
+```
+
+```{figure} j-squared.svg
 ---
 height: 300px
-name: LABEL_41
+name: j-squared
 ---
 ```
 
