@@ -37,6 +37,7 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
   
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
@@ -486,10 +487,13 @@
 <section id="voltage-divider">
 <span id="index-0"></span><h2>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition" id="index-1">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="voltage-divider-resistor-inductor">
+<p class="admonition-title">Example 12.1</p>
+<figure class="no-caption align-default" id="voltage-divider-resistor-inductor">
 <a class="reference internal image-reference" href="_images/voltage-divider-resistor-inductor.svg"><img alt="_images/voltage-divider-resistor-inductor.svg" src="_images/voltage-divider-resistor-inductor.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 212 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-divider-resistor-inductor" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> given that <span class="math notranslate nohighlight">\(v_I(t)=4 \cos(10000t+45^\circ)~\text{V}\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -577,10 +581,13 @@ v_O(t) &amp;= L \frac{d~i(t)}{dt} \\
 <section id="current-divider">
 <h2>Current Divider<a class="headerlink" href="#current-divider" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition" id="index-2">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="current-divider-resistor-capacitor">
+<p class="admonition-title">Example 12.2</p>
+<figure class="no-caption align-default" id="current-divider-resistor-capacitor">
 <a class="reference internal image-reference" href="_images/current-divider-resistor-capacitor.svg"><img alt="_images/current-divider-resistor-capacitor.svg" src="_images/current-divider-resistor-capacitor.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 213 </span><span class="caption-text">​</span><a class="headerlink" href="#current-divider-resistor-capacitor" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400 \cos(1000t-30^\circ)~\text{mA}\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -633,7 +640,7 @@ i_O(t) &amp;= C \frac{d~v(t)}{dt} \\
 <section id="mesh-analysis">
 <h2>Mesh Analysis<a class="headerlink" href="#mesh-analysis" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition" id="index-3">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 12.3</p>
 <p>Solve for <span class="math notranslate nohighlight">\(v_O(t)\)</span> using mesh analysis where</p>
 <div class="math notranslate nohighlight">
 \[
@@ -644,16 +651,22 @@ v_S(t) = 12 \cos( 100 t)~\text{V}
 \[
 i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 \]</div>
-<figure class="align-default" id="mesh-analysis-differential-equations">
+<figure class="no-caption align-default" id="mesh-analysis-differential-equations">
 <a class="reference internal image-reference" href="_images/mesh-analysis-differential-equations.svg"><img alt="_images/mesh-analysis-differential-equations.svg" src="_images/mesh-analysis-differential-equations.svg" style="height: 400px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 214 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution using differential equations</p>
 <p>First, let’s define the mesh currents <span class="math notranslate nohighlight">\(I_1\)</span> and <span class="math notranslate nohighlight">\(I_2\)</span>.</p>
-<figure class="align-default" id="mesh-analysis-differential-equations-meshes">
+<figure class="no-caption align-default" id="mesh-analysis-differential-equations-meshes">
 <a class="reference internal image-reference" href="_images/mesh-analysis-differential-equations-meshes.svg"><img alt="_images/mesh-analysis-differential-equations-meshes.svg" src="_images/mesh-analysis-differential-equations-meshes.svg" style="height: 400px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 215 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations-meshes" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong><span class="math notranslate nohighlight">\(I_1\)</span> Mesh</strong></p>
 <p>Then, the KVL equation for the <span class="math notranslate nohighlight">\(I_1\)</span> mesh is</p>
@@ -733,7 +746,7 @@ v_O(t) &amp;= (I_1(t) + I_2(t)) R_2 \\
 <section id="nodal-analysis">
 <h2>Nodal Analysis<a class="headerlink" href="#nodal-analysis" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition" id="index-4">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 12.4</p>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> using nodal analysis where</p>
 <div class="math notranslate nohighlight">
 \[
@@ -744,16 +757,22 @@ v_S(t) = 6 \cos(100t)~\text{V}
 \[
 i_S(t) = 4 \cos(100 t + 45^\circ)~\text{A}.
 \]</div>
-<figure class="align-default" id="nodal-analysis-differential-equations">
+<figure class="no-caption align-default" id="nodal-analysis-differential-equations">
 <a class="reference internal image-reference" href="_images/nodal-analysis-differential-equations.svg"><img alt="_images/nodal-analysis-differential-equations.svg" src="_images/nodal-analysis-differential-equations.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 216 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution using differential equations</p>
 <p>First, let’s define the nodes and the component current directions.</p>
-<figure class="align-default" id="nodal-analysis-differential-equations-nodes">
+<figure class="no-caption align-default" id="nodal-analysis-differential-equations-nodes">
 <a class="reference internal image-reference" href="_images/nodal-analysis-differential-equations-nodes.svg"><img alt="_images/nodal-analysis-differential-equations-nodes.svg" src="_images/nodal-analysis-differential-equations-nodes.svg" style="height: 400px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 217 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations-nodes" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Inductor Current</strong></p>
 <p>The current in inductor <span class="math notranslate nohighlight">\(L\)</span> can be derived from</p>
@@ -1094,4 +1113,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->
+</html><!-- dd2dabe1b8d2593569406c3ef4eb690d58285e57 -->

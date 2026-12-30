@@ -395,6 +395,7 @@ with schemdraw.Drawing(file='mesh-toy-problem-mesh2.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:mesh-first
 Find $V_A$ in this circuit.
 
 ````{figure} mesh-toy-problem-mesh.svg
@@ -847,6 +848,7 @@ with schemdraw.Drawing(file='mesh-current-supply-annotated.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:mesh-current-supply
 Find the mesh currents in this circuit
 
 ````{figure} mesh-current-supply.svg
@@ -1178,6 +1180,7 @@ with schemdraw.Drawing(file='mesh-dependent-annotated.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:mesh-dependent
 
 ```{figure} mesh-dependent.svg
 ---
@@ -1324,6 +1327,7 @@ with schemdraw.Drawing(file='mesh-dependent-supers-annotated-supermesh.svg') as 
 Dependent supplies can also affect the KCL equations. Here is an example of that case:
 
 `````{admonition} Example
+:name: ex:mesh-dependent-supers
 Find the mesh currents
 
 ```{figure} mesh-dependent-supers.svg
@@ -1416,7 +1420,7 @@ We can use mesh analysis on some problems by writing values directly into the ma
 
 I'm comfortable using the shortcut on problems without dependent supplies. It is not impossible to use the shortcut on circuits with dependent supplies but I tend to slow down and make sure everything ends up in the right place for those circuits. I'll address use of the shortcut for those problems in the next section. Here we'll limit the discussion to those circuits without dependent supplies.
 
-We begin by setting up a matrix and vector appropriate for the circuit being analyzed. In the case of the first problem we solved using Mesh analysis, we used a 2x2 matrix and a 2x1 vector. Let revisit that problem
+We begin by setting up a matrix and vector appropriate for the circuit being analyzed. In {ref}`ex:mesh-first`, the first problem we solved using Mesh analysis, we used a 2x2 matrix and a 2x1 vector. Let's revisit that problem
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1549,7 +1553,7 @@ $$\begin{array}{c}
 -24&+48\\
 \end{array} \right]^{-1}\left[\begin{array}{c}+21\\0\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.167~\text{A}\\583.3~\text{mA}\end{array}\right]$$
 
-If you look back at the first time we analyzed this circuit you'll notice that the matrices appear similar but have some differences. The two systems may be different but are mathematically equivalent. Solving either system leads to the same mesh currents.
+If you look back at {ref}`ex:mesh-first`, the first time we analyzed this circuit, you'll notice that the matrices appear similar but have some differences. The two systems may be different but are mathematically equivalent. Solving either system leads to the same mesh currents.
 
 ````
 `````
@@ -1747,7 +1751,7 @@ $$ \begin{array}{c}
 ```
 ````
 
-We can handle circuits that have current supplies using a similar approach. let's take the first example as a circuit with a current supply that is **not** a super-mesh.
+We can handle circuits that have current supplies using a similar approach. Let's start with the circuit from {ref}`ex:mesh-current-supply`, which has a current supply that is **not** a super-mesh.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2212,7 +2216,7 @@ $$\begin{array}{c}
 10&-16\\
 \end{array} \right]^{-1}\left[\begin{array}{c}-12\\-12\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-947.4~\text{mA}\\157.9~\text{mA}\end{array}\right]$$
 
-The mesh currents match our previous two solutions for this circuit.  I take this route since I have more confidence in the outcome.  Speed is good.  Accuracy is better.
+The mesh currents match our previous two solutions for this circuit, in {ref}`ex:mesh-dependent` and just above.  I take this route since I have more confidence in the outcome.  Speed is good.  Accuracy is better.
 
 ````
 `````
@@ -2359,7 +2363,7 @@ $$
 \end{array} \right]^{-1}\left[\begin{array}{c}4~\text{mA}\\60~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}2~\text{mA}\\6~\text{mA}\\2~\text{mA}\end{array}\right]
 $$
 
-More consistent results!  Check against the previous to examples of analyzing this circuit.
+More consistent results!  Check against the previous two solutions for this circuit, in {ref}`ex:mesh-dependent-supers` and just above.
 ````
 `````
 

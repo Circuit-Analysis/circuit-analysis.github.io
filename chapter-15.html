@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,10 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -450,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Transients in Capacitors and Inductors</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -498,9 +499,12 @@
 <section id="discharging-capacitor">
 <h3>Discharging Capacitor<a class="headerlink" href="#discharging-capacitor" title="Link to this heading">#</a></h3>
 <p id="index-0">Consider a capacitor with an initial voltage of <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a resistor and begins to discharge. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
-<figure class="align-default" id="capacitor-discharging">
+<figure class="no-caption align-default" id="capacitor-discharging">
 <a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.1 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KCL at the top node and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -545,9 +549,12 @@
 <section id="charging-capacitor">
 <h3>Charging Capacitor<a class="headerlink" href="#charging-capacitor" title="Link to this heading">#</a></h3>
 <p id="index-1">Now consider a capacitor, again with an initial voltage of <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span>, that is connected to a voltage supply through a resistor at <span class="math notranslate nohighlight">\(t=0\)</span>. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
-<figure class="align-default" id="capacitor-charging">
+<figure class="no-caption align-default" id="capacitor-charging">
 <a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.2 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KCL at the node between the resistor and capacitor and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -589,9 +596,12 @@
 <section id="discharging-inductor">
 <h3>Discharging Inductor<a class="headerlink" href="#discharging-inductor" title="Link to this heading">#</a></h3>
 <p id="index-2">Consider an inductor with an initial current of <span class="math notranslate nohighlight">\(i_L(0^{-})\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a resistor and begins to discharge. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
-<figure class="align-default" id="inductor-discharging">
+<figure class="no-caption align-default" id="inductor-discharging">
 <a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.3 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -630,9 +640,12 @@
 <section id="charging-inductor">
 <h3>Charging Inductor<a class="headerlink" href="#charging-inductor" title="Link to this heading">#</a></h3>
 <p id="index-3">Now consider an inductor, again with an initial current of <span class="math notranslate nohighlight">\(i_L(0^{-})\)</span>, that is connected to a voltage supply through a resistor at <span class="math notranslate nohighlight">\(t=0\)</span>. The circuit for <span class="math notranslate nohighlight">\(t\geq 0\)</span> is shown here.</p>
-<figure class="align-default" id="inductor-charging">
+<figure class="no-caption align-default" id="inductor-charging">
 <a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.4 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -681,9 +694,12 @@
 \[ \tau=RC=(1~\text{k}\Omega)(1~\text{µF})=1~\text{ms} \]</div>
 <p>The time constant tells us how quickly the circuit responds. A larger time constant means a slower response. Notice that a larger resistance slows down the capacitor circuit but speeds up the inductor circuit.</p>
 <p>The figure below shows a capacitor discharging from an initial voltage of <span class="math notranslate nohighlight">\(V_0\)</span> and a capacitor charging from <span class="math notranslate nohighlight">\(0~\text{V}\)</span> to <span class="math notranslate nohighlight">\(V_S\)</span>. Time is shown in multiples of <span class="math notranslate nohighlight">\(\tau\)</span> so the plot applies to any values of <span class="math notranslate nohighlight">\(R\)</span> and <span class="math notranslate nohighlight">\(C\)</span>. The current in an inductor follows the same curves.</p>
-<figure class="align-default" id="time-constant">
+<figure class="no-caption align-default" id="time-constant">
 <a class="reference internal image-reference" href="_images/time-constant.svg"><img alt="_images/time-constant.svg" src="_images/time-constant.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.5 </span><span class="caption-text">​</span><a class="headerlink" href="#time-constant" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The table below lists the values at each multiple of <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -809,7 +825,7 @@
 \[ A=\left.\frac{X(s)}{s+b}\right|_{s=-a}\quad\text{and}\quad B=\left.\frac{X(s)}{s+a}\right|_{s=-b} \]</div>
 <p>Here are two examples worked in different ways. I don’t always remember how to use the formulas shown above as I will demonstrate in the first example. I can always remember how to derive it as I will show you in the second example.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 15.1</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{2s}{s^2+4s+3} \]</div>
@@ -826,7 +842,7 @@
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 15.2</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{1}{s^2+2s-3} \]</div>
@@ -864,10 +880,13 @@
 </section>
 <section id="discharging-capacitor-using-laplace-transforms">
 <h3>Discharging Capacitor using Laplace Transforms<a class="headerlink" href="#discharging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-7">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
-<figure class="align-default" id="capacitor-discharging-laplace">
+<p id="index-7">This is the same circuit as in <a class="reference internal" href="#capacitor-discharging"><span class="std std-numref">Fig. 15.1</span></a>, repeated here for convenience.</p>
+<figure class="no-caption align-default" id="capacitor-discharging-laplace">
 <a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.6 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging-laplace" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KCL at the top node and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -899,10 +918,13 @@
 </section>
 <section id="charging-capacitor-using-laplace-transforms">
 <h3>Charging Capacitor using Laplace Transforms<a class="headerlink" href="#charging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-8">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
-<figure class="align-default" id="capacitor-charging-laplace">
+<p id="index-8">This is the same circuit as in <a class="reference internal" href="#capacitor-charging"><span class="std std-numref">Fig. 15.2</span></a>, repeated here for convenience.</p>
+<figure class="no-caption align-default" id="capacitor-charging-laplace">
 <a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.7 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging-laplace" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KCL at the node between the resistor and capacitor and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -946,10 +968,13 @@
 </section>
 <section id="discharging-inductor-using-laplace-transforms">
 <h3>Discharging Inductor using Laplace Transforms<a class="headerlink" href="#discharging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-9">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
-<figure class="align-default" id="inductor-discharging-laplace">
+<p id="index-9">This is the same circuit as in <a class="reference internal" href="#inductor-discharging"><span class="std std-numref">Fig. 15.3</span></a>, repeated here for convenience.</p>
+<figure class="no-caption align-default" id="inductor-discharging-laplace">
 <a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.8 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging-laplace" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -983,10 +1008,13 @@
 </section>
 <section id="charging-inductor-using-laplace-transforms">
 <h3>Charging Inductor using Laplace Transforms<a class="headerlink" href="#charging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-10">This is the same circuit we solved earlier in this chapter, repeated here for convenience.</p>
-<figure class="align-default" id="inductor-charging-laplace">
+<p id="index-10">This is the same circuit as in <a class="reference internal" href="#inductor-charging"><span class="std std-numref">Fig. 15.4</span></a>, repeated here for convenience.</p>
+<figure class="no-caption align-default" id="inductor-charging-laplace">
 <a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 15.9 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging-laplace" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -1166,11 +1194,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->
+</html>

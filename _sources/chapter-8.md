@@ -524,6 +524,7 @@ with schemdraw.Drawing(file='nodal-voltage-source-connected-to-ground-nodes.svg'
 ```
 
 `````{admonition} Example
+:name: ex:nodal-grounded-supply
 
 Find $V_O$ and $I_O$ using Nodal Analysis.
 ```{figure} nodal-voltage-source-connected-to-ground.svg
@@ -766,7 +767,7 @@ The circuit has four non-reference nodes meaning we will write four equations. W
 
 **KVL for $V_S$**
 
-Let's start with the KVL equation. We write this KVL in a similar manner to the previous example. Here are the questions I ask myself when writing a KVL in this context:
+Let's start with the KVL equation. We write this KVL in a similar manner to {ref}`ex:nodal-grounded-supply`. Here are the questions I ask myself when writing a KVL in this context:
 
  * Which node is connected to the **positive** side of the source? **Node B**
  * Which node is connected to the **negative** side of the source? **Node C**

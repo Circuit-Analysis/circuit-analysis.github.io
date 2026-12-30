@@ -1705,6 +1705,7 @@ with schemdraw.Drawing(file='ac-mesh-example-currents.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:ac-mesh
 
 
 ```{figure} ac-mesh-example.svg
@@ -1913,7 +1914,7 @@ with schemdraw.Drawing(file='ac-superposition-current.svg') as d:
 ```
 
 `````{admonition} Example
-Use superposition to find $V_O$ in the [circuit from the mesh analysis example](ac-mesh-example).
+Use superposition to find $V_O$ in the circuit from {ref}`ex:ac-mesh`.
 
 ````{admonition} Solution
 :class: tip, dropdown
@@ -2033,6 +2034,7 @@ with schemdraw.Drawing(file='thevenin-differential-equations-equivalent.svg') as
 ```
 
 `````{admonition} Example
+:name: ex:ac-thevenin
 
 
 ```{figure} thevenin-differential-equations.svg
@@ -2150,7 +2152,7 @@ with schemdraw.Drawing(file='ac-norton-equivalent.svg') as d:
 ```
 
 `````{admonition} Example
-Find the Norton equivalent of the [circuit from the Thevenin example](thevenin-differential-equations).
+Find the Norton equivalent of the circuit from {ref}`ex:ac-thevenin`.
 
 ````{admonition} Solution
 :class: tip, dropdown

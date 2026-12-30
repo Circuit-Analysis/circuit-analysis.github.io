@@ -329,6 +329,7 @@ with schemdraw.Drawing(file='ac-power-example.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:ac-average-power
 The supply in this circuit is $120~\text{V}$ RMS. Find the average power it delivers.
 
 ```{figure} ac-power-example.svg
@@ -371,7 +372,7 @@ To see this, go back to the instantaneous power. Let $\theta=\theta_v-\theta_i$ 
 
 $$ p(t)=V_{RMS}I_{RMS}\cos\theta\left[1+\cos(2\omega t+2\theta_i)\right]-V_{RMS}I_{RMS}\sin\theta\sin(2\omega t+2\theta_i) $$
 
-The plot below shows the two parts for the circuit in the last example, at a frequency of $60~\text{Hz}$.
+The plot below shows the two parts for the circuit in {ref}`ex:ac-average-power`, at a frequency of $60~\text{Hz}$.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -454,7 +455,8 @@ The cosine of a positive angle is the same as the cosine of a negative angle, so
 - **Leading**: the current is ahead of the voltage. The angle $\theta_v-\theta_i$ is negative and the load is capacitive.
 
 `````{admonition} Example
-Find the apparent power and the power factor of the load in the [previous example](ac-power-example). How much current would a load with a power factor of 1 need for the same average power?
+:name: ex:power-factor
+Find the apparent power and the power factor of the load in {ref}`ex:ac-average-power`. How much current would a load with a power factor of 1 need for the same average power?
 
 ````{admonition} Solution
 :class: tip, dropdown
@@ -580,7 +582,7 @@ power_triangle('power-triangle-leading.svg', 900, -793.7,
 ```
 
 `````{admonition} Example
-Find the complex power delivered by the supply in the [same circuit](ac-power-example). Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.
+Find the complex power delivered by the supply in {ref}`ex:ac-average-power`. Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.
 
 ````{admonition} Solution
 :class: tip, dropdown
@@ -615,6 +617,7 @@ $$ S_R+S_L=1152+j864~\text{VA} $$
 `````
 
 `````{admonition} Example
+:name: ex:complex-power-leading
 A capacitive load is connected to a $240~\text{V}$ RMS supply. It draws $5~\text{A}$ RMS and dissipates $900~\text{W}$. Find its power factor, its reactive power and its impedance.
 
 ````{admonition} Solution
@@ -657,7 +660,7 @@ $$ Z=\frac{S}{I_{RMS}^2}=\frac{900-j794~\text{VA}}{(5~\text{A})^2}=36-j31.7~\Ome
 
 ```
 
-In the power factor example the supply had to provide $12~\text{A}$, but a load with a power factor of 1 would have needed only $9.6~\text{A}$. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn't do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.
+In {ref}`ex:power-factor` the supply had to provide $12~\text{A}$, but a load with a power factor of 1 would have needed only $9.6~\text{A}$. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn't do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.
 
 We usually can't change the load. A motor is inductive because of the way it works. What we can do is give the inductor something closer than the supply to trade energy with. Recall that inductors and capacitors have reactive power of opposite signs. If we add a capacitor to an inductive load, some or all of the reactive power cancels. This is called **power factor correction**.
 
@@ -725,7 +728,7 @@ plt.close(fig)
 ```
 
 `````{admonition} Example
-The load from the [previous examples](ac-power-example) has a complex power of $1152+j864~\text{VA}$ and is connected to a $120~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the capacitor needed to correct the power factor to
+The load from {ref}`ex:ac-average-power` has a complex power of $1152+j864~\text{VA}$ and is connected to a $120~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the capacitor needed to correct the power factor to
 
 1. 1
 1. 0.95 lagging
@@ -811,7 +814,7 @@ with schemdraw.Drawing(file='power-factor-leading.svg') as d:
 ```
 
 `````{admonition} Example
-The capacitive load from the [complex power example](power-triangle-leading) has a complex power of $900-j794~\text{VA}$ and is connected to a $240~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.
+The capacitive load from {ref}`ex:complex-power-leading` has a complex power of $900-j794~\text{VA}$ and is connected to a $240~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.
 
 ```{figure} power-factor-leading.svg
 ---
@@ -891,7 +894,7 @@ Sometimes the load can only be a resistor. Then there is nothing to cancel $X_{T
 $$ R_L=|Z_{TH}|=\sqrt{R_{TH}^2+X_{TH}^2} $$
 
 `````{admonition} Example
-In the phasors chapter we found the [Thevenin equivalent](thevenin-differential-equations-equivalent) $V_{TH}=50\angle{-150^\circ}~\text{V}$ and $Z_{TH}=10-j20~\Omega$. The voltage is a peak value.
+In {ref}`ex:ac-thevenin` we found the [Thevenin equivalent](thevenin-differential-equations-equivalent) $V_{TH}=50\angle{-150^\circ}~\text{V}$ and $Z_{TH}=10-j20~\Omega$. The voltage is a peak value.
 
 1. Find the load that receives the most power, and find that power.
 1. Find the best load if it can only be a resistor, and find the power it receives.

@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,10 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -450,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Power in Alternating Current Circuits</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -509,9 +510,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 \[ p(t)=v(t)i(t) \]</div>
 <p>Notice that the instantaneous power is a time-domain function just as the voltage and current signals used to calculate it are. It can change from instant to instant.</p>
 <p>The figure below shows a voltage and current signal on the top plot and the resulting instantaneous power on the bottom. The signals have a frequency of <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> with <span class="math notranslate nohighlight">\(V_p=10~\text{V}\)</span>, <span class="math notranslate nohighlight">\(I_p=5~\text{A}\)</span>, <span class="math notranslate nohighlight">\(\theta_v=0^\circ\)</span>, and <span class="math notranslate nohighlight">\(\theta_i=-60^\circ\)</span>. Draw a vertical line anywhere on the plot and convince yourself that the product of the two signals on the top is the value of the instantaneous power on the bottom plot.</p>
-<figure class="align-default" id="id1">
+<figure class="no-caption align-default" id="id1">
 <a class="reference internal image-reference" href="_images/instantaneous-power.svg"><img alt="_images/instantaneous-power.svg" src="_images/instantaneous-power.svg" style="height: 400px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.1 </span><span class="caption-text">​</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We are often more concerned with the energy supplied or consumed over a period of time. This would require the integration of the instantaneous power over a period of time which is tedious considering our signals are always sinusoidal in the AC case. To characterize the power consumption of a component we will begin to develop alternate means of describing the power supplied or dissipated in AC circuits.</p>
 </section>
@@ -614,13 +618,19 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <section id="general-form-of-rms-voltage-and-current">
 <h3>General Form of RMS Voltage and Current<a class="headerlink" href="#general-form-of-rms-voltage-and-current" title="Link to this heading">#</a></h3>
 <p>Instead we look for the constant voltage and current that would deliver the same average power to the resistor. We call these the effective voltage and current, and this approach is known as effective power. Effective power is often referred to as RMS power for reasons that will become apparent at the end of this section. To introduce effective power we will tell the story of two circuits: an AC circuit and a DC circuit. Those circuits are pictured here:</p>
-<figure class="align-default" id="rms-ac-circuit">
+<figure class="no-caption align-default" id="rms-ac-circuit">
 <a class="reference internal image-reference" href="_images/rms-ac-circuit.svg"><img alt="_images/rms-ac-circuit.svg" src="_images/rms-ac-circuit.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.2 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-ac-circuit" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="rms-dc-circuit">
+<figure class="no-caption align-default" id="rms-dc-circuit">
 <a class="reference internal image-reference" href="_images/rms-dc-circuit.svg"><img alt="_images/rms-dc-circuit.svg" src="_images/rms-dc-circuit.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.3 </span><span class="caption-text">​</span><a class="headerlink" href="#rms-dc-circuit" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Our goal is to find values for <span class="math notranslate nohighlight">\(V_{eff}\)</span> and <span class="math notranslate nohighlight">\(I_{eff}\)</span> such that the resistor in the AC circuit dissipates the same power as the resistor in the DC circuit. In other words, the two circuits will be <strong>effectively</strong> the same with regards to the power dissipated by the resistor.</p>
 <p>To determine values for the effective voltage and current we will use the form of power <span class="math notranslate nohighlight">\(P=I^2R\)</span> we get from combining Ohm’s Law and the definition of electrical power. We set up the following integral to find the average power in the AC circuit resistor using this form</p>
@@ -695,12 +705,15 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <p class="admonition-title">Peak or RMS?</p>
 <p>In the <a class="reference internal" href="chapter-13.html#content-chapter-phasors"><span class="std std-ref">Alternating Current: Phasors</span></a> chapter the magnitude of a phasor was the <strong>peak</strong> value. From here to the end of this chapter the magnitude is the <strong>RMS</strong> value. This is common when working with power because it removes the factor of <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span> from the equations. Impedances, phase angles and all of the analysis methods stay the same. When you read a problem, check which one is being used.</p>
 </div>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<div class="admonition-example admonition" id="ex-ac-average-power">
+<p class="admonition-title">Example 14.1</p>
 <p>The supply in this circuit is <span class="math notranslate nohighlight">\(120~\text{V}\)</span> RMS. Find the average power it delivers.</p>
-<figure class="align-default" id="ac-power-example">
+<figure class="no-caption align-default" id="ac-power-example">
 <a class="reference internal image-reference" href="_images/ac-power-example.svg"><img alt="_images/ac-power-example.svg" src="_images/ac-power-example.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.4 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-power-example" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
@@ -726,10 +739,13 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <p>To see this, go back to the instantaneous power. Let <span class="math notranslate nohighlight">\(\theta=\theta_v-\theta_i\)</span> be the angle between the voltage and the current. With a little trigonometry the instantaneous power can be split into two parts</p>
 <div class="math notranslate nohighlight">
 \[ p(t)=V_{RMS}I_{RMS}\cos\theta\left[1+\cos(2\omega t+2\theta_i)\right]-V_{RMS}I_{RMS}\sin\theta\sin(2\omega t+2\theta_i) \]</div>
-<p>The plot below shows the two parts for the circuit in the last example, at a frequency of <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span>.</p>
-<figure class="align-default" id="reactive-power-parts">
+<p>The plot below shows the two parts for the circuit in <a class="reference internal" href="#ex-ac-average-power"><span class="std std-ref">Example 14.1</span></a>, at a frequency of <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span>.</p>
+<figure class="no-caption align-default" id="reactive-power-parts">
 <a class="reference internal image-reference" href="_images/reactive-power-parts.svg"><img alt="_images/reactive-power-parts.svg" src="_images/reactive-power-parts.svg" style="height: 400px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.5 </span><span class="caption-text">​</span><a class="headerlink" href="#reactive-power-parts" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The first part is never negative. Its average is <span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\cos\theta\)</span>, which is the average power, <span class="math notranslate nohighlight">\(P\)</span>. In a series circuit like this one, it is the power dissipated by the resistor.</p>
 <p>The second part is positive half of the time and negative the other half, so its average is zero. Here it is the power moving into the inductor and back out again. The size of this swing is called the <strong>reactive power</strong></p>
@@ -782,9 +798,9 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <li><p><strong>Lagging</strong>: the current is behind the voltage. The angle <span class="math notranslate nohighlight">\(\theta_v-\theta_i\)</span> is positive and the load is inductive.</p></li>
 <li><p><strong>Leading</strong>: the current is ahead of the voltage. The angle <span class="math notranslate nohighlight">\(\theta_v-\theta_i\)</span> is negative and the load is capacitive.</p></li>
 </ul>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Find the apparent power and the power factor of the load in the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">previous example</span></a>. How much current would a load with a power factor of 1 need for the same average power?</p>
+<div class="admonition-example admonition" id="ex-power-factor">
+<p class="admonition-title">Example 14.2</p>
+<p>Find the apparent power and the power factor of the load in <a class="reference internal" href="#ex-ac-average-power"><span class="std std-ref">Example 14.1</span></a>. How much current would a load with a power factor of 1 need for the same average power?</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>We already know that the current is <span class="math notranslate nohighlight">\(12\angle{-36.9^\circ}~\text{A}\)</span> and the average power is <span class="math notranslate nohighlight">\(1152~\text{W}\)</span>. The apparent power is</p>
@@ -828,9 +844,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <li><p>The cosine of the angle is the power factor.</p></li>
 </ul>
 <p>Drawn on the complex plane, these make a right triangle called the <strong>power triangle</strong>.</p>
-<figure class="align-default" id="power-triangle">
+<figure class="no-caption align-default" id="power-triangle">
 <a class="reference internal image-reference" href="_images/power-triangle.svg"><img alt="_images/power-triangle.svg" src="_images/power-triangle.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.6 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Pythagoras’ theorem connects the three sides</p>
 <div class="math notranslate nohighlight">
@@ -841,8 +860,8 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 \[ S=I_{RMS}^2Z=\frac{V_{RMS}^2}{Z^*} \]</div>
 <p>Complex power has one more useful property: it is conserved. The complex power delivered by the supplies is equal to the sum of the complex powers of all of the loads. This is true however the loads are connected. Be careful not to add apparent powers, though. The magnitudes don’t add up unless all of the angles are the same.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Find the complex power delivered by the supply in the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">same circuit</span></a>. Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.</p>
+<p class="admonition-title">Example 14.3</p>
+<p>Find the complex power delivered by the supply in <a class="reference internal" href="#ex-ac-average-power"><span class="std std-ref">Example 14.1</span></a>. Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>The current is <span class="math notranslate nohighlight">\(I=12\angle{-36.9^\circ}~\text{A}\)</span>, so its conjugate is <span class="math notranslate nohighlight">\(I^*=12\angle{36.9^\circ}~\text{A}\)</span>. The complex power is</p>
@@ -852,9 +871,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <div class="math notranslate nohighlight">
 \[ S=1152+j864~\text{VA} \]</div>
 <p>We can read off all of the results at once: <span class="math notranslate nohighlight">\(P=1152~\text{W}\)</span>, <span class="math notranslate nohighlight">\(Q=864~\text{VAR}\)</span>, <span class="math notranslate nohighlight">\(|S|=1440~\text{VA}\)</span> and <span class="math notranslate nohighlight">\(pf=\cos(36.9^\circ)=0.8\)</span> lagging. The values of <span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(|S|\)</span> and the power factor match the ones we found earlier.</p>
-<figure class="align-default" id="power-triangle-lagging">
+<figure class="no-caption align-default" id="power-triangle-lagging">
 <a class="reference internal image-reference" href="_images/power-triangle-lagging.svg"><img alt="_images/power-triangle-lagging.svg" src="_images/power-triangle-lagging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.7 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-lagging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The same current flows through both components, so use <span class="math notranslate nohighlight">\(S=I_{RMS}^2Z\)</span> for each one</p>
 <div class="math notranslate nohighlight">
@@ -866,8 +888,8 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 \[ S_R+S_L=1152+j864~\text{VA} \]</div>
 </div>
 </div>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<div class="admonition-example admonition" id="ex-complex-power-leading">
+<p class="admonition-title">Example 14.4</p>
 <p>A capacitive load is connected to a <span class="math notranslate nohighlight">\(240~\text{V}\)</span> RMS supply. It draws <span class="math notranslate nohighlight">\(5~\text{A}\)</span> RMS and dissipates <span class="math notranslate nohighlight">\(900~\text{W}\)</span>. Find its power factor, its reactive power and its impedance.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
@@ -881,9 +903,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <div class="math notranslate nohighlight">
 \[ |Q|=\sqrt{|S|^2-P^2}=\sqrt{1200^2-900^2}=794~\text{VAR} \]</div>
 <p>The reactive power of a capacitive load is negative, so <span class="math notranslate nohighlight">\(Q=-794~\text{VAR}\)</span> and the triangle points down</p>
-<figure class="align-default" id="power-triangle-leading">
+<figure class="no-caption align-default" id="power-triangle-leading">
 <a class="reference internal image-reference" href="_images/power-triangle-leading.svg"><img alt="_images/power-triangle-leading.svg" src="_images/power-triangle-leading.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.8 </span><span class="caption-text">​</span><a class="headerlink" href="#power-triangle-leading" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The complex power is</p>
 <div class="math notranslate nohighlight">
@@ -896,7 +921,7 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 </section>
 <section id="power-factor-correction">
 <h2>Power Factor Correction<a class="headerlink" href="#power-factor-correction" title="Link to this heading">#</a></h2>
-<p id="index-5">In the power factor example the supply had to provide <span class="math notranslate nohighlight">\(12~\text{A}\)</span>, but a load with a power factor of 1 would have needed only <span class="math notranslate nohighlight">\(9.6~\text{A}\)</span>. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn’t do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.</p>
+<p id="index-5">In <a class="reference internal" href="#ex-power-factor"><span class="std std-ref">Example 14.2</span></a> the supply had to provide <span class="math notranslate nohighlight">\(12~\text{A}\)</span>, but a load with a power factor of 1 would have needed only <span class="math notranslate nohighlight">\(9.6~\text{A}\)</span>. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn’t do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.</p>
 <p>We usually can’t change the load. A motor is inductive because of the way it works. What we can do is give the inductor something closer than the supply to trade energy with. Recall that inductors and capacitors have reactive power of opposite signs. If we add a capacitor to an inductive load, some or all of the reactive power cancels. This is called <strong>power factor correction</strong>.</p>
 <p>The new component is connected in <em>parallel</em> with the load. There are two reasons for this</p>
 <ul class="simple">
@@ -925,16 +950,19 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <section id="a-lagging-circuit">
 <h3>A Lagging Circuit<a class="headerlink" href="#a-lagging-circuit" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>The load from the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">previous examples</span></a> has a complex power of <span class="math notranslate nohighlight">\(1152+j864~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(120~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the capacitor needed to correct the power factor to</p>
+<p class="admonition-title">Example 14.5</p>
+<p>The load from <a class="reference internal" href="#ex-ac-average-power"><span class="std std-ref">Example 14.1</span></a> has a complex power of <span class="math notranslate nohighlight">\(1152+j864~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(120~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the capacitor needed to correct the power factor to</p>
 <ol class="arabic simple">
 <li><p>1</p></li>
 <li><p>0.95 lagging</p></li>
 </ol>
 <p>Find the supply current in each case.</p>
-<figure class="align-default" id="power-factor-lagging">
+<figure class="no-caption align-default" id="power-factor-lagging">
 <a class="reference internal image-reference" href="_images/power-factor-lagging.svg"><img alt="_images/power-factor-lagging.svg" src="_images/power-factor-lagging.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.9 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-lagging" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
@@ -962,9 +990,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 \[ Q_C=379~\text{VAR}-864~\text{VAR}=-485~\text{VAR} \]</div>
 <div class="math notranslate nohighlight">
 \[ C=\frac{485~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=89.4~\text{µF} \]</div>
-<figure class="align-default" id="power-factor-triangle">
+<figure class="no-caption align-default" id="power-factor-triangle">
 <a class="reference internal image-reference" href="_images/power-factor-triangle.svg"><img alt="_images/power-factor-triangle.svg" src="_images/power-factor-triangle.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.10 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-triangle" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The new apparent power and supply current are</p>
 <div class="math notranslate nohighlight">
@@ -979,11 +1010,14 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <h3>A Leading Circuit<a class="headerlink" href="#a-leading-circuit" title="Link to this heading">#</a></h3>
 <p>Capacitive loads are less common, but the steps are the same. This time we add an inductor.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>The capacitive load from the <a class="reference internal" href="#power-triangle-leading"><span class="std std-ref">complex power example</span></a> has a complex power of <span class="math notranslate nohighlight">\(900-j794~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(240~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.</p>
-<figure class="align-default" id="power-factor-leading">
+<p class="admonition-title">Example 14.6</p>
+<p>The capacitive load from <a class="reference internal" href="#ex-complex-power-leading"><span class="std std-ref">Example 14.4</span></a> has a complex power of <span class="math notranslate nohighlight">\(900-j794~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(240~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.</p>
+<figure class="no-caption align-default" id="power-factor-leading">
 <a class="reference internal image-reference" href="_images/power-factor-leading.svg"><img alt="_images/power-factor-leading.svg" src="_images/power-factor-leading.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.11 </span><span class="caption-text">​</span><a class="headerlink" href="#power-factor-leading" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
@@ -1003,9 +1037,12 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <section id="maximum-power-transfer">
 <h2>Maximum Power Transfer<a class="headerlink" href="#maximum-power-transfer" title="Link to this heading">#</a></h2>
 <p id="index-6">In the <a class="reference internal" href="chapter-10.html#content-chapter-equivalentcircuits"><span class="std std-ref">Equivalent Circuits</span></a> chapter we found that a load receives the most power when its resistance is equal to the Thevenin resistance of the circuit it is connected to. What happens in an AC circuit, where both the circuit and the load have an impedance?</p>
-<figure class="align-default" id="ac-maximum-power">
+<figure class="no-caption align-default" id="ac-maximum-power">
 <a class="reference internal image-reference" href="_images/ac-maximum-power.svg"><img alt="_images/ac-maximum-power.svg" src="_images/ac-maximum-power.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 14.12 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-maximum-power" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Only the resistance of the load, <span class="math notranslate nohighlight">\(R_L\)</span>, dissipates power. The average power is</p>
 <div class="math notranslate nohighlight">
@@ -1027,8 +1064,8 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <div class="math notranslate nohighlight">
 \[ R_L=|Z_{TH}|=\sqrt{R_{TH}^2+X_{TH}^2} \]</div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>In the phasors chapter we found the <a class="reference internal" href="chapter-13.html#thevenin-differential-equations-equivalent"><span class="std std-ref">Thevenin equivalent</span></a> <span class="math notranslate nohighlight">\(V_{TH}=50\angle{-150^\circ}~\text{V}\)</span> and <span class="math notranslate nohighlight">\(Z_{TH}=10-j20~\Omega\)</span>. The voltage is a peak value.</p>
+<p class="admonition-title">Example 14.7</p>
+<p>In <a class="reference internal" href="chapter-13.html#ex-ac-thevenin"><span class="std std-ref">Example 13.8</span></a> we found the <a class="reference internal" href="chapter-13.html#thevenin-differential-equations-equivalent"><span class="std std-ref">Thevenin equivalent</span></a> <span class="math notranslate nohighlight">\(V_{TH}=50\angle{-150^\circ}~\text{V}\)</span> and <span class="math notranslate nohighlight">\(Z_{TH}=10-j20~\Omega\)</span>. The voltage is a peak value.</p>
 <ol class="arabic simple">
 <li><p>Find the load that receives the most power, and find that power.</p></li>
 <li><p>Find the best load if it can only be a resistor, and find the power it receives.</p></li>
@@ -1237,11 +1274,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->
+</html>

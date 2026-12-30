@@ -509,7 +509,7 @@ $$ F(s)=\frac{-0.25}{s+3}+\frac{0.25}{s-1} $$
 
 ```
 
-This is the same circuit we solved earlier in this chapter, repeated here for convenience.
+This is the same circuit as in {numref}`capacitor-discharging`, repeated here for convenience.
 
 ```{figure} capacitor-discharging.svg
 ---
@@ -552,7 +552,7 @@ $$ v_C(t)=v_C(0^{-})\exp\left(\frac{-t}{RC}\right) $$
 
 ```
 
-This is the same circuit we solved earlier in this chapter, repeated here for convenience.
+This is the same circuit as in {numref}`capacitor-charging`, repeated here for convenience.
 
 ```{figure} capacitor-charging.svg
 ---
@@ -607,7 +607,7 @@ $$ v_C(t)=V_S+\left[v_C(0^{-})-V_S\right]\exp\left(\frac{-t}{RC}\right) $$
 
 ```
 
-This is the same circuit we solved earlier in this chapter, repeated here for convenience.
+This is the same circuit as in {numref}`inductor-discharging`, repeated here for convenience.
 
 ```{figure} inductor-discharging.svg
 ---
@@ -652,7 +652,7 @@ $$ i_L(t)=i_L(0^{-})\exp\left(\frac{-t}{\frac{L}{R}}\right) $$
 
 ```
 
-This is the same circuit we solved earlier in this chapter, repeated here for convenience.
+This is the same circuit as in {numref}`inductor-charging`, repeated here for convenience.
 
 ```{figure} inductor-charging.svg
 ---

@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,10 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -450,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Nodal Analysis</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -502,18 +503,24 @@
 <section id="our-first-toy-problem">
 <h2>Our First Toy Problem<a class="headerlink" href="#our-first-toy-problem" title="Link to this heading">#</a></h2>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.1</p>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span> using Nodal Analysis.</p>
-<figure class="align-default" id="nodal-first-toy-problem-1">
+<figure class="no-caption align-default" id="nodal-first-toy-problem-1">
 <a class="reference internal image-reference" href="_images/nodal-first-toy-problem-1.svg"><img alt="_images/nodal-first-toy-problem-1.svg" src="_images/nodal-first-toy-problem-1.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.4 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-first-toy-problem-1" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Start by labeling the non-reference nodes as shown below. Pick a current direction for each passive component. For this problem that means the resistors. In future problems we’ll also label current directions for the other passive elements, the capacitors and inductors. These current arrows will help us keep the signs consistent in the system of equations we’re about to develop to find the unknowns.</p>
-<figure class="align-default" id="nodal-first-toy-problem-2-svg">
+<figure class="no-caption align-default" id="nodal-first-toy-problem-2-svg">
 <a class="reference internal image-reference" href="_images/nodal-first-toy-problem-2.svg"><img alt="_images/nodal-first-toy-problem-2.svg" src="_images/nodal-first-toy-problem-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.5 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-first-toy-problem-2-svg" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KCL for Node A</strong></p>
 <p>Each term in a KCL must be a current. In the case of node A there will be two terms since two circuit elements are connected to it. The first term I’ll write is the current through <span class="math notranslate nohighlight">\(I_S\)</span>. This term is a constant current and the simplest term we will encounter in Nodal Analysis.</p>
@@ -635,8 +642,8 @@ I_{R4}=\frac{V_C-0}{R_4}=\frac{V_C}{R_4}
 <p>And we’re done with this one. Again, we’re left with an equation with constants and the unknown node voltages, nothing more.</p>
 <p><strong>Solving the system of equations</strong></p>
 <p>We have three equations and three unknowns. Let’s collect the equations from above here for easy reference.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d908f12d-b68c-411f-b7b7-8c2fc7a4a6bc">
-<span class="eqno">(6)<a class="headerlink" href="#equation-d908f12d-b68c-411f-b7b7-8c2fc7a4a6bc" title="Permalink to this equation">#</a></span>\[\begin{eqnarray}
+<div class="amsmath math notranslate nohighlight" id="equation-7cd526aa-e997-413b-8682-32ae8ecde48f">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-7cd526aa-e997-413b-8682-32ae8ecde48f" title="Permalink to this equation">#</a></span>\[\begin{eqnarray}
 -\frac{1}{2}V_A+\frac{1}{2}V_B&amp;=&amp;-6\\
 \frac{1}{2}V_A-V_B+\frac{1}{4}V_C&amp;=&amp;0\\
 \frac{1}{4}V_B-\frac{3}{4}V_C&amp;=&amp;0
@@ -659,18 +666,24 @@ I_O=\frac{V_B-0}{R_2}=\frac{V_B}{R_2}=\frac{14.4~\text{V}}{4~\Omega}=3.6~\text{A
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.2</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> using Nodal Analysis.</p>
-<figure class="align-default" id="nodal-problem-2">
+<figure class="no-caption align-default" id="nodal-problem-2">
 <a class="reference internal image-reference" href="_images/nodal-problem-2.svg"><img alt="_images/nodal-problem-2.svg" src="_images/nodal-problem-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.6 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-problem-2" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Begin by locating the non-reference nodes and labeling the current directions through the passive components.</p>
-<figure class="align-default" id="nodal-problem-2-current">
+<figure class="no-caption align-default" id="nodal-problem-2-current">
 <a class="reference internal image-reference" href="_images/nodal-problem-2-current.svg"><img alt="_images/nodal-problem-2-current.svg" src="_images/nodal-problem-2-current.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.7 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-problem-2-current" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We will now write a KCL equation for each non-reference node.</p>
 <p><strong>KCL for Node A</strong></p>
@@ -769,19 +782,25 @@ V_{O}=V_B-V_C=-8-(-32)=24~\text{V}
 <p>Just as current sources create special cases for mesh analysis, voltage sources create special cases for Nodal analysis. We will write a KVL for each voltage supply in a circuit we are analyzing with nodal analysis. The rest of the equations in the system will be KCLs. These special cases are divided into two categories: 1) a voltage supply connecting a non-reference node and ground and 2) a voltage supply connecting two non-reference nodes. These next sections describe how to analyze circuits in these two categories using nodal analysis.</p>
 <section id="voltage-sources-connected-to-ground">
 <h3>Voltage Sources Connected to Ground<a class="headerlink" href="#voltage-sources-connected-to-ground" title="Link to this heading">#</a></h3>
-<div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<div class="admonition-example admonition" id="ex-nodal-grounded-supply">
+<p class="admonition-title">Example 8.3</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> and <span class="math notranslate nohighlight">\(I_O\)</span> using Nodal Analysis.</p>
-<figure class="align-default" id="nodal-voltage-source-connected-to-ground">
+<figure class="no-caption align-default" id="nodal-voltage-source-connected-to-ground">
 <a class="reference internal image-reference" href="_images/nodal-voltage-source-connected-to-ground.svg"><img alt="_images/nodal-voltage-source-connected-to-ground.svg" src="_images/nodal-voltage-source-connected-to-ground.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.8 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-voltage-source-connected-to-ground" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Begin by locating the non-reference nodes and labeling the current directions through the passive components. This step does not change due to the presence of the voltage supply.</p>
-<figure class="align-default" id="nodal-voltage-source-connected-to-ground-nodes">
+<figure class="no-caption align-default" id="nodal-voltage-source-connected-to-ground-nodes">
 <a class="reference internal image-reference" href="_images/nodal-voltage-source-connected-to-ground-nodes.svg"><img alt="_images/nodal-voltage-source-connected-to-ground-nodes.svg" src="_images/nodal-voltage-source-connected-to-ground-nodes.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.9 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-voltage-source-connected-to-ground-nodes" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The three non-reference node voltages are the unknown and require a system of three equations to find the solution. The presence of <span class="math notranslate nohighlight">\(V_S\)</span> in the circuit leads us to write a KVL for node C. The other two equations will be KCLs written for nodes A and B.</p>
 <p>I’ll start with the KVL since it is the equation receiving special treatment in this example. The other two equations are written in a manner similar to the previous examples.</p>
@@ -857,8 +876,8 @@ I_{R1}-I_{R2}-I_{R3}=0
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9948c3d5-d488-4e31-be9e-479d6946515d">
-<span class="eqno">(7)<a class="headerlink" href="#equation-9948c3d5-d488-4e31-be9e-479d6946515d" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-b56201fe-a4b3-47d7-9a56-a29cac18f238">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-b56201fe-a4b3-47d7-9a56-a29cac18f238" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
 &amp;&amp;V_C&amp;=8~\text{V}\nonumber\\
 -\frac{1}{6}V_A+&amp;\frac{1}{6}V_B&amp;&amp;=-\frac{2}{3}~\text{A}\nonumber\\
 \frac{1}{6}V_A-&amp;\frac{1}{3}V_B+&amp;\frac{1}{12}V_C&amp;=0~\text{A}\nonumber
@@ -890,22 +909,28 @@ I_{O}=\frac{V_B-0}{12}=\frac{2}{3}~\text{A}
 <h3>Voltage Sources Connected to Two Non-ground Nodes<a class="headerlink" href="#voltage-sources-connected-to-two-non-ground-nodes" title="Link to this heading">#</a></h3>
 <p>When a voltage supply connects two non-reference nodes we call it a “supernode”. We treat the voltage supply in a similar manner as the previous example. We write a KVL that includes that voltage supply. The problem we face is then writing a sufficient number of KCL equations to complete the system. Kirchhoff’s Current law can be stated more broadly to address this problem. Rather than stating that the algebraic sum of current entering a <strong>node</strong> is zero, we say that the algebraic sum of currents entering a <strong>bounded region</strong> is zero. Therefore, we can draw the bounded region around the voltage supply including the two nodes it connects to and write a KCL for this “super node”. Let’s look at an example.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.4</p>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span> using nodal analysis</p>
-<figure class="align-default" id="voltage-between-non-reference-nodes">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes.svg"><img alt="_images/voltage-between-non-reference-nodes.svg" src="_images/voltage-between-non-reference-nodes.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.10 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>We start by looking for non-reference nodes and labeling current directions as before. I’ll also draw the bounded region that forms the super node.</p>
-<figure class="align-default" id="voltage-between-non-reference-nodes-currents">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes-currents">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes-currents.svg"><img alt="_images/voltage-between-non-reference-nodes-currents.svg" src="_images/voltage-between-non-reference-nodes-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.11 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The circuit has four non-reference nodes meaning we will write four equations. We write one KVL since there is one voltage source. The rest of the equations, three in this case, are KCLs. Since there is a super node in this circuit one of the KCLs will be written for that super node.</p>
 <p><strong>KVL for <span class="math notranslate nohighlight">\(V_S\)</span></strong></p>
-<p>Let’s start with the KVL equation. We write this KVL in a similar manner to the previous example. Here are the questions I ask myself when writing a KVL in this context:</p>
+<p>Let’s start with the KVL equation. We write this KVL in a similar manner to <a class="reference internal" href="#ex-nodal-grounded-supply"><span class="std std-ref">Example 8.3</span></a>. Here are the questions I ask myself when writing a KVL in this context:</p>
 <ul class="simple">
 <li><p>Which node is connected to the <strong>positive</strong> side of the source? <strong>Node B</strong></p></li>
 <li><p>Which node is connected to the <strong>negative</strong> side of the source? <strong>Node C</strong></p></li>
@@ -986,8 +1011,8 @@ I_{R5}-I_{R6}=0
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the four equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d842375e-64d4-4ca9-9f06-e3831cb4f32f">
-<span class="eqno">(8)<a class="headerlink" href="#equation-d842375e-64d4-4ca9-9f06-e3831cb4f32f" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
+<div class="amsmath math notranslate nohighlight" id="equation-13550e61-cf7d-4686-89a7-b7e431b5aebe">
+<span class="eqno">(8.3)<a class="headerlink" href="#equation-13550e61-cf7d-4686-89a7-b7e431b5aebe" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
 ~&amp;~~\text{V}_B-&amp;~\text{V}_C~~&amp;~&amp;=8\nonumber\\
 \frac{1}{6}V_A-&amp;\frac{1}{4}V_B-&amp;\frac{3}{8}V_C+&amp;\frac{1}{8}V_D&amp;=0\nonumber\\
 -\frac{1}{2}V_A+&amp;\frac{1}{6}V_B&amp;~&amp;~&amp;=0\nonumber\\
@@ -1022,20 +1047,26 @@ I_O=\frac{-2.98}{4}+\frac{-2.98-(-1.15)}{8}=-975.4~\text{mA}
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.5</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> using nodal analysis</p>
-<figure class="align-default" id="voltage-between-non-reference-nodes-2">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes-2">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes-2.svg"><img alt="_images/voltage-between-non-reference-nodes-2.svg" src="_images/voltage-between-non-reference-nodes-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.12 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes-2" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>When I use this example in class there is a gotcha moment for about half the students. Count how many non-reference nodes before I label them in the next figure. If you said three, you’re not alone. Many students miss the node in between <span class="math notranslate nohighlight">\(V_S\)</span> and <span class="math notranslate nohighlight">\(R_4\)</span>. There are, in fact, four non-reference nodes. I’ll label them below along with the usual notations. There is also a voltage supply leading us to write a KVL for one equation instead of
 a KCL. Lastly, that voltage supply connects two non-reference nodes forming a super-node. One of the KCL equations will be written for the bounded region that encloses the two nodes connect to the voltage supply.</p>
 <p>Here is the schematic as I would annotate it prior to writing the system of equations for analysis</p>
-<figure class="align-default" id="voltage-between-non-reference-nodes-2-currents">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes-2-currents">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes-2-currents.svg"><img alt="_images/voltage-between-non-reference-nodes-2-currents.svg" src="_images/voltage-between-non-reference-nodes-2-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.13 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes-2-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KVL for <span class="math notranslate nohighlight">\(V_S\)</span></strong></p>
 <p>Here are the questions I ask myself when writing a KVL in this context:</p>
@@ -1119,8 +1150,8 @@ I_{R5}-I_{R6}=0
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the four equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-87a39b3e-5a64-4f92-85b4-0275b604b200">
-<span class="eqno">(9)<a class="headerlink" href="#equation-87a39b3e-5a64-4f92-85b4-0275b604b200" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
+<div class="amsmath math notranslate nohighlight" id="equation-df006b27-dc90-4832-a313-c978974b7973">
+<span class="eqno">(8.4)<a class="headerlink" href="#equation-df006b27-dc90-4832-a313-c978974b7973" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
 ~&amp;~~\text{V}_B-&amp;~\text{V}_C~~&amp;~&amp;=8\nonumber\\
 \frac{1}{6}V_A-&amp;\frac{1}{4}V_B-&amp;\frac{1}{8}V_C+&amp;\frac{1}{8}V_D&amp;=0\nonumber\\
 -\frac{1}{2}V_A+&amp;\frac{1}{6}V_B&amp;~&amp;~&amp;=0\nonumber\\
@@ -1149,18 +1180,24 @@ V_O=V_C-0=-5.732-0=-5.732~\text{V}
 <section id="nodal-analysis-with-dependent-supplies">
 <h3>Nodal Analysis with Dependent Supplies<a class="headerlink" href="#nodal-analysis-with-dependent-supplies" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.6</p>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span> using nodal analysis.</p>
-<figure class="align-default" id="id1">
+<figure class="no-caption align-default" id="id1">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies.svg"><img alt="_images/nodal-analysis-with-dependent-supplies.svg" src="_images/nodal-analysis-with-dependent-supplies.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.14 </span><span class="caption-text">​</span><a class="headerlink" href="#id1" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>There are no voltage supplies in this circuit so all of the equations will be KCL equations. There are three non-reference nodes so there will be three KCL equations. The difference in this problem is the presence of the dependent current source <span class="math notranslate nohighlight">\(I_{S2}\)</span>. We’ll write an expression for the control variable, <span class="math notranslate nohighlight">\(I_O\)</span> in this case. Here is the annotated schematic:</p>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-currents">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-currents">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies-currents.svg"><img alt="_images/nodal-analysis-with-dependent-supplies-currents.svg" src="_images/nodal-analysis-with-dependent-supplies-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.15 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Control Variable Expression</strong></p>
 <p>We’ll need this expression to relate the control variable to the unknown node voltages. Our goal when writing the system equations is to have equations that are comprised of constants and the unknown variables. The presence of a control variable in the system is address by substituting with this expression.</p>
@@ -1244,8 +1281,8 @@ I_{R4}+I_{S2}-I_{R3}=0
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-855c9f75-6775-4b84-89bf-e6efc9bec2b3">
-<span class="eqno">(10)<a class="headerlink" href="#equation-855c9f75-6775-4b84-89bf-e6efc9bec2b3" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-dd0f8651-f88a-4a33-abe9-eaecd56498aa">
+<span class="eqno">(8.5)<a class="headerlink" href="#equation-dd0f8651-f88a-4a33-abe9-eaecd56498aa" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
 -\frac{9}{8}V_A&amp;&amp;+V_C&amp;=4~\text{A}\nonumber\\
 -\frac{1}{4}V_A&amp;-\frac{1}{2}V_B&amp;&amp;=-4~\text{A}\nonumber\\
 \frac{5}{4}V_A&amp;&amp;-\frac{5}{4}V_C&amp;=0~\text{A}\nonumber
@@ -1268,17 +1305,23 @@ I_O=\frac{V_A-0}{R_1}=\frac{-32~\text{V}}{8~\Omega}=-4~\text{A}
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.7</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> using nodal analysis</p>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-2">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-2">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies-2.svg"><img alt="_images/nodal-analysis-with-dependent-supplies-2.svg" src="_images/nodal-analysis-with-dependent-supplies-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.16 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-2" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-2-currents">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-2-currents">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies-2-currents.svg"><img alt="_images/nodal-analysis-with-dependent-supplies-2-currents.svg" src="_images/nodal-analysis-with-dependent-supplies-2-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.17 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-2-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Control Variable Expression</strong></p>
 <div class="math notranslate nohighlight">
@@ -1350,8 +1393,8 @@ I_{S2}-\frac{V_C-V_B}{R_4}+I_{S3}=0
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b2ba521c-4b18-4d59-a85d-77d744555fb2">
-<span class="eqno">(11)<a class="headerlink" href="#equation-b2ba521c-4b18-4d59-a85d-77d744555fb2" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-4ad7f963-630a-459a-9e83-04a18489f0d6">
+<span class="eqno">(8.6)<a class="headerlink" href="#equation-4ad7f963-630a-459a-9e83-04a18489f0d6" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
 -\frac{7}{20}V_A&amp;-\frac{11}{4}V_B&amp;+3V_C&amp;=2~\text{A}\nonumber\\
 \frac{1}{4}V_A&amp;-\frac{19}{20}V_B&amp;+\frac{1}{2}V_C&amp;=0~\text{A}\nonumber\\
 &amp;\frac{1}{2}V_B&amp;-\frac{1}{2}V_C&amp;=-6~\text{A}\nonumber%alignment
@@ -1373,17 +1416,23 @@ V_O=V_C-V_B=123.58-111.58=12~\text{V}
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.8</p>
 <p>Find <span class="math notranslate nohighlight">\(I_x\)</span> using nodal analysis.</p>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-3">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-3">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies-3.svg"><img alt="_images/nodal-analysis-with-dependent-supplies-3.svg" src="_images/nodal-analysis-with-dependent-supplies-3.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.18 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-3" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-3-currents">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-3-currents">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies-3-currents.svg"><img alt="_images/nodal-analysis-with-dependent-supplies-3-currents.svg" src="_images/nodal-analysis-with-dependent-supplies-3-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.19 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-3-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Control Variable Expression</strong></p>
 <div class="math notranslate nohighlight">
@@ -1447,8 +1496,8 @@ V_C=15~\text{V}
 \]</div>
 <p><strong>Solve the System of Equations</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-82b8f991-88f1-4650-849a-be726f5a10fc">
-<span class="eqno">(12)<a class="headerlink" href="#equation-82b8f991-88f1-4650-849a-be726f5a10fc" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-ea8a5adf-d1a0-45fa-9a72-97ba9311a6b0">
+<span class="eqno">(8.7)<a class="headerlink" href="#equation-ea8a5adf-d1a0-45fa-9a72-97ba9311a6b0" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
   -V_A&amp;-\frac{2}{3}V_B&amp;+\frac{1}{3}V_C&amp;=0~\text{A}\nonumber\\
   -\frac{1}{6}V_A&amp;-\frac{1}{4}V_B&amp;+\frac{5}{24}V_C&amp;=0~\text{A}\nonumber\\
   &amp;&amp;V_C&amp;=15~\text{V}\nonumber%alignment
@@ -1472,9 +1521,12 @@ I_x=\frac{16.5-15}{12}=125~\text{mA}
 </section>
 <section id="nodal-analysis-with-an-ideal-operational-amplifier">
 <h3>Nodal Analysis with an Ideal Operational Amplifier<a class="headerlink" href="#nodal-analysis-with-an-ideal-operational-amplifier" title="Link to this heading">#</a></h3>
-<figure class="align-default" id="opamp">
+<figure class="no-caption align-default" id="opamp">
 <span id="index-2"></span><span id="index-1"></span><a class="reference internal image-reference" href="_images/opamp.svg"><img alt="_images/opamp.svg" src="_images/opamp.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.20 </span><span class="caption-text">​</span><a class="headerlink" href="#opamp" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>Assumptions about an ideal op-amp:</strong></p>
 <ul class="simple">
@@ -1483,20 +1535,26 @@ I_x=\frac{16.5-15}{12}=125~\text{mA}
 </ul>
 <p>The first assumption is only valid when the circuit has <strong>negative feedback</strong>, meaning a path from the output back to the inverting input (<span class="math notranslate nohighlight">\(V_-\)</span>), and the output is not saturated (stuck at its maximum or minimum voltage). With negative feedback, the op-amp adjusts its output until the two input voltages match. Without it, the inputs can be at different voltages, so check for negative feedback before setting <span class="math notranslate nohighlight">\(V_+ = V_-\)</span>.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.9</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> using nodal analysis</p>
-<figure class="align-default" id="opamp-dc-gain">
+<figure class="no-caption align-default" id="opamp-dc-gain">
 <a class="reference internal image-reference" href="_images/opamp-dc-gain.svg"><img alt="_images/opamp-dc-gain.svg" src="_images/opamp-dc-gain.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.21 </span><span class="caption-text">​</span><a class="headerlink" href="#opamp-dc-gain" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>This is a circuit that you could easily look up in a book, apply the given equations, and find whatever value you seek. However, if you don’t know where to find such a reference, or if the circuit is altered even slightly, this approach will fail. Instead, we can use the assumptions stated above and our knowledge of nodal analysis to develop a system of equations. We can then solve that system as we have previously to find the node voltages and any other values we need.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>The circuit has three non-reference nodes which I will label below. Just as before, the voltage supply leads us to write a KVL equation in place of one of the KCL equations. In a circuit with op-amps we also replace a KCL equation with a KVL for each op-amp. That KVL will reflect the first assumption stated above. Therefore, the system of equations for this analysis will consist of a KVL for the voltage supply, a KVL for the op-amp, and another KCL for one of the nodes.</p>
 <p>Let’s start by annotating the circuit just as before. The op-amp is not a passive component and therefore we do not assign it a current direction.</p>
-<figure class="align-default" id="opamp-dc-gain-currents">
+<figure class="no-caption align-default" id="opamp-dc-gain-currents">
 <a class="reference internal image-reference" href="_images/opamp-dc-gain-currents.svg"><img alt="_images/opamp-dc-gain-currents.svg" src="_images/opamp-dc-gain-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.22 </span><span class="caption-text">​</span><a class="headerlink" href="#opamp-dc-gain-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KVL for Node A</strong></p>
 <div class="math notranslate nohighlight">
@@ -1523,8 +1581,8 @@ V_B=0~\text{V}
 \]</div>
 <p><strong>Solve the System</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fc47e5bb-6977-4a7c-8057-c9cc54062572">
-<span class="eqno">(13)<a class="headerlink" href="#equation-fc47e5bb-6977-4a7c-8057-c9cc54062572" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-35678d56-4e12-46fc-9993-4f378f663c1a">
+<span class="eqno">(8.8)<a class="headerlink" href="#equation-35678d56-4e12-46fc-9993-4f378f663c1a" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
 V_A&amp;&amp;&amp;=10~\text{V}\nonumber\\
 ~&amp;~~~~~~~\text{V}_B&amp;~&amp;=0~\text{V}\nonumber\\%there has got to be a better way to align this
 \frac{1}{3k}V_A&amp;-\frac{6}{15k}&amp;V_B+\frac{1}{15k}V_C&amp;=0~\text{A}\nonumber
@@ -1546,16 +1604,22 @@ V_O=V_C-0=-50-0=-50~\text{V}
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="opamp-positive">
+<p class="admonition-title">Example 8.10</p>
+<figure class="no-caption align-default" id="opamp-positive">
 <a class="reference internal image-reference" href="_images/opamp-positive.svg"><img alt="_images/opamp-positive.svg" src="_images/opamp-positive.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.23 </span><span class="caption-text">​</span><a class="headerlink" href="#opamp-positive" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<figure class="align-default" id="opamp-positive-currents">
+<figure class="no-caption align-default" id="opamp-positive-currents">
 <a class="reference internal image-reference" href="_images/opamp-positive-currents.svg"><img alt="_images/opamp-positive-currents.svg" src="_images/opamp-positive-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.24 </span><span class="caption-text">​</span><a class="headerlink" href="#opamp-positive-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KVL for node A</strong></p>
 <div class="math notranslate nohighlight">
@@ -1586,8 +1650,8 @@ V_A-V_B=0
 \]</div>
 <p><strong>Solve the System</strong></p>
 <p>Let’s gather the results of the three equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e6c67d62-271e-4da0-b9a5-14b1b5631b5d">
-<span class="eqno">(14)<a class="headerlink" href="#equation-e6c67d62-271e-4da0-b9a5-14b1b5631b5d" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
+<div class="amsmath math notranslate nohighlight" id="equation-170faefa-7266-4ec0-8364-e221a904a7f1">
+<span class="eqno">(8.9)<a class="headerlink" href="#equation-170faefa-7266-4ec0-8364-e221a904a7f1" title="Permalink to this equation">#</a></span>\[\begin{alignat}{3}
 V_A&amp;&amp;&amp;=10~\text{V}\nonumber\\
 V_A&amp;-V_B&amp;~&amp;=0~\text{V}\nonumber\\%there has got to be a better way to align this
 ~&amp;-\frac{1}{3}&amp;V_B+\frac{1}{12}V_C&amp;=0~\text{A}\nonumber
@@ -1609,17 +1673,23 @@ I_O=\frac{V_C-0}{8}=\frac{40-0}{8}=5~\text{A}
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.11</p>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span> and <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
-<figure class="align-default" id="nodal-opamp-3">
+<figure class="no-caption align-default" id="nodal-opamp-3">
 <a class="reference internal image-reference" href="_images/nodal-opamp-3.svg"><img alt="_images/nodal-opamp-3.svg" src="_images/nodal-opamp-3.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.25 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-3" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<figure class="align-default" id="nodal-opamp-3-currents">
+<figure class="no-caption align-default" id="nodal-opamp-3-currents">
 <a class="reference internal image-reference" href="_images/nodal-opamp-3-currents.svg"><img alt="_images/nodal-opamp-3-currents.svg" src="_images/nodal-opamp-3-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.26 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-3-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KVL for node A</strong></p>
 <div class="math notranslate nohighlight">
@@ -1667,8 +1737,8 @@ V_C-V_D=0
 \]</div>
 <p><strong>Solve the System</strong></p>
 <p>Let’s gather the results of the four equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ad6b6f4a-5979-4ba7-800e-147838cb6c09">
-<span class="eqno">(15)<a class="headerlink" href="#equation-ad6b6f4a-5979-4ba7-800e-147838cb6c09" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
+<div class="amsmath math notranslate nohighlight" id="equation-9d1c1dac-5ae9-4650-a3c9-07a78834eb4d">
+<span class="eqno">(8.10)<a class="headerlink" href="#equation-9d1c1dac-5ae9-4650-a3c9-07a78834eb4d" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
 V_A&amp;&amp;&amp;&amp;=2~\text{V}\nonumber\\
 \frac{1}{4k}V_A&amp;-\frac{83}{140k}V_B&amp;+\frac{1}{7k}V_C&amp;+\frac{1}{5k}V_D&amp;=0~\text{A}\nonumber\\%there has got to be a better way to align this
 &amp;\frac{1}{7k}V_B&amp;-\frac{17}{70k}V_C&amp;&amp;=0~\text{A}\nonumber\\%there has got to be a better way to align this
@@ -1697,17 +1767,23 @@ I_O=I_{R4}=\frac{V_D-V_B}{5k}=\frac{751.9~\text{mV}-1.278~\text{V}}{5k}=-105.3~\
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 8.12</p>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span></p>
-<figure class="align-default" id="nodal-opamp-example-54">
+<figure class="no-caption align-default" id="nodal-opamp-example-54">
 <a class="reference internal image-reference" href="_images/nodal-opamp-example-54.svg"><img alt="_images/nodal-opamp-example-54.svg" src="_images/nodal-opamp-example-54.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.27 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-example-54" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<figure class="align-default" id="nodal-opamp-example-54-currents">
+<figure class="no-caption align-default" id="nodal-opamp-example-54-currents">
 <a class="reference internal image-reference" href="_images/nodal-opamp-example-54-currents.svg"><img alt="_images/nodal-opamp-example-54-currents.svg" src="_images/nodal-opamp-example-54-currents.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.28 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-example-54-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><strong>KVL for super-node (A and B)</strong></p>
 <div class="math notranslate nohighlight">
@@ -1747,8 +1823,8 @@ V_C=0~\text{V}
 \]</div>
 <p><strong>Solve the system</strong></p>
 <p>Let’s gather the results of the four equations written above</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ff678137-81f2-4a43-b83a-1ffb34268a24">
-<span class="eqno">(16)<a class="headerlink" href="#equation-ff678137-81f2-4a43-b83a-1ffb34268a24" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
+<div class="amsmath math notranslate nohighlight" id="equation-65881a80-a09c-4164-b41f-74ca652b1687">
+<span class="eqno">(8.11)<a class="headerlink" href="#equation-65881a80-a09c-4164-b41f-74ca652b1687" title="Permalink to this equation">#</a></span>\[\begin{alignat}{4}
 V_A&amp;~-V_B&amp;&amp;&amp;=4~\text{V}\nonumber\\
 -\frac{1}{6}V_A&amp;-\frac{1}{6}V_B&amp;+\frac{1}{18}V_C&amp;&amp;=0~\text{A}\nonumber\\%there has got to be a better way to align this
 &amp;&amp;V_C&amp;&amp;=0~\text{V}\nonumber\\
@@ -1779,49 +1855,82 @@ I_O=-\frac{0-8}{72}+\frac{8-0}{12}=\frac{7}{9}~\text{A}=777.8~\text{mA}
 </section>
 <section id="the-shortcut">
 <h2>The Shortcut<a class="headerlink" href="#the-shortcut" title="Link to this heading">#</a></h2>
-<figure class="align-default" id="nodal-first-toy-problem-1-shortcut">
+<figure class="no-caption align-default" id="nodal-first-toy-problem-1-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-first-toy-problem-1.svg"><img alt="_images/nodal-first-toy-problem-1.svg" src="_images/nodal-first-toy-problem-1.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.29 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-first-toy-problem-1-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-problem-2-shortcut">
+<figure class="no-caption align-default" id="nodal-problem-2-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-problem-2.svg"><img alt="_images/nodal-problem-2.svg" src="_images/nodal-problem-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.30 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-problem-2-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-voltage-source-connected-to-ground-shortcut">
+<figure class="no-caption align-default" id="nodal-voltage-source-connected-to-ground-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-voltage-source-connected-to-ground.svg"><img alt="_images/nodal-voltage-source-connected-to-ground.svg" src="_images/nodal-voltage-source-connected-to-ground.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.31 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-voltage-source-connected-to-ground-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="voltage-between-non-reference-nodes-shortcut">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes-shortcut">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes.svg"><img alt="_images/voltage-between-non-reference-nodes.svg" src="_images/voltage-between-non-reference-nodes.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.32 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="voltage-between-non-reference-nodes-2-shortcut">
+<figure class="no-caption align-default" id="voltage-between-non-reference-nodes-2-shortcut">
 <a class="reference internal image-reference" href="_images/voltage-between-non-reference-nodes-2.svg"><img alt="_images/voltage-between-non-reference-nodes-2.svg" src="_images/voltage-between-non-reference-nodes-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.33 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-between-non-reference-nodes-2-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-analysis-with-dependent-supplies-shortcut">
+<figure class="no-caption align-default" id="nodal-analysis-with-dependent-supplies-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-analysis-with-dependent-supplies.svg"><img alt="_images/nodal-analysis-with-dependent-supplies.svg" src="_images/nodal-analysis-with-dependent-supplies.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.34 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-with-dependent-supplies-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-dependent-2">
+<figure class="no-caption align-default" id="nodal-dependent-2">
 <a class="reference internal image-reference" href="_images/nodal-dependent-2.svg"><img alt="_images/nodal-dependent-2.svg" src="_images/nodal-dependent-2.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.35 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-dependent-2" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-opamp-inverting">
+<figure class="no-caption align-default" id="nodal-opamp-inverting">
 <a class="reference internal image-reference" href="_images/nodal-opamp-inverting.svg"><img alt="_images/nodal-opamp-inverting.svg" src="_images/nodal-opamp-inverting.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.36 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-inverting" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-opamp-noninverting">
+<figure class="no-caption align-default" id="nodal-opamp-noninverting">
 <a class="reference internal image-reference" href="_images/nodal-opamp-noninverting.svg"><img alt="_images/nodal-opamp-noninverting.svg" src="_images/nodal-opamp-noninverting.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.37 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-noninverting" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-opamp-shortcut">
+<figure class="no-caption align-default" id="nodal-opamp-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-opamp-shortcut.svg"><img alt="_images/nodal-opamp-shortcut.svg" src="_images/nodal-opamp-shortcut.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.38 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
-<figure class="align-default" id="nodal-opamp-super-shortcut">
+<figure class="no-caption align-default" id="nodal-opamp-super-shortcut">
 <a class="reference internal image-reference" href="_images/nodal-opamp-super-shortcut.svg"><img alt="_images/nodal-opamp-super-shortcut.svg" src="_images/nodal-opamp-super-shortcut.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 8.39 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-opamp-super-shortcut" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 <section id="strategy-for-nodal-analysis">
@@ -1979,11 +2088,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->
+</html>

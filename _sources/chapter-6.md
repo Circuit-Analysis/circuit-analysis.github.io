@@ -99,7 +99,7 @@ This problem is not as easy to solve as the previous one. In the next section, w
 
 ## Solving Linear Systems
 
-The equations in the [second lumber example](ex:lumber2) are harder to solve than the single equation in [this example](ex:lumber1). This is because the second example has 3 $\green{\rm unknowns}$ or variables. The second example must satisfy all three constraints _simultaneously_. This is the reason that these linear systems are sometimes called _simultaneous equations_.
+The equations in {ref}`ex:lumber2` are harder to solve than the single equation in {ref}`ex:lumber1`. This is because the second example has 3 $\green{\rm unknowns}$ or variables. The second example must satisfy all three constraints _simultaneously_. This is the reason that these linear systems are sometimes called _simultaneous equations_.
 
 ```{index} simultaneous equations
 
@@ -117,7 +117,7 @@ Substitution involves manipulating one of the equations so that a single unknown
 
 ```{admonition} Example
  :name: ex:subst
-Let's revisit the equations we had in the [second lumber example](ex:lumber2).
+Let's revisit the equations we had in {ref}`ex:lumber2`.
 
 
 \begin{align*}
@@ -156,11 +156,11 @@ And to check that our first equation is satisfied, we can substitute all values 
 
 ### Elimination
 
-Elimination involves adding or subtracting the equations we have so that one or more of the unknowns is eliminated. Once we've eliminated all but one of the unknowns, we can then solve the problem with the remaining single unknown like we did in [this example](ex:lumber1).
+Elimination involves adding or subtracting the equations we have so that one or more of the unknowns is eliminated. Once we've eliminated all but one of the unknowns, we can then solve the problem with the remaining single unknown like we did in {ref}`ex:lumber1`.
 
 ```{admonition} Example
  :name: ex:elim
-Let's revisit the equations we had in the [second lumber example](ex:lumber2).
+Let's revisit the equations we had in {ref}`ex:lumber2`.
 
 To apply elimination, we need to get all equations into a similar form with all the unknowns on the left and the constants on the right.
 

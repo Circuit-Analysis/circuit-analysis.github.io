@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,10 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -450,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Alternating Current: Phasors</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -529,40 +530,58 @@
 <a class="reference internal image-reference" href="_images/SineCurveUnitCircle.gif"><img alt="_images/SineCurveUnitCircle.gif" src="_images/SineCurveUnitCircle.gif" style="height: 450px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 53 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.1 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p id="index-1">The height of the tip is measured along the vertical, or imaginary, axis. We could just as well follow the tip along the horizontal, or real, axis. We will do that from here on. Don’t worry about the names of the axes yet, they are explained in the next section.</p>
 <p>The figures below stop the vector at six angles. On the left is the vector, which has a length of 1. Its horizontal part is marked in red. On the right, the horizontal part is plotted against the angle.</p>
 <p>At <span class="math notranslate nohighlight">\(0^\circ\)</span> the vector points along the real axis, so its horizontal part is the full length of the vector.</p>
-<figure class="align-default" id="rotating-vector-0">
+<figure class="no-caption align-default" id="rotating-vector-0">
 <a class="reference internal image-reference" href="_images/rotating-vector-0.svg"><img alt="_images/rotating-vector-0.svg" src="_images/rotating-vector-0.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.2 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-0" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>As the vector rotates, the horizontal part shrinks. At <span class="math notranslate nohighlight">\(45^\circ\)</span> it is <span class="math notranslate nohighlight">\(\cos 45^\circ=0.707\)</span>.</p>
-<figure class="align-default" id="rotating-vector-45">
+<figure class="no-caption align-default" id="rotating-vector-45">
 <a class="reference internal image-reference" href="_images/rotating-vector-45.svg"><img alt="_images/rotating-vector-45.svg" src="_images/rotating-vector-45.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.3 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-45" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(90^\circ\)</span> the vector points straight up and has no horizontal part.</p>
-<figure class="align-default" id="rotating-vector-90">
+<figure class="no-caption align-default" id="rotating-vector-90">
 <a class="reference internal image-reference" href="_images/rotating-vector-90.svg"><img alt="_images/rotating-vector-90.svg" src="_images/rotating-vector-90.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.4 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-90" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(180^\circ\)</span> the vector points in the opposite direction from where it started, so the horizontal part is <span class="math notranslate nohighlight">\(-1\)</span>.</p>
-<figure class="align-default" id="rotating-vector-180">
+<figure class="no-caption align-default" id="rotating-vector-180">
 <a class="reference internal image-reference" href="_images/rotating-vector-180.svg"><img alt="_images/rotating-vector-180.svg" src="_images/rotating-vector-180.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.5 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-180" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(270^\circ\)</span> the vector points straight down, and the horizontal part is zero again.</p>
-<figure class="align-default" id="rotating-vector-270">
+<figure class="no-caption align-default" id="rotating-vector-270">
 <a class="reference internal image-reference" href="_images/rotating-vector-270.svg"><img alt="_images/rotating-vector-270.svg" src="_images/rotating-vector-270.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.6 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-270" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(360^\circ\)</span> the vector is back where it started and the pattern repeats.</p>
-<figure class="align-default" id="rotating-vector-360">
+<figure class="no-caption align-default" id="rotating-vector-360">
 <a class="reference internal image-reference" href="_images/rotating-vector-360.svg"><img alt="_images/rotating-vector-360.svg" src="_images/rotating-vector-360.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.7 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-360" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The curve on the right is a cosine. The vector and the curve carry the same information, so we can use either one to describe the sinusoid.</p>
 <section id="describing-a-sinusoid">
@@ -588,7 +607,7 @@
 <div class="math notranslate nohighlight">
 \[ \omega=2\pi{f}=\frac{2\pi}{T} \]</div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
+<p class="admonition-title">Example 13.1</p>
 <p>Find the amplitude, angular frequency, phase angle, frequency and period of</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=4\cos(10000t+45^\circ)~\text{V} \]</div>
@@ -608,9 +627,12 @@
 <section id="converting-between-sine-and-cosine">
 <h3>Converting Between Sine and Cosine<a class="headerlink" href="#converting-between-sine-and-cosine" title="Link to this heading">#</a></h3>
 <p>A sine and a cosine have the same shape. The only difference is where they start: the sine reaches its peak <span class="math notranslate nohighlight">\(90^\circ\)</span> after the cosine does.</p>
-<figure class="align-default" id="sine-cosine-shift">
+<figure class="no-caption align-default" id="sine-cosine-shift">
 <a class="reference internal image-reference" href="_images/sine-cosine-shift.svg"><img alt="_images/sine-cosine-shift.svg" src="_images/sine-cosine-shift.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.8 </span><span class="caption-text">​</span><a class="headerlink" href="#sine-cosine-shift" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can convert a sine to a cosine by subtracting <span class="math notranslate nohighlight">\(90^\circ\)</span> from its phase angle</p>
 <div class="math notranslate nohighlight">
@@ -636,47 +658,65 @@
 <li><p>The direction away from the origin, indicated by the sign of the number</p></li>
 </ul>
 <p>For instance, the number +2 locates a point on a 1D number line that is 2 units to the right of the origin</p>
-<figure class="align-default" id="number-line-positive">
+<figure class="no-caption align-default" id="number-line-positive">
 <a class="reference internal image-reference" href="_images/number-line-positive.svg"><img alt="_images/number-line-positive.svg" src="_images/number-line-positive.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.9 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-positive" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>and the number -3 locates a point that is three units to the left of the origin</p>
-<figure class="align-default" id="number-line-negative">
+<figure class="no-caption align-default" id="number-line-negative">
 <a class="reference internal image-reference" href="_images/number-line-negative.svg"><img alt="_images/number-line-negative.svg" src="_images/number-line-negative.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.10 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-negative" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>These numbers are often referred to as scalars.</p>
 <p>A complex, or “imaginary”, number accomplishes the same thing as a scalar number. It locates a point in space by giving an indication of the distance from the origin, and the direction away from the origin. However, there is a difference. A scalar locates a point on 1D line and a complex number locates a point on a 2D plane.</p>
 <p>For example, the number +2 can be expressed as a complex number by indicating the distance from the origin and direction in a type of complex number called a polar number. The scalar +2 is equal to <span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span> in polar form.  The value before the angle symbol indicates the distance from the origin and the angle indicates the direction away from the positive real axis.  A positive angle is measured in the counter-clockwise direction.  <span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span> is shown on the complex plane below in blue.  -3 can be represented in polar form as <span class="math notranslate nohighlight">\(3\angle 180^\circ\)</span> and is shown in red.</p>
 <p>The real advantage of complex numbers is the ability to locate numbers that are not on the real number line. For instance, to locate a point 4 units from the origin in the 125<span class="math notranslate nohighlight">\(^\circ\)</span> direction we can draw <span class="math notranslate nohighlight">\(4\angle 125^\circ\)</span> in orange.</p>
-<figure class="align-default" id="complex-plane-polar-examples">
+<figure class="no-caption align-default" id="complex-plane-polar-examples">
 <a class="reference internal image-reference" href="_images/complex-plane-polar-examples.svg"><img alt="_images/complex-plane-polar-examples.svg" src="_images/complex-plane-polar-examples.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.11 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-examples" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>In all instances we are locating a point with a distance from the origin and a direction. This is consistent whether we are locating the point on a number line or the 2D complex plane.</p>
 <section id="other-complex-number-forms">
 <h3>Other Complex Number Forms<a class="headerlink" href="#other-complex-number-forms" title="Link to this heading">#</a></h3>
 <p>The form we have been using so far in this section is known as polar form. There are two other commonly used forms for complex numbers. In all cases the complex number represents a point on the complex plane. So let’s pick a point on a plane:</p>
-<figure class="align-default" id="complex-plane-point">
+<figure class="no-caption align-default" id="complex-plane-point">
 <a class="reference internal image-reference" href="_images/complex-plane-point.svg"><img alt="_images/complex-plane-point.svg" src="_images/complex-plane-point.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.12 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-point" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can represent the location of the black dot shown on the plane above in three forms.</p>
 </section>
 <section id="polar-form">
 <h3>Polar Form<a class="headerlink" href="#polar-form" title="Link to this heading">#</a></h3>
 <p>This is the form introduced earlier in this section. It specifies a direction and distance from the origin to the point.</p>
-<figure class="align-default" id="complex-plane-polar-form">
+<figure class="no-caption align-default" id="complex-plane-polar-form">
 <a class="reference internal image-reference" href="_images/complex-plane-polar-form.svg"><img alt="_images/complex-plane-polar-form.svg" src="_images/complex-plane-polar-form.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.13 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-form" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 <section id="rectangular-form">
 <h3>Rectangular Form<a class="headerlink" href="#rectangular-form" title="Link to this heading">#</a></h3>
 <p>We can use the rectangular form to represent the same point. This form specifies a distance from the origin along the real (horizontal) axis and a distance from the real axis parallel to the imaginary (vertical) axis.</p>
-<figure class="align-default" id="complex-plane-rectangular-form">
+<figure class="no-caption align-default" id="complex-plane-rectangular-form">
 <a class="reference internal image-reference" href="_images/complex-plane-rectangular-form.svg"><img alt="_images/complex-plane-rectangular-form.svg" src="_images/complex-plane-rectangular-form.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.14 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-rectangular-form" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The same type of information is included in this form: direction and distance. Direction is taken from the real and imaginary axes and distance is specified as scalar values. Ultimately we use this new form to locate the same point on the complex plane. Therefore we can correctly state that</p>
 <div class="math notranslate nohighlight">
@@ -698,9 +738,12 @@ e^{j\theta}=\cos\theta+j\sin\theta
 Ae^{j\theta}=A\cos\theta+jA\sin\theta
 \]</div>
 <p>Euler specified the angle of the complex value using radians rather than degrees. In the example we’ve been using <span class="math notranslate nohighlight">\(36.86^\circ\)</span> is approximately <span class="math notranslate nohighlight">\(0.643\)</span> radians. Therefore we can locate the same point on the plane shown below</p>
-<figure class="align-default" id="complex-plane-exponential-form">
+<figure class="no-caption align-default" id="complex-plane-exponential-form">
 <a class="reference internal image-reference" href="_images/complex-plane-exponential-form.svg"><img alt="_images/complex-plane-exponential-form.svg" src="_images/complex-plane-exponential-form.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.15 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-exponential-form" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Notice that the information contained within the exponential form <span class="math notranslate nohighlight">\(5e^{j0.643}\)</span> contains a distance from the origin and an angle just as in the polar form. We can correctly state that</p>
 <div class="math notranslate nohighlight">
@@ -758,7 +801,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <p>Now that we can locate points on a 2D plane instead of a simple 1D number line we should reconsider the operations we perform on these new numbers. What we will find is that the operations are the same regardless of the type of number we are using. Stated differently, the scalar operations reviewed below are equivalent to complex operations on a 2D plane.</p>
 <p>Different operations are easier in different complex forms. When performing operations by hand I suggest converting the number to the following forms:</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-operations">
-<caption><span class="caption-number">Table 10 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.1 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Rectangular</p></th>
 <th class="head"><p>Polar or Exponential</p></th>
@@ -793,18 +836,24 @@ Either of those two forms can be converted to the rectangular form</p>
 </div></blockquote>
 <p>These problems are simplistic but allow us to illustrate the familiar operations we learned early in life. The problems also hint at the fact that these numbers represent something; physical distance in the first example and number of apples in the second. This seems natural to us when using scalar numbers. The same is true with complex numbers: the numbers still mean something and should have an appropriate unit assigned. Complex numbers can represent physical distance in the same way as scalars just with another dimension. Complex numbers can also represent voltage, current, force, torque, apples, etc.</p>
 <p>Let’s consider the first problem by showing the implied addition operation on a number line. The first move to the right can be represented by +2 and the second can be represented by +3. To add them together (2+3=5) on the number line we draw both vectors placing them “tip-to-tail”.</p>
-<figure class="align-default" id="addition-number-line">
+<figure class="no-caption align-default" id="addition-number-line">
 <a class="reference internal image-reference" href="_images/addition-number-line.svg"><img alt="_images/addition-number-line.svg" src="_images/addition-number-line.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.16 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The result of the operation is the location that the combination points to, in this case +5.</p>
-<figure class="align-default" id="addition-number-line-result">
+<figure class="no-caption align-default" id="addition-number-line-result">
 <a class="reference internal image-reference" href="_images/addition-number-line-result.svg"><img alt="_images/addition-number-line-result.svg" src="_images/addition-number-line-result.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.17 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>If we must express these quantities as complex numbers the imaginary components will be zero indicating that the numbers are on the real axis. The operation can be described as</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition">
-<caption><span class="caption-number">Table 11 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.2 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>2+j0</p></td>
@@ -820,13 +869,16 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>The result, <span class="math notranslate nohighlight">\(5+j0\)</span>, can be rewritten as simply 5 since <span class="math notranslate nohighlight">\(0\times j=0\)</span></p>
 <p>We can take the same approach in the complex plane. Given two rectangular complex numbers, say <span class="math notranslate nohighlight">\(4+j3\)</span> and <span class="math notranslate nohighlight">\(-2+j1\)</span>, we can add them together by placing them tip-to-tail on the complex plane.</p>
-<figure class="align-default" id="addition-complex-plane">
+<figure class="no-caption align-default" id="addition-complex-plane">
 <a class="reference internal image-reference" href="_images/addition-complex-plane.svg"><img alt="_images/addition-complex-plane.svg" src="_images/addition-complex-plane.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.18 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-complex-plane" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The result is shown in orange on the plane and is equal to a vector with value 2+j4. We can arrive at this result mathematically rather than relying on the picture. In this case the real components add separately from the imaginary components.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition-non-zero">
-<caption><span class="caption-number">Table 12 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.3 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>4+j3</p></td>
@@ -842,7 +894,7 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>This operation is straight-forward if the complex values are in rectangular form. That is less true if they are in polar or exponential form. The plot above does not change but the calculation is less clear</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-operations">
-<caption><span class="caption-number">Table 13 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.4 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p><span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span></p></td>
@@ -862,19 +914,28 @@ Either of those two forms can be converted to the rectangular form</p>
 <h3>Negation<a class="headerlink" href="#negation" title="Link to this heading">#</a></h3>
 <p>A scalar value has the same two pieces of information as a polar number. The distance from the origin is clearly the magnitude (absolute value) of the number. The direction may not be immediately obvious. The sign of the scalar number tells us whether it is located to the left or right of the origin.</p>
 <p>When we negate a number (multiply by -1) we simply switch the side of the origin the number is located on. The distance from the origin remains the same.</p>
-<figure class="align-default" id="negation-number-line">
+<figure class="no-caption align-default" id="negation-number-line">
 <a class="reference internal image-reference" href="_images/negation-number-line.svg"><img alt="_images/negation-number-line.svg" src="_images/negation-number-line.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.19 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can also consider these numbers in polar form. We are constrained to the real numbers for now. The negative sign can be replaced with the angle as we would if the numbers were not constrained to the real axis.</p>
-<figure class="align-default" id="negation-number-line-polar">
+<figure class="no-caption align-default" id="negation-number-line-polar">
 <a class="reference internal image-reference" href="_images/negation-number-line-polar.svg"><img alt="_images/negation-number-line-polar.svg" src="_images/negation-number-line-polar.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.20 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line-polar" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>So <span class="math notranslate nohighlight">\(-2\angle 0^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> and <span class="math notranslate nohighlight">\(-2\angle 180^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span>. This rotation by <span class="math notranslate nohighlight">\(180^\circ\)</span> extends to the complex plane. Negating <span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span> is shown graphically here resulting in <span class="math notranslate nohighlight">\(5\angle 216.86^\circ\)</span></p>
-<figure class="align-default" id="negation-complex-plane-polar">
+<figure class="no-caption align-default" id="negation-complex-plane-polar">
 <a class="reference internal image-reference" href="_images/negation-complex-plane-polar.svg"><img alt="_images/negation-complex-plane-polar.svg" src="_images/negation-complex-plane-polar.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.21 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane-polar" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Mathematically we can find the negative of a complex number in either form. In polar form, we rotate by <span class="math notranslate nohighlight">\(180^\circ\)</span> modulo 360 (never exceeding a magnitude of the angle of <span class="math notranslate nohighlight">\(360^\circ\)</span>). So</p>
 <div class="math notranslate nohighlight">
@@ -892,9 +953,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ -(4+j3)=-4-j3 \]</div>
 <p>Which we can see graphically as</p>
-<figure class="align-default" id="negation-complex-plane">
+<figure class="no-caption align-default" id="negation-complex-plane">
 <a class="reference internal image-reference" href="_images/negation-complex-plane.svg"><img alt="_images/negation-complex-plane.svg" src="_images/negation-complex-plane.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.22 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can also see graphically that the negation of the rectangular form matches the negation of the polar form. So</p>
 <div class="math notranslate nohighlight">
@@ -904,7 +968,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <h3>Subtraction<a class="headerlink" href="#subtraction" title="Link to this heading">#</a></h3>
 <p>Subtraction is a simple combination of negation and addition. For instance to perform</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction">
-<caption><span class="caption-number">Table 14 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.5 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -920,7 +984,7 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>Recall that the negative sign distributes to both terms before an addition is performed.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction-distributes">
-<caption><span class="caption-number">Table 15 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.6 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -936,19 +1000,28 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>Negate the second term, add it to the first. Let’s consider this subtraction graphically.</p>
 <p>Start with the second term, <span class="math notranslate nohighlight">\(3+j2\)</span> in this case.</p>
-<figure class="align-default" id="subtraction-second-operand">
+<figure class="no-caption align-default" id="subtraction-second-operand">
 <a class="reference internal image-reference" href="_images/subtraction-second-operand.svg"><img alt="_images/subtraction-second-operand.svg" src="_images/subtraction-second-operand.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.23 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-second-operand" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Next, negate it.</p>
-<figure class="align-default" id="subtraction-negate">
+<figure class="no-caption align-default" id="subtraction-negate">
 <a class="reference internal image-reference" href="_images/subtraction-negate.svg"><img alt="_images/subtraction-negate.svg" src="_images/subtraction-negate.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.24 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-negate" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Finally, add the first operand, <span class="math notranslate nohighlight">\(1+j4\)</span> in this case, by placing the vectors tip-to-tail.</p>
-<figure class="align-default" id="subtraction-result">
+<figure class="no-caption align-default" id="subtraction-result">
 <a class="reference internal image-reference" href="_images/subtraction-result.svg"><img alt="_images/subtraction-result.svg" src="_images/subtraction-result.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.25 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The result is shown in orange on the previous plot, <span class="math notranslate nohighlight">\(-2+j2\)</span>.</p>
 </section>
@@ -961,29 +1034,41 @@ Either of those two forms can be converted to the rectangular form</p>
 \]</div>
 <p>One magnitude is stretched by the other. One angle is rotated by the other.</p>
 <p>Let’s multiply two scalars. You were likely taught that a negative times a positive is a negative and a negative times a negative is a positive. This works fine for a single dimension but it is more general if restated as a stretch and a rotate. 2 times -3 can be shown on the number line though the vectors have been labeled in polar form.</p>
-<figure class="align-default" id="multiplication-positive-negative">
+<figure class="no-caption align-default" id="multiplication-positive-negative">
 <a class="reference internal image-reference" href="_images/multiplication-positive-negative.svg"><img alt="_images/multiplication-positive-negative.svg" src="_images/multiplication-positive-negative.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.26 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 180^\circ\)</span> also known as -6.</p>
 <div class="math notranslate nohighlight">
 \[ (2\times 3)\angle (0^\circ +180^\circ)=6\angle 180^\circ=-6 \]</div>
-<figure class="align-default" id="multiplication-positive-negative-result">
+<figure class="no-caption align-default" id="multiplication-positive-negative-result">
 <a class="reference internal image-reference" href="_images/multiplication-positive-negative-result.svg"><img alt="_images/multiplication-positive-negative-result.svg" src="_images/multiplication-positive-negative-result.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.27 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>This result is consistent with the “negative times a positive is a negative” adage you were taught in grade school.</p>
 <p>We can examine another case, -2 times -3, shown on the number line below with the value expressed as polar numbers.</p>
-<figure class="align-default" id="multiplication-negative-negative">
+<figure class="no-caption align-default" id="multiplication-negative-negative">
 <a class="reference internal image-reference" href="_images/multiplication-negative-negative.svg"><img alt="_images/multiplication-negative-negative.svg" src="_images/multiplication-negative-negative.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.28 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 360^\circ\)</span> which can be written as <span class="math notranslate nohighlight">\(6\angle 0^\circ\)</span> also known as +6.</p>
 <div class="math notranslate nohighlight">
 \[ (2\times 3)\angle (180^\circ +180^\circ)=6\angle 360^\circ=6\angle 0^\circ=+6 \]</div>
-<figure class="align-default" id="multiplication-negative-negative-result">
+<figure class="no-caption align-default" id="multiplication-negative-negative-result">
 <a class="reference internal image-reference" href="_images/multiplication-negative-negative-result.svg"><img alt="_images/multiplication-negative-negative-result.svg" src="_images/multiplication-negative-negative-result.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.29 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>This result is consistent with the “negative times a negative is a positive” adage you were taught in grade school. So in polar form multiplication looks consistent with what you already know about multiplication of 1D values. The benefit of restating multiplication as stretching and rotating comes from extending it onto the 2D complex plane.</p>
 <p>If we consider the example</p>
@@ -993,9 +1078,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ (2\times3)\angle(125^\circ+(-45^\circ))=6\angle 80^\circ \]</div>
 <p>Graphically the two operands and the product are shown here</p>
-<figure class="align-default" id="multiplication-complex-plane">
+<figure class="no-caption align-default" id="multiplication-complex-plane">
 <a class="reference internal image-reference" href="_images/multiplication-complex-plane.svg"><img alt="_images/multiplication-complex-plane.svg" src="_images/multiplication-complex-plane.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.30 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-complex-plane" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 <section id="inverse">
@@ -1004,14 +1092,20 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ \frac{2}{1}\times\frac{1}{2}=\frac{2}{2}=1=1\angle 0^\circ \]</div>
 <p>Graphically, the two vectors shown here</p>
-<figure class="align-default" id="inverse-number-line">
+<figure class="no-caption align-default" id="inverse-number-line">
 <a class="reference internal image-reference" href="_images/inverse-number-line.svg"><img alt="_images/inverse-number-line.svg" src="_images/inverse-number-line.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.31 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>results in</p>
-<figure class="align-default" id="inverse-number-line-result">
+<figure class="no-caption align-default" id="inverse-number-line-result">
 <a class="reference internal image-reference" href="_images/inverse-number-line-result.svg"><img alt="_images/inverse-number-line-result.svg" src="_images/inverse-number-line-result.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.32 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>when multiplied together.</p>
 <p>We can find the inverse of the polar number <span class="math notranslate nohighlight">\(r\angle\theta\)</span> by asking 1) what magnitude will result in 1 when multiplied with <span class="math notranslate nohighlight">\(r\)</span> and 2) what angle will result in <span class="math notranslate nohighlight">\(0^\circ\)</span> when added to <span class="math notranslate nohighlight">\(\theta\)</span>? The answer to both questions is</p>
@@ -1021,9 +1115,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ {2\angle25^\circ}\times(2\angle25^\circ)^{-1}=(2\times\frac{1}{2})\angle(25^\circ+(-25^\circ))=1\angle 0^\circ=1 \]</div>
 <p>Graphically, <span class="math notranslate nohighlight">\(2\angle25^\circ\)</span>, its inverse, and the result of the multiplication are all shown here</p>
-<figure class="align-default" id="inverse-complex-plane">
+<figure class="no-caption align-default" id="inverse-complex-plane">
 <a class="reference internal image-reference" href="_images/inverse-complex-plane.svg"><img alt="_images/inverse-complex-plane.svg" src="_images/inverse-complex-plane.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.33 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-complex-plane" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Once again, the operation is consistent whether performed on a 1D number line or 2D complex plane.</p>
 </section>
@@ -1039,19 +1136,28 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ (6\angle75^\circ)\div(2\angle10^\circ)=(3\angle65^\circ) \]</div>
 <p>take the second operand</p>
-<figure class="align-default" id="division-second-operand">
+<figure class="no-caption align-default" id="division-second-operand">
 <a class="reference internal image-reference" href="_images/division-second-operand.svg"><img alt="_images/division-second-operand.svg" src="_images/division-second-operand.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.34 </span><span class="caption-text">​</span><a class="headerlink" href="#division-second-operand" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Invert it.</p>
-<figure class="align-default" id="division-invert">
+<figure class="no-caption align-default" id="division-invert">
 <a class="reference internal image-reference" href="_images/division-invert.svg"><img alt="_images/division-invert.svg" src="_images/division-invert.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.35 </span><span class="caption-text">​</span><a class="headerlink" href="#division-invert" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Finally, multiply it by the first operand</p>
-<figure class="align-default" id="division-result">
+<figure class="no-caption align-default" id="division-result">
 <a class="reference internal image-reference" href="_images/division-result.svg"><img alt="_images/division-result.svg" src="_images/division-result.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.36 </span><span class="caption-text">​</span><a class="headerlink" href="#division-result" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>In general, complex division is performed as</p>
 <div class="math notranslate nohighlight">
@@ -1062,22 +1168,31 @@ Either of those two forms can be converted to the rectangular form</p>
 <p>You were undoubtedly taught the fact that the square root of a negative number does not exist and therefore it is labeled “imaginary”. This is one of the greatest disservices that is done in math classrooms. Is it true that <span class="math notranslate nohighlight">\(\sqrt{-1}=j\)</span>? Yes. Is it the most important fact about imaginary (complex) numbers? No. It is a mere consequence of everything that we’ve discussed in this section. It is far more important that the operations performed on 1D scalar numbers are the same as the operations performed on 2D complex numbers. This is what should be taught. This should be the one thing most students remember about complex numbers. But it is not.</p>
 <p>I said it was true so I will briefly demonstrate that using the operations and complex forms discussed in this section. But please remember that it is a consequence of the important concepts, not the important concept itself.</p>
 <p>The complex value <span class="math notranslate nohighlight">\(j\)</span> can be plotted as</p>
-<figure class="align-default" id="j-rectangular">
+<figure class="no-caption align-default" id="j-rectangular">
 <a class="reference internal image-reference" href="_images/j-rectangular.svg"><img alt="_images/j-rectangular.svg" src="_images/j-rectangular.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.37 </span><span class="caption-text">​</span><a class="headerlink" href="#j-rectangular" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>To locate that same point we can express it as <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span></p>
-<figure class="align-default" id="j-polar">
+<figure class="no-caption align-default" id="j-polar">
 <a class="reference internal image-reference" href="_images/j-polar.svg"><img alt="_images/j-polar.svg" src="_images/j-polar.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.38 </span><span class="caption-text">​</span><a class="headerlink" href="#j-polar" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Squaring that value we find</p>
 <div class="math notranslate nohighlight">
 \[ (1\angle90^\circ)\times(1\angle90^\circ)=(1\times1)\angle(90^\circ+90^\circ)=1\angle180^\circ \]</div>
 <p><span class="math notranslate nohighlight">\(1\angle180^\circ\)</span> can also be expressed as -1</p>
-<figure class="align-default" id="j-squared">
+<figure class="no-caption align-default" id="j-squared">
 <a class="reference internal image-reference" href="_images/j-squared.svg"><img alt="_images/j-squared.svg" src="_images/j-squared.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.39 </span><span class="caption-text">​</span><a class="headerlink" href="#j-squared" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Reverting back to using <span class="math notranslate nohighlight">\(j\)</span> for <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span> and -1 for <span class="math notranslate nohighlight">\(1\angle180^\circ\)</span> we can state that</p>
 <div class="math notranslate nohighlight">
@@ -1097,9 +1212,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~\text{V} \]</div>
 <p>Notice that even though the voltage is a time variant function it still has the appropriate unit of volts assigned to it. The voltage source is connected to the resistor as shown here</p>
-<figure class="align-default" id="ac-resistor">
+<figure class="no-caption align-default" id="ac-resistor">
 <a class="reference internal image-reference" href="_images/ac-resistor.svg"><img alt="_images/ac-resistor.svg" src="_images/ac-resistor.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.40 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-resistor" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of a resistor. Ohm’s law can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1127,9 +1245,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~\text{V} \]</div>
 <p>The voltage source is connected to the capacitor as shown here</p>
-<figure class="align-default" id="ac-capacitor">
+<figure class="no-caption align-default" id="ac-capacitor">
 <a class="reference internal image-reference" href="_images/ac-capacitor.svg"><img alt="_images/ac-capacitor.svg" src="_images/ac-capacitor.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.41 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-capacitor" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of a capacitor. The capacitor equation can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1169,9 +1290,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <div class="math notranslate nohighlight">
 \[ v(t)=A\cos(\omega{t}+\theta)~\text{V} \]</div>
 <p>The voltage source is connected to the inductor as shown here</p>
-<figure class="align-default" id="ac-inductor">
+<figure class="no-caption align-default" id="ac-inductor">
 <a class="reference internal image-reference" href="_images/ac-inductor.svg"><img alt="_images/ac-inductor.svg" src="_images/ac-inductor.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.42 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-inductor" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of an inductor. The inductor equation can be stated with the two time-variant functions</p>
 <div class="math notranslate nohighlight">
@@ -1238,27 +1362,39 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <section id="equivalent-impedance-series">
 <h3>Equivalent Impedance: Series<a class="headerlink" href="#equivalent-impedance-series" title="Link to this heading">#</a></h3>
 <p>Two elements connected in series share one node <strong>exclusively</strong>.</p>
-<figure class="align-default" id="impedance-series">
+<figure class="no-caption align-default" id="impedance-series">
 <a class="reference internal image-reference" href="_images/impedance-series.svg"><img alt="_images/impedance-series.svg" src="_images/impedance-series.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.43 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>When two impedances are in series they can be redrawn as a single impedance</p>
-<figure class="align-default" id="impedance-series-equivalent">
+<figure class="no-caption align-default" id="impedance-series-equivalent">
 <a class="reference internal image-reference" href="_images/impedance-series-equivalent.svg"><img alt="_images/impedance-series-equivalent.svg" src="_images/impedance-series-equivalent.svg" style="height: 120px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.44 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series-equivalent" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </section>
 <section id="equivalent-impedance-parallel">
 <h3>Equivalent Impedance: Parallel<a class="headerlink" href="#equivalent-impedance-parallel" title="Link to this heading">#</a></h3>
 <p>Two elements are in parallel when they are connected to the same two nodes.</p>
-<figure class="align-default" id="impedance-parallel">
+<figure class="no-caption align-default" id="impedance-parallel">
 <a class="reference internal image-reference" href="_images/impedance-parallel.svg"><img alt="_images/impedance-parallel.svg" src="_images/impedance-parallel.svg" style="height: 240px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.45 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>When two impedances are in parallel they can be redrawn as a single impedance</p>
-<figure class="align-default" id="impedance-parallel-equivalent">
+<figure class="no-caption align-default" id="impedance-parallel-equivalent">
 <a class="reference internal image-reference" href="_images/impedance-parallel-equivalent.svg"><img alt="_images/impedance-parallel-equivalent.svg" src="_images/impedance-parallel-equivalent.svg" style="height: 240px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.46 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel-equivalent" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p id="index-5">The admittances add. Admittance is defined as the complex inverse of impedance</p>
 <div class="math notranslate nohighlight">
@@ -1276,17 +1412,23 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 </section>
 <section id="analysis-methods-and-theorems-with-alternating-current">
 <h2>Analysis Methods and Theorems with Alternating Current<a class="headerlink" href="#analysis-methods-and-theorems-with-alternating-current" title="Link to this heading">#</a></h2>
-<figure class="align-default" id="phasor-domain-flowchart">
+<figure class="no-caption align-default" id="phasor-domain-flowchart">
 <a class="reference internal image-reference" href="_images/phasor-domain-flowchart.svg"><img alt="_images/phasor-domain-flowchart.svg" src="_images/phasor-domain-flowchart.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.47 </span><span class="caption-text">​</span><a class="headerlink" href="#phasor-domain-flowchart" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <section id="voltage-divider">
 <h3>Voltage Divider<a class="headerlink" href="#voltage-divider" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-7">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-voltage-divider">
+<p class="admonition-title">Example 13.2</p>
+<figure class="no-caption align-default" id="ac-voltage-divider">
 <a class="reference internal image-reference" href="_images/ac-voltage-divider.svg"><img alt="_images/ac-voltage-divider.svg" src="_images/ac-voltage-divider.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.48 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-voltage-divider" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> given that <span class="math notranslate nohighlight">\(v_I(t)=4\cos(10000t+45^\circ)~\text{V}\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -1313,10 +1455,13 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <section id="current-divider">
 <h3>Current Divider<a class="headerlink" href="#current-divider" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-current-divider">
+<p class="admonition-title">Example 13.3</p>
+<figure class="no-caption align-default" id="ac-current-divider">
 <a class="reference internal image-reference" href="_images/ac-current-divider.svg"><img alt="_images/ac-current-divider.svg" src="_images/ac-current-divider.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.49 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-current-divider" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400\cos(1000t-30^\circ)~\text{mA}\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -1341,19 +1486,25 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 </section>
 <section id="mesh-analysis">
 <h3>Mesh Analysis<a class="headerlink" href="#mesh-analysis" title="Link to this heading">#</a></h3>
-<div class="admonition-example admonition" id="index-8">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-mesh-example">
+<div class="admonition-example admonition" id="ex-ac-mesh">
+<span id="index-8"></span><p class="admonition-title">Example 13.4</p>
+<figure class="no-caption align-default" id="ac-mesh-example">
 <a class="reference internal image-reference" href="_images/ac-mesh-example.svg"><img alt="_images/ac-mesh-example.svg" src="_images/ac-mesh-example.svg" style="height: 330px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.50 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span>.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>The sources and impedances are already given in the phasor domain, so we can go straight to mesh analysis. Assign two clockwise mesh currents, <span class="math notranslate nohighlight">\(I_1\)</span> on the left and <span class="math notranslate nohighlight">\(I_2\)</span> on the right.</p>
-<figure class="align-default" id="ac-mesh-example-currents">
+<figure class="no-caption align-default" id="ac-mesh-example-currents">
 <a class="reference internal image-reference" href="_images/ac-mesh-example-currents.svg"><img alt="_images/ac-mesh-example-currents.svg" src="_images/ac-mesh-example-currents.svg" style="height: 330px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.51 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example-currents" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The current supply is only affected by <span class="math notranslate nohighlight">\(I_2\)</span>. It points up and <span class="math notranslate nohighlight">\(I_2\)</span> flows down through it, so</p>
 <div class="math notranslate nohighlight">
@@ -1380,10 +1531,13 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <section id="nodal-analysis">
 <h3>Nodal Analysis<a class="headerlink" href="#nodal-analysis" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-nodal-example-1">
+<p class="admonition-title">Example 13.5</p>
+<figure class="no-caption align-default" id="ac-nodal-example-1">
 <a class="reference internal image-reference" href="_images/ac-nodal-example-1.svg"><img alt="_images/ac-nodal-example-1.svg" src="_images/ac-nodal-example-1.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.52 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-1" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -1409,10 +1563,13 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-nodal-example-2">
+<p class="admonition-title">Example 13.6</p>
+<figure class="no-caption align-default" id="ac-nodal-example-2">
 <a class="reference internal image-reference" href="_images/ac-nodal-example-2.svg"><img alt="_images/ac-nodal-example-2.svg" src="_images/ac-nodal-example-2.svg" style="height: 330px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.53 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-2" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
 <div class="tip dropdown admonition">
@@ -1441,22 +1598,28 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <h3>Superposition<a class="headerlink" href="#superposition" title="Link to this heading">#</a></h3>
 <p id="index-9">Superposition works the same way with phasors as it did in the <a class="reference internal" href="chapter-9.html#content-chapter-superposition"><span class="std std-ref">Superposition</span></a> chapter. Select one independent supply at a time, replace the others with their ideal impedances (a short for a voltage supply and an open for a current supply), solve, and then add the results. The only difference is that the values are complex numbers.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Use superposition to find <span class="math notranslate nohighlight">\(V_O\)</span> in the <a class="reference internal" href="#ac-mesh-example"><span class="std std-ref">circuit from the mesh analysis example</span></a>.</p>
+<p class="admonition-title">Example 13.7</p>
+<p>Use superposition to find <span class="math notranslate nohighlight">\(V_O\)</span> in the circuit from <a class="reference internal" href="#ex-ac-mesh"><span class="std std-ref">Example 13.4</span></a>.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Start with the voltage supply. Replace the current supply with an open.</p>
-<figure class="align-default" id="ac-superposition-voltage">
+<figure class="no-caption align-default" id="ac-superposition-voltage">
 <a class="reference internal image-reference" href="_images/ac-superposition-voltage.svg"><img alt="_images/ac-superposition-voltage.svg" src="_images/ac-superposition-voltage.svg" style="height: 330px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.54 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-voltage" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>No current flows through the inductor. That leaves a voltage divider made up of <span class="math notranslate nohighlight">\(R_1\)</span>, the capacitor and <span class="math notranslate nohighlight">\(R_2\)</span></p>
 <div class="math notranslate nohighlight">
 \[ V_O^{(1)}=(12\angle{0^\circ}~\text{V})\left[\frac{2}{4+2-j4}\right]=2.769+j1.846~\text{V} \]</div>
 <p>Next, the current supply. Replace the voltage supply with a short.</p>
-<figure class="align-default" id="ac-superposition-current">
+<figure class="no-caption align-default" id="ac-superposition-current">
 <a class="reference internal image-reference" href="_images/ac-superposition-current.svg"><img alt="_images/ac-superposition-current.svg" src="_images/ac-superposition-current.svg" style="height: 330px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.55 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-current" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>The current from the supply splits between <span class="math notranslate nohighlight">\(R_1\)</span> and the branch with the capacitor and <span class="math notranslate nohighlight">\(R_2\)</span>. Use a current divider to find the current through <span class="math notranslate nohighlight">\(R_2\)</span> and Ohm’s law to find the voltage</p>
 <div class="math notranslate nohighlight">
@@ -1472,19 +1635,25 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 </section>
 <section id="thevenin-s-theorem">
 <h3>Thevenin’s Theorem<a class="headerlink" href="#thevenin-s-theorem" title="Link to this heading">#</a></h3>
-<div class="admonition-example admonition" id="index-10">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="thevenin-differential-equations">
+<div class="admonition-example admonition" id="ex-ac-thevenin">
+<span id="index-10"></span><p class="admonition-title">Example 13.8</p>
+<figure class="no-caption align-default" id="thevenin-differential-equations">
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations.svg"><img alt="_images/thevenin-differential-equations.svg" src="_images/thevenin-differential-equations.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.56 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find the Thevenin equivalent of the circuit above.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Find <span class="math notranslate nohighlight">\(V\tss{OC}\)</span> first. The load is already removed in this example so there is already an open circuit where the load will connect. Find the voltage across that open.</p>
-<figure class="align-default" id="thevenin-differential-equations-mesh">
+<figure class="no-caption align-default" id="thevenin-differential-equations-mesh">
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-mesh.svg"><img alt="_images/thevenin-differential-equations-mesh.svg" src="_images/thevenin-differential-equations-mesh.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.57 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-mesh" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can find <span class="math notranslate nohighlight">\(I\)</span> using mesh analysis on the single mesh.</p>
 <div class="math notranslate nohighlight">
@@ -1499,9 +1668,12 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <div class="math notranslate nohighlight">
 \[ V_C=(5\angle{-60^\circ}~\text{A})(-j10~\Omega)=(50\angle{-150^\circ}~\text{V}) \]</div>
 <p>There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltages on the schematic</p>
-<figure class="align-default" id="thevenin-differential-equations-voltages">
+<figure class="no-caption align-default" id="thevenin-differential-equations-voltages">
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-voltages.svg"><img alt="_images/thevenin-differential-equations-voltages.svg" src="_images/thevenin-differential-equations-voltages.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.58 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-voltages" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Now we can write a KVL that includes the unknown <span class="math notranslate nohighlight">\(V_{OC}\)</span>. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
 <div class="math notranslate nohighlight">
@@ -1511,17 +1683,23 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 \[ V_{OC}=50\angle{-150^\circ}~\text{V}=V_{TH} \]</div>
 <p>which is the Thevenin voltage.
 Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method #1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.</p>
-<figure class="align-default" id="thevenin-differential-equations-impedance">
+<figure class="no-caption align-default" id="thevenin-differential-equations-impedance">
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-impedance.svg"><img alt="_images/thevenin-differential-equations-impedance.svg" src="_images/thevenin-differential-equations-impedance.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.59 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-impedance" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>For this circuit</p>
 <div class="math notranslate nohighlight">
 \[ Z\tss{TH}=R+(L||C)=10-j20~\Omega \]</div>
 <p>We can now draw the Thevenin equivalent circuit since we have both <span class="math notranslate nohighlight">\(V\tss{TH}\)</span> and <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>.</p>
-<figure class="align-default" id="thevenin-differential-equations-equivalent">
+<figure class="no-caption align-default" id="thevenin-differential-equations-equivalent">
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-equivalent.svg"><img alt="_images/thevenin-differential-equations-equivalent.svg" src="_images/thevenin-differential-equations-equivalent.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.60 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-equivalent" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 </div>
 </div>
@@ -1530,14 +1708,17 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <h3>Norton’s Theorem<a class="headerlink" href="#norton-s-theorem" title="Link to this heading">#</a></h3>
 <p id="index-11">A Norton equivalent is a current supply in parallel with an impedance. The impedance is the same as the Thevenin impedance. The current is the short circuit current, <span class="math notranslate nohighlight">\(I_{SC}\)</span>, which is the current that flows from A to B when they are connected by a short.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example</p>
-<p>Find the Norton equivalent of the <a class="reference internal" href="#thevenin-differential-equations"><span class="std std-ref">circuit from the Thevenin example</span></a>.</p>
+<p class="admonition-title">Example 13.9</p>
+<p>Find the Norton equivalent of the circuit from <a class="reference internal" href="#ex-ac-thevenin"><span class="std std-ref">Example 13.8</span></a>.</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>Connect A to B with a short and label the current through it. Node B is the reference and <span class="math notranslate nohighlight">\(V_1\)</span> is the only unknown node voltage.</p>
-<figure class="align-default" id="ac-norton-short-circuit">
+<figure class="no-caption align-default" id="ac-norton-short-circuit">
 <a class="reference internal image-reference" href="_images/ac-norton-short-circuit.svg"><img alt="_images/ac-norton-short-circuit.svg" src="_images/ac-norton-short-circuit.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.61 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-short-circuit" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Write a KCL at <span class="math notranslate nohighlight">\(V_1\)</span> using the currents leaving the node. With the short in place, <span class="math notranslate nohighlight">\(R\)</span> is connected between <span class="math notranslate nohighlight">\(V_1\)</span> and the reference</p>
 <div class="math notranslate nohighlight">
@@ -1555,9 +1736,12 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <div class="math notranslate nohighlight">
 \[ Z_{TH}=10-j20~\Omega \]</div>
 <p>The Norton equivalent is</p>
-<figure class="align-default" id="ac-norton-equivalent">
+<figure class="no-caption align-default" id="ac-norton-equivalent">
 <a class="reference internal image-reference" href="_images/ac-norton-equivalent.svg"><img alt="_images/ac-norton-equivalent.svg" src="_images/ac-norton-equivalent.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.62 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-equivalent" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>We can check this result against the Thevenin equivalent. The two are related by Ohm’s law</p>
 <div class="math notranslate nohighlight">
@@ -1568,30 +1752,42 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <section id="source-conversions">
 <h3>Source Conversions<a class="headerlink" href="#source-conversions" title="Link to this heading">#</a></h3>
 <div class="admonition-example admonition" id="index-12">
-<p class="admonition-title">Example</p>
-<figure class="align-default" id="ac-source-conversion">
+<p class="admonition-title">Example 13.10</p>
+<figure class="no-caption align-default" id="ac-source-conversion">
 <a class="reference internal image-reference" href="_images/ac-source-conversion.svg"><img alt="_images/ac-source-conversion.svg" src="_images/ac-source-conversion.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.63 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span></p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>First, look for any impedances that are in series/parallel. The <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the left and the <span class="math notranslate nohighlight">\(j1~\Omega\)</span> inductor are in series. Also, the <span class="math notranslate nohighlight">\(1~\Omega\)</span> resistor on the right and the <span class="math notranslate nohighlight">\(-j1~\Omega\)</span> capacitor are in series. Both combinations are shown in the schematic below as a generic impedance. They appear as a box with an impedance label.</p>
 <p>Second, look for voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.</p>
-<figure class="align-default" id="ac-source-conversion-combined">
+<figure class="no-caption align-default" id="ac-source-conversion-combined">
 <a class="reference internal image-reference" href="_images/ac-source-conversion-combined.svg"><img alt="_images/ac-source-conversion-combined.svg" src="_images/ac-source-conversion-combined.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.64 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-combined" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.</p>
-<figure class="align-default" id="ac-source-conversion-norton">
+<figure class="no-caption align-default" id="ac-source-conversion-norton">
 <a class="reference internal image-reference" href="_images/ac-source-conversion-norton.svg"><img alt="_images/ac-source-conversion-norton.svg" src="_images/ac-source-conversion-norton.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.65 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-norton" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Note that the current of the Norton equivalent is <span class="math notranslate nohighlight">\((8+j2~\text{V})/(1+j1~\Omega)=(5-j3~\text{A})\)</span></p>
 <p>After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> and <span class="math notranslate nohighlight">\(1-j1~\Omega\)</span> impedances are in parallel. They are not next to each other but they are connected to the same two nodes.</p>
-<figure class="align-default" id="ac-source-conversion-parallel">
+<figure class="no-caption align-default" id="ac-source-conversion-parallel">
 <a class="reference internal image-reference" href="_images/ac-source-conversion-parallel.svg"><img alt="_images/ac-source-conversion-parallel.svg" src="_images/ac-source-conversion-parallel.svg" style="height: 300px;" />
 </a>
+<figcaption>
+<p><span class="caption-number">Fig. 13.66 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-parallel" title="Link to this image">#</a></p>
+</figcaption>
 </figure>
 <p>Those two impedances combine to a <span class="math notranslate nohighlight">\(1~\Omega\)</span> impedance.</p>
 <p>From this point we can use a simple current divider to find <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
@@ -1769,11 +1965,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->
+</html>
