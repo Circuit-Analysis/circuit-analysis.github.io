@@ -295,9 +295,9 @@ and for a circuit with a resistor and an inductor it is
 
 $$ \tau=\frac{L}{R} $$
 
-In both cases $\tau$ has units of seconds. For example, a $1~\text{k}\Omega$ resistor and a $1~\mu\text{F}$ capacitor have a time constant of
+In both cases $\tau$ has units of seconds. For example, a $1~\text{k}\Omega$ resistor and a $1~\text{µF}$ capacitor have a time constant of
 
-$$ \tau=RC=(1~\text{k}\Omega)(1~\mu\text{F})=1~\text{ms} $$
+$$ \tau=RC=(1~\text{k}\Omega)(1~\text{µF})=1~\text{ms} $$
 
 The time constant tells us how quickly the circuit responds. A larger time constant means a slower response. Notice that a larger resistance slows down the capacitor circuit but speeds up the inductor circuit.
 

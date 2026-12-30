@@ -262,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1"><a class="reference internal" href="chapter-14.html">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -512,7 +511,7 @@ In the first “sub-problem” we consider the effect of <span class="math notra
  \left[ \begin{array}{cc}
 20&amp;-10\\
 -10&amp;20\\
-\end{array} \right]^{-1}\left[\begin{array}{c}30~V\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2~\text{A}\\1~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}30~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2~\text{A}\\1~\text{A}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -530,7 +529,7 @@ In the second “sub-problem” we consider the effect of <span class="math notr
  \left[ \begin{array}{cc}
 20&amp;-10\\
 -10&amp;20\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\-60~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-2~\text{A}\\-4~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-60~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-2~\text{A}\\-4~\text{A}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -563,11 +562,11 @@ In the first “sub-problem” we consider the effect of <span class="math notra
 <p>It is possible to use a simple voltage divider to analyze this circuit. For consistency I will write the KVL using the mesh analysis shortcut. This sub-problem only has a single mesh and no current supplies so analysis involves a single KVL. The shortcut only requires a 1x1 matrix and a 1x1 vector. It feels silly… but it works.</p>
 <div class="math notranslate nohighlight">
 \[
- \left[20\right]^{-1}\left[30~V\right]=\left[I_1\right]=\left[1.5~\text{A}\right]
+ \left[20\right]^{-1}\left[30~\text{V}\right]=\left[I_1\right]=\left[1.5~\text{A}\right]
 \]</div>
 <div class="math notranslate nohighlight">
 \[
-V_O^{(1)}=I(R_2)=1.5(10)=15~V
+V_O^{(1)}=I(R_2)=1.5(10)=15~\text{V}
 \]</div>
 <p><strong>Sub-problem #2</strong>
 The second sub-problem we consider the effect of <span class="math notranslate nohighlight">\(I_{S}\)</span> on <span class="math notranslate nohighlight">\(V_{O}\)</span>.</p>
@@ -580,17 +579,17 @@ The second sub-problem we consider the effect of <span class="math notranslate n
  \left[ \begin{array}{cc}
 20&amp;-10\\
 0&amp;1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\-3~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{A}\\-3~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-3~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{A}\\-3~\text{A}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
-V_O^{(2)}=(I_1-I_2)R_2=(-1.5-(-3))(10~\Omega)=15~V
+V_O^{(2)}=(I_1-I_2)R_2=(-1.5-(-3))(10~\Omega)=15~\text{V}
 \]</div>
 <p><strong>Summing the Results</strong>
 Finally we take the results from the sub-problems and algebraically sum them.</p>
 <div class="math notranslate nohighlight">
 \[
-V_O=V_O^{(1)}+V_O^{(2)}=15~V+15~V=30~V
+V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 \]</div>
 </div>
 </div>
@@ -615,7 +614,7 @@ V_O=V_O^{(1)}+V_O^{(2)}=15~V+15~V=30~V
  \left[ \begin{array}{cc}
 8k&amp;-8k\\
 -8k&amp;16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}12~V\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}3~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}3~\text{mA}\\1.5~\text{mA}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -631,7 +630,7 @@ I_O^{(1)}=I_1-I_2=3~\text{mA}-1.5~\text{mA}=1.5~\text{mA}
  \left[ \begin{array}{cc}
 8k&amp;-8k\\
 -8k&amp;16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\12~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -648,7 +647,7 @@ I_O^{(2)}=I_1-I_2=1.5~\text{mA}-1.5~\text{mA}=0~\text{A}
 8k&amp;-4k&amp;-4k\\
 0&amp;1&amp;-1\\
 -8k&amp;8k&amp;8k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\6~\text{mA}\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}0~\text{A}\\3~\text{mA}\\-3~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\6~\text{mA}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}0~\text{A}\\3~\text{mA}\\-3~\text{mA}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -712,7 +711,7 @@ I_O^{(1)}=-I_2
  \left[ \begin{array}{cc}
 -12&amp;-8\\
 -1&amp;1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\2~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-800~\text{mA}\\1.2~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\2~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-800~\text{mA}\\1.2~\text{A}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
@@ -890,34 +889,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   <footer class="bd-footer">
   </footer>
   </body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- 81f166bafab1c61b7271bbe0726f82d0f7bea255 -->
+</html><!-- a11dbb8c86e92fa63839ac6e46987d42f12cea58 -->

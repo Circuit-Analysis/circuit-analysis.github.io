@@ -42,7 +42,7 @@ with schemdraw.Drawing(file='sloppy-1.svg') as d:
 
 `````{admonition} Example
 
-Find $V_S$ if $P_{R_2}=20~W$.
+Find $V_S$ if $P_{R_2}=20~\text{W}$.
 
 ```{figure} sloppy-1.svg
 ---
@@ -71,17 +71,17 @@ $I_{R_1}$ and $R_1$ tells us $V_{R_1}$, and KVL then tells us what $V_S$ is.
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='sloppy-2.svg') as d:
-    d += elm.Resistor().up().label('$6~k\Omega$').label(['+','$V_{6k}$','-'], loc='bot')
+    d += elm.Resistor().up().label('$6~\mathrm{k}\Omega$').label(['+','$V_{6k}$','-'], loc='bot')
     d += elm.Line().right()
     d.push()
     d += elm.SourceI().label('$1~mA$').down().reverse()
     d.pop()
-    d += elm.Resistor().right().label('$3~k\Omega$').label(['+','$V_{3k}$','-'], loc='bot')
+    d += elm.Resistor().right().label('$3~\mathrm{k}\Omega$').label(['+','$V_{3k}$','-'], loc='bot')
     d.push()
-    d += elm.Resistor().down().label('$4~k\Omega$')
+    d += elm.Resistor().down().label('$4~\mathrm{k}\Omega$')
     d.pop()
-    d += elm.Resistor().right().label('$4~k\Omega$')
-    d += elm.Resistor().down().label('$8~k\Omega$')
+    d += elm.Resistor().right().label('$4~\mathrm{k}\Omega$')
+    d += elm.Resistor().down().label('$8~\mathrm{k}\Omega$')
     d += elm.Line().left().length(9)
 ```
 
@@ -99,9 +99,9 @@ name: sloppy-2
 :class: tip, dropdown
 First, find the equivalent resistance of all the resistors, $R_{eq}$.
 
-With the $1 mA$ current supply, that tells us $V_\text{6k}$.
+With the $1~\text{mA}$ current supply, that tells us $V_\text{6k}$.
 
-$V_\text{3k}$ may then be found using $V_\text{6k}$ and the voltage divider equation using the equivalent resistance of the two $4~k\Omega$ resistors and the $8~k\Omega$ resistor.
+$V_\text{3k}$ may then be found using $V_\text{6k}$ and the voltage divider equation using the equivalent resistance of the two $4~\text{k}\Omega$ resistors and the $8~\text{k}\Omega$ resistor.
 
 ````
 
@@ -135,7 +135,7 @@ name: sloppy-3
 
 ````{admonition} Solution
 :class: tip, dropdown
-The current flowing into the top node is $4~mA$.  The current flowing out of the top node is $4 I_x$.
+The current flowing into the top node is $4~\text{mA}$.  The current flowing out of the top node is $4 I_x$.
 
 Using KCL, we can then find $I_x$.
 ````
@@ -170,7 +170,7 @@ name: sloppy-4
 Assuming the current flow is counter-clockwise, the voltage at $A$ with respect to $B$ is
 
 $$
-+6 +3 -4 = 5V
++6 +3 -4 = 5~\text{V}
 $$
 ````
 

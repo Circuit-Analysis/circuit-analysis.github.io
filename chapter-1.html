@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -38,9 +38,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -450,7 +450,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Fundamentals</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -622,10 +622,10 @@ small (thousandth, millionth, billionth, etc.)</p></li>
 <li><p>Charge of a single electron</p></li>
 </ul>
 <div class="math notranslate nohighlight">
-\[1\ \text{electron}=1.602\mathrm{e}{-19} C\]</div>
+\[1\ \text{electron}=1.602\mathrm{e}{-19}~\text{C}\]</div>
 <ul class="simple">
 <li><p>It takes a lot of electrons to get one Coulomb</p></li>
-<li><p>You’re likely to see smaller quantities of charge indicated by an SI prefix: <span class="math notranslate nohighlight">\(pC\)</span>, <span class="math notranslate nohighlight">\(nC\)</span>, <span class="math notranslate nohighlight">\(\mu C\)</span></p></li>
+<li><p>You’re likely to see smaller quantities of charge indicated by an SI prefix: <span class="math notranslate nohighlight">\(\text{pC}\)</span>, <span class="math notranslate nohighlight">\(\text{nC}\)</span>, <span class="math notranslate nohighlight">\(\text{µC}\)</span></p></li>
 <li><p>Variable used is <span class="math notranslate nohighlight">\(Q\)</span> or <span class="math notranslate nohighlight">\(q\)</span></p></li>
 </ul>
 </section>
@@ -655,7 +655,7 @@ small (thousandth, millionth, billionth, etc.)</p></li>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <div class="math notranslate nohighlight">
-\[6.24e18\ \text{electrons}\times\frac{1.602e{-19} C}{1\ \text{electron}} \times \frac{1}{s}=1 \frac{C}{s}=1 A\]</div>
+\[6.24e18\ \text{electrons}\times\frac{1.602e{-19}~\text{C}}{1\ \text{electron}} \times \frac{1}{\text{s}}=1~\frac{\text{C}}{\text{s}}=1~\text{A}\]</div>
 </div>
 </div>
 </section>
@@ -711,7 +711,7 @@ small (thousandth, millionth, billionth, etc.)</p></li>
 </dl>
 <section id="ground">
 <h3>Ground<a class="headerlink" href="#ground" title="Link to this heading">#</a></h3>
-<p>If voltage is potential energy we often choose a point in the circuit to have 0 V. This is an equivalent concept to measuring potential energy with respect to the ‘ground’. Mechanical engineers might call this the datum line.</p>
+<p>If voltage is potential energy we often choose a point in the circuit to have <span class="math notranslate nohighlight">\(0~\text{V}\)</span>. This is an equivalent concept to measuring potential energy with respect to the ‘ground’. Mechanical engineers might call this the datum line.</p>
 <p>There are more than one type of ground. Here are some common symbols.</p>
 <figure class="align-default" id="different-grounds">
 <a class="reference internal image-reference" href="_images/different-grounds.svg"><img alt="_images/different-grounds.svg" src="_images/different-grounds.svg" style="height: 150px;" />
@@ -728,7 +728,7 @@ small (thousandth, millionth, billionth, etc.)</p></li>
 </section>
 <section id="signal-ground">
 <h3>Signal Ground<a class="headerlink" href="#signal-ground" title="Link to this heading">#</a></h3>
-<p>This is the closest we have to a general symbol for ground. The only thing that this symbol designates is the point(s) in the circuit that we will consider to be at <span class="math notranslate nohighlight">\(0 V\)</span> potential.</p>
+<p>This is the closest we have to a general symbol for ground. The only thing that this symbol designates is the point(s) in the circuit that we will consider to be at <span class="math notranslate nohighlight">\(0~\text{V}\)</span> potential.</p>
 </section>
 <section id="chassis-ground">
 <h3>Chassis Ground<a class="headerlink" href="#chassis-ground" title="Link to this heading">#</a></h3>
@@ -907,7 +907,7 @@ It is measured in Siemens (S) and denoted by the variable <span class="math notr
 \]</div>
 <p>where,</p>
 <ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(R\)</span> - Resistance(\Omega) at temperature given by <span class="math notranslate nohighlight">\(T\)</span></p></li>
+<li><p><span class="math notranslate nohighlight">\(R\)</span> - Resistance (<span class="math notranslate nohighlight">\(\Omega\)</span>) at temperature given by <span class="math notranslate nohighlight">\(T\)</span></p></li>
 <li><p><span class="math notranslate nohighlight">\(R\textss{ref}\)</span> - Resistance at a reference temperature given by <span class="math notranslate nohighlight">\(T\textss{ref}\)</span> (<span class="math notranslate nohighlight">\(\Omega\)</span>)</p></li>
 <li><p><span class="math notranslate nohighlight">\(\alpha\)</span> - Temperature coefficient (1/<span class="math notranslate nohighlight">\(^\circ\)</span>C or )</p></li>
 <li><p>T - Current temperature (<span class="math notranslate nohighlight">\(^\circ\)</span>C)</p></li>
@@ -919,9 +919,9 @@ It is measured in Siemens (S) and denoted by the variable <span class="math notr
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
 <p>For <span class="math notranslate nohighlight">\(T=-40 \Deg\)</span> C,</p>
-<p><span class="math notranslate nohighlight">\(R=1.2 k\Omega\left[1+(-0.0005)(-40 ^\circ C-21 ^\circ C)\right]=1.237 k\Omega\)</span></p>
+<p><span class="math notranslate nohighlight">\(R=1.2~\text{k}\Omega\left[1+(-0.0005)(-40~^\circ\text{C}-21~^\circ\text{C})\right]=1.237~\text{k}\Omega\)</span></p>
 <p>For <span class="math notranslate nohighlight">\(T=90 \Deg\)</span> C,</p>
-<p><span class="math notranslate nohighlight">\(R=1.2 k\Omega\left[1+(-0.0005)(90 ^\circ C-21 ^\circ C)\right]=1.159 k\Omega\)</span></p>
+<p><span class="math notranslate nohighlight">\(R=1.2~\text{k}\Omega\left[1+(-0.0005)(90~^\circ\text{C}-21~^\circ\text{C})\right]=1.159~\text{k}\Omega\)</span></p>
 </div>
 </div>
 </section>
@@ -976,10 +976,10 @@ A similar formula is used as above though the coefficient has an additional fact
 </figure>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<p>The voltage across the resistor can be found as <span class="math notranslate nohighlight">\(8 \text{V}-(-2 \text{V})=10 \text{V}\)</span>.  The current flows from the higher potential to the lower potential, or down as pictured below.  The magnitude can be found by rearranging Ohm’s law</p>
+<p>The voltage across the resistor can be found as <span class="math notranslate nohighlight">\(8~\text{V}-(-2~\text{V})=10~\text{V}\)</span>.  The current flows from the higher potential to the lower potential, or down as pictured below.  The magnitude can be found by rearranging Ohm’s law</p>
 <div class="math notranslate nohighlight">
 \[
-  	I=\frac{V}{R}=\frac{10 \text{V}}{1 k\Omega}=10 \text{mA}
+  	I=\frac{V}{R}=\frac{10~\text{V}}{1~\text{k}\Omega}=10~\text{mA}
   \]</div>
 <figure class="align-default" id="ohms-law-example-1a">
 <a class="reference internal image-reference" href="_images/ohms-law-example-1a.svg"><img alt="_images/ohms-law-example-1a.svg" src="_images/ohms-law-example-1a.svg" style="height: 250px;" />
@@ -1005,7 +1005,7 @@ A similar formula is used as above though the coefficient has an additional fact
 <p>The answer can be found by rearranging Ohm’s law</p>
 <div class="math notranslate nohighlight">
 \[
-    R=\frac{V}{I}=\frac{12 \text{V}}{8 \mu\text{A}}=1.5 M\Omega
+    R=\frac{V}{I}=\frac{12~\text{V}}{8~\text{µA}}=1.5~\text{M}\Omega
 \]</div>
 </div>
 </div>
@@ -1056,7 +1056,7 @@ A similar formula is used as above though the coefficient has an additional fact
 <p class="admonition-title">Solution</p>
 <p>The trick here is to be <strong>completely</strong> sure about applying the passive sign convention so that it’s clear when an item is generating or dissipating power;
 this determines whether the power dissipated is positive or negative.</p>
-<p>First, find the voltages at each node. The center node is at <span class="math notranslate nohighlight">\(12V\)</span>.  The node to the left is <span class="math notranslate nohighlight">\(4V\)</span> above that at <span class="math notranslate nohighlight">\(16V\)</span>.  Because the right resistor has a negative voltage, the right node is <span class="math notranslate nohighlight">\(3V\)</span> above the center node at <span class="math notranslate nohighlight">\(15V\)</span>.</p>
+<p>First, find the voltages at each node. The center node is at <span class="math notranslate nohighlight">\(12~\text{V}\)</span>.  The node to the left is <span class="math notranslate nohighlight">\(4~\text{V}\)</span> above that at <span class="math notranslate nohighlight">\(16~\text{V}\)</span>.  Because the right resistor has a negative voltage, the right node is <span class="math notranslate nohighlight">\(3~\text{V}\)</span> above the center node at <span class="math notranslate nohighlight">\(15~\text{V}\)</span>.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-conservation-of-power">
 <caption><span class="caption-number">Table 4 </span><span class="caption-text">Conservation of power calculations.</span><a class="headerlink" href="#table-conservation-of-power" title="Link to this table">#</a></caption>
 <thead>
@@ -1066,29 +1066,29 @@ this determines whether the power dissipated is positive or negative.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(3A\)</span> supply</p></td>
-<td><p><span class="math notranslate nohighlight">\(-3 A \times 16V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(-48W\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(3~\text{A}\)</span> supply</p></td>
+<td><p><span class="math notranslate nohighlight">\(-3~\text{A} \times 16~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(-48~\text{W}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(2A\)</span> Supply</p></td>
-<td><p><span class="math notranslate nohighlight">\(-2A \times -1V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(2W\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(2~\text{A}\)</span> Supply</p></td>
+<td><p><span class="math notranslate nohighlight">\(-2~\text{A} \times -1~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(2~\text{W}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(-1.5A\)</span> Supply</p></td>
-<td><p><span class="math notranslate nohighlight">\(1.5A \times 15V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(22.5W\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(-1.5~\text{A}\)</span> Supply</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5~\text{A} \times 15~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(22.5~\text{W}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(4V\)</span> Resistor</p></td>
-<td><p><span class="math notranslate nohighlight">\(1A \times 4V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(4W\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(4~\text{V}\)</span> Resistor</p></td>
+<td><p><span class="math notranslate nohighlight">\(1~\text{A} \times 4~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(4~\text{W}\)</span></p></td>
 </tr>
-<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(12V\)</span> Resistor</p></td>
-<td><p><span class="math notranslate nohighlight">\(1.5A \times 12V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(18W\)</span></p></td>
+<tr class="row-even"><td><p><span class="math notranslate nohighlight">\(12~\text{V}\)</span> Resistor</p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5~\text{A} \times 12~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(18~\text{W}\)</span></p></td>
 </tr>
-<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-3V\)</span> Resistor</p></td>
-<td><p><span class="math notranslate nohighlight">\(-0.5A \times -3V\)</span></p></td>
-<td><p><span class="math notranslate nohighlight">\(1.5W\)</span></p></td>
+<tr class="row-odd"><td><p><span class="math notranslate nohighlight">\(-3~\text{V}\)</span> Resistor</p></td>
+<td><p><span class="math notranslate nohighlight">\(-0.5~\text{A} \times -3~\text{V}\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(1.5~\text{W}\)</span></p></td>
 </tr>
 </tbody>
 </table>
@@ -1104,26 +1104,22 @@ this determines whether the power dissipated is positive or negative.</p>
 <p>Because of the usual scale of usage, the power company tends to report power in kilowatts (kW) or megawatts (MW). The power company uses a measure of energy that is easier to relate to residential or commercial power usage: multiplying the power in kW by the time of the usage in hours to get kilowatt-hours (kW-h).</p>
 <p>Eversource (<span class="bibtex-citation" id="id6">Eversource [<a class="reference internal" href="#id12" title="Eversource. Electric Supply Rates | Connecticut | Eversource. https://www.eversource.com/content/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates, 2023. [Online; accessed 16-January-2023].">2023</a>]</span>) currently charges 23.031 cents per kilowatt-hour.</p>
 <p>If you’ve ever bought a power bank (<span class="bibtex-citation" id="id7">Witman [<a class="reference internal" href="#id13" title="Sarah Witman. The Best Portable Chargers and Power Banks for Phones and Tablets. https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/, 2022. [Online; accessed 16-January-2023].">2022</a>]</span>), then you’ll have noticed these are usually rated by the milliamp-hours (mA-h). As you can probably deduce, this is neither a measure of energy nor a measure of power. If we work it out, it’s really a measure of <strong>charge</strong>: milliamps are milli-coulombs per second, and hours are a measure of time, so we are left with a (scaled) measure of charge.</p>
-<p>Similarly, car batteries are also usually rated in amp-hours (Ah). This is still a measure of charge, but because car batteries are usually assumed to output 12V<a class="footnote-reference brackets" href="#carbatteryvoltage" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a></p>
-<p>12V 5AH battery
-How many watt hours?
-how long will it last if discharged at 1.3A? 50mA?
-How many amps can be drawn if it needs to last 40hrs?</p>
+<p>Similarly, car batteries are also usually rated in amp-hours (Ah). This is still a measure of charge, but because car batteries are usually assumed to output <span class="math notranslate nohighlight">\(12~\text{V}\)</span><a class="footnote-reference brackets" href="#carbatteryvoltage" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> we can figure out how much energy they hold.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example</p>
-<p>Suppose we have a 5Ah car battery. How many watt-hours of energy is that? How long will it last if discharged at 1.3A? How about 50 mA?  How many amps can be drawn if it needs to last 40 hours?</p>
+<p>Suppose we have a <span class="math notranslate nohighlight">\(5~\text{Ah}\)</span> car battery. How many watt-hours of energy is that? How long will it last if discharged at <span class="math notranslate nohighlight">\(1.3~\text{A}\)</span>? How about <span class="math notranslate nohighlight">\(50~\text{mA}\)</span>?  How many amps can be drawn if it needs to last 40 hours?</p>
 <div class="tip dropdown admonition">
 <p class="admonition-title">Solution</p>
-<p>Assume the 5Ah car battery outputs 12V.  Over one hour, this battery can output 5A &#64; 12V for a total of 60 watts or 60 Wh.</p>
-<p>If it needs to discharge 1.3A, then it can do this for</p>
+<p>Assume the <span class="math notranslate nohighlight">\(5~\text{Ah}\)</span> car battery outputs <span class="math notranslate nohighlight">\(12~\text{V}\)</span>.  Over one hour, this battery can output <span class="math notranslate nohighlight">\(5~\text{A}\)</span> &#64; <span class="math notranslate nohighlight">\(12~\text{V}\)</span> for a total of 60 watts or <span class="math notranslate nohighlight">\(60~\text{Wh}\)</span>.</p>
+<p>If it needs to discharge <span class="math notranslate nohighlight">\(1.3~\text{A}\)</span>, then it can do this for</p>
 <div class="math notranslate nohighlight">
-\[ \frac{ 5 {\rm A h}}{ 1.3 {\rm A}} \approx 3.85 {\rm h} \]</div>
-<p>If it needs to discharge 50 mA, then it can do this for</p>
+\[ \frac{ 5~\text{Ah}}{ 1.3~\text{A}} \approx 3.85~\text{h} \]</div>
+<p>If it needs to discharge <span class="math notranslate nohighlight">\(50~\text{mA}\)</span>, then it can do this for</p>
 <div class="math notranslate nohighlight">
-\[ \frac{ 5 {\rm A h}}{ 0.05 {\rm A}} = 100 {\rm h} \]</div>
+\[ \frac{ 5~\text{Ah}}{ 0.05~\text{A}} = 100~\text{h} \]</div>
 <p>Over 40 hours, the battery can discharge</p>
 <div class="math notranslate nohighlight">
-\[ \frac{5 {\rm A h} }{ 40 {\rm h}} = 0.125 {\rm A} = 125 {\rm mA} \]</div>
+\[ \frac{5~\text{Ah} }{ 40~\text{h}} = 0.125~\text{A} = 125~\text{mA} \]</div>
 </div>
 </div>
 </section>
@@ -1150,7 +1146,7 @@ How many amps can be drawn if it needs to last 40hrs?</p>
 <aside class="footnote-list brackets">
 <aside class="footnote brackets" id="carbatteryvoltage" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id8">1</a><span class="fn-bracket">]</span></span>
-<p>Despite the actual voltage being somewhere between 12.6V and 14.4V.</p>
+<p>Despite the actual voltage being somewhere between <span class="math notranslate nohighlight">\(12.6~\text{V}\)</span> and <span class="math notranslate nohighlight">\(14.4~\text{V}\)</span>.</p>
 </aside>
 </aside>
 </section>
@@ -1307,11 +1303,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- 81f166bafab1c61b7271bbe0726f82d0f7bea255 -->
+</html>

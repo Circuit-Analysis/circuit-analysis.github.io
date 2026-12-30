@@ -40,8 +40,8 @@ The voltage divider relates voltage across multiple resistors connected in serie
 with schemdraw.Drawing(file='voltage-divider-1.svg') as d:
     d += elm.Battery().label('$V_S$\n15 V').down().length(6)
     d += elm.Line().right()
-    d += elm.Resistor().up().label(['-','$V_{R_2}$','+'], loc='top').label('$R_2$\n$20 k\Omega$', loc='bot')
-    d += elm.Resistor().up().label(['-','$V_{R_1}$','+'], loc='top').label('$R_1$\n$10 k\Omega$', loc='bot')
+    d += elm.Resistor().up().label(['-','$V_{R_2}$','+'], loc='top').label('$R_2$\n$20 \mathrm{k}\Omega$', loc='bot')
+    d += elm.Resistor().up().label(['-','$V_{R_1}$','+'], loc='top').label('$R_1$\n$10 \mathrm{k}\Omega$', loc='bot')
     d += (L1 := elm.Line().left())
     d.move_from(L1.end,0.6,0) # To get arrow closer to the middle
     d += elm.CurrentLabelInline(direction='out').label('I')
@@ -54,7 +54,7 @@ with schemdraw.Drawing(file='voltage-divider-1.svg') as d:
 with schemdraw.Drawing(file='voltage-divider-2.svg') as d:
     d += elm.Battery().label('$V_S$\n15 V').down().length(6)
     d += elm.Line().right()
-    d += elm.Resistor().up().label('$R_{1+2}$\n$30 k\Omega$', loc='bot').length(6)
+    d += elm.Resistor().up().label('$R_{1+2}$\n$30 \mathrm{k}\Omega$', loc='bot').length(6)
     d += (L1 := elm.Line().left())
     d.move_from(L1.end,0.6,0) # To get arrow closer to the middle
     d += elm.CurrentLabelInline(direction='out').label('I')
@@ -86,15 +86,15 @@ Find the equivalent resistance of $R_1$ and $R_2$ in series.
 
 With the combination of the resistors depicted above we have lost the node between the two resistors. We can't find the voltages across the two resistors as each of those voltages is measured using the node that disappeared between the resistors. However, we can find the current with a simple application of Ohm's law. Since the resistors were connected in series, the current we find from this redrawn circuit is equivalent to the current in the original circuit. $I$ is calculated as
 
-$$I=\frac{V_S}{R_1+R_2}=\frac{15~\text{V}}{30~\text{k}\Omega}=500~\mu\text{A}$$
+$$I=\frac{V_S}{R_1+R_2}=\frac{15~\text{V}}{30~\text{k}\Omega}=500~\text{µA}$$
 
 Since that current flows through each resistor the voltages can be calculated as
 
-$$V_{R_1}=IR_1=(500~\mu\text{A})(10~\text{k}\Omega)=5~V$$
+$$V_{R_1}=IR_1=(500~\text{µA})(10~\text{k}\Omega)=5~\text{V}$$
 
 and
 
-$$V_{R_2}=IR_2=(500~\mu\text{A})(20~\text{k}\Omega)=10~\text{V}$$
+$$V_{R_2}=IR_2=(500~\text{µA})(20~\text{k}\Omega)=10~\text{V}$$
 
 The voltage divider is typically written as a single equation that we can form by substituting the expression from our work above.
 
@@ -126,11 +126,11 @@ with schemdraw.Drawing(file='current-divider-1.svg') as d:
     d += elm.SourceI().label('$I_S$\n3 mA').label(['-','V','+'], loc='bot').up().length(4)
     d += elm.Line().right()
     d.push()
-    d += elm.Resistor().down().label('$R_1$\n$5 k\Omega$', loc='bot').length(4)
+    d += elm.Resistor().down().label('$R_1$\n$5 \mathrm{k}\Omega$', loc='bot').length(4)
     d += elm.CurrentLabelInline(direction='in').label('$I_{R_1}$')
     d.pop()
     d += elm.Line().right()
-    d += elm.Resistor().down().label('$R_2$\n$10 k\Omega$', loc='bot').length(4)
+    d += elm.Resistor().down().label('$R_2$\n$10 \mathrm{k}\Omega$', loc='bot').length(4)
     d += elm.CurrentLabelInline(direction='in').label('$I_{R_2}$')
     d += elm.Line().left()
     d += elm.Line().left()
@@ -145,7 +145,7 @@ with schemdraw.Drawing(file='current-divider-2.svg') as d:
     d += elm.SourceI().label('$I_S$\n3 mA').label(['-','V','+'], loc='bot').up().length(4)
     d += elm.Line().right()
     d += elm.Line().right()
-    d += elm.Resistor().down().label('$R_{1\parallel 2}$\n$3.33 k\Omega$', loc='bot').length(4)
+    d += elm.Resistor().down().label('$R_{1\parallel 2}$\n$3.33 \mathrm{k}\Omega$', loc='bot').length(4)
     d += elm.Line().left()
     d += elm.Line().left()
 ```
@@ -230,7 +230,7 @@ Before you commit to using the current divider formula, ask yourself these quest
 with schemdraw.Drawing(file='voltage-divider-power-1.svg') as d:
     d += elm.Battery().label('$V_S$\n15 V').down().length(6)
     d += elm.Line().right()
-    d += elm.Resistor().up().label('$P_{R_{1+2}}$', loc='top').label('$R_{1+2}$\n$30 k\Omega$', loc='bot').length(6)
+    d += elm.Resistor().up().label('$P_{R_{1+2}}$', loc='top').label('$R_{1+2}$\n$30 \mathrm{k}\Omega$', loc='bot').length(6)
     d += (L1 := elm.Line().left())
     d.move_from(L1.end,0.6,0) # To get arrow closer to the middle
     d += elm.CurrentLabelInline(direction='out').label('I')
@@ -239,8 +239,8 @@ with schemdraw.Drawing(file='voltage-divider-power-1.svg') as d:
     d.move_from(L1.end, 6, 0)
     d += elm.Battery().label('$V_S$\n15 V').down().length(6)
     d += elm.Line().right()
-    d += elm.Resistor().up().label('$P_{R_2}$', loc='top').label('$R_2$\n$20 k\Omega$', loc='bot')
-    d += elm.Resistor().up().label('$P_{R_1}$', loc='top').label('$R_1$\n$10 k\Omega$', loc='bot')
+    d += elm.Resistor().up().label('$P_{R_2}$', loc='top').label('$R_2$\n$20 \mathrm{k}\Omega$', loc='bot')
+    d += elm.Resistor().up().label('$P_{R_1}$', loc='top').label('$R_1$\n$10 \mathrm{k}\Omega$', loc='bot')
     d += (L1 := elm.Line().left())
     d.move_from(L1.end,0.6,0) # To get arrow closer to the middle
     d += elm.CurrentLabelInline(direction='out').label('I')
@@ -270,13 +270,13 @@ The two circuits used above in the voltage divider example.
 For the equivalent circuit, we saw that
 
 $$
-I=\frac{V_S}{R_1+R_2}=\frac{15~\text{V}}{30~\text{k}\Omega}=500~\mu\text{A}
+I=\frac{V_S}{R_1+R_2}=\frac{15~\text{V}}{30~\text{k}\Omega}=500~\text{µA}
 $$
 
 That means that
 
 $$
-P_{R_{1+2}} = V I = (15~\text{V})(500~\mu\text{A}) = 7.5~\text{mW}
+P_{R_{1+2}} = V I = (15~\text{V})(500~\text{µA}) = 7.5~\text{mW}
 $$
 
 For the original circuit, we have the same value of $I$, but now
@@ -289,8 +289,8 @@ where
 
 $$
 \begin{align*}
-P_{R_1} &= (15~\text{V})\left(\frac{R_1}{R_1+R_2} \frac{\Omega}{\Omega} \right) (500~\mu\text{A}) \\
-&= (15~\text{V}) \left(\frac{10,000}{10,000+20,000} \frac{\Omega}{\Omega} \right) (500~\mu\text{A}) \\
+P_{R_1} &= (15~\text{V})\left(\frac{R_1}{R_1+R_2} \frac{\Omega}{\Omega} \right) (500~\text{µA}) \\
+&= (15~\text{V}) \left(\frac{10,000}{10,000+20,000} \frac{\Omega}{\Omega} \right) (500~\text{µA}) \\
 &= 2.5~\text{mW}
 \end{align*}
 $$
@@ -299,8 +299,8 @@ and
 
 $$
 \begin{align*}
-P_{R_2} &= (15~\text{V})\left(\frac{R_2}{R_1+R_2} \frac{\Omega}{\Omega} \right) (500~\mu\text{A}) \\
-&= (15~\text{V}) \left(\frac{20,000}{10,000+20,000} \frac{\Omega}{\Omega} \right) (500~\mu\text{A}) \\
+P_{R_2} &= (15~\text{V})\left(\frac{R_2}{R_1+R_2} \frac{\Omega}{\Omega} \right) (500~\text{µA}) \\
+&= (15~\text{V}) \left(\frac{20,000}{10,000+20,000} \frac{\Omega}{\Omega} \right) (500~\text{µA}) \\
 &= 5.0~\text{mW}
 \end{align*}
 $$
@@ -319,11 +319,11 @@ with schemdraw.Drawing(file='current-divider-power-1.svg') as d:
     d += elm.SourceI().label('$I_S$\n3 mA').label(['-','V','+'], loc='bot').up().length(4)
     d += elm.Line().right()
     d.push()
-    d += elm.Resistor().down().label('$R_1$\n$5 k\Omega$', loc='bot').length(4).label('$P_{R_{1}}$')
+    d += elm.Resistor().down().label('$R_1$\n$5 \mathrm{k}\Omega$', loc='bot').length(4).label('$P_{R_{1}}$')
     d += elm.CurrentLabelInline(direction='in').label('$I_{R_1}$')
     d.pop()
     d += elm.Line().right()
-    d += elm.Resistor().down().label('$R_2$\n$10 k\Omega$', loc='bot').length(4).label('$P_{R_{2}}$')
+    d += elm.Resistor().down().label('$R_2$\n$10 \mathrm{k}\Omega$', loc='bot').length(4).label('$P_{R_{2}}$')
     d += elm.CurrentLabelInline(direction='in').label('$I_{R_2}$')
     d += elm.Line().left()
     d += (L1 := elm.Line().left())
@@ -334,7 +334,7 @@ with schemdraw.Drawing(file='current-divider-power-1.svg') as d:
     d += elm.SourceI().label('$I_S$\n3 mA').label(['-','V','+'], loc='bot').up().length(4)
     d += elm.Line().right()
     d += elm.Line().right()
-    d += elm.Resistor().down().label('$R_{1\parallel 2}$\n$3.33 k\Omega$', loc='bot').length(4).label('$P_{R_{1\parallel 2}}$')
+    d += elm.Resistor().down().label('$R_{1\parallel 2}$\n$3.33 \mathrm{k}\Omega$', loc='bot').length(4).label('$P_{R_{1\parallel 2}}$')
     d += elm.Line().left()
     d += elm.Line().left()
 
@@ -367,7 +367,7 @@ $$V=I_SR_{1\parallel 2}=(3~\text{mA})(3.33~\text{k}\Omega)=10~\text{V}$$
 
 so that
 
-$$P_{R_{1\parallel 2}} = V I = (10~\text{V}) ( 3 \text{mA}) = 30~\text{mW}$$
+$$P_{R_{1\parallel 2}} = V I = (10~\text{V}) ( 3~\text{mA}) = 30~\text{mW}$$
 
 For the original circuit, we saw that
 

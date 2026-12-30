@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T11:54:14.215566</dc:date>
+    <dc:date>2026-12-30T12:20:33.845463</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -34,7 +34,7 @@ z
     <path d="M 9.135 154.204883 
 L 9.135 100.204883 
 L 9.135 46.204883 
-" clip-path="url(#pe287de4472)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p7567883912)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 9.135 46.204883 
@@ -47,13 +47,13 @@ L 72.135 37.204883
 L 78.135 55.204883 
 L 81.135 46.204883 
 L 117.135 46.204883 
-" clip-path="url(#pe287de4472)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p7567883912)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
     <path d="M 9.135 154.204883 
 L 63.135 154.204883 
 L 117.135 154.204883 
-" clip-path="url(#pe287de4472)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p7567883912)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- $R_{TH}$ -->
@@ -301,7 +301,7 @@ C 114.719489 44.802017 114.435 45.488834 114.435 46.204883
 C 114.435 46.920931 114.719489 47.607748 115.225812 48.114071 
 C 115.732134 48.620394 116.418952 48.904883 117.135 48.904883 
 z
-" clip-path="url(#pe287de4472)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p7567883912)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_2">
     <!-- A -->
@@ -338,7 +338,7 @@ C 114.719489 152.802017 114.435 153.488834 114.435 154.204883
 C 114.435 154.920931 114.719489 155.607748 115.225812 156.114071 
 C 115.732134 156.620394 116.418952 156.904883 117.135 156.904883 
 z
-" clip-path="url(#pe287de4472)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p7567883912)" style="fill: #ffffff; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <!-- B -->
@@ -383,7 +383,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pe287de4472">
+  <clipPath id="p7567883912">
    <rect x="3.6" y="31.219883" width="121.77" height="131.67"/>
   </clipPath>
  </defs>

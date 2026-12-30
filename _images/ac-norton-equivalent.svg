@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T10:30:17.839022</dc:date>
+    <dc:date>2026-12-30T12:21:01.353529</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -42,7 +42,7 @@ C 92.95 70.743656 94.846594 75.322438 98.222078 78.697922
 C 101.597562 82.073406 106.176344 83.97 110.95 83.97 
 L 110.95 83.97 
 z
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_1">
     <path d="M 110.95 119.97 
@@ -51,25 +51,25 @@ L 110.95 83.97
 M 110.95 47.97 
 L 110.95 47.97 
 L 110.95 11.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 110.95 74.97 
 L 110.95 65.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_3">
     <path d="M 108.25 65.97 
 L 110.95 56.97 
 L 113.65 65.97 
 z
-" clip-path="url(#p2b54946326)"/>
+" clip-path="url(#pee66193a6a)"/>
    </g>
    <g id="line2d_3">
     <path d="M 110.95 11.97 
 L 164.95 11.97 
 L 218.95 11.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_4">
     <path d="M 218.95 11.97 
@@ -81,19 +81,19 @@ L 209.95 47.97
 L 218.95 47.97 
 M 218.95 83.97 
 L 218.95 119.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_5">
     <path d="M 218.95 11.97 
 L 272.95 11.97 
 L 326.95 11.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_6">
     <path d="M 110.95 119.97 
 L 218.95 119.97 
 L 326.95 119.97 
-" clip-path="url(#p2b54946326)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pee66193a6a)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- $I_N$ -->
@@ -579,7 +579,7 @@ C 324.534489 10.567134 324.25 11.253952 324.25 11.97
 C 324.25 12.686048 324.534489 13.372866 325.040812 13.879188 
 C 325.547134 14.385511 326.233952 14.67 326.95 14.67 
 z
-" clip-path="url(#p2b54946326)" style="stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pee66193a6a)" style="stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_3">
     <!-- A -->
@@ -598,7 +598,7 @@ C 324.534489 118.567134 324.25 119.253952 324.25 119.97
 C 324.25 120.686048 324.534489 121.372866 325.040812 121.879188 
 C 325.547134 122.385511 326.233952 122.67 326.95 122.67 
 z
-" clip-path="url(#p2b54946326)" style="stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#pee66193a6a)" style="stroke: #000000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_4">
     <!-- B -->
@@ -643,7 +643,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p2b54946326">
+  <clipPath id="pee66193a6a">
    <rect x="81.115" y="3.6" width="260.37" height="124.74"/>
   </clipPath>
  </defs>

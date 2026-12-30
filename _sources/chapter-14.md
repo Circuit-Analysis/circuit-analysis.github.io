@@ -751,7 +751,7 @@ A power factor of 1 means that $Q_{new}=0$. The capacitor has to cancel all of t
 
 $$ Q_C=0-864~\text{VAR}=-864~\text{VAR} $$
 
-$$ C=\frac{-Q_C}{\omega{V_{RMS}^2}}=\frac{864~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=159~\mu\text{F} $$
+$$ C=\frac{-Q_C}{\omega{V_{RMS}^2}}=\frac{864~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=159~\text{µF} $$
 
 The apparent power is now equal to the average power, so the supply current is
 
@@ -771,7 +771,7 @@ The capacitor only has to provide the difference
 
 $$ Q_C=379~\text{VAR}-864~\text{VAR}=-485~\text{VAR} $$
 
-$$ C=\frac{485~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=89.4~\mu\text{F} $$
+$$ C=\frac{485~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=89.4~\text{µF} $$
 
 ```{figure} power-factor-triangle.svg
 ---

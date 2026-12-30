@@ -223,7 +223,7 @@ A more complex example.
 
 ```{admonition} Solution
 :class: tip, dropdown
-$R_{AB}=7.4\Omega$
+$R_{AB}=7.4~\Omega$
 ```
 
 ````
@@ -274,7 +274,7 @@ Another complex example.
 
 ```{admonition} Solution
 :class: tip, dropdown
-$R_{AB}=11.2\Omega$
+$R_{AB}=11.2~\Omega$
 ```
 
 ````
@@ -286,14 +286,14 @@ $R_{AB}=11.2\Omega$
 with schemdraw.Drawing(file='complex-example-3.svg') as d:
     d += elm.Dot().label('A')
     d += elm.Line().left().length(2)
-    d += elm.Resistor().label('$3k\Omega$').theta(45).length(6)
-    d += elm.Resistor().label('$5k\Omega$').length(6).theta(-45)
+    d += elm.Resistor().label('$3\mathrm{k}\Omega$').theta(45).length(6)
+    d += elm.Resistor().label('$5\mathrm{k}\Omega$').length(6).theta(-45)
     d.push()
     d += elm.Line().left().length(2)
     d += elm.Dot().label('B')
     d.pop()
-    d += elm.Resistor().label('$6k\Omega$').theta(-135).length(6)
-    d += elm.Resistor().label('$2k\Omega$').theta(135).length(6)
+    d += elm.Resistor().label('$6\mathrm{k}\Omega$').theta(-135).length(6)
+    d += elm.Resistor().label('$2\mathrm{k}\Omega$').theta(135).length(6)
 
 ```
 
@@ -311,7 +311,7 @@ Yet another complex example.
 
 ```{admonition} Solution
 :class: tip, dropdown
-$R_{AB}=4k\Omega$
+$R_{AB}=4~\text{k}\Omega$
 ```
 
 ````

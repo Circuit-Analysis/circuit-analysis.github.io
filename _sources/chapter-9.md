@@ -121,7 +121,7 @@ $$
  \left[ \begin{array}{cc}
 20&-10\\
 -10&20\\
-\end{array} \right]^{-1}\left[\begin{array}{c}30~V\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2~\text{A}\\1~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}30~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2~\text{A}\\1~\text{A}\end{array}\right]
 $$
 
 $$
@@ -144,7 +144,7 @@ $$
  \left[ \begin{array}{cc}
 20&-10\\
 -10&20\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\-60~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-2~\text{A}\\-4~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-60~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-2~\text{A}\\-4~\text{A}\end{array}\right]
 $$
 
 $$
@@ -234,11 +234,11 @@ name: super-example-current-supply-sub1
 It is possible to use a simple voltage divider to analyze this circuit. For consistency I will write the KVL using the mesh analysis shortcut. This sub-problem only has a single mesh and no current supplies so analysis involves a single KVL. The shortcut only requires a 1x1 matrix and a 1x1 vector. It feels silly... but it works.
 
 $$
- \left[20\right]^{-1}\left[30~V\right]=\left[I_1\right]=\left[1.5~\text{A}\right]
+ \left[20\right]^{-1}\left[30~\text{V}\right]=\left[I_1\right]=\left[1.5~\text{A}\right]
 $$
 
 $$
-V_O^{(1)}=I(R_2)=1.5(10)=15~V
+V_O^{(1)}=I(R_2)=1.5(10)=15~\text{V}
 $$
 
 **Sub-problem \#2**
@@ -255,18 +255,18 @@ $$
  \left[ \begin{array}{cc}
 20&-10\\
 0&1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\-3~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{A}\\-3~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-3~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{A}\\-3~\text{A}\end{array}\right]
 $$
 
 $$
-V_O^{(2)}=(I_1-I_2)R_2=(-1.5-(-3))(10~\Omega)=15~V
+V_O^{(2)}=(I_1-I_2)R_2=(-1.5-(-3))(10~\Omega)=15~\text{V}
 $$
 
 **Summing the Results**
 Finally we take the results from the sub-problems and algebraically sum them.
 
 $$
-V_O=V_O^{(1)}+V_O^{(2)}=15~V+15~V=30~V
+V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 $$
 
 `````
@@ -395,7 +395,7 @@ $$
  \left[ \begin{array}{cc}
 8k&-8k\\
 -8k&16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}12~V\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}3~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}3~\text{mA}\\1.5~\text{mA}\end{array}\right]
 $$
 
 $$
@@ -415,7 +415,7 @@ $$
  \left[ \begin{array}{cc}
 8k&-8k\\
 -8k&16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\12~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
 $$
 
 $$
@@ -436,7 +436,7 @@ $$
 8k&-4k&-4k\\
 0&1&-1\\
 -8k&8k&8k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\6~\text{mA}\\0~V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}0~\text{A}\\3~\text{mA}\\-3~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\6~\text{mA}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\\I_3\end{array}\right]=\left[\begin{array}{c}0~\text{A}\\3~\text{mA}\\-3~\text{mA}\end{array}\right]
 $$
 
 $$
@@ -565,7 +565,7 @@ $$
  \left[ \begin{array}{cc}
 -12&-8\\
 -1&1\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~V\\2~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-800~\text{mA}\\1.2~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\2~\text{A}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-800~\text{mA}\\1.2~\text{A}\end{array}\right]
 $$
 
 $$

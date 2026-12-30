@@ -40,7 +40,7 @@ with schemdraw.Drawing(file='thevenin-intro.svg') as d:
     d += (Lbl2 := elm.Label().at((1.5,5.1)).label('Microcontroller',loc='top'))
 
     d.move_from(uC.GND, dx=6, dy=6)
-    d += elm.Dot(open=True).label('$+12V$',loc='right')
+    d += elm.Dot(open=True).label('+12V',loc='right')
     d += (R1 := elm.Resistor().down().label('$R_{1}$\n42kΩ', loc='top'))
     d += (R2 := elm.Resistor().down().label('$R_{2}$\n42kΩ', loc='top'))
     d += (GndSig := elm.GroundSignal())
@@ -261,8 +261,8 @@ name: thevenin-toy-Rth-method-2-mesh
 
 $$
 \left[ \begin{array}{cc}
-9\Omega&-6\Omega\\
--6\Omega&11\Omega\\
+9~\Omega&-6~\Omega\\
+-6~\Omega&11~\Omega\\
 \end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2.095~\text{A}\\1.143~\text{A}\end{array}\right]
 $$
 
@@ -319,8 +319,8 @@ Again, I chose mesh to find the current through the new supply. You don't need t
 
 $$
 \left[ \begin{array}{cc}
-9\Omega&-6\Omega\\
--6\Omega&11\Omega\\
+9~\Omega&-6~\Omega\\
+-6~\Omega&11~\Omega\\
 \end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\42~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}4~\text{A}\\6~\text{A}\end{array}\right]
 $$
 
@@ -528,8 +528,8 @@ after distributing and grouping like-terms. Solving the system yields
 
 $$
 \left[ \begin{array}{cc}
-8\Omega&-4\Omega\\
-6\Omega&-9\Omega\\
+8~\Omega&-4~\Omega\\
+6~\Omega&-9~\Omega\\
 \end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2.25~\text{A}\\1.5~\text{A}\end{array}\right]
 $$
 
@@ -577,8 +577,8 @@ after distributing and grouping like-terms. Solving the system yields
 
 $$
 \left[ \begin{array}{cc}
-8\Omega&-4\Omega\\
-6\Omega&-9\Omega\\
+8~\Omega&-4~\Omega\\
+6~\Omega&-9~\Omega\\
 \end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\20~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.67~\text{A}\\-3.33~\text{A}\end{array}\right]
 $$
 
@@ -982,9 +982,9 @@ When $R_{IN}$ is much larger than $R_{TH}$ the microcontroller hardly affects th
 
 It works the other way around too. Suppose we know nothing about the microcontroller, but we measure $V_\text{OUT}=5.8~\text{V}$ after connecting it. The voltage across $R_{TH}$ must be $0.2~\text{V}$ and so
 
-$$ I=\frac{0.2~\text{V}}{21~\text{k}\Omega}=9.52~\mu\text{A} $$
+$$ I=\frac{0.2~\text{V}}{21~\text{k}\Omega}=9.52~\text{µA} $$
 
-$$ R_{IN}=\frac{5.8~\text{V}}{9.52~\mu\text{A}}=609~\text{k}\Omega $$
+$$ R_{IN}=\frac{5.8~\text{V}}{9.52~\text{µA}}=609~\text{k}\Omega $$
 
 We found the resistance of the input without looking inside the microcontroller.
 
@@ -1554,7 +1554,7 @@ There is one thing to be careful of. A resistor that has been converted or combi
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='source-conversion-example-00.svg') as d:
-    d += (Vs := elm.SourceV().up().label('$12V$', loc='top'))
+    d += (Vs := elm.SourceV().up().label('12V', loc='top'))
     d += (R1 := elm.Resistor().right().label('4Ω', loc='top'))
     d += (R2 := elm.Resistor().down().label('6Ω', loc='top'))
     d += (LineT := elm.Line().at(R1.end).right())
@@ -1568,7 +1568,7 @@ with schemdraw.Drawing(file='source-conversion-example-00.svg') as d:
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='source-conversion-example-00-step-01.svg') as d:
-    d += (Vs := elm.SourceV().up().label('$12V$', loc='top').color('yellowgreen'))
+    d += (Vs := elm.SourceV().up().label('12V', loc='top').color('yellowgreen'))
     d += (R1 := elm.Resistor().right().label('4Ω', loc='top').color('yellowgreen'))
     d += (R2 := elm.Resistor().down().label('6Ω', loc='top'))
     d += (LineT := elm.Line().at(R1.end).right())
@@ -1580,7 +1580,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-01.svg') as d:
     d += (BigArrow := elm.Line(arrow='->',arrowwidth=0.5,arrowlength=0.5).right().length(1).color('violet').linewidth(6))
 
     d.move_from(R3.end,4.25,0)
-    d += (Is := elm.SourceI().up().label('$12V/4Ω$\n$=3A$', loc='top').color('yellowgreen'))
+    d += (Is := elm.SourceI().up().label('12V/4Ω\n=3A', loc='top').color('yellowgreen'))
     d += (LineTL := elm.Line().right().color('yellowgreen'))
     d += (R1 := elm.Resistor().down().label('4Ω', loc='top').color('yellowgreen'))
     d += (LineT := elm.Line().at(LineTL.end).right())
@@ -1596,7 +1596,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-01.svg') as d:
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='source-conversion-example-00-step-02.svg') as d:
-    d += (Is := elm.SourceI().up().label('$3A$', loc='top'))
+    d += (Is := elm.SourceI().up().label('3A', loc='top'))
     d += (LineTL := elm.Line().right())
     d += (R1 := elm.Resistor().down().label('4Ω', loc='top').color('red'))
     d += (LineT := elm.Line().at(LineTL.end).right().color('red'))
@@ -1612,7 +1612,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-02.svg') as d:
     d += (BigArrow := elm.Line(arrow='->',arrowwidth=0.5,arrowlength=0.5).right().length(1).color('violet').linewidth(6))
 
     d.move_from(R3.end,3.5,0)
-    d += (Is := elm.SourceI().up().label('$3A$', loc='top'))
+    d += (Is := elm.SourceI().up().label('3A', loc='top'))
     d += (LineTL := elm.Line().right())
     d += (R1 := elm.Resistor().down().label('4Ω||6Ω\n=2.4Ω', loc='top').color('red'))
     d += (LineTR := elm.Line().at(LineTL.end).right())
@@ -1626,7 +1626,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-02.svg') as d:
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='source-conversion-example-00-step-03.svg') as d:
-    d += (Is := elm.SourceI().up().label('$3A$', loc='top').color('blue'))
+    d += (Is := elm.SourceI().up().label('3A', loc='top').color('blue'))
     d += (LineTL := elm.Line().right().color('blue'))
     d += (R1 := elm.Resistor().down().label('2.4Ω', loc='top').color('blue'))
     d += (LineTR := elm.Line().at(LineTL.end).right())
@@ -1639,7 +1639,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-03.svg') as d:
     d += (BigArrow := elm.Line(arrow='->',arrowwidth=0.5,arrowlength=0.5).right().length(1).color('violet').linewidth(6))
 
     d.move_from(R3.end,4.5,0)
-    d += (Vs := elm.SourceV().up().label('$3A\U000022C5 2.4Ω$\n=7.2V', loc='top').color('blue'))
+    d += (Vs := elm.SourceV().up().label('3A\U000022C5 2.4Ω\n=7.2V', loc='top').color('blue'))
     d += (R1 := elm.Resistor().right().label('2.4Ω', loc='top').color('blue'))
     d += (R3 := elm.Resistor().down().label('3Ω', loc='top'))
     d += (LineBL := elm.Line().left().tox(Vs.start))
@@ -1718,7 +1718,7 @@ with schemdraw.Drawing(file='source-conversion-example-01.svg') as d:
     d += (R1 := elm.Resistor().up().label('6Ω', loc='top'))
     d += (Line1 := elm.Line().right())
     d += (Line2 := elm.Line().right())
-    d += (Vs := elm.Battery().right().label('$5V$', loc='top').reverse())
+    d += (Vs := elm.Battery().right().label('5V', loc='top').reverse())
     d += (Line4 := elm.Line().right())
     d += (R4 := elm.Resistor().right().label('1Ω', loc='top'))
     d += (R5 := elm.Resistor().down().label('4Ω', loc='top'))

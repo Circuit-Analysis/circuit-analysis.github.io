@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-29T18:12:08.965417</dc:date>
+    <dc:date>2026-12-30T12:21:15.436383</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -41,7 +41,7 @@ L 77.4 13.400977
 L 83.4 31.400977 
 L 86.4 22.400977 
 L 122.4 22.400977 
-" clip-path="url(#p90561b3ba7)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p6270744544)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 122.4 22.400977 
@@ -54,7 +54,7 @@ L 131.4 85.400977
 L 113.4 91.400977 
 L 122.4 94.400977 
 L 122.4 130.400977 
-" clip-path="url(#p90561b3ba7)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p6270744544)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
     <path d="M 122.4 22.400977 
@@ -67,7 +67,7 @@ L 185.4 13.400977
 L 191.4 31.400977 
 L 194.4 22.400977 
 L 230.4 22.400977 
-" clip-path="url(#p90561b3ba7)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#p6270744544)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="patch_2">
     <path d="M 122.4 25.100977 
@@ -80,7 +80,7 @@ C 119.984489 20.998111 119.7 21.684928 119.7 22.400977
 C 119.7 23.117025 119.984489 23.803842 120.490812 24.310165 
 C 120.997134 24.816488 121.683952 25.100977 122.4 25.100977 
 z
-" clip-path="url(#p90561b3ba7)" style="fill: #ff0000; stroke: #ff0000; stroke-width: 2; stroke-linejoin: miter"/>
+" clip-path="url(#p6270744544)" style="fill: #ff0000; stroke: #ff0000; stroke-width: 2; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- node -->
@@ -187,7 +187,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p90561b3ba7">
+  <clipPath id="p6270744544">
    <rect x="3.6" y="7.550977" width="237.6" height="128.7"/>
   </clipPath>
  </defs>

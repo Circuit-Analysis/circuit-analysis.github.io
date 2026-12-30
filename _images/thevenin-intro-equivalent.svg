@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T11:54:15.245178</dc:date>
+    <dc:date>2026-12-30T12:20:34.845944</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -433,34 +433,34 @@ L 24.713648 149.299617
 L 24.885 149.300977 
 L 139.185 149.300977 
 z
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #0000ff; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke-dasharray: 3.7,1.6; stroke-dashoffset: 0; stroke: #0000ff; stroke-linecap: round"/>
    </g>
    <g id="line2d_1">
     <path d="M 34.785 142.100977 
 L 34.785 98.225977 
 M 34.785 77.975977 
 L 34.785 34.100977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
     <path d="M 48.285 77.975977 
 L 21.285 77.975977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_3">
     <path d="M 41.535 84.725977 
 L 28.035 84.725977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_4">
     <path d="M 48.285 91.475977 
 L 21.285 91.475977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_5">
     <path d="M 41.535 98.225977 
 L 28.035 98.225977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_6">
     <path d="M 34.785 34.100977 
@@ -473,13 +473,13 @@ L 97.785 25.100977
 L 103.785 43.100977 
 L 106.785 34.100977 
 L 142.785 34.100977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_7">
     <path d="M 142.785 34.100977 
 L 178.785 34.100977 
 L 214.785 34.100977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_8">
     <path d="M 214.785 34.100977 
@@ -492,13 +492,13 @@ L 223.785 97.100977
 L 205.785 103.100977 
 L 214.785 106.100977 
 L 214.785 142.100977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="line2d_9">
     <path d="M 214.785 142.100977 
 L 124.785 142.100977 
 L 34.785 142.100977 
-" clip-path="url(#pf6b0ea614d)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
+" clip-path="url(#pe43870adaa)" style="fill: none; stroke: #000000; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- $V_{TH}$ -->
@@ -1206,7 +1206,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pf6b0ea614d">
+  <clipPath id="pe43870adaa">
    <rect x="3.6" y="11.330977" width="230.67" height="144.54"/>
   </clipPath>
  </defs>

@@ -140,10 +140,10 @@ f.close()
 - Charge is measured in Coulombs
 - Charge of a single electron
 
-$$1\ \text{electron}=1.602\mathrm{e}{-19} C$$
+$$1\ \text{electron}=1.602\mathrm{e}{-19}~\text{C}$$
 
 - It takes a lot of electrons to get one Coulomb
-- You're likely to see smaller quantities of charge indicated by an SI prefix: $pC$, $nC$, $\mu C$
+- You're likely to see smaller quantities of charge indicated by an SI prefix: $\text{pC}$, $\text{nC}$, $\text{µC}$
 - Variable used is $Q$ or $q$
 
 ## Current
@@ -188,7 +188,7 @@ What is the current through a conductor if $6.24e18$ electrons pass through a cr
 
 ```{admonition} Solution
 :class: tip, dropdown
-$$6.24e18\ \text{electrons}\times\frac{1.602e{-19} C}{1\ \text{electron}} \times \frac{1}{s}=1 \frac{C}{s}=1 A$$
+$$6.24e18\ \text{electrons}\times\frac{1.602e{-19}~\text{C}}{1\ \text{electron}} \times \frac{1}{\text{s}}=1~\frac{\text{C}}{\text{s}}=1~\text{A}$$
 ```
 ````
 
@@ -272,7 +272,7 @@ Voltage
 
 ### Ground
 
-If voltage is potential energy we often choose a point in the circuit to have 0 V. This is an equivalent concept to measuring potential energy with respect to the 'ground'. Mechanical engineers might call this the datum line.
+If voltage is potential energy we often choose a point in the circuit to have $0~\text{V}$. This is an equivalent concept to measuring potential energy with respect to the 'ground'. Mechanical engineers might call this the datum line.
 
 There are more than one type of ground. Here are some common symbols.
 
@@ -304,7 +304,7 @@ This symbol should only be used when a similar connection to the earth is made. 
 
 ### Signal Ground
 
-This is the closest we have to a general symbol for ground. The only thing that this symbol designates is the point(s) in the circuit that we will consider to be at $0 V$ potential.
+This is the closest we have to a general symbol for ground. The only thing that this symbol designates is the point(s) in the circuit that we will consider to be at $0~\text{V}$ potential.
 
 ### Chassis Ground
 
@@ -389,11 +389,11 @@ class VoltageLabel(elm.Element):
         self.anchors['p1'] = (0, -fclen*1.41)
 
 with schemdraw.Drawing(file='labeled-voltages.svg') as d:
-    d += VoltageLabel().label('$+5 V$')
+    d += VoltageLabel().label('+5 V')
     d.move(6,0)
-    d += VoltageLabel().label('$+12 V$')
+    d += VoltageLabel().label('+12 V')
     d.move(6,0)
-    d += VoltageLabel().label('$-12 V$', loc="bot").flip()
+    d += VoltageLabel().label('−12 V', loc="bot").flip()
 
 ```
 
@@ -414,11 +414,11 @@ Different voltages labeled.
 from schemdraw.segments import *
 
 with schemdraw.Drawing(file='labeled-voltages-2.svg') as d:
-    d += ( label := VoltageLabel().label('$+5 V$') )
+    d += ( label := VoltageLabel().label('+5 V') )
     d += elm.Resistor().down().at(label.p1)
     d += elm.GroundSignal().right()
     d.move(6,0)
-    d += ( source := elm.SourceV().label('$5 V$'))
+    d += ( source := elm.SourceV().label('5 V'))
     d += ( line1 := elm.Line().at(source.end).right().tox(d.unit) )
     d += elm.GroundSignal().at(source.start)
     d += ( line2 := elm.Line().at(source.start).right().tox(d.unit) )
@@ -582,7 +582,7 @@ $$
 
 where,
 
-- $R$ - Resistance(\Omega) at temperature given by $T$
+- $R$ - Resistance ($\Omega$) at temperature given by $T$
 - $R\textss{ref}$ - Resistance at a reference temperature given by $T\textss{ref}$ ($\Omega$)
 - $\alpha$ - Temperature coefficient (1/$^\circ$C or )
 - T - Current temperature ($^\circ$C)
@@ -595,11 +595,11 @@ A carbon resistor has a nominal value of 1.2 k$\Omega$ at room temperature (21 $
 :class: tip, dropdown
 For $T=-40 \Deg$ C,
 
-$R=1.2 k\Omega\left[1+(-0.0005)(-40 ^\circ C-21 ^\circ C)\right]=1.237 k\Omega$
+$R=1.2~\text{k}\Omega\left[1+(-0.0005)(-40~^\circ\text{C}-21~^\circ\text{C})\right]=1.237~\text{k}\Omega$
 
 For $T=90 \Deg$ C,
 
-$R=1.2 k\Omega\left[1+(-0.0005)(90 ^\circ C-21 ^\circ C)\right]=1.159 k\Omega$
+$R=1.2~\text{k}\Omega\left[1+(-0.0005)(90~^\circ\text{C}-21~^\circ\text{C})\right]=1.159~\text{k}\Omega$
 ````
 
 ### Alternate unit for temperature coefficient
@@ -668,7 +668,7 @@ from schemdraw.segments import *
 schemdraw.config(lw=1, font='times')
 
 with schemdraw.Drawing(file='ohms-law-example-1.svg') as d:
-    d += (R1 := elm.Resistor().down().label('$1k \Omega$').label('$8V$', loc='right').label('$-2V$', loc='left'))
+    d += (R1 := elm.Resistor().down().label('$1\mathrm{k} \Omega$').label('8V', loc='right').label('−2V', loc='left'))
     d += elm.Dot(open=True).at(R1.start)
     d += elm.Dot(open=True).at(R1.end)
 ```
@@ -682,7 +682,7 @@ from schemdraw.segments import *
 schemdraw.config(lw=1, font='times')
 
 with schemdraw.Drawing(file='ohms-law-example-1a.svg') as d:
-    d += (R1 := elm.Resistor().down().label('$1k \Omega$').label('$8V$', loc='right').label('$-2V$', loc='left').label('$10V$',loc='bottom'))
+    d += (R1 := elm.Resistor().down().label('$1\mathrm{k} \Omega$').label('8V', loc='right').label('−2V', loc='left').label('10V',loc='bottom'))
     d += elm.Dot(open=True).at(R1.start)
     d += elm.Dot(open=True).at(R1.end)
     d += elm.CurrentLabelInline(ofst=0.5).at(R1.end).label('$10$  mA')
@@ -701,10 +701,10 @@ Example of Ohm's law.
 
 ````{admonition} Solution
 :class: tip, dropdown
-  The voltage across the resistor can be found as $8 \text{V}-(-2 \text{V})=10 \text{V}$.  The current flows from the higher potential to the lower potential, or down as pictured below.  The magnitude can be found by rearranging Ohm's law
+  The voltage across the resistor can be found as $8~\text{V}-(-2~\text{V})=10~\text{V}$.  The current flows from the higher potential to the lower potential, or down as pictured below.  The magnitude can be found by rearranging Ohm's law
 
   $$
-  	I=\frac{V}{R}=\frac{10 \text{V}}{1 k\Omega}=10 \text{mA}
+  	I=\frac{V}{R}=\frac{10~\text{V}}{1~\text{k}\Omega}=10~\text{mA}
   $$
 
 ```{figure} ohms-law-example-1a.svg
@@ -726,10 +726,10 @@ from schemdraw.segments import *
 schemdraw.config(lw=1, font='times')
 
 with schemdraw.Drawing(file='ohms-law-example-2.svg') as d:
-    d += (R1 := elm.Resistor().down().label('R?').label('$12V$',loc='bottom'))
+    d += (R1 := elm.Resistor().down().label('R?').label('12V',loc='bottom'))
     d += elm.Dot(open=True).at(R1.start)
     d += elm.Dot(open=True).at(R1.end)
-    d += elm.CurrentLabelInline(ofst=0.5).at(R1.end).label('$8 \mu A$')
+    d += elm.CurrentLabelInline(ofst=0.5).at(R1.end).label('8 µA')
 ```
 
 ````{admonition} Example
@@ -749,7 +749,7 @@ Find the resistance.
 The answer can be found by rearranging Ohm's law
 
 $$
-    R=\frac{V}{I}=\frac{12 \text{V}}{8 \mu\text{A}}=1.5 M\Omega
+    R=\frac{V}{I}=\frac{12~\text{V}}{8~\text{µA}}=1.5~\text{M}\Omega
 $$
 ```
 ````
@@ -806,10 +806,10 @@ Always answers the question: "How much power is begin dissipated?" Negative sign
 
 with schemdraw.Drawing(file='conservation-of-power.svg') as d:
     d += (I1 := elm.SourceI().label('3 A'))
-    d += (R1 := elm.Resistor().right().label(['+','$4V$','-']))
-    d += elm.Resistor().right().label(['+','$-3V$','-'])
+    d += (R1 := elm.Resistor().right().label(['+','4V','-']))
+    d += elm.Resistor().right().label(['+','−3V','-'])
     d += (I2 := elm.SourceI().down().label('-1.5 A', loc='bottom').reverse())
-    d += elm.Resistor().down().at(R1.end).label(['+','$12V$','-'])
+    d += elm.Resistor().down().at(R1.end).label(['+','12V','-'])
     d += elm.Line().at(I1.start).right().tox(I2.start)
     d += elm.Line().at(I1.end).up()
     d += elm.Line().right().tox(R1.center)
@@ -836,7 +836,7 @@ Show conservation of power.
 The trick here is to be **completely** sure about applying the passive sign convention so that it's clear when an item is generating or dissipating power;
 this determines whether the power dissipated is positive or negative.
 
-First, find the voltages at each node. The center node is at $12V$.  The node to the left is $4V$ above that at $16V$.  Because the right resistor has a negative voltage, the right node is $3V$ above the center node at $15V$.
+First, find the voltages at each node. The center node is at $12~\text{V}$.  The node to the left is $4~\text{V}$ above that at $16~\text{V}$.  Because the right resistor has a negative voltage, the right node is $3~\text{V}$ above the center node at $15~\text{V}$.
 
 ```{list-table} Conservation of power calculations.
 :name: table-conservation-of-power
@@ -845,24 +845,24 @@ First, find the voltages at each node. The center node is at $12V$.  The node to
 * - Circuit Element
   - Power Calculation
   - Power Dissipated
-* - $3A$ supply
-  - $-3 A \times 16V$
-  - $-48W$
-* - $2A$ Supply
-  - $-2A \times -1V$
-  - $2W$
-* - $-1.5A$ Supply
-  - $1.5A \times 15V$
-  - $22.5W$
-* - $4V$ Resistor
-  - $1A \times 4V$
-  - $4W$
-* - $12V$ Resistor
-  - $1.5A \times 12V$
-  - $18W$
-* - $-3V$ Resistor
-  - $-0.5A \times -3V$
-  - $1.5W$
+* - $3~\text{A}$ supply
+  - $-3~\text{A} \times 16~\text{V}$
+  - $-48~\text{W}$
+* - $2~\text{A}$ Supply
+  - $-2~\text{A} \times -1~\text{V}$
+  - $2~\text{W}$
+* - $-1.5~\text{A}$ Supply
+  - $1.5~\text{A} \times 15~\text{V}$
+  - $22.5~\text{W}$
+* - $4~\text{V}$ Resistor
+  - $1~\text{A} \times 4~\text{V}$
+  - $4~\text{W}$
+* - $12~\text{V}$ Resistor
+  - $1.5~\text{A} \times 12~\text{V}$
+  - $18~\text{W}$
+* - $-3~\text{V}$ Resistor
+  - $-0.5~\text{A} \times -3~\text{V}$
+  - $1.5~\text{W}$
 ```
 
 Summing the **Power Dissipated** column shows that the sum is zero, so power is conserved.
@@ -896,34 +896,29 @@ Eversource ({cite:ts}`eversource_costs`) currently charges 23.031 cents per kilo
 
 If you've ever bought a power bank ({cite:ts}`wirecutter_power_banks`), then you'll have noticed these are usually rated by the milliamp-hours (mA-h). As you can probably deduce, this is neither a measure of energy nor a measure of power. If we work it out, it's really a measure of **charge**: milliamps are milli-coulombs per second, and hours are a measure of time, so we are left with a (scaled) measure of charge.
 
-Similarly, car batteries are also usually rated in amp-hours (Ah). This is still a measure of charge, but because car batteries are usually assumed to output 12V[^carbatteryvoltage]
+Similarly, car batteries are also usually rated in amp-hours (Ah). This is still a measure of charge, but because car batteries are usually assumed to output $12~\text{V}$[^carbatteryvoltage] we can figure out how much energy they hold.
 
-[^carbatteryvoltage]: Despite the actual voltage being somewhere between 12.6V and 14.4V.
-
-12V 5AH battery
-How many watt hours?
-how long will it last if discharged at 1.3A? 50mA?
-How many amps can be drawn if it needs to last 40hrs?
+[^carbatteryvoltage]: Despite the actual voltage being somewhere between $12.6~\text{V}$ and $14.4~\text{V}$.
 
 ````{admonition} Example
-Suppose we have a 5Ah car battery. How many watt-hours of energy is that? How long will it last if discharged at 1.3A? How about 50 mA?  How many amps can be drawn if it needs to last 40 hours?
+Suppose we have a $5~\text{Ah}$ car battery. How many watt-hours of energy is that? How long will it last if discharged at $1.3~\text{A}$? How about $50~\text{mA}$?  How many amps can be drawn if it needs to last 40 hours?
 
 ```{admonition} Solution
 :class: tip, dropdown
 
-Assume the 5Ah car battery outputs 12V.  Over one hour, this battery can output 5A @ 12V for a total of 60 watts or 60 Wh.
+Assume the $5~\text{Ah}$ car battery outputs $12~\text{V}$.  Over one hour, this battery can output $5~\text{A}$ @ $12~\text{V}$ for a total of 60 watts or $60~\text{Wh}$.
 
-If it needs to discharge 1.3A, then it can do this for
+If it needs to discharge $1.3~\text{A}$, then it can do this for
 
-$$ \frac{ 5 {\rm A h}}{ 1.3 {\rm A}} \approx 3.85 {\rm h} $$
+$$ \frac{ 5~\text{Ah}}{ 1.3~\text{A}} \approx 3.85~\text{h} $$
 
-If it needs to discharge 50 mA, then it can do this for
+If it needs to discharge $50~\text{mA}$, then it can do this for
 
-$$ \frac{ 5 {\rm A h}}{ 0.05 {\rm A}} = 100 {\rm h} $$
+$$ \frac{ 5~\text{Ah}}{ 0.05~\text{A}} = 100~\text{h} $$
 
 Over 40 hours, the battery can discharge
 
-$$ \frac{5 {\rm A h} }{ 40 {\rm h}} = 0.125 {\rm A} = 125 {\rm mA} $$
+$$ \frac{5~\text{Ah} }{ 40~\text{h}} = 0.125~\text{A} = 125~\text{mA} $$
 
 ```
 
