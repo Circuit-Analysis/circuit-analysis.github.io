@@ -650,3 +650,289 @@ $$ Z=\frac{S}{I_{RMS}^2}=\frac{900-j794~\text{VA}}{(5~\text{A})^2}=36-j31.7~\Ome
 ````
 
 `````
+
+## Power Factor Correction
+
+```{index} Power Factor Correction
+
+```
+
+In the power factor example the supply had to provide $12~\text{A}$, but a load with a power factor of 1 would have needed only $9.6~\text{A}$. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn't do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.
+
+We usually can't change the load. A motor is inductive because of the way it works. What we can do is give the inductor something closer than the supply to trade energy with. Recall that inductors and capacitors have reactive power of opposite signs. If we add a capacitor to an inductive load, some or all of the reactive power cancels. This is called **power factor correction**.
+
+The new component is connected in *parallel* with the load. There are two reasons for this
+
+- The voltage across the load doesn't change, so the load works exactly as it did before.
+- Capacitors and inductors have no average power, so $P$ doesn't change either.
+
+Only the reactive power changes. Since complex power is conserved, we can simply add
+
+$$ Q_{new}=Q_{load}+Q_{added} $$
+
+```{admonition} Steps for Power Factor Correction
+1. Find $P$ and $Q_{load}$ for the original load.
+1. Use the power factor you want to find the new angle, $\theta_{new}=\pm\cos^{-1}(pf)$. It is positive for lagging and negative for leading.
+1. Find the new reactive power, $Q_{new}=P\tan\theta_{new}$.
+1. Find the reactive power to add, $Q_{added}=Q_{new}-Q_{load}$.
+1. Find the component. A negative $Q_{added}$ needs a capacitor and a positive $Q_{added}$ needs an inductor.
+```
+
+For the last step we need the reactive power of a component in terms of its voltage, because the voltage is what it shares with the load. Using $S=V_{RMS}^2/Z^*$
+
+$$ Q_C=-\omega{C}V_{RMS}^2\quad\text{and}\quad Q_L=\frac{V_{RMS}^2}{\omega{L}} $$
+
+Solving for the component values
+
+$$ C=\frac{-Q_C}{\omega{V_{RMS}^2}}\quad\text{and}\quad L=\frac{V_{RMS}^2}{\omega{Q_L}} $$
+
+### A Lagging Circuit
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='power-factor-lagging.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$120\\angle 0^\\circ$ V', '+'], loc='top'))
+    d += (LineT := elm.Line().right())
+    d += elm.CurrentLabelInline(direction='in', ofst=0).at(LineT).label('$I$')
+    d.push()
+    d += elm.Capacitor().down().label('$C$', loc='bottom').color('blue')
+    d.pop()
+    d += elm.Line().right().length(1.5)
+    d += elm.Resistor().right().label('$R$\n$8~\\Omega$')
+    d += elm.Inductor().down().label('$L$\n$j6~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(Vs.start)
+
+P, Q_load, Q_new = 1152, 864, 378.6
+fig, ax = plt.subplots(figsize=(8, 6))
+for start, end, color, style in (((0, 0), (P, 0), 'g', '-'), ((P, 0), (P, Q_load), 'm', '-'),
+                                 ((0, 0), (P, Q_load), 'b', '--'), ((0, 0), (P, Q_new), 'b', '-'),
+                                 ((P + 60, Q_load), (P + 60, Q_new), 'r', '-')):
+    ax.annotate('', xy=end, xytext=start,
+                arrowprops=dict(arrowstyle='-|>', color=color, linewidth=2.5, linestyle=style,
+                                mutation_scale=20, shrinkA=0, shrinkB=0))
+ax.text(P/2, -70, '$P=1152$ W', fontsize=18, ha='center', va='center')
+ax.text(P + 90, (Q_load + Q_new)/2, '$Q_C=-485$ VAR', fontsize=18, va='center')
+ax.text(P + 90, Q_new/2, '$Q_{new}=379$ VAR', fontsize=18, va='center')
+ax.text(P/2 - 40, Q_load/2 + 60, 'Before: 1440 VA', fontsize=18, ha='right', va='center')
+ax.text(P - 40, Q_new/2 - 45, 'After: 1213 VA', fontsize=18, ha='right', va='top')
+ax.set_xlim(-100, P + 700)
+ax.set_ylim(-130, Q_load + 60)
+ax.set_aspect('equal')
+ax.axis('off')
+fig.savefig('power-factor-triangle.svg', bbox_inches='tight')
+plt.close(fig)
+```
+
+`````{admonition} Example
+The load from the [previous examples](ac-power-example) has a complex power of $1152+j864~\text{VA}$ and is connected to a $120~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the capacitor needed to correct the power factor to
+
+1. 1
+1. 0.95 lagging
+
+Find the supply current in each case.
+
+```{figure} power-factor-lagging.svg
+---
+height: 300px
+name: power-factor-lagging
+---
+```
+
+````{admonition} Solution
+:class: tip, dropdown
+The angular frequency is
+
+$$ \omega=2\pi{f}=2\pi(60~\text{Hz})=377~\text{rad/s} $$
+
+**Power factor of 1**
+
+A power factor of 1 means that $Q_{new}=0$. The capacitor has to cancel all of the reactive power
+
+$$ Q_C=0-864~\text{VAR}=-864~\text{VAR} $$
+
+$$ C=\frac{-Q_C}{\omega{V_{RMS}^2}}=\frac{864~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=159~\mu\text{F} $$
+
+The apparent power is now equal to the average power, so the supply current is
+
+$$ I_{RMS}=\frac{|S|}{V_{RMS}}=\frac{1152~\text{VA}}{120~\text{V}}=9.6~\text{A} $$
+
+This is the current we predicted for a load with a power factor of 1.
+
+**Power factor of 0.95 lagging**
+
+The new angle is positive because the power factor is still lagging
+
+$$ \theta_{new}=\cos^{-1}(0.95)=18.2^\circ $$
+
+$$ Q_{new}=P\tan\theta_{new}=(1152~\text{W})\tan(18.2^\circ)=379~\text{VAR} $$
+
+The capacitor only has to provide the difference
+
+$$ Q_C=379~\text{VAR}-864~\text{VAR}=-485~\text{VAR} $$
+
+$$ C=\frac{485~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=89.4~\mu\text{F} $$
+
+```{figure} power-factor-triangle.svg
+---
+height: 300px
+name: power-factor-triangle
+---
+```
+
+The new apparent power and supply current are
+
+$$ |S|=\frac{P}{pf}=\frac{1152~\text{W}}{0.95}=1213~\text{VA} $$
+
+$$ I_{RMS}=\frac{1213~\text{VA}}{120~\text{V}}=10.1~\text{A} $$
+
+Compare the two answers. The second capacitor is a little more than half the size of the first one, but it gets the current most of the way from $12~\text{A}$ down to $9.6~\text{A}$. That is why the power factor is often corrected to a value close to 1 instead of exactly 1.
+````
+
+`````
+
+### A Leading Circuit
+
+Capacitive loads are less common, but the steps are the same. This time we add an inductor.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='power-factor-leading.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$240\\angle 0^\\circ$ V', '+'], loc='top'))
+    d += (LineT := elm.Line().right())
+    d += elm.CurrentLabelInline(direction='in', ofst=0).at(LineT).label('$I$')
+    d.push()
+    d += elm.Inductor().down().label('$L$', loc='bottom').color('blue')
+    d.pop()
+    d += elm.Line().right()
+    d += elm.ResistorIEC().down().label('Load\n$36-j31.7~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(Vs.start)
+```
+
+`````{admonition} Example
+The capacitive load from the [complex power example](power-triangle-leading) has a complex power of $900-j794~\text{VA}$ and is connected to a $240~\text{V}$ RMS, $60~\text{Hz}$ supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.
+
+```{figure} power-factor-leading.svg
+---
+height: 300px
+name: power-factor-leading
+---
+```
+
+````{admonition} Solution
+:class: tip, dropdown
+A power factor of 1 means that $Q_{new}=0$, so the inductor has to provide
+
+$$ Q_L=0-(-794~\text{VAR})=794~\text{VAR} $$
+
+$$ L=\frac{V_{RMS}^2}{\omega{Q_L}}=\frac{(240~\text{V})^2}{(377~\text{rad/s})(794~\text{VAR})}=192~\text{mH} $$
+
+The apparent power is now $900~\text{VA}$ and the supply current is
+
+$$ I_{RMS}=\frac{900~\text{VA}}{240~\text{V}}=3.75~\text{A} $$
+
+This is down from $5~\text{A}$ before the correction.
+````
+
+`````
+
+## Maximum Power Transfer
+
+```{index} Maximum Power Transfer
+
+```
+
+In the {ref}`content:chapter:equivalentcircuits` chapter we found that a load receives the most power when its resistance is equal to the Thevenin resistance of the circuit it is connected to. What happens in an AC circuit, where both the circuit and the load have an impedance?
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-maximum-power.svg') as d:
+    d += (Vth := elm.SourceSin().up().label(['-', '$V_{TH}$', '+'], loc='top'))
+    d += elm.ResistorIEC().right().label('$Z_{TH}=R_{TH}+jX_{TH}$')
+    d += (LineT := elm.Line().right().length(1.5))
+    d += elm.CurrentLabelInline(direction='in', ofst=0).at(LineT).label('$I$')
+    d += elm.ResistorIEC().down().label('$Z_L=R_L+jX_L$', loc='bottom')
+    d += elm.Line().left().tox(Vth.start)
+```
+
+```{figure} ac-maximum-power.svg
+---
+height: 300px
+name: ac-maximum-power
+---
+```
+
+Only the resistance of the load, $R_L$, dissipates power. The average power is
+
+$$ P_L=I_{RMS}^2R_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2+(X_{TH}+X_L)^2} $$
+
+where $V_{TH}$ is the RMS value of the Thevenin voltage.
+
+Start with the reactances. They only appear in the denominator, inside a square. The denominator is as small as possible when that square is zero. Reactance can be positive or negative, so we can choose
+
+$$ X_L=-X_{TH} $$
+
+What is left is the same equation we had for a DC circuit
+
+$$ P_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2} $$
+
+We already know that the maximum is at $R_L=R_{TH}$. Putting the two results together
+
+$$ Z_L=R_{TH}-jX_{TH}=Z_{TH}^* $$
+
+The load that receives the most power is the complex conjugate of the Thevenin impedance. Substituting this back in gives the maximum power
+
+$$ P_{max}=\frac{V_{TH}^2}{4R_{TH}} $$
+
+Sometimes the load can only be a resistor. Then there is nothing to cancel $X_{TH}$, and the best we can do is to match the magnitude
+
+$$ R_L=|Z_{TH}|=\sqrt{R_{TH}^2+X_{TH}^2} $$
+
+`````{admonition} Example
+In the phasors chapter we found the [Thevenin equivalent](thevenin-differential-equations-equivalent) $V_{TH}=50\angle{-150^\circ}~\text{V}$ and $Z_{TH}=10-j20~\Omega$. The voltage is a peak value.
+
+1. Find the load that receives the most power, and find that power.
+1. Find the best load if it can only be a resistor, and find the power it receives.
+
+````{admonition} Solution
+:class: tip, dropdown
+First, convert the voltage to an RMS value
+
+$$ V_{TH}=\frac{50~\text{V}}{\sqrt{2}}=35.4~\text{V} $$
+
+**Any load**
+
+The load is the complex conjugate of the Thevenin impedance
+
+$$ Z_L=Z_{TH}^*=10+j20~\Omega $$
+
+and it receives
+
+$$ P_{max}=\frac{V_{TH}^2}{4R_{TH}}=\frac{(35.4~\text{V})^2}{4(10~\Omega)}=31.3~\text{W} $$
+
+**Resistor only**
+
+$$ R_L=|Z_{TH}|=\sqrt{10^2+(-20)^2}=22.4~\Omega $$
+
+$$ P_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2+X_{TH}^2}=\frac{(35.4~\text{V})^2(22.4~\Omega)}{(10~\Omega+22.4~\Omega)^2+(-20~\Omega)^2}=19.3~\text{W} $$
+
+The resistor receives a lot less power because it can't cancel the reactance of the circuit.
+````
+
+`````
+
+Maximum power is not the same as maximum efficiency. When $R_L=R_{TH}$ the circuit dissipates as much power as the load does. That is fine for a radio receiver, where the goal is to get as much as possible out of a very weak signal. It would be a terrible way to deliver electricity to a house.
+
+## Summary
+
+All of the values below use RMS voltages and currents, with $\theta=\theta_v-\theta_i$.
+
+| Quantity | Symbol | Equation | Unit |
+| :--- | :---: | :---: | :---: |
+| Average power | $P$ | $V_{RMS}I_{RMS}\cos\theta$ | W |
+| Reactive power | $Q$ | $V_{RMS}I_{RMS}\sin\theta$ | VAR |
+| Complex power | $S$ | $VI^*=P+jQ$ | VA |
+| Apparent power | $\lvert{S}\rvert$ | $V_{RMS}I_{RMS}=\sqrt{P^2+Q^2}$ | VA |
+| Power factor | $pf$ | $\cos\theta=P/\lvert{S}\rvert$ | none |
