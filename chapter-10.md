@@ -59,6 +59,8 @@ The two theorems that will help us answer this question, Thevenin's and Norton's
 
 ## Thevenin's Theorem
 
+Thevenin's theorem tells us that any linear circuit, no matter how complicated, can be replaced by a single voltage supply in series with a single resistor. It only works from the point of view of two nodes. Anything we connect between those two nodes, called the **load**, will have the same voltage and current with the simple circuit as it did with the original one.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -81,7 +83,11 @@ name: thevenin-canonical
 ---
 ```
 
+We need two values to draw the Thevenin equivalent: the Thevenin voltage, $V_{TH}$, and the Thevenin resistance, $R_{TH}$. We'll find each of them for the same toy problem.
+
 ### Thevenin Voltage
+
+In the circuit below everything inside the box is fixed. The load, $R_L$, is outside of the box because we might want to change it. Without an equivalent circuit we would have to analyze the whole circuit again for each new value of $R_L$.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -109,6 +115,8 @@ name: thevenin-toy
 ---
 ```
 
+Look back at the Thevenin equivalent and imagine removing the load. No current can flow, so there is no voltage across $R_{TH}$. The voltage between the two open nodes is $V_{TH}$. The original circuit has to do the same thing. That tells us how to find $V_{TH}$: remove the load and find the voltage between the nodes where it was connected. This is called the open circuit voltage, $V_{OC}$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -132,6 +140,12 @@ height: 300px
 name: thevenin-toy-load-removed
 ---
 ```
+
+With the load removed there is no current through $R_3$ and the voltage across it is $0~\text{V}$. That means $V_{OC}$ is the same as the voltage across $R_2$. The same current flows through $R_1$ and $R_2$, so we can use a voltage divider
+
+$$ V_{TH}=V_{OC}=(12~\text{V})\left[\frac{6~\Omega}{3~\Omega+6~\Omega}\right]=8~\text{V} $$
+
+This circuit only needed a voltage divider. For other circuits use any method of analysis you like to find $V_{OC}$.
 
 ### Thevenin Resistance: Three Methods
 
@@ -903,10 +917,80 @@ name: thevenin-2-equivalents-thevenins
 ---
 ```
 
+Only one loop is left, so a single KVL equation gives us $I_O$
+
+$$ -10-28I_O-6I_O-27=0 $$
+
+$$ I_O=\frac{-10~\text{V}-27~\text{V}}{28~\Omega+6~\Omega}=-1.088~\text{A} $$
+
+The voltage $V_O$ is the voltage of the red supply plus the voltage across its $6~\Omega$ resistor
+
+$$ V_O=27~\text{V}+(6~\Omega)(-1.088~\text{A})=20.47~\text{V} $$
+
+Both values match the analysis of the whole circuit, but this time we didn't need to solve a system of four equations.
 
 ````
 
+### Back to the Microcontroller
+
+Now we can answer the question from the beginning of the chapter. How much does $V_\text{OUT}$ change when we connect the voltage divider to the microcontroller?
+
+The microcontroller is the load, so we find the Thevenin equivalent of the voltage divider. With nothing connected the output is
+
+$$ V_{TH}=(12~\text{V})\left[\frac{42~\text{k}\Omega}{42~\text{k}\Omega+42~\text{k}\Omega}\right]=6~\text{V} $$
+
+Replacing the $12~\text{V}$ supply with a short puts the two resistors in parallel
+
+$$ R_{TH}=42~\text{k}\Omega||42~\text{k}\Omega=21~\text{k}\Omega $$
+
+We'll treat the analog input as a single resistor to ground, $R_{IN}$, as it was drawn at the beginning of the chapter.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='thevenin-intro-equivalent.svg') as d:
+    d += (Vth := elm.Battery().up().label('$V_{TH}$\n6V', loc='bottom').reverse())
+    d += (Rth := elm.Resistor().right().label('$R_{TH}$\n21kΩ', loc='bottom'))
+    d += (LineT := elm.Line().right().length(2))
+    d += (Rin := elm.Resistor().down().label('$R_{IN}$', loc='top').label(('+','$V_{OUT}$','-'), loc='bottom'))
+    d += (LineB := elm.Line().left().tox(Vth.start))
+    d += (divider := elm.EncircleBox([Vth, Rth],includelabels=False).linestyle('--').linewidth(1).color('blue'))
+    d += (Lbl1 := elm.Label().at((1.5,3.6)).label('Voltage Divider',loc='top').color('blue'))
+```
+
+```{figure} thevenin-intro-equivalent.svg
+---
+height: 300px
+name: thevenin-intro-equivalent
+---
+```
+
+What is left is another voltage divider
+
+$$ V_\text{OUT}=(6~\text{V})\left[\frac{R_{IN}}{21~\text{k}\Omega+R_{IN}}\right] $$
+
+The output is always less than $6~\text{V}$. How much less depends on how $R_{IN}$ compares with $R_{TH}$
+
+| $R_{IN}$ | $V_\text{OUT}$ |
+| ---: | ---: |
+| $21~\text{k}\Omega$ | $3.00~\text{V}$ |
+| $210~\text{k}\Omega$ | $5.45~\text{V}$ |
+| $1~\text{M}\Omega$ | $5.88~\text{V}$ |
+| $10~\text{M}\Omega$ | $5.99~\text{V}$ |
+
+When $R_{IN}$ is much larger than $R_{TH}$ the microcontroller hardly affects the voltage at all. If $R_{IN}$ isn't large enough we can choose smaller resistors for the voltage divider. That lowers $R_{TH}$, but it also draws more current from the $12~\text{V}$ supply.
+
+It works the other way around too. Suppose we know nothing about the microcontroller, but we measure $V_\text{OUT}=5.8~\text{V}$ after connecting it. The voltage across $R_{TH}$ must be $0.2~\text{V}$ and so
+
+$$ I=\frac{0.2~\text{V}}{21~\text{k}\Omega}=9.52~\mu\text{A} $$
+
+$$ R_{IN}=\frac{5.8~\text{V}}{9.52~\mu\text{A}}=609~\text{k}\Omega $$
+
+We found the resistance of the input without looking inside the microcontroller.
+
 ## Norton's Theorem
+
+Norton's theorem is the companion of Thevenin's theorem. It tells us that the same linear circuit can also be replaced by a single current supply in *parallel* with a single resistor.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -931,6 +1015,8 @@ height: 300px
 name: norton-canonical
 ---
 ```
+
+Once again we need two values: the Norton current, $I_N$, and the Norton resistance, $R_N$. Let's use the same toy problem so that we can compare the results.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -958,6 +1044,10 @@ name: norton-toy
 ---
 ```
 
+**Find $I_N$**
+
+This time imagine replacing the load of the Norton equivalent with a short. The voltage across $R_N$ is $0~\text{V}$, so it has no current. All of the supply current, $I_N$, flows through the short. To find $I_N$ we replace the load of the original circuit with a short and find the short circuit current, $I_{SC}$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -982,6 +1072,14 @@ height: 300px
 name: norton-toy-Isc
 ---
 ```
+
+We already found this current for method \#2 of the Thevenin resistance
+
+$$ I_N=I_{SC}=1.143~\text{A} $$
+
+**Find $R_N$**
+
+The Norton resistance is found in exactly the same way as the Thevenin resistance. All three methods work, with the same limitations. This circuit has no dependent supplies, so we can use method \#1. Remove the load, replace the supply with a short, and find the equivalent resistance.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1013,6 +1111,12 @@ name: norton-toy-Rth-method-1
 ---
 ```
 
+$$ R_N=R_{TH}=(R_1||R_2)+R_3=7~\Omega $$
+
+**Use the equivalent**
+
+Now we can draw the Norton equivalent and connect any load we like. Here is a load of $42~\Omega$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -1033,6 +1137,20 @@ height: 300px
 name: norton-equivalent
 ---
 ```
+
+The load current is a current divider
+
+$$ I_L=(1.143~\text{A})\left[\frac{7~\Omega}{7~\Omega+42~\Omega}\right]=163~\text{mA} $$
+
+Let's check that with the Thevenin equivalent of the same circuit
+
+$$ I_L=\frac{V_{TH}}{R_{TH}+R_L}=\frac{8~\text{V}}{7~\Omega+42~\Omega}=163~\text{mA} $$
+
+The load can't tell the difference between the two. The two equivalents are related by Ohm's Law
+
+$$ V_{TH}=I_NR_N $$
+
+If you know two of the values $V_{OC}$, $I_{SC}$, and $R_{TH}$ you can find the third, and you can draw either equivalent circuit.
 
 ## Maximum Power Transfer
 
@@ -1942,3 +2060,27 @@ Take a look at how much simpler these circuits became. The table shows the numbe
 | [Dependent supply](source-conversion-dependent) | 2 | Current divider and one equation |
 
 ### Strategy for Source Conversions
+
+Source conversions don't come with a fixed set of equations like mesh and nodal analysis do. You get to choose which conversion to do next, and a good choice makes the circuit smaller. These are the questions I ask when I look at a circuit.
+
+1. **What am I looking for?** Find the component that has the output current or voltage. Leave it alone until the end. If you convert it or combine it with something else, the value you want is no longer in the circuit.
+
+2. **Are there any dependent supplies?** Look for diamond shaped supplies. Find the component with the control variable and leave that alone too. The supply itself can be converted like any other. If you have to leave a lot of components alone, mesh or nodal analysis may be a better choice.
+
+3. **Can anything be combined?** Do this before every conversion.
+
+   a. **Are there resistors in series or parallel?** Replace them with their equivalent resistance.
+
+   b. **Are there voltage supplies in series?** Add them if they have the same polarity and subtract them if they don't.
+
+   c. **Are there current supplies in parallel?** Add them if they point in the same direction and subtract them if they don't.
+
+4. **Which supplies can be converted?** A voltage supply needs a resistor in series. A current supply needs a resistor in parallel. A supply without that resistor can't be converted.
+
+5. **Will the conversion help?** Look at what is next to the supply. If its neighbors are in parallel, a current supply and parallel resistor will combine with them. If its neighbors are in series, a voltage supply and series resistor will. If you convert a supply and then can't combine anything, you'll probably end up converting it right back.
+
+6. **Which way does the new supply point?** The arrow of the current supply points the same way you travel when you go through the voltage supply from its negative terminal to its positive terminal. This is the easiest place to make a mistake.
+
+7. **Repeat** Go back to step 3 until only a voltage divider, a current divider, or a single loop is left. Then find your output.
+
+You don't have to go all the way. If you run out of useful conversions, use mesh or nodal analysis on what is left. It will still be less work than the circuit you started with.
