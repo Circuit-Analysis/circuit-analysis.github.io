@@ -262,7 +262,6 @@
 <li class="toctree-l1"><a class="reference internal" href="chapter-11.html">Other Passive Components</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-12.html">Alternating Current: Differential Equation Approach</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-13.html">Alternating Current: Phasors</a></li>
-
 <li class="toctree-l1 current active"><a class="current reference internal" href="#">Power in Alternating Current Circuits</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-15.html">Transients in Capacitors and Inductors</a></li>
 <li class="toctree-l1"><a class="reference internal" href="chapter-16.html">More Complex Circuits using the “Step-by-step Method”</a></li>
@@ -469,8 +468,19 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-power-rms">Effective Power (RMS)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-form-of-rms-voltage-and-current">General Form of RMS Voltage and Current</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rms-voltage-and-current-for-sinusoidal-signals">RMS Voltage and Current for Sinusoidal Signals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#average-power-using-rms-values">Average Power using RMS Values</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reactive-power">Reactive Power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apparent-power-and-power-factor">Apparent Power and Power Factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-power">Complex Power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#power-factor-correction">Power Factor Correction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-lagging-circuit">A Lagging Circuit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-leading-circuit">A Leading Circuit</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maximum-power-transfer">Maximum Power Transfer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 </ul>
             </nav>
         </div>
@@ -670,6 +680,421 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <div class="math notranslate nohighlight">
 \[ V_{p}=V_{RMS}\sqrt{2}\approx 1.414V_{RMS} \]</div>
 </section>
+<section id="average-power-using-rms-values">
+<h3>Average Power using RMS Values<a class="headerlink" href="#average-power-using-rms-values" title="Link to this heading">#</a></h3>
+<p>RMS values also tidy up the equation for average power. Split the 2 in the denominator into <span class="math notranslate nohighlight">\(\sqrt{2}\times\sqrt{2}\)</span> and give one to the voltage and one to the current</p>
+<div class="math notranslate nohighlight">
+\[ P=\frac{V_pI_p}{2}\cos(\theta_v-\theta_i)=\frac{V_p}{\sqrt{2}}\frac{I_p}{\sqrt{2}}\cos(\theta_v-\theta_i) \]</div>
+<p>Each of these fractions is an RMS value, so</p>
+<div class="math notranslate nohighlight">
+\[ P=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i) \]</div>
+<p>For a resistor the voltage and current are in phase and the cosine is 1. That leaves <span class="math notranslate nohighlight">\(P=V_{RMS}I_{RMS}\)</span>, which looks just like the DC equation. The other forms work too</p>
+<div class="math notranslate nohighlight">
+\[ P=I_{RMS}^2R=\frac{V_{RMS}^2}{R} \]</div>
+<div class="warning admonition">
+<p class="admonition-title">Peak or RMS?</p>
+<p>In the <a class="reference internal" href="chapter-13.html#content-chapter-phasors"><span class="std std-ref">Alternating Current: Phasors</span></a> chapter the magnitude of a phasor was the <strong>peak</strong> value. From here to the end of this chapter the magnitude is the <strong>RMS</strong> value. This is common when working with power because it removes the factor of <span class="math notranslate nohighlight">\(\frac{1}{2}\)</span> from the equations. Impedances, phase angles and all of the analysis methods stay the same. When you read a problem, check which one is being used.</p>
+</div>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>The supply in this circuit is <span class="math notranslate nohighlight">\(120~\text{V}\)</span> RMS. Find the average power it delivers.</p>
+<figure class="align-default" id="ac-power-example">
+<a class="reference internal image-reference" href="_images/ac-power-example.svg"><img alt="_images/ac-power-example.svg" src="_images/ac-power-example.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The resistor and inductor are in series, so the load is</p>
+<div class="math notranslate nohighlight">
+\[ Z=8+j6~\Omega=10\angle{36.9^\circ}~\Omega \]</div>
+<p>Ohm’s law gives the current</p>
+<div class="math notranslate nohighlight">
+\[ I=\frac{V}{Z}=\frac{120\angle{0^\circ}~\text{V}}{10\angle{36.9^\circ}~\Omega}=12\angle{-36.9^\circ}~\text{A} \]</div>
+<p>The voltage was given as an RMS value, so this current is an RMS value too. The average power is</p>
+<div class="math notranslate nohighlight">
+\[ P=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)=(120~\text{V})(12~\text{A})\cos(0^\circ-(-36.9^\circ))=1152~\text{W} \]</div>
+<p>We can check this. The resistor is the only component that dissipates power, so its power must be the same</p>
+<div class="math notranslate nohighlight">
+\[ P=I_{RMS}^2R=(12~\text{A})^2(8~\Omega)=1152~\text{W} \]</div>
+</div>
+</div>
+</section>
+</section>
+<section id="reactive-power">
+<h2>Reactive Power<a class="headerlink" href="#reactive-power" title="Link to this heading">#</a></h2>
+<p id="index-0">The average power tells us how much power is dissipated. It says nothing about the power that is stored. A capacitor or inductor takes in energy during one part of the cycle and gives it all back during another. On average this adds up to nothing, but the current that carries the energy back and forth is real and the rest of the circuit has to handle it.</p>
+<p>To see this, go back to the instantaneous power. Let <span class="math notranslate nohighlight">\(\theta=\theta_v-\theta_i\)</span> be the angle between the voltage and the current. With a little trigonometry the instantaneous power can be split into two parts</p>
+<div class="math notranslate nohighlight">
+\[ p(t)=V_{RMS}I_{RMS}\cos\theta\left[1+\cos(2\omega t+2\theta_i)\right]-V_{RMS}I_{RMS}\sin\theta\sin(2\omega t+2\theta_i) \]</div>
+<p>The plot below shows the two parts for the circuit in the last example, at a frequency of <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span>.</p>
+<figure class="align-default" id="reactive-power-parts">
+<a class="reference internal image-reference" href="_images/reactive-power-parts.svg"><img alt="_images/reactive-power-parts.svg" src="_images/reactive-power-parts.svg" style="height: 400px;" />
+</a>
+</figure>
+<p>The first part is never negative. Its average is <span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\cos\theta\)</span>, which is the average power, <span class="math notranslate nohighlight">\(P\)</span>. In a series circuit like this one, it is the power dissipated by the resistor.</p>
+<p>The second part is positive half of the time and negative the other half, so its average is zero. Here it is the power moving into the inductor and back out again. The size of this swing is called the <strong>reactive power</strong></p>
+<div class="math notranslate nohighlight">
+\[ Q=V_{RMS}I_{RMS}\sin(\theta_v-\theta_i) \]</div>
+<p>Reactive power is not dissipated, so to avoid confusion we don’t measure it in watts. The unit is the volt-ampere reactive (VAR).</p>
+<p>Look at what happens for each of the passive components</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Component</p></th>
+<th class="head text-center"><p><span class="math notranslate nohighlight">\(\theta_v-\theta_i\)</span></p></th>
+<th class="head text-center"><p>Average power, <span class="math notranslate nohighlight">\(P\)</span></p></th>
+<th class="head text-center"><p>Reactive power, <span class="math notranslate nohighlight">\(Q\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Resistor</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0^\circ\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{RMS}^2R\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Inductor</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(90^\circ\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(I_{RMS}^2\omega{L}\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Capacitor</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-90^\circ\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(-\frac{I_{RMS}^2}{\omega{C}}\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The reactive power is positive for an inductor and negative for a capacitor. The sign doesn’t mean that one of them is better than the other. When they share the same current, the inductor is taking in energy at the same time as the capacitor is giving it back. They can trade energy with each other instead of with the supply. We will make use of this later.</p>
+</section>
+<section id="apparent-power-and-power-factor">
+<h2>Apparent Power and Power Factor<a class="headerlink" href="#apparent-power-and-power-factor" title="Link to this heading">#</a></h2>
+<p id="index-2"><span id="index-1"></span>Suppose you measure the RMS voltage and RMS current at a load with a meter and multiply them together. You get the <strong>apparent power</strong></p>
+<div class="math notranslate nohighlight">
+\[ |S|=V_{RMS}I_{RMS} \]</div>
+<p>It is what the power <em>appears</em> to be if you ignore the phase angles. It is measured in volt-amperes (VA). The reason for the absolute value bars will be clear in the next section.</p>
+<p>Apparent power is important because wires, transformers and generators have to be large enough for all of the current that flows through them, not just the part that delivers average power. That is why this kind of equipment is usually rated in VA instead of watts.</p>
+<p>The <strong>power factor</strong> compares the average power to the apparent power</p>
+<div class="math notranslate nohighlight">
+\[ pf=\frac{P}{|S|}=\frac{V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)}{V_{RMS}I_{RMS}}=\cos(\theta_v-\theta_i) \]</div>
+<p>It has no units. For a load made up of resistors, inductors and capacitors it is always between 0 and 1. A resistor has a power factor of 1. An inductor or capacitor by itself has a power factor of 0.</p>
+<p>The cosine of a positive angle is the same as the cosine of a negative angle, so the number alone can’t tell us which kind of load we have. We add a word to describe what the current is doing compared to the voltage</p>
+<ul class="simple">
+<li><p><strong>Lagging</strong>: the current is behind the voltage. The angle <span class="math notranslate nohighlight">\(\theta_v-\theta_i\)</span> is positive and the load is inductive.</p></li>
+<li><p><strong>Leading</strong>: the current is ahead of the voltage. The angle <span class="math notranslate nohighlight">\(\theta_v-\theta_i\)</span> is negative and the load is capacitive.</p></li>
+</ul>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>Find the apparent power and the power factor of the load in the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">previous example</span></a>. How much current would a load with a power factor of 1 need for the same average power?</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>We already know that the current is <span class="math notranslate nohighlight">\(12\angle{-36.9^\circ}~\text{A}\)</span> and the average power is <span class="math notranslate nohighlight">\(1152~\text{W}\)</span>. The apparent power is</p>
+<div class="math notranslate nohighlight">
+\[ |S|=V_{RMS}I_{RMS}=(120~\text{V})(12~\text{A})=1440~\text{VA} \]</div>
+<p>and the power factor is</p>
+<div class="math notranslate nohighlight">
+\[ pf=\frac{P}{|S|}=\frac{1152~\text{W}}{1440~\text{VA}}=0.8~\text{lagging} \]</div>
+<p>It is lagging because the angle of the current, <span class="math notranslate nohighlight">\(-36.9^\circ\)</span>, is behind the angle of the voltage, <span class="math notranslate nohighlight">\(0^\circ\)</span>. This is what we expect from an inductive load.</p>
+<p>With a power factor of 1 the average power is just <span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\)</span>, so the current would be</p>
+<div class="math notranslate nohighlight">
+\[ I_{RMS}=\frac{P}{V_{RMS}}=\frac{1152~\text{W}}{120~\text{V}}=9.6~\text{A} \]</div>
+<p>The supply and the wires have to carry <span class="math notranslate nohighlight">\(12~\text{A}\)</span> to do a job that only needs <span class="math notranslate nohighlight">\(9.6~\text{A}\)</span>.</p>
+</div>
+</div>
+</section>
+<section id="complex-power">
+<h2>Complex Power<a class="headerlink" href="#complex-power" title="Link to this heading">#</a></h2>
+<p id="index-4"><span id="index-3"></span>We now have average power, reactive power, apparent power and power factor, each with its own equation. Complex numbers let us find all of them with one calculation.</p>
+<p>Write the voltage and current as RMS phasors</p>
+<div class="math notranslate nohighlight">
+\[ V=V_{RMS}\angle\theta_v\quad\text{and}\quad I=I_{RMS}\angle\theta_i \]</div>
+<p>We need the <em>difference</em> between the two angles, but multiplying phasors adds the angles. To fix that, we change the sign of the angle of the current before multiplying. This is called the complex conjugate and is written <span class="math notranslate nohighlight">\(I^*\)</span></p>
+<div class="math notranslate nohighlight">
+\[ I^*=I_{RMS}\angle{-\theta_i} \]</div>
+<p>In rectangular form, the conjugate changes the sign of the imaginary part.</p>
+<p>The <strong>complex power</strong> is</p>
+<div class="math notranslate nohighlight">
+\[ S=VI^*=V_{RMS}I_{RMS}\angle(\theta_v-\theta_i) \]</div>
+<p>Converting this to rectangular form</p>
+<div class="math notranslate nohighlight">
+\[ S=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)+jV_{RMS}I_{RMS}\sin(\theta_v-\theta_i) \]</div>
+<p>These are the average power and the reactive power</p>
+<div class="math notranslate nohighlight">
+\[ S=P+jQ \]</div>
+<p>Everything we need is in this one number</p>
+<ul class="simple">
+<li><p>The real part is the average power, <span class="math notranslate nohighlight">\(P\)</span>.</p></li>
+<li><p>The imaginary part is the reactive power, <span class="math notranslate nohighlight">\(Q\)</span>.</p></li>
+<li><p>The magnitude is the apparent power, <span class="math notranslate nohighlight">\(|S|\)</span>.</p></li>
+<li><p>The cosine of the angle is the power factor.</p></li>
+</ul>
+<p>Drawn on the complex plane, these make a right triangle called the <strong>power triangle</strong>.</p>
+<figure class="align-default" id="power-triangle">
+<a class="reference internal image-reference" href="_images/power-triangle.svg"><img alt="_images/power-triangle.svg" src="_images/power-triangle.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>Pythagoras’ theorem connects the three sides</p>
+<div class="math notranslate nohighlight">
+\[ |S|^2=P^2+Q^2 \]</div>
+<p>The triangle points up for an inductive load, as shown here. For a capacitive load <span class="math notranslate nohighlight">\(Q\)</span> is negative and the triangle points down.</p>
+<p>If you know the impedance of a load you can also find its complex power from only the current or only the voltage. Substituting <span class="math notranslate nohighlight">\(V=IZ\)</span> or <span class="math notranslate nohighlight">\(I=V/Z\)</span> gives</p>
+<div class="math notranslate nohighlight">
+\[ S=I_{RMS}^2Z=\frac{V_{RMS}^2}{Z^*} \]</div>
+<p>Complex power has one more useful property: it is conserved. The complex power delivered by the supplies is equal to the sum of the complex powers of all of the loads. This is true however the loads are connected. Be careful not to add apparent powers, though. The magnitudes don’t add up unless all of the angles are the same.</p>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>Find the complex power delivered by the supply in the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">same circuit</span></a>. Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The current is <span class="math notranslate nohighlight">\(I=12\angle{-36.9^\circ}~\text{A}\)</span>, so its conjugate is <span class="math notranslate nohighlight">\(I^*=12\angle{36.9^\circ}~\text{A}\)</span>. The complex power is</p>
+<div class="math notranslate nohighlight">
+\[ S=VI^*=(120\angle{0^\circ}~\text{V})(12\angle{36.9^\circ}~\text{A})=1440\angle{36.9^\circ}~\text{VA} \]</div>
+<p>In rectangular form</p>
+<div class="math notranslate nohighlight">
+\[ S=1152+j864~\text{VA} \]</div>
+<p>We can read off all of the results at once: <span class="math notranslate nohighlight">\(P=1152~\text{W}\)</span>, <span class="math notranslate nohighlight">\(Q=864~\text{VAR}\)</span>, <span class="math notranslate nohighlight">\(|S|=1440~\text{VA}\)</span> and <span class="math notranslate nohighlight">\(pf=\cos(36.9^\circ)=0.8\)</span> lagging. The values of <span class="math notranslate nohighlight">\(P\)</span>, <span class="math notranslate nohighlight">\(|S|\)</span> and the power factor match the ones we found earlier.</p>
+<figure class="align-default" id="power-triangle-lagging">
+<a class="reference internal image-reference" href="_images/power-triangle-lagging.svg"><img alt="_images/power-triangle-lagging.svg" src="_images/power-triangle-lagging.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The same current flows through both components, so use <span class="math notranslate nohighlight">\(S=I_{RMS}^2Z\)</span> for each one</p>
+<div class="math notranslate nohighlight">
+\[ S_R=(12~\text{A})^2(8~\Omega)=1152~\text{VA} \]</div>
+<div class="math notranslate nohighlight">
+\[ S_L=(12~\text{A})^2(j6~\Omega)=j864~\text{VA} \]</div>
+<p>Adding them gives the complex power delivered by the supply</p>
+<div class="math notranslate nohighlight">
+\[ S_R+S_L=1152+j864~\text{VA} \]</div>
+</div>
+</div>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>A capacitive load is connected to a <span class="math notranslate nohighlight">\(240~\text{V}\)</span> RMS supply. It draws <span class="math notranslate nohighlight">\(5~\text{A}\)</span> RMS and dissipates <span class="math notranslate nohighlight">\(900~\text{W}\)</span>. Find its power factor, its reactive power and its impedance.</p>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>Start with the apparent power</p>
+<div class="math notranslate nohighlight">
+\[ |S|=V_{RMS}I_{RMS}=(240~\text{V})(5~\text{A})=1200~\text{VA} \]</div>
+<p>The load is capacitive, so the power factor is leading</p>
+<div class="math notranslate nohighlight">
+\[ pf=\frac{P}{|S|}=\frac{900~\text{W}}{1200~\text{VA}}=0.75~\text{leading} \]</div>
+<p>Use Pythagoras’ theorem to find the size of the reactive power</p>
+<div class="math notranslate nohighlight">
+\[ |Q|=\sqrt{|S|^2-P^2}=\sqrt{1200^2-900^2}=794~\text{VAR} \]</div>
+<p>The reactive power of a capacitive load is negative, so <span class="math notranslate nohighlight">\(Q=-794~\text{VAR}\)</span> and the triangle points down</p>
+<figure class="align-default" id="power-triangle-leading">
+<a class="reference internal image-reference" href="_images/power-triangle-leading.svg"><img alt="_images/power-triangle-leading.svg" src="_images/power-triangle-leading.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The complex power is</p>
+<div class="math notranslate nohighlight">
+\[ S=900-j794~\text{VA} \]</div>
+<p>Solve <span class="math notranslate nohighlight">\(S=I_{RMS}^2Z\)</span> for the impedance</p>
+<div class="math notranslate nohighlight">
+\[ Z=\frac{S}{I_{RMS}^2}=\frac{900-j794~\text{VA}}{(5~\text{A})^2}=36-j31.7~\Omega \]</div>
+</div>
+</div>
+</section>
+<section id="power-factor-correction">
+<h2>Power Factor Correction<a class="headerlink" href="#power-factor-correction" title="Link to this heading">#</a></h2>
+<p id="index-5">In the power factor example the supply had to provide <span class="math notranslate nohighlight">\(12~\text{A}\)</span>, but a load with a power factor of 1 would have needed only <span class="math notranslate nohighlight">\(9.6~\text{A}\)</span>. The extra current is there to carry energy back and forth between the supply and the inductor. It doesn’t do any useful work, but it still heats up the wires along the way. Electric utilities have to pay for that wasted power, so they often charge their large customers extra when the power factor is low.</p>
+<p>We usually can’t change the load. A motor is inductive because of the way it works. What we can do is give the inductor something closer than the supply to trade energy with. Recall that inductors and capacitors have reactive power of opposite signs. If we add a capacitor to an inductive load, some or all of the reactive power cancels. This is called <strong>power factor correction</strong>.</p>
+<p>The new component is connected in <em>parallel</em> with the load. There are two reasons for this</p>
+<ul class="simple">
+<li><p>The voltage across the load doesn’t change, so the load works exactly as it did before.</p></li>
+<li><p>Capacitors and inductors have no average power, so <span class="math notranslate nohighlight">\(P\)</span> doesn’t change either.</p></li>
+</ul>
+<p>Only the reactive power changes. Since complex power is conserved, we can simply add</p>
+<div class="math notranslate nohighlight">
+\[ Q_{new}=Q_{load}+Q_{added} \]</div>
+<div class="admonition-steps-for-power-factor-correction admonition">
+<p class="admonition-title">Steps for Power Factor Correction</p>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(P\)</span> and <span class="math notranslate nohighlight">\(Q_{load}\)</span> for the original load.</p></li>
+<li><p>Use the power factor you want to find the new angle, <span class="math notranslate nohighlight">\(\theta_{new}=\pm\cos^{-1}(pf)\)</span>. It is positive for lagging and negative for leading.</p></li>
+<li><p>Find the new reactive power, <span class="math notranslate nohighlight">\(Q_{new}=P\tan\theta_{new}\)</span>.</p></li>
+<li><p>Find the reactive power to add, <span class="math notranslate nohighlight">\(Q_{added}=Q_{new}-Q_{load}\)</span>.</p></li>
+<li><p>Find the component. A negative <span class="math notranslate nohighlight">\(Q_{added}\)</span> needs a capacitor and a positive <span class="math notranslate nohighlight">\(Q_{added}\)</span> needs an inductor.</p></li>
+</ol>
+</div>
+<p>For the last step we need the reactive power of a component in terms of its voltage, because the voltage is what it shares with the load. Using <span class="math notranslate nohighlight">\(S=V_{RMS}^2/Z^*\)</span></p>
+<div class="math notranslate nohighlight">
+\[ Q_C=-\omega{C}V_{RMS}^2\quad\text{and}\quad Q_L=\frac{V_{RMS}^2}{\omega{L}} \]</div>
+<p>Solving for the component values</p>
+<div class="math notranslate nohighlight">
+\[ C=\frac{-Q_C}{\omega{V_{RMS}^2}}\quad\text{and}\quad L=\frac{V_{RMS}^2}{\omega{Q_L}} \]</div>
+<section id="a-lagging-circuit">
+<h3>A Lagging Circuit<a class="headerlink" href="#a-lagging-circuit" title="Link to this heading">#</a></h3>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>The load from the <a class="reference internal" href="#ac-power-example"><span class="std std-ref">previous examples</span></a> has a complex power of <span class="math notranslate nohighlight">\(1152+j864~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(120~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the capacitor needed to correct the power factor to</p>
+<ol class="arabic simple">
+<li><p>1</p></li>
+<li><p>0.95 lagging</p></li>
+</ol>
+<p>Find the supply current in each case.</p>
+<figure class="align-default" id="power-factor-lagging">
+<a class="reference internal image-reference" href="_images/power-factor-lagging.svg"><img alt="_images/power-factor-lagging.svg" src="_images/power-factor-lagging.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>The angular frequency is</p>
+<div class="math notranslate nohighlight">
+\[ \omega=2\pi{f}=2\pi(60~\text{Hz})=377~\text{rad/s} \]</div>
+<p><strong>Power factor of 1</strong></p>
+<p>A power factor of 1 means that <span class="math notranslate nohighlight">\(Q_{new}=0\)</span>. The capacitor has to cancel all of the reactive power</p>
+<div class="math notranslate nohighlight">
+\[ Q_C=0-864~\text{VAR}=-864~\text{VAR} \]</div>
+<div class="math notranslate nohighlight">
+\[ C=\frac{-Q_C}{\omega{V_{RMS}^2}}=\frac{864~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=159~\mu\text{F} \]</div>
+<p>The apparent power is now equal to the average power, so the supply current is</p>
+<div class="math notranslate nohighlight">
+\[ I_{RMS}=\frac{|S|}{V_{RMS}}=\frac{1152~\text{VA}}{120~\text{V}}=9.6~\text{A} \]</div>
+<p>This is the current we predicted for a load with a power factor of 1.</p>
+<p><strong>Power factor of 0.95 lagging</strong></p>
+<p>The new angle is positive because the power factor is still lagging</p>
+<div class="math notranslate nohighlight">
+\[ \theta_{new}=\cos^{-1}(0.95)=18.2^\circ \]</div>
+<div class="math notranslate nohighlight">
+\[ Q_{new}=P\tan\theta_{new}=(1152~\text{W})\tan(18.2^\circ)=379~\text{VAR} \]</div>
+<p>The capacitor only has to provide the difference</p>
+<div class="math notranslate nohighlight">
+\[ Q_C=379~\text{VAR}-864~\text{VAR}=-485~\text{VAR} \]</div>
+<div class="math notranslate nohighlight">
+\[ C=\frac{485~\text{VAR}}{(377~\text{rad/s})(120~\text{V})^2}=89.4~\mu\text{F} \]</div>
+<figure class="align-default" id="power-factor-triangle">
+<a class="reference internal image-reference" href="_images/power-factor-triangle.svg"><img alt="_images/power-factor-triangle.svg" src="_images/power-factor-triangle.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>The new apparent power and supply current are</p>
+<div class="math notranslate nohighlight">
+\[ |S|=\frac{P}{pf}=\frac{1152~\text{W}}{0.95}=1213~\text{VA} \]</div>
+<div class="math notranslate nohighlight">
+\[ I_{RMS}=\frac{1213~\text{VA}}{120~\text{V}}=10.1~\text{A} \]</div>
+<p>Compare the two answers. The second capacitor is a little more than half the size of the first one, but it gets the current most of the way from <span class="math notranslate nohighlight">\(12~\text{A}\)</span> down to <span class="math notranslate nohighlight">\(9.6~\text{A}\)</span>. That is why the power factor is often corrected to a value close to 1 instead of exactly 1.</p>
+</div>
+</div>
+</section>
+<section id="a-leading-circuit">
+<h3>A Leading Circuit<a class="headerlink" href="#a-leading-circuit" title="Link to this heading">#</a></h3>
+<p>Capacitive loads are less common, but the steps are the same. This time we add an inductor.</p>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>The capacitive load from the <a class="reference internal" href="#power-triangle-leading"><span class="std std-ref">complex power example</span></a> has a complex power of <span class="math notranslate nohighlight">\(900-j794~\text{VA}\)</span> and is connected to a <span class="math notranslate nohighlight">\(240~\text{V}\)</span> RMS, <span class="math notranslate nohighlight">\(60~\text{Hz}\)</span> supply. Find the inductor needed to correct the power factor to 1, and find the new supply current.</p>
+<figure class="align-default" id="power-factor-leading">
+<a class="reference internal image-reference" href="_images/power-factor-leading.svg"><img alt="_images/power-factor-leading.svg" src="_images/power-factor-leading.svg" style="height: 300px;" />
+</a>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>A power factor of 1 means that <span class="math notranslate nohighlight">\(Q_{new}=0\)</span>, so the inductor has to provide</p>
+<div class="math notranslate nohighlight">
+\[ Q_L=0-(-794~\text{VAR})=794~\text{VAR} \]</div>
+<div class="math notranslate nohighlight">
+\[ L=\frac{V_{RMS}^2}{\omega{Q_L}}=\frac{(240~\text{V})^2}{(377~\text{rad/s})(794~\text{VAR})}=192~\text{mH} \]</div>
+<p>The apparent power is now <span class="math notranslate nohighlight">\(900~\text{VA}\)</span> and the supply current is</p>
+<div class="math notranslate nohighlight">
+\[ I_{RMS}=\frac{900~\text{VA}}{240~\text{V}}=3.75~\text{A} \]</div>
+<p>This is down from <span class="math notranslate nohighlight">\(5~\text{A}\)</span> before the correction.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="maximum-power-transfer">
+<h2>Maximum Power Transfer<a class="headerlink" href="#maximum-power-transfer" title="Link to this heading">#</a></h2>
+<p id="index-6">In the <a class="reference internal" href="chapter-10.html#content-chapter-equivalentcircuits"><span class="std std-ref">Equivalent Circuits</span></a> chapter we found that a load receives the most power when its resistance is equal to the Thevenin resistance of the circuit it is connected to. What happens in an AC circuit, where both the circuit and the load have an impedance?</p>
+<figure class="align-default" id="ac-maximum-power">
+<a class="reference internal image-reference" href="_images/ac-maximum-power.svg"><img alt="_images/ac-maximum-power.svg" src="_images/ac-maximum-power.svg" style="height: 300px;" />
+</a>
+</figure>
+<p>Only the resistance of the load, <span class="math notranslate nohighlight">\(R_L\)</span>, dissipates power. The average power is</p>
+<div class="math notranslate nohighlight">
+\[ P_L=I_{RMS}^2R_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2+(X_{TH}+X_L)^2} \]</div>
+<p>where <span class="math notranslate nohighlight">\(V_{TH}\)</span> is the RMS value of the Thevenin voltage.</p>
+<p>Start with the reactances. They only appear in the denominator, inside a square. The denominator is as small as possible when that square is zero. Reactance can be positive or negative, so we can choose</p>
+<div class="math notranslate nohighlight">
+\[ X_L=-X_{TH} \]</div>
+<p>What is left is the same equation we had for a DC circuit</p>
+<div class="math notranslate nohighlight">
+\[ P_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2} \]</div>
+<p>We already know that the maximum is at <span class="math notranslate nohighlight">\(R_L=R_{TH}\)</span>. Putting the two results together</p>
+<div class="math notranslate nohighlight">
+\[ Z_L=R_{TH}-jX_{TH}=Z_{TH}^* \]</div>
+<p>The load that receives the most power is the complex conjugate of the Thevenin impedance. Substituting this back in gives the maximum power</p>
+<div class="math notranslate nohighlight">
+\[ P_{max}=\frac{V_{TH}^2}{4R_{TH}} \]</div>
+<p>Sometimes the load can only be a resistor. Then there is nothing to cancel <span class="math notranslate nohighlight">\(X_{TH}\)</span>, and the best we can do is to match the magnitude</p>
+<div class="math notranslate nohighlight">
+\[ R_L=|Z_{TH}|=\sqrt{R_{TH}^2+X_{TH}^2} \]</div>
+<div class="admonition-example admonition">
+<p class="admonition-title">Example</p>
+<p>In the phasors chapter we found the <a class="reference internal" href="chapter-13.html#thevenin-differential-equations-equivalent"><span class="std std-ref">Thevenin equivalent</span></a> <span class="math notranslate nohighlight">\(V_{TH}=50\angle{-150^\circ}~\text{V}\)</span> and <span class="math notranslate nohighlight">\(Z_{TH}=10-j20~\Omega\)</span>. The voltage is a peak value.</p>
+<ol class="arabic simple">
+<li><p>Find the load that receives the most power, and find that power.</p></li>
+<li><p>Find the best load if it can only be a resistor, and find the power it receives.</p></li>
+</ol>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p>First, convert the voltage to an RMS value</p>
+<div class="math notranslate nohighlight">
+\[ V_{TH}=\frac{50~\text{V}}{\sqrt{2}}=35.4~\text{V} \]</div>
+<p><strong>Any load</strong></p>
+<p>The load is the complex conjugate of the Thevenin impedance</p>
+<div class="math notranslate nohighlight">
+\[ Z_L=Z_{TH}^*=10+j20~\Omega \]</div>
+<p>and it receives</p>
+<div class="math notranslate nohighlight">
+\[ P_{max}=\frac{V_{TH}^2}{4R_{TH}}=\frac{(35.4~\text{V})^2}{4(10~\Omega)}=31.3~\text{W} \]</div>
+<p><strong>Resistor only</strong></p>
+<div class="math notranslate nohighlight">
+\[ R_L=|Z_{TH}|=\sqrt{10^2+(-20)^2}=22.4~\Omega \]</div>
+<div class="math notranslate nohighlight">
+\[ P_L=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2+X_{TH}^2}=\frac{(35.4~\text{V})^2(22.4~\Omega)}{(10~\Omega+22.4~\Omega)^2+(-20~\Omega)^2}=19.3~\text{W} \]</div>
+<p>The resistor receives a lot less power because it can’t cancel the reactance of the circuit.</p>
+</div>
+</div>
+<p>Maximum power is not the same as maximum efficiency. When <span class="math notranslate nohighlight">\(R_L=R_{TH}\)</span> the circuit dissipates as much power as the load does. That is fine for a radio receiver, where the goal is to get as much as possible out of a very weak signal. It would be a terrible way to deliver electricity to a house.</p>
+</section>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading">#</a></h2>
+<p>All of the values below use RMS voltages and currents, with <span class="math notranslate nohighlight">\(\theta=\theta_v-\theta_i\)</span>.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p>Quantity</p></th>
+<th class="head text-center"><p>Symbol</p></th>
+<th class="head text-center"><p>Equation</p></th>
+<th class="head text-center"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p>Average power</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(P\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\cos\theta\)</span></p></td>
+<td class="text-center"><p>W</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Reactive power</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(Q\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}\sin\theta\)</span></p></td>
+<td class="text-center"><p>VAR</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Complex power</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(S\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(VI^*=P+jQ\)</span></p></td>
+<td class="text-center"><p>VA</p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p>Apparent power</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\lvert{S}\rvert\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(V_{RMS}I_{RMS}=\sqrt{P^2+Q^2}\)</span></p></td>
+<td class="text-center"><p>VA</p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p>Power factor</p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(pf\)</span></p></td>
+<td class="text-center"><p><span class="math notranslate nohighlight">\(\cos\theta=P/\lvert{S}\rvert\)</span></p></td>
+<td class="text-center"><p>none</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 
@@ -748,8 +1173,19 @@ In the previous chapter we concerned ourselves with the analysis of circuits con
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#effective-power-rms">Effective Power (RMS)</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#general-form-of-rms-voltage-and-current">General Form of RMS Voltage and Current</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#rms-voltage-and-current-for-sinusoidal-signals">RMS Voltage and Current for Sinusoidal Signals</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#average-power-using-rms-values">Average Power using RMS Values</a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reactive-power">Reactive Power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#apparent-power-and-power-factor">Apparent Power and Power Factor</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#complex-power">Complex Power</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#power-factor-correction">Power Factor Correction</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-lagging-circuit">A Lagging Circuit</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-leading-circuit">A Leading Circuit</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#maximum-power-transfer">Maximum Power Transfer</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#summary">Summary</a></li>
 </ul>
   </nav></div>
 
@@ -808,23 +1244,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   <footer class="bd-footer">
   </footer>
   </body>
-</html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!-- 72aa4efe9c92e4686f15e3025c8a22328565b765 -->
+</html><!-- 92540e862212e3a60f2df972b398841176b44b86 -->
