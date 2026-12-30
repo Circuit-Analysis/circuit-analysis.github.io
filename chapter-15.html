@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
+  
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -39,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
   
-  <!-- So that users can add custom icons -->
+  
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
+  
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -451,7 +451,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Transients in Capacitors and Inductors</h1>
-    <!-- Table of contents -->
+    
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -471,6 +471,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-constant">The Time Constant</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-with-numbers">Examples with Numbers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-solutions-using-laplace-transforms">Alternative Solutions using Laplace Transforms</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-laplace-transform-review">Brief Laplace Transform Review</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-partial-fraction-expansion-review">Brief Partial Fraction Expansion Review</a></li>
@@ -494,6 +495,10 @@
   <section class="tex2jax_ignore mathjax_ignore" id="transients-in-capacitors-and-inductors">
 <span id="content-chapter-transients"></span><h1>Transients in Capacitors and Inductors<a class="headerlink" href="#transients-in-capacitors-and-inductors" title="Link to this heading">#</a></h1>
 <p>This chapter looks at four circuits: a capacitor and an inductor, each discharging and charging through a resistor. We solve each circuit twice. First, we solve the differential equation directly in the time domain. Later in the chapter, we solve the same four circuits using Laplace transforms. Both methods give the same answers, so you can use one to check the other.</p>
+<p>We need one piece of notation before we start. The time <span class="math notranslate nohighlight">\(t=0^{-}\)</span> is the instant just before <span class="math notranslate nohighlight">\(t=0\)</span>, while <span class="math notranslate nohighlight">\(t=0^{+}\)</span> is the instant just after. The voltage across a capacitor can’t jump, and neither can the current through an inductor, so</p>
+<div class="math notranslate nohighlight">
+\[ v_C(0^{-})=v_C(0)=v_C(0^{+})\quad\text{and}\quad i_L(0^{-})=i_L(0)=i_L(0^{+}) \]</div>
+<p>You will see both <span class="math notranslate nohighlight">\(v_C(0)\)</span> and <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span> below. They are the same value.</p>
 <section id="capacitors-a-first-step">
 <h2>Capacitors: A First Step<a class="headerlink" href="#capacitors-a-first-step" title="Link to this heading">#</a></h2>
 <section id="discharging-capacitor">
@@ -503,48 +508,54 @@
 <a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.1 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 296 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KCL at the top node and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -i_C(t)-i_R(t)=0 \]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(-1\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)+i_R(t)=0 \]</div>
 <p>We know that the capacitor current is <span class="math notranslate nohighlight">\(C \frac{dv_C}{dt}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)=C\frac{dv_C(t)}{dt} \]</div>
-<p>so that</p>
+<p>The resistor has the same voltage across it as the capacitor, so Ohm’s law gives us its current:</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)=\frac{v_C(t)}{R} \]</div>
-<p>Moving all terms to the left-hand side:</p>
+<p>Substituting both currents into the KCL equation:</p>
 <div class="math notranslate nohighlight">
 \[ C\frac{dv_C(t)}{dt}+\frac{v_C(t)}{R}=0 \]</div>
-<p>Getting <span class="math notranslate nohighlight">\(v_C(t)\)</span> by itself:</p>
+<p>Multiplying by <span class="math notranslate nohighlight">\(R\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ RC\frac{dv_C(t)}{dt}+v_C(t)=0 \]</div>
+<p>Now we get everything with <span class="math notranslate nohighlight">\(v_C(t)\)</span> on one side and everything with <span class="math notranslate nohighlight">\(t\)</span> on the other. This is called separating the variables:</p>
 <div class="math notranslate nohighlight">
 \[ RC\frac{dv_C(t)}{dt}=-v_C(t) \]</div>
 <div class="math notranslate nohighlight">
 \[ RCdv_C(t)=-v_C(t)dt \]</div>
-<p>Rearranging:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{1}{v_C(t)}dv_C(t)=\frac{-1}{RC}dt \]</div>
-<p>Integrating:</p>
+<p>Integrating both sides, from the start at <span class="math notranslate nohighlight">\(t=0\)</span> up to some later time <span class="math notranslate nohighlight">\(t\)</span>. We use <span class="math notranslate nohighlight">\(\mathcal{T}\)</span> inside the integrals because <span class="math notranslate nohighlight">\(t\)</span> is already the upper limit.</p>
 <div class="math notranslate nohighlight">
 \[ \int_{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~v_C(\mathcal{T})\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} \]</div>
+<p>Substituting the limits:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~v_C(t)-\ln~v_C(0)=\frac{-t}{RC}-\frac{-0}{RC} \]</div>
+<p>The difference of two logarithms is the logarithm of a fraction:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\frac{v_C(t)}{v_C(0)}=\frac{-t}{RC} \]</div>
+<p>Taking the exponential of both sides removes the logarithm:</p>
 <div class="math notranslate nohighlight">
 \[ \mathrm{e}^{\ln~\frac{v_C(t)}{v_C(0)}}=\mathrm{e}^{\frac{-t}{RC}} \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{v_C(t)}{v_C(0)}=\mathrm{e}^{\frac{-t}{RC}} \]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(v_C(0)\)</span>, which is the same as <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span>, gives us the answer:</p>
 <div class="math notranslate nohighlight">
 \[ v_C(t)=v_C(0^{-})\mathrm{e}^{\frac{-t}{RC}} \]</div>
+<p>The voltage starts at <span class="math notranslate nohighlight">\(v_C(0^{-})\)</span> and decays to zero. From here on we write <span class="math notranslate nohighlight">\(\exp(x)\)</span> instead of <span class="math notranslate nohighlight">\(\mathrm{e}^{x}\)</span> because it is easier to read when the exponent is a fraction.</p>
 </section>
 <section id="charging-capacitor">
 <h3>Charging Capacitor<a class="headerlink" href="#charging-capacitor" title="Link to this heading">#</a></h3>
@@ -553,42 +564,54 @@
 <a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.2 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 297 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KCL at the node between the resistor and capacitor and solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)-i_C(t)=0 \]</div>
+<p>The capacitor current is</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)=C\frac{dv_C(t)}{dt} \]</div>
+<p>The resistor is connected between the supply and the capacitor, so the voltage across it is <span class="math notranslate nohighlight">\(V_S-v_C(t)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)=\frac{V_S-v_C(t)}{R} \]</div>
+<p>Substituting both currents into the KCL equation:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S-v_C(t)}{R}-C\frac{dv_C(t)}{dt}=0 \]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(R\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ V_S-v_C(t)-RC\frac{dv_C(t)}{dt}=0 \]</div>
+<p>Getting the derivative by itself:</p>
 <div class="math notranslate nohighlight">
 \[ -RC\frac{dv_C(t)}{dt}=v_C(t)-V_S \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{dv_C(t)}{dt}=\frac{v_C(t)-V_S}{-RC} \]</div>
+<p>We separate the variables just as we did for the discharging capacitor:</p>
 <div class="math notranslate nohighlight">
 \[ dv_C(t)=\frac{(v_C(t)-V_S)dt}{-RC} \]</div>
+<p>Integrating both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \int_{v_C(0)}^{v_C(t)}\frac{1}{(v_C(\mathcal{T})-V_S)}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~\left[v_C(\mathcal{T})-V_S\right]\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} \]</div>
+<p>Substituting the limits:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\left[v_C(t)-V_S\right]-\ln~\left[v_C(0)-V_S\right]=\frac{-t}{RC}-\frac{-0}{RC} \]</div>
+<p>Combining the logarithms. The voltage moves towards <span class="math notranslate nohighlight">\(V_S\)</span> but never passes it, so the top and bottom of the fraction have the same sign and the fraction is positive:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\frac{v_C(t)-V_S}{v_C(0)-V_S}=\frac{-t}{RC} \]</div>
+<p>Taking the exponential of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \exp\left(\ln~\frac{v_C(t)-V_S}{v_C(0)-V_S}\right)=\exp\left(\frac{-t}{RC}\right) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{v_C(t)-V_S}{v_C(0)-V_S}=\exp\left(\frac{-t}{RC}\right) \]</div>
+<p>Getting <span class="math notranslate nohighlight">\(v_C(t)\)</span> by itself:</p>
 <div class="math notranslate nohighlight">
 \[ v_C(t)-V_S=(v_C(0)-V_S)\exp\left(\frac{-t}{RC}\right) \]</div>
 <div class="math notranslate nohighlight">
 \[ v_C(t)=V_S+(v_C(0)-V_S)\exp\left(\frac{-t}{RC}\right) \]</div>
+<p>Check that this makes sense. At <span class="math notranslate nohighlight">\(t=0\)</span> the exponential is 1 and we are left with <span class="math notranslate nohighlight">\(v_C(0)\)</span>. After a long time the exponential is 0 and the capacitor has charged to <span class="math notranslate nohighlight">\(V_S\)</span>. If we set <span class="math notranslate nohighlight">\(V_S=0\)</span> we get the discharging capacitor back again.</p>
 </section>
 </section>
 <section id="inductors-a-first-step">
@@ -600,42 +623,54 @@
 <a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.3 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 298 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ -v_L(t)-v_R(t)=0 \]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(-1\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ v_L(t)+v_R(t)=0 \]</div>
+<p>The inductor voltage is</p>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
+<p>The same current flows through the resistor, so Ohm’s law gives us</p>
 <div class="math notranslate nohighlight">
 \[ v_R(t)=Ri_L(t) \]</div>
+<p>Substituting both voltages into the KVL equation:</p>
 <div class="math notranslate nohighlight">
 \[ L\frac{di_L(t)}{dt}+Ri_L(t)=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(R\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{L}{R}\frac{di_L(t)}{dt}+i_L(t)=0 \]</div>
+<p>This has the same form as the equation for the discharging capacitor, with <span class="math notranslate nohighlight">\(\frac{L}{R}\)</span> in place of <span class="math notranslate nohighlight">\(RC\)</span>. The steps are the same too. First, we separate the variables:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{L}{R}\frac{di_L(t)}{dt}=-i_L(t) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{L}{R}di_L(t)=-i_L(t)dt \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{1}{i_L(t)}di_L(t)=\frac{-1}{\frac{L}{R}}dt \]</div>
+<p>Integrating both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~i_L(\mathcal{T})\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
+<p>Substituting the limits:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~i_L(t)-\ln~i_L(0)=\frac{-t}{\frac{L}{R}}-\frac{-0}{\frac{L}{R}} \]</div>
+<p>Combining the logarithms:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\frac{i_L(t)}{i_L(0)}=\frac{-t}{\frac{L}{R}} \]</div>
+<p>Taking the exponential of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \exp\left({\ln~\frac{i_L(t)}{i_L(0)}}\right)=\exp\left({\frac{-t}{\frac{L}{R}}}\right) \]</div>
 <div class="math notranslate nohighlight">
 \[ {\frac{i_L(t)}{i_L(0)}}=\exp\left({\frac{-t}{\frac{L}{R}}}\right) \]</div>
+<p>Multiplying by <span class="math notranslate nohighlight">\(i_L(0)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ i_L(t)=i_L(0)\exp\left({\frac{-t}{\frac{L}{R}}}\right) \]</div>
+<p>The current starts at <span class="math notranslate nohighlight">\(i_L(0)\)</span> and decays to zero.</p>
 </section>
 <section id="charging-inductor">
 <h3>Charging Inductor<a class="headerlink" href="#charging-inductor" title="Link to this heading">#</a></h3>
@@ -644,38 +679,48 @@
 <a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.4 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 299 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KVL around the loop and solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ V_S-v_R(t)-v_L(t)=0 \]</div>
+<p>The equations for the two voltages are the same as before:</p>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
 \[ v_R(t)=Ri_L(t) \]</div>
+<p>Substituting both voltages into the KVL equation:</p>
 <div class="math notranslate nohighlight">
 \[ V_S-Ri_L(t)-L\frac{di_L(t)}{dt}=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(R\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{R}-i_L(t)-\frac{L}{R}\frac{di_L(t)}{dt}=0 \]</div>
+<p>Getting the derivative by itself:</p>
 <div class="math notranslate nohighlight">
 \[ -\frac{L}{R}\frac{di_L(t)}{dt}=i_L(t)-\frac{V_S}{R} \]</div>
+<p>Separating the variables and integrating both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~\left[i_L(\mathcal{T})-\frac{V_S}{R}\right]\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
+<p>Substituting the limits:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\left[i_L(t)-\frac{V_S}{R}\right]-\ln~\left[i_L(0)-\frac{V_S}{R}\right]=\frac{-t}{\frac{L}{R}}-\frac{-0}{\frac{L}{R}} \]</div>
+<p>Combining the logarithms:</p>
 <div class="math notranslate nohighlight">
 \[ \ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]=\frac{-t}{\frac{L}{R}} \]</div>
+<p>Taking the exponential of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \exp\left(\ln~\left[\frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}\right]\right)=\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{i_L(t)-\frac{V_S}{R}}{i_L(0)-\frac{V_S}{R}}=\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
+<p>Getting <span class="math notranslate nohighlight">\(i_L(t)\)</span> by itself:</p>
 <div class="math notranslate nohighlight">
 \[ i_L(t)-\frac{V_S}{R}=\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 <div class="math notranslate nohighlight">
 \[ i_L(t)=\frac{V_S}{R}+\left(i_L(0)-\frac{V_S}{R}\right)\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
+<p>After a long time the current is <span class="math notranslate nohighlight">\(\frac{V_S}{R}\)</span>. The current has stopped changing, so there is no voltage across the inductor and it acts like a short.</p>
 </section>
 </section>
 <section id="the-time-constant">
@@ -698,7 +743,7 @@
 <a class="reference internal image-reference" href="_images/time-constant.svg"><img alt="_images/time-constant.svg" src="_images/time-constant.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.5 </span><span class="caption-text">​</span><a class="headerlink" href="#time-constant" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 300 </span><span class="caption-text">​</span><a class="headerlink" href="#time-constant" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The table below lists the values at each multiple of <span class="math notranslate nohighlight">\(\tau\)</span>.</p>
@@ -734,6 +779,163 @@
 </table>
 </div>
 <p>The exponential never quite reaches its final value, but after <span class="math notranslate nohighlight">\(5\tau\)</span> it is within 1%. We usually consider the transient to be over at that point.</p>
+</section>
+<section id="examples-with-numbers">
+<h2>Examples with Numbers<a class="headerlink" href="#examples-with-numbers" title="Link to this heading">#</a></h2>
+<p>Each of these examples uses one of the four solutions above. Start with the time constant and the initial value, and then put them into the solution for that circuit.</p>
+<div class="admonition-example admonition" id="ex-capacitor-discharging">
+<p class="admonition-title">Example 15.1</p>
+<p>A <span class="math notranslate nohighlight">\(10~\text{µF}\)</span> capacitor is charged to <span class="math notranslate nohighlight">\(9~\text{V}\)</span>. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a <span class="math notranslate nohighlight">\(20~\text{k}\Omega\)</span> resistor.</p>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(v_C(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p></li>
+<li><p>Find the voltage at <span class="math notranslate nohighlight">\(t=0.5~\text{s}\)</span>.</p></li>
+<li><p>When does the voltage reach <span class="math notranslate nohighlight">\(3~\text{V}\)</span>?</p></li>
+</ol>
+<figure class="no-caption align-default" id="example-capacitor-discharging">
+<a class="reference internal image-reference" href="_images/example-capacitor-discharging.svg"><img alt="_images/example-capacitor-discharging.svg" src="_images/example-capacitor-discharging.svg" style="height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 301 </span><span class="caption-text">​</span><a class="headerlink" href="#example-capacitor-discharging" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(v_C(t)\)</span></strong></p>
+<p>The time constant is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=RC=(20~\text{k}\Omega)(10~\text{µF})=0.2~\text{s} \]</div>
+<p>The initial voltage is <span class="math notranslate nohighlight">\(v_C(0^{-})=9~\text{V}\)</span>. There is no supply, so this is the discharging capacitor</p>
+<div class="math notranslate nohighlight">
+\[ v_C(t)=9\exp\left(\frac{-t}{0.2~\text{s}}\right)~\text{V} \]</div>
+<p><strong>Find the voltage at <span class="math notranslate nohighlight">\(0.5~\text{s}\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ v_C(0.5~\text{s})=9\exp\left(\frac{-0.5}{0.2}\right)=9\exp(-2.5)=0.739~\text{V} \]</div>
+<p><strong>Find when the voltage reaches <span class="math notranslate nohighlight">\(3~\text{V}\)</span></strong></p>
+<p>This time we know the voltage and have to solve for <span class="math notranslate nohighlight">\(t\)</span></p>
+<div class="math notranslate nohighlight">
+\[ 3=9\exp\left(\frac{-t}{0.2~\text{s}}\right) \]</div>
+<div class="math notranslate nohighlight">
+\[ \ln\left(\frac{3}{9}\right)=\frac{-t}{0.2~\text{s}} \]</div>
+<div class="math notranslate nohighlight">
+\[ t=-(0.2~\text{s})\ln\left(\frac{1}{3}\right)=0.220~\text{s} \]</div>
+<p>This is a little more than one time constant. That agrees with the table above, where the voltage has dropped to 36.8% of its initial value after one time constant.</p>
+</div>
+</div>
+<div class="admonition-example admonition" id="ex-capacitor-charging">
+<p class="admonition-title">Example 15.2</p>
+<p>A <span class="math notranslate nohighlight">\(1~\text{µF}\)</span> capacitor already has <span class="math notranslate nohighlight">\(2~\text{V}\)</span> across it. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a <span class="math notranslate nohighlight">\(10~\text{V}\)</span> supply through a <span class="math notranslate nohighlight">\(1~\text{k}\Omega\)</span> resistor.</p>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(v_C(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p></li>
+<li><p>Find the voltage at <span class="math notranslate nohighlight">\(t=2~\text{ms}\)</span>.</p></li>
+<li><p>Find the current just after the supply is connected.</p></li>
+</ol>
+<figure class="no-caption align-default" id="example-capacitor-charging">
+<a class="reference internal image-reference" href="_images/example-capacitor-charging.svg"><img alt="_images/example-capacitor-charging.svg" src="_images/example-capacitor-charging.svg" style="height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 302 </span><span class="caption-text">​</span><a class="headerlink" href="#example-capacitor-charging" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(v_C(t)\)</span></strong></p>
+<p>The time constant is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=RC=(1~\text{k}\Omega)(1~\text{µF})=1~\text{ms} \]</div>
+<p>The capacitor starts at <span class="math notranslate nohighlight">\(2~\text{V}\)</span> and charges towards the supply voltage of <span class="math notranslate nohighlight">\(10~\text{V}\)</span></p>
+<div class="math notranslate nohighlight">
+\[ v_C(t)=V_S+(v_C(0)-V_S)\exp\left(\frac{-t}{\tau}\right) \]</div>
+<div class="math notranslate nohighlight">
+\[ v_C(t)=10+(2-10)\exp\left(\frac{-t}{1~\text{ms}}\right)=10-8\exp\left(\frac{-t}{1~\text{ms}}\right)~\text{V} \]</div>
+<p><strong>Find the voltage at <span class="math notranslate nohighlight">\(2~\text{ms}\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ v_C(2~\text{ms})=10-8\exp(-2)=8.92~\text{V} \]</div>
+<p><strong>Find the initial current</strong></p>
+<p>The capacitor voltage can’t jump, so it is still <span class="math notranslate nohighlight">\(2~\text{V}\)</span> just after the supply is connected. The rest of the supply voltage is across the resistor</p>
+<div class="math notranslate nohighlight">
+\[ i_R(0^{+})=\frac{10~\text{V}-2~\text{V}}{1~\text{k}\Omega}=8~\text{mA} \]</div>
+<p>The current <em>does</em> jump. It was zero before the supply was connected.</p>
+</div>
+</div>
+<div class="admonition-example admonition" id="ex-inductor-discharging">
+<p class="admonition-title">Example 15.3</p>
+<p>A <span class="math notranslate nohighlight">\(10~\text{mH}\)</span> inductor has a current of <span class="math notranslate nohighlight">\(2~\text{A}\)</span> flowing through it. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a <span class="math notranslate nohighlight">\(20~\Omega\)</span> resistor.</p>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(i_L(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p></li>
+<li><p>Find the current at <span class="math notranslate nohighlight">\(t=1~\text{ms}\)</span>.</p></li>
+<li><p>Find the inductor voltage just after <span class="math notranslate nohighlight">\(t=0\)</span>.</p></li>
+</ol>
+<figure class="no-caption align-default" id="example-inductor-discharging">
+<a class="reference internal image-reference" href="_images/example-inductor-discharging.svg"><img alt="_images/example-inductor-discharging.svg" src="_images/example-inductor-discharging.svg" style="height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 303 </span><span class="caption-text">​</span><a class="headerlink" href="#example-inductor-discharging" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(i_L(t)\)</span></strong></p>
+<p>The time constant is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R}=\frac{10~\text{mH}}{20~\Omega}=0.5~\text{ms} \]</div>
+<p>The initial current is <span class="math notranslate nohighlight">\(2~\text{A}\)</span> and there is no supply</p>
+<div class="math notranslate nohighlight">
+\[ i_L(t)=2\exp\left(\frac{-t}{0.5~\text{ms}}\right)~\text{A} \]</div>
+<p><strong>Find the current at <span class="math notranslate nohighlight">\(1~\text{ms}\)</span></strong></p>
+<p>This is two time constants</p>
+<div class="math notranslate nohighlight">
+\[ i_L(1~\text{ms})=2\exp\left(\frac{-1}{0.5}\right)=2\exp(-2)=271~\text{mA} \]</div>
+<p><strong>Find the initial inductor voltage</strong></p>
+<p>The inductor current can’t jump, so all <span class="math notranslate nohighlight">\(2~\text{A}\)</span> flows through the resistor</p>
+<div class="math notranslate nohighlight">
+\[ v_R(0^{+})=(20~\Omega)(2~\text{A})=40~\text{V} \]</div>
+<p>The KVL equation for this circuit tells us that the two voltages add up to zero</p>
+<div class="math notranslate nohighlight">
+\[ v_L(0^{+})=-v_R(0^{+})=-40~\text{V} \]</div>
+<p>There is no supply in this circuit, but we still get <span class="math notranslate nohighlight">\(40~\text{V}\)</span>. A larger resistor would give an even larger voltage. This is why opening a switch in series with an inductor can cause a spark.</p>
+</div>
+</div>
+<div class="admonition-example admonition" id="ex-inductor-charging">
+<p class="admonition-title">Example 15.4</p>
+<p>A <span class="math notranslate nohighlight">\(30~\text{mH}\)</span> inductor has no current flowing through it. At <span class="math notranslate nohighlight">\(t=0\)</span> it is connected to a <span class="math notranslate nohighlight">\(12~\text{V}\)</span> supply through a <span class="math notranslate nohighlight">\(6~\Omega\)</span> resistor.</p>
+<ol class="arabic simple">
+<li><p>Find <span class="math notranslate nohighlight">\(i_L(t)\)</span> for <span class="math notranslate nohighlight">\(t\geq 0\)</span>.</p></li>
+<li><p>When does the current reach <span class="math notranslate nohighlight">\(1.5~\text{A}\)</span>?</p></li>
+<li><p>About how long does it take for the transient to be over?</p></li>
+</ol>
+<figure class="no-caption align-default" id="example-inductor-charging">
+<a class="reference internal image-reference" href="_images/example-inductor-charging.svg"><img alt="_images/example-inductor-charging.svg" src="_images/example-inductor-charging.svg" style="height: 300px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">Fig. 304 </span><span class="caption-text">​</span><a class="headerlink" href="#example-inductor-charging" title="Link to this image">#</a></p>
+</figcaption>
+</figure>
+<div class="tip dropdown admonition">
+<p class="admonition-title">Solution</p>
+<p><strong>Find <span class="math notranslate nohighlight">\(i_L(t)\)</span></strong></p>
+<p>The time constant is</p>
+<div class="math notranslate nohighlight">
+\[ \tau=\frac{L}{R}=\frac{30~\text{mH}}{6~\Omega}=5~\text{ms} \]</div>
+<p>The initial current is <span class="math notranslate nohighlight">\(0~\text{A}\)</span> and the final current is</p>
+<div class="math notranslate nohighlight">
+\[ \frac{V_S}{R}=\frac{12~\text{V}}{6~\Omega}=2~\text{A} \]</div>
+<p>Putting these into the solution for the charging inductor</p>
+<div class="math notranslate nohighlight">
+\[ i_L(t)=2+(0-2)\exp\left(\frac{-t}{5~\text{ms}}\right)=2-2\exp\left(\frac{-t}{5~\text{ms}}\right)~\text{A} \]</div>
+<p><strong>Find when the current reaches <span class="math notranslate nohighlight">\(1.5~\text{A}\)</span></strong></p>
+<div class="math notranslate nohighlight">
+\[ 1.5=2-2\exp\left(\frac{-t}{5~\text{ms}}\right) \]</div>
+<div class="math notranslate nohighlight">
+\[ \exp\left(\frac{-t}{5~\text{ms}}\right)=\frac{2-1.5}{2}=0.25 \]</div>
+<div class="math notranslate nohighlight">
+\[ t=-(5~\text{ms})\ln(0.25)=6.93~\text{ms} \]</div>
+<p><strong>Find when the transient is over</strong></p>
+<p>We consider the transient to be over after five time constants</p>
+<div class="math notranslate nohighlight">
+\[ 5\tau=5(5~\text{ms})=25~\text{ms} \]</div>
+<p>At that point the current is within 1% of <span class="math notranslate nohighlight">\(2~\text{A}\)</span>.</p>
+</div>
+</div>
 </section>
 <section id="alternative-solutions-using-laplace-transforms">
 <h2>Alternative Solutions using Laplace Transforms<a class="headerlink" href="#alternative-solutions-using-laplace-transforms" title="Link to this heading">#</a></h2>
@@ -825,7 +1027,7 @@
 \[ A=\left.\frac{X(s)}{s+b}\right|_{s=-a}\quad\text{and}\quad B=\left.\frac{X(s)}{s+a}\right|_{s=-b} \]</div>
 <p>Here are two examples worked in different ways. I don’t always remember how to use the formulas shown above as I will demonstrate in the first example. I can always remember how to derive it as I will show you in the second example.</p>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example 15.1</p>
+<p class="admonition-title">Example 15.5</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{2s}{s^2+4s+3} \]</div>
@@ -842,7 +1044,7 @@
 </div>
 </div>
 <div class="admonition-example admonition">
-<p class="admonition-title">Example 15.2</p>
+<p class="admonition-title">Example 15.6</p>
 <p>Expand</p>
 <div class="math notranslate nohighlight">
 \[ F(s)=\frac{1}{s^2+2s-3} \]</div>
@@ -880,12 +1082,12 @@
 </section>
 <section id="discharging-capacitor-using-laplace-transforms">
 <h3>Discharging Capacitor using Laplace Transforms<a class="headerlink" href="#discharging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-7">This is the same circuit as in <a class="reference internal" href="#capacitor-discharging"><span class="std std-numref">Fig. 15.1</span></a>, repeated here for convenience.</p>
+<p id="index-7">This is the same circuit as in <a class="reference internal" href="#capacitor-discharging"><span class="std std-numref">Fig. 296</span></a>, repeated here for convenience.</p>
 <figure class="no-caption align-default" id="capacitor-discharging-laplace">
 <a class="reference internal image-reference" href="_images/capacitor-discharging.svg"><img alt="_images/capacitor-discharging.svg" src="_images/capacitor-discharging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.6 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging-laplace" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 305 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-discharging-laplace" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KCL at the top node and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
@@ -893,87 +1095,107 @@
 \[ -i_C(t)-i_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ i_C(t)+i_R(t)=0 \]</div>
+<p>The differential equation comes from the same steps as before:</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)=C\frac{dv_C(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
 \[ i_R(t)=\frac{v_C(t)}{R} \]</div>
 <div class="math notranslate nohighlight">
 \[ C\frac{dv_C(t)}{dt}+\frac{v_C(t)}{R}=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(C\)</span> leaves the derivative by itself:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{dv_C(t)}{dt}+\frac{1}{RC}v_C(t)=0 \]</div>
+<p>Now, instead of integrating, take the Laplace transform of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\frac{dv_C(t)}{dt}+\frac{1}{RC}v_C(t)\right]=\mathcal{L}\left[0\right] \]</div>
+<p>The differentiation property brings in the initial condition:</p>
 <div class="math notranslate nohighlight">
 \[ sV_C(s)-v_C(0^{-})+\frac{V_C(s)}{RC}=0 \]</div>
+<p>There are no derivatives left. We can solve for <span class="math notranslate nohighlight">\(V_C(s)\)</span> with algebra. First, move the initial condition to the other side:</p>
 <div class="math notranslate nohighlight">
 \[ sV_C(s)+\frac{V_C(s)}{RC}=v_C(0^{-}) \]</div>
+<p>Factoring out <span class="math notranslate nohighlight">\(V_C(s)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ V_C(s)\left[s+\frac{1}{RC}\right]=v_C(0^{-}) \]</div>
+<p>Dividing:</p>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
+<p>Transforming back to the time domain:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}^{-1}\left[V_C(s)\right]=\mathcal{L}^{-1}\left[\frac{v_C(0^{-})}{s+\frac{1}{RC}}\right] \]</div>
+<p>The initial condition is a constant, and the rest matches the pair for <span class="math notranslate nohighlight">\(\exp(-\alpha{t})\)</span> with <span class="math notranslate nohighlight">\(\alpha=\frac{1}{RC}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ v_C(t)=v_C(0^{-})\exp\left(\frac{-t}{RC}\right) \]</div>
 </section>
 <section id="charging-capacitor-using-laplace-transforms">
 <h3>Charging Capacitor using Laplace Transforms<a class="headerlink" href="#charging-capacitor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-8">This is the same circuit as in <a class="reference internal" href="#capacitor-charging"><span class="std std-numref">Fig. 15.2</span></a>, repeated here for convenience.</p>
+<p id="index-8">This is the same circuit as in <a class="reference internal" href="#capacitor-charging"><span class="std std-numref">Fig. 297</span></a>, repeated here for convenience.</p>
 <figure class="no-caption align-default" id="capacitor-charging-laplace">
 <a class="reference internal image-reference" href="_images/capacitor-charging.svg"><img alt="_images/capacitor-charging.svg" src="_images/capacitor-charging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.7 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging-laplace" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 306 </span><span class="caption-text">​</span><a class="headerlink" href="#capacitor-charging-laplace" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KCL at the node between the resistor and capacitor and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(v_C(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ i_R(t)-i_C(t)=0 \]</div>
+<p>The differential equation comes from the same steps as before:</p>
 <div class="math notranslate nohighlight">
 \[ i_C(t)=C\frac{dv_C(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
 \[ i_R(t)=\frac{V_S-v_C(t)}{R} \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S-v_C(t)}{R}-C\frac{dv_C(t)}{dt}=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(C\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{RC}-\frac{v_C(t)}{RC}-\frac{dv_C(t)}{dt}=0 \]</div>
+<p>Taking the Laplace transform of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\frac{V_S}{RC}-\frac{v_C(t)}{RC}-\frac{dv_C(t)}{dt}\right]=\mathcal{L}\left[0\right] \]</div>
+<p>The supply is constant for <span class="math notranslate nohighlight">\(t\geq 0\)</span>, so its transform is <span class="math notranslate nohighlight">\(V_S\)</span> times <span class="math notranslate nohighlight">\(\frac{1}{s}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sRC}-\frac{V_C(s)}{RC}-sV_C(s)+v_C(0^{-})=0 \]</div>
+<p>Moving the terms with <span class="math notranslate nohighlight">\(V_C(s)\)</span> to one side:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sRC}+v_C(0^{-})=\frac{V_C(s)}{RC}+sV_C(s) \]</div>
+<p>Factoring out <span class="math notranslate nohighlight">\(V_C(s)\)</span> and dividing:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sRC}+v_C(0^{-})=V_C(s)\left[\frac{1}{RC}+s\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{\frac{V_S}{sRC}+v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
+<p>Splitting this into two fractions separates the effect of the supply from the effect of the initial condition:</p>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{\frac{V_S}{sRC}}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{\frac{V_S}{RC}}{s\left(s+\frac{1}{RC}\right)}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
+<p>The second fraction already matches one of our transform pairs. The first one doesn’t, so we use partial fraction expansion:</p>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{A}{s}+\frac{B}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
 <div class="math notranslate nohighlight">
 \[ A=\left.\frac{\frac{V_S}{RC}}{s+\frac{1}{RC}}\right|_{s=0}=\frac{\frac{V_S}{RC}}{\frac{1}{RC}}=V_S \]</div>
 <div class="math notranslate nohighlight">
 \[ B=\left.\frac{\frac{V_S}{RC}}{s}\right|_{s=-\frac{1}{RC}}=\frac{\frac{V_S}{RC}}{-\frac{1}{RC}}=-V_S \]</div>
+<p>Substituting <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{V_S}{s}-\frac{V_S}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
+<p>Every term now matches a transform pair, so we can transform back to the time domain:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}^{-1}\left[V_C(s)\right]=\mathcal{L}^{-1}\left[\frac{V_S}{s}-\frac{V_S}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}}\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ v_C(t)=V_S-V_S\exp\left(\frac{-t}{RC}\right)+v_C(0^{-})\exp\left(\frac{-t}{RC}\right) \]</div>
+<p>Grouping the two exponential terms gives the same answer as before:</p>
 <div class="math notranslate nohighlight">
 \[ v_C(t)=V_S+\left[v_C(0^{-})-V_S\right]\exp\left(\frac{-t}{RC}\right) \]</div>
 </section>
 <section id="discharging-inductor-using-laplace-transforms">
 <h3>Discharging Inductor using Laplace Transforms<a class="headerlink" href="#discharging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-9">This is the same circuit as in <a class="reference internal" href="#inductor-discharging"><span class="std std-numref">Fig. 15.3</span></a>, repeated here for convenience.</p>
+<p id="index-9">This is the same circuit as in <a class="reference internal" href="#inductor-discharging"><span class="std std-numref">Fig. 298</span></a>, repeated here for convenience.</p>
 <figure class="no-caption align-default" id="inductor-discharging-laplace">
 <a class="reference internal image-reference" href="_images/inductor-discharging.svg"><img alt="_images/inductor-discharging.svg" src="_images/inductor-discharging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.8 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging-laplace" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 307 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-discharging-laplace" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
@@ -981,76 +1203,91 @@
 \[ -v_L(t)-v_R(t)=0 \]</div>
 <div class="math notranslate nohighlight">
 \[ v_L(t)+v_R(t)=0 \]</div>
+<p>The differential equation comes from the same steps as before:</p>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
 \[ v_R(t)=Ri_L(t) \]</div>
 <div class="math notranslate nohighlight">
 \[ L\frac{di_L(t)}{dt}+Ri_L(t)=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(L\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{di_L(t)}{dt}+\frac{R}{L}i_L(t)=0 \]</div>
+<p>Taking the Laplace transform of both sides. We write <span class="math notranslate nohighlight">\(I(s)\)</span> for the transform of <span class="math notranslate nohighlight">\(i_L(t)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\frac{di_L(t)}{dt}+\frac{R}{L}i_L(t)\right]=\mathcal{L}\left[0\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ sI(s)-i_L(0^{-})+\frac{R}{L}I(s)=0 \]</div>
+<p>Solving for <span class="math notranslate nohighlight">\(I(s)\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ sI(s)+\frac{R}{L}I(s)=i_L(0^{-}) \]</div>
 <div class="math notranslate nohighlight">
 \[ I(s)\left[s+\frac{R}{L}\right]=i_L(0^{-}) \]</div>
 <div class="math notranslate nohighlight">
 \[ I(s)=\frac{i_L(0^{-})}{s+\frac{R}{L}} \]</div>
+<p>Transforming back to the time domain, this time with <span class="math notranslate nohighlight">\(\alpha=\frac{R}{L}\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}^{-1}\left[I(s)\right]=\mathcal{L}^{-1}\left[\frac{i_L(0^{-})}{s+\frac{R}{L}}\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ i_L(t)=i_L(0^{-})\exp\left(\frac{-Rt}{L}\right) \]</div>
+<p>Writing the exponent in terms of <span class="math notranslate nohighlight">\(\frac{L}{R}\)</span> shows that this is the same answer as before:</p>
 <div class="math notranslate nohighlight">
 \[ i_L(t)=i_L(0^{-})\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 </section>
 <section id="charging-inductor-using-laplace-transforms">
 <h3>Charging Inductor using Laplace Transforms<a class="headerlink" href="#charging-inductor-using-laplace-transforms" title="Link to this heading">#</a></h3>
-<p id="index-10">This is the same circuit as in <a class="reference internal" href="#inductor-charging"><span class="std std-numref">Fig. 15.4</span></a>, repeated here for convenience.</p>
+<p id="index-10">This is the same circuit as in <a class="reference internal" href="#inductor-charging"><span class="std std-numref">Fig. 299</span></a>, repeated here for convenience.</p>
 <figure class="no-caption align-default" id="inductor-charging-laplace">
 <a class="reference internal image-reference" href="_images/inductor-charging.svg"><img alt="_images/inductor-charging.svg" src="_images/inductor-charging.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 15.9 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging-laplace" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 308 </span><span class="caption-text">​</span><a class="headerlink" href="#inductor-charging-laplace" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We start with KVL around the loop and use the Laplace Transform to solve for <span class="math notranslate nohighlight">\(i_L(t)\)</span>.</p>
 <div class="math notranslate nohighlight">
 \[ V_S-v_R(t)-v_L(t)=0 \]</div>
+<p>The differential equation comes from the same steps as before:</p>
 <div class="math notranslate nohighlight">
 \[ v_L(t)=L\frac{di_L(t)}{dt} \]</div>
 <div class="math notranslate nohighlight">
 \[ v_R(t)=Ri_L(t) \]</div>
 <div class="math notranslate nohighlight">
 \[ V_S-Ri_L(t)-L\frac{di_L(t)}{dt}=0 \]</div>
+<p>Dividing by <span class="math notranslate nohighlight">\(L\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{L}-\frac{R}{L}i_L(t)-\frac{di_L(t)}{dt}=0 \]</div>
+<p>Taking the Laplace transform of both sides:</p>
 <div class="math notranslate nohighlight">
 \[ \mathcal{L}\left[\frac{V_S}{L}-\frac{R}{L}i_L(t)-\frac{di_L(t)}{dt}\right]=\mathcal{L}\left[0\right] \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sL}-\frac{R}{L}I(s)-sI(s)+i_L(0^{-})=0 \]</div>
+<p>Moving the terms with <span class="math notranslate nohighlight">\(I(s)\)</span> to one side and factoring:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sL}+i_L(0^{-})=sI(s)+\frac{R}{L}I(s) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{sL}+i_L(0^{-})=I(s)\left[s+\frac{R}{L}\right] \]</div>
+<p>Dividing, and then splitting the result into two fractions:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{\frac{V_S}{sL}+i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{\frac{V_S}{sL}}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{\frac{V_S}{L}}{s(s+\frac{R}{L})}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
+<p>The first fraction needs a partial fraction expansion:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{A}{s}+\frac{B}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
 <div class="math notranslate nohighlight">
 \[ A=\left.\frac{\frac{V_S}{L}}{s+\frac{R}{L}}\right|_{s=0}=\frac{\frac{V_S}{L}}{\frac{R}{L}}=\frac{V_S}{R} \]</div>
 <div class="math notranslate nohighlight">
 \[ B=\left.\frac{\frac{V_S}{L}}{s}\right|_{s=-\frac{R}{L}}=\frac{\frac{V_S}{L}}{-\frac{R}{L}}=-\frac{V_S}{R} \]</div>
+<p>Substituting <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{\frac{V_S}{R}}{s}-\frac{\frac{V_S}{R}}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
+<p>Transforming back to the time domain:</p>
 <div class="math notranslate nohighlight">
 \[ \frac{V_S}{R}-\frac{V_S}{R}\exp\left(\frac{-t}{\frac{L}{R}}\right)+i_L(0^{-})\exp\left(\frac{-t}{\frac{L}{R}}\right)=i_L(t) \]</div>
+<p>Grouping the two exponential terms gives the same answer as before:</p>
 <div class="math notranslate nohighlight">
 \[ i_L(t)=\frac{V_S}{R}+\left[i_L(0^{-})-\frac{V_S}{R}\right]\exp\left(\frac{-t}{\frac{L}{R}}\right) \]</div>
 </section>
@@ -1134,6 +1371,7 @@
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-time-constant">The Time Constant</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#examples-with-numbers">Examples with Numbers</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#alternative-solutions-using-laplace-transforms">Alternative Solutions using Laplace Transforms</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-laplace-transform-review">Brief Laplace Transform Review</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#brief-partial-fraction-expansion-review">Brief Partial Fraction Expansion Review</a></li>
@@ -1194,7 +1432,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1202,3 +1440,6 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
+
+
+<!-- d7ebcb78ce36634642ce0f90ff70e9cce4e1e8b8 -->

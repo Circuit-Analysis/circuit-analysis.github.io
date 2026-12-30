@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-30T12:38:41.791677</dc:date>
+    <dc:date>2026-12-30T13:49:02.222099</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -41,7 +41,7 @@ L 49.005469 74.97
 L 31.005469 80.97 
 L 40.005469 83.97 
 L 40.005469 119.97 
-" clip-path="url(#pc325c5cafe)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+" clip-path="url(#pb234e59d9c)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
    </g>
    <g id="text_1">
     <!-- R? -->
@@ -214,7 +214,7 @@ C 37.589958 10.567134 37.305469 11.253952 37.305469 11.97
 C 37.305469 12.686048 37.589958 13.372866 38.09628 13.879188 
 C 38.602603 14.385511 39.28942 14.67 40.005469 14.67 
 z
-" clip-path="url(#pc325c5cafe)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+" clip-path="url(#pb234e59d9c)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
    </g>
    <g id="patch_3">
     <path d="M 40.005469 122.67 
@@ -227,19 +227,19 @@ C 37.589958 118.567134 37.305469 119.253952 37.305469 119.97
 C 37.305469 120.686048 37.589958 121.372866 38.09628 121.879188 
 C 38.602603 122.385511 39.28942 122.67 40.005469 122.67 
 z
-" clip-path="url(#pc325c5cafe)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
+" clip-path="url(#pb234e59d9c)" style="fill: #ffffff; stroke: #000000; stroke-linejoin: miter"/>
    </g>
    <g id="line2d_2">
     <path d="M 40.005469 91.17 
 L 40.005469 91.17 
-" clip-path="url(#pc325c5cafe)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
+" clip-path="url(#pb234e59d9c)" style="fill: none; stroke: #000000; stroke-linecap: round"/>
    </g>
    <g id="patch_4">
     <path d="M 45.405469 91.17 
 L 40.005469 101.97 
 L 34.605469 91.17 
 z
-" clip-path="url(#pc325c5cafe)"/>
+" clip-path="url(#pb234e59d9c)"/>
    </g>
    <g id="text_3">
     <!-- 8 µA -->
@@ -382,7 +382,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pc325c5cafe">
+  <clipPath id="pb234e59d9c">
    <rect x="30.105469" y="3.6" width="19.8" height="124.74"/>
   </clipPath>
  </defs>

@@ -1,21 +1,22 @@
-{"filename": "chapter-14.md", "lineno": 846, "status": "unchecked", "code": 0, "uri": "#content-chapter-equivalentcircuits", "info": ""}
-{"filename": "chapter-6.md", "lineno": 55, "status": "unchecked", "code": 0, "uri": "#content-chapter-mesh", "info": ""}
-{"filename": "chapter-6.md", "lineno": 55, "status": "unchecked", "code": 0, "uri": "#content-chapter-nodal", "info": ""}
-{"filename": "chapter-12.md", "lineno": 723, "status": "unchecked", "code": 0, "uri": "#content-chapter-phasors", "info": ""}
-{"filename": "chapter-13.md", "lineno": 1886, "status": "unchecked", "code": 0, "uri": "#content-chapter-superposition", "info": ""}
-{"filename": "chapter-12.md", "lineno": 32, "status": "unchecked", "code": 0, "uri": "#content-chapter-transients", "info": ""}
+{"filename": "chapter-1.md", "lineno": 927, "status": "ignored", "code": 0, "uri": "https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/", "info": ""}
+{"filename": "chapter-11.md", "lineno": 464, "status": "ignored", "code": 0, "uri": "https://www.mitre.org/sites/default/files/pdf/06_0667.pdf", "info": ""}
+{"filename": "chapter-11.md", "lineno": 464, "status": "ignored", "code": 0, "uri": "https://electronics.stackexchange.com/a/68361/4338", "info": ""}
+{"filename": "intro.md", "lineno": 35, "status": "ignored", "code": 0, "uri": "https://claude.ai/", "info": ""}
 {"filename": "chapter-11.md", "lineno": 194, "status": "unchecked", "code": 0, "uri": "#content-subsubsub-capacitor", "info": ""}
 {"filename": "chapter-11.md", "lineno": 343, "status": "unchecked", "code": 0, "uri": "#content-subsubsub-inductor", "info": ""}
 {"filename": "chapter-11.md", "lineno": 147, "status": "unchecked", "code": 0, "uri": "#equation-resistors-in-parallel", "info": ""}
-{"filename": "chapter-14.md", "lineno": 894, "status": "unchecked", "code": 0, "uri": "#thevenin-differential-equations-equivalent", "info": ""}
-{"filename": "intro.md", "lineno": 35, "status": "broken", "code": 0, "uri": "https://claude.ai/", "info": "403 Client Error: Forbidden for url: https://claude.ai/login"}
-{"filename": "chapter-12.md", "lineno": 725, "status": "working", "code": 0, "uri": "https://tutorial.math.lamar.edu/classes/de/Linear.aspx", "info": ""}
-{"filename": "chapter-12.md", "lineno": 725, "status": "working", "code": 0, "uri": "https://tutorial.math.lamar.edu/Classes/DE/SecondOrderConcepts.aspx", "info": ""}
-{"filename": "chapter-11.md", "lineno": 464, "status": "broken", "code": 0, "uri": "https://electronics.stackexchange.com/a/68361/4338", "info": "403 Client Error: Forbidden for url: https://electronics.stackexchange.com/questions/68355/inductor-equivalent-of-capacitors-charge/68361#68361"}
+{"filename": "chapter-14.md", "lineno": 849, "status": "unchecked", "code": 0, "uri": "#content-chapter-equivalentcircuits", "info": ""}
+{"filename": "chapter-6.md", "lineno": 55, "status": "unchecked", "code": 0, "uri": "#content-chapter-mesh", "info": ""}
+{"filename": "chapter-6.md", "lineno": 55, "status": "unchecked", "code": 0, "uri": "#content-chapter-nodal", "info": ""}
+{"filename": "chapter-12.md", "lineno": 723, "status": "unchecked", "code": 0, "uri": "#content-chapter-phasors", "info": ""}
+{"filename": "chapter-13.md", "lineno": 1887, "status": "unchecked", "code": 0, "uri": "#content-chapter-superposition", "info": ""}
+{"filename": "chapter-12.md", "lineno": 32, "status": "unchecked", "code": 0, "uri": "#content-chapter-transients", "info": ""}
+{"filename": "chapter-14.md", "lineno": 897, "status": "unchecked", "code": 0, "uri": "#ex-ac-thevenin", "info": ""}
+{"filename": "chapter-14.md", "lineno": 897, "status": "unchecked", "code": 0, "uri": "#thevenin-differential-equations-equivalent", "info": ""}
 {"filename": "chapter-1.md", "lineno": 927, "status": "working", "code": 0, "uri": "https://www.nist.gov/pml/owm/metric-si/si-units", "info": ""}
 {"filename": "intro.md", "lineno": 32, "status": "unchecked", "code": 0, "uri": "mailto:broderick@ccsu.edu", "info": ""}
 {"filename": "intro.md", "lineno": 33, "status": "unchecked", "code": 0, "uri": "mailto:peter.kootsookos@ctstate.edu", "info": ""}
-{"filename": "chapter-11.md", "lineno": 464, "status": "broken", "code": 0, "uri": "https://www.mitre.org/sites/default/files/pdf/06_0667.pdf", "info": "403 Client Error: Forbidden for url: https://www.mitre.org/sites/default/files/pdf/06_0667.pdf"}
-{"filename": "chapter-1.md", "lineno": 927, "status": "broken", "code": 0, "uri": "https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/", "info": "403 Client Error: Forbidden for url: https://www.nytimes.com/wirecutter/reviews/best-usb-battery-packs/"}
-{"filename": "chapter-1.md", "lineno": 927, "status": "redirected", "code": 301, "uri": "https://www.eversource.com/content/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates", "info": "https://www.eversource.com/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates"}
+{"filename": "chapter-1.md", "lineno": 927, "status": "working", "code": 0, "uri": "https://www.eversource.com/residential/account-billing/manage-bill/about-your-bill/rates-tariffs/electric-supply-rates", "info": ""}
+{"filename": "chapter-12.md", "lineno": 725, "status": "working", "code": 0, "uri": "https://tutorial.math.lamar.edu/classes/de/Linear.aspx", "info": ""}
+{"filename": "chapter-12.md", "lineno": 725, "status": "working", "code": 0, "uri": "https://tutorial.math.lamar.edu/Classes/DE/SecondOrderConcepts.aspx", "info": ""}
 {"filename": "intro.md", "lineno": 34, "status": "working", "code": 0, "uri": "https://ctstate.edu/locations/middlesex/cnm", "info": ""}
