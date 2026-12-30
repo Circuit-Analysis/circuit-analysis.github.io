@@ -21,7 +21,7 @@ kernelspec:
 :load: includes/python_imports.py
 ```
 
-For instance, we may know nothing about the analog input circuit of the microcontroller pictured below on the left. We know we can connect the ground pin to a circuit we want to connect to and the analog input to another node in that circuit at which we want to measure the voltage. Let's use the voltage divider pictured below on the right. Ideally, connecting the output of the voltage divider to the input of the microcontroller will not affect the voltage labeled $V_\text{OUT}$. We would like it to be 6~\text{V} as would be the case if nothing is connected to the voltage divider. Realistically, $V_\text{OUT}$ will be affected, but by how much?
+For instance, we may know nothing about the analog input circuit of the microcontroller pictured below on the left. We know we can connect the ground pin to a circuit we want to connect to and the analog input to another node in that circuit at which we want to measure the voltage. Let's use the voltage divider pictured below on the right. Ideally, connecting the output of the voltage divider to the input of the microcontroller will not affect the voltage labeled $V_\text{OUT}$. We would like it to be $6~\text{V}$ as would be the case if nothing is connected to the voltage divider. Realistically, $V_\text{OUT}$ will be affected, but by how much?
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -137,9 +137,9 @@ name: thevenin-toy-load-removed
 
 There are three methods to determine Thevenin resistance. All three will be demonstrated on the toy problem in this section but each has strengths and weaknesses. Careful attention should be paid to the limitations of each method.
 
-```{admonition} **Method~#1~Equivalent Resistance:**
+```{admonition} **Method #1: Equivalent Resistance**
 
-<u>**Limitations:**</u>~ Circuit cannot have any **dependent** supplies.
+<u>**Limitations:**</u> Circuit cannot have any **dependent** supplies.
 
 - Remove the load if it is not already removed.
 - Replace all supplies (they should all be independent) with their ideal resistances.
@@ -176,11 +176,11 @@ name: thevenin-toy-Rth-method-1
 ---
 ```
 
-$$ R\_{TH}=(R_1||R_2)+R_3=7~\Omega $$
+$$ R_{TH}=(R_1||R_2)+R_3=7~\Omega $$
 
-```{admonition} **Method~#2~Open Circuit Voltage/Short Circuit Current:**
+```{admonition} **Method #2: Open Circuit Voltage/Short Circuit Current**
 
-<u>**Limitations:**</u>~Circuit must have one or more **independent** supplies.
+<u>**Limitations:**</u> Circuit must have one or more **independent** supplies.
 
 - Remove the load if it is not already removed.
 - Find the open circuit voltage ($V_{OC}$) between the nodes where the load will be reconnected.
@@ -189,7 +189,7 @@ $$ R\_{TH}=(R_1||R_2)+R_3=7~\Omega $$
 - $R_{TH}$ is then $\frac{V_{OC}}{I_{SC}}$
 ```
 
-$V_{OC}$ was calculated in a previous section as 8~\text{V}. The load is then replaced with a short and the short-circuit current is calculated/measured.
+$V_{OC}$ was calculated in a previous section as $8~\text{V}$. The load is then replaced with a short and the short-circuit current is calculated/measured.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -249,16 +249,17 @@ $$
 \left[ \begin{array}{cc}
 9\Omega&-6\Omega\\
 -6\Omega&11\Omega\\
-\end{array} \right]^{-1}\left[\begin{array}{c}12V\\0V\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2.095~\text{A}\\1.143~\text{A}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}12~\text{V}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}2.095~\text{A}\\1.143~\text{A}\end{array}\right]
 $$
 
 and $I_{SC}$=$I_2$ in this case leading to
-$$ R*{TH}=\frac{V*{OC}}{I\_{SC}}=\frac{8~\text{V}}{1.143~\text{A}}=7~\Omega $$
+
+$$ R_{TH}=\frac{V_{OC}}{I_{SC}}=\frac{8~\text{V}}{1.143~\text{A}}=7~\Omega $$
 
 First, note that this result is the same as the value calculated with the previous method. Second, note that the units of the formula above follow Ohm's Law.
 
-```{admonition} **Method~#3~Apply a Voltage Source:**
-<u>**Limitations:**</u>~None
+```{admonition} **Method #3: Apply a Voltage Source**
+<u>**Limitations:**</u> None
 
 - Remove the load if it is not already removed.
 - Replace all **independent** supplies with their ideal resistances.
@@ -267,7 +268,7 @@ First, note that this result is the same as the value calculated with the previo
 - $R_{TH}$ is then $\frac{V_{NEW}}{I_{NEW}}$
 ```
 
-Let's try it. I picked 42~V for the voltage source.
+Let's try it. I picked $42~\text{V}$ for the voltage source.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -310,9 +311,10 @@ $$
 $$
 
 and $I_{NEW}$=$I_2$ in this case leading to
-$$ R*{TH}=\frac{V*{NEW}}{I\_{NEW}}=\frac{42~\text{V}}{6~\text{A}}=7~\Omega $$
 
-All three methods are applicable to this example and all three yield the same result for $R_{TH}$. Some problems may not allow the application of all three methods according to their limitations however, if multiple methods are applicable the results will be equivalent.
+$$ R_{TH}=\frac{V_{NEW}}{I_{NEW}}=\frac{42~\text{V}}{6~\text{A}}=7~\Omega $$
+
+All three methods are applicable to this example and all three yield the same result for $R_{TH}$. Some problems may not allow the application of all three methods according to their limitations. However, if multiple methods are applicable the results will be equivalent.
 
 Some examples will allow us to consider each of the three cases and their limitations.
 
@@ -441,7 +443,7 @@ name: thevenin-dependent-and-independent
 :class: tip, dropdown
 
 **Find $V_{OC}$**
-In this case $V_{OC}$ is across the nodes A and B as labeled below. Mesh analysis was applied in this example to find the open circuit voltage though an method of analysis would suffice.
+In this case $V_{OC}$ is across the nodes A and B as labeled below. Mesh analysis was applied in this example to find the open circuit voltage though any method of analysis would suffice.
 
 ```{figure} thevenin-dependent-and-independent-Voc.svg
 ---
@@ -462,7 +464,7 @@ and solving for I gives
 
 $$ I=1.5~\text{A} $$
 
-Using the value of I we can find voltages for all of the passive components in the circuit. Note that the 3~\Om ~resistor has no current flowing through it and therefore the voltage across it is 0~\text{V}.
+Using the value of I we can find voltages for all of the passive components in the circuit. Note that the $3~\Omega$ resistor has no current flowing through it and therefore the voltage across it is $0~\text{V}$.
 
 ```{figure} thevenin-dependent-and-independent-voltages.svg
 ---
@@ -524,12 +526,13 @@ $$
 $$
 
 and $I_{SC}$=$I_2$ in this case leading to
+
 $$ R_{TH}=\frac{V_{OC}}{I_{SC}}=\frac{9~\text{V}}{1.5~\text{A}}=6~\Omega $$
 
 
 **Find $R_{TH}$ (Method \#3)**
 
-Place a voltage supply with a value of your choice ($V_{NEW}$) between nodes A and B and find the current ($I_{NEW}$) through that supply. The circuit now has two meshes as shown below and $I_{SC}$ is equal to $I_2$ in magnitude and polarity.
+Replace the independent $12~\text{V}$ supply with a short, then place a voltage supply with a value of your choice ($V_{NEW}$) between nodes A and B and find the current ($I_{NEW}$) through that supply. The circuit now has two meshes as shown below and $I_{NEW}$ is equal to $I_2$ in magnitude but opposite in polarity.
 
 ```{figure} thevenin-dependent-and-independent-Rth-3.svg
 ---
@@ -540,7 +543,7 @@ name: thevenin-dependent-and-independent-Rth-3
 
 The two KVL equations for this circuit are developed here
 
-$$ 12-4I_1+2I_x-6(I_1-I_2)=0 $$
+$$ -4I_1+2I_x-6(I_1-I_2)=0 $$
 
 where $I_{x}$ is
 
@@ -548,7 +551,7 @@ $$ I_x=I_1-I_2 $$
 
 leading to
 
-$$ 8I_1-4I_2=12 $$
+$$ 8I_1-4I_2=0 $$
 
 The KVL for the second mesh is
 
@@ -558,7 +561,7 @@ which becomes
 
 $$ 6I_1-9I_2=V_{NEW} $$
 
-Choosing a value of 20~\text{V} for $V_{NEW}$
+Choosing a value of $20~\text{V}$ for $V_{NEW}$
 
 $$ 6I_1-9I_2=20~\text{V} $$
 
@@ -572,6 +575,7 @@ $$
 $$
 
 and $I_{NEW}$=-$I_2$ in this case leading to
+
 $$ R_{TH}=\frac{V_{NEW}}{I_{NEW}}=\frac{20~\text{V}}{3.33~\text{A}}=6~\Omega $$
 
 The Thevenin equivalent circuit can be drawn using the values found above
@@ -959,43 +963,43 @@ name: max-power
 ---
 ```
 
-We want to select the value of $R_{L}$ in order to maximize the power dissipate by that same resistor, $P_{RL}$. In order to find the relationship between the power and the value. This relationship can be stated mathematically using the function $P_{RL}(R_L)$. Don't confuse this notation with multiplication. One variable is a function of the other. Before we develop this function, let's play some mind games and look at some common answers that I get from students.
+We want to select the value of $R_{L}$ in order to maximize the power dissipated by that same resistor, $P_{RL}$. To do that, we need the relationship between the power and the value of $R_{L}$. This relationship can be stated mathematically using the function $P_{RL}(R_L)$. Don't confuse this notation with multiplication. One variable is a function of the other. Before we develop this function, let's play some mind games and look at some common answers that I get from students.
 
-Use your intuition and guess what value of $R_{L}$ maximizes $P_{RL}$. When I ask for responses in class I usually get one of two answers. First, students will guess $R_{L}$ is 0~\Om (a short) reasoning that value will cause the maximum current to flow. While the current will be maximized, the voltage across a short is 0~\text{V}. Therefore, the power dissipated by the shorted load will be 0~\text{W}.
+Use your intuition and guess what value of $R_{L}$ maximizes $P_{RL}$. When I ask for responses in class I usually get one of two answers. First, students will guess $R_{L}$ is $0~\Omega$ (a short) reasoning that value will cause the maximum current to flow. While the current will be maximized, the voltage across a short is $0~\text{V}$. Therefore, the power dissipated by the shorted load will be $0~\text{W}$.
 
-Second, a student will usually guess that $R_{L}$ is infinite (an open) reasoning that if 0~\text{V} gives us 0~\text{W} we should maximize voltage across the load. This, of course, causes the current to drop to 0~\text{A}. Once again this results in the load resistor dissipating 0~\text{W}. So the extreme limits of the load resistance won't dissipate any power. The answer lies somewhere in between those extremes. But where? Let's do some calculus.
+Second, a student will usually guess that $R_{L}$ is infinite (an open) reasoning that if $0~\text{V}$ gives us $0~\text{W}$ we should maximize voltage across the load. This, of course, causes the current to drop to $0~\text{A}$. Once again this results in the load resistor dissipating $0~\text{W}$. So the extreme limits of the load resistance won't dissipate any power. The answer lies somewhere in between those extremes. But where? Let's do some calculus.
 
 We start by developing the function (relationship) between the load resistance and the power that load resistance dissipates. We start with the definition of power
 
-$$ P*{RL}=V*{RL}I\_{RL} $$
+$$ P_{RL}=V_{RL}I_{RL} $$
 
 where the load voltage as pictured in the circuit above can be written with a simple voltage divider
 
-$$ V*{RL}=V*{TH}\left[\frac{R_L}{R_{TH}+R_L}\right] $$
+$$ V_{RL}=V_{TH}\left[\frac{R_L}{R_{TH}+R_L}\right] $$
 
 and the load current is an application of equivalent resistances and Ohm's law.
 
-$$ I*{RL}=\frac{V*{TH}}{R\_{TH}+R_L} $$
+$$ I_{RL}=\frac{V_{TH}}{R_{TH}+R_L} $$
 
 We can rewrite the load power by substituting the previous two expressions into the first.
 
-$$ P*{RL}=V*{TH}\left[\frac{R_L}{R_{TH}+R_L}\right]\frac{V*{TH}}{R*{TH}+R_L} $$
+$$ P_{RL}=V_{TH}\left[\frac{R_L}{R_{TH}+R_L}\right]\frac{V_{TH}}{R_{TH}+R_L} $$
 
 or in a reduced form
 
-$$ P*{RL}=\frac{V*{TH}^2R*L}{(R*{TH}+R_L)^2} $$
+$$ P_{RL}=\frac{V_{TH}^2R_L}{(R_{TH}+R_L)^2} $$
 
 We can calculate the load power for a given load resistance. Alternatively, to find the maximum power we can set its derivative equal to zero and solve for $R_{L}$. The derivative with respect to $R_{L}$ is
 
-$$ \frac{dP*{RL}}{dR_L}=\frac{V*{TH}^2(R*{TH}-R_L)}{(R*{TH}+R_L)^3} $$
+$$ \frac{dP_{RL}}{dR_L}=\frac{V_{TH}^2(R_{TH}-R_L)}{(R_{TH}+R_L)^3} $$
 
 The derivative will be 0 when the numerator is 0 leading to
 
-$$ V*{TH}^2(R*{TH}-R_L)=0 $$
+$$ V_{TH}^2(R_{TH}-R_L)=0 $$
 
 where $V_{TH}$ and $R_{TH}$ are fixed values so we solve for $R_{L}$. The only value of $R_{L}$ that makes this equation true is
 
-$$ R*L=R*{TH} $$
+$$ R_L=R_{TH} $$
 
 This is it. This is the condition that guarantees the maximum power will be dissipated by/delivered to the load. Let's consider two applications of this theorem.
 
@@ -1049,7 +1053,7 @@ plt.savefig('max-power-plot.svg')
 
 ````{admonition} Example
 
-Let's take a look at an example with values that supports the theory introduced above. Consider a circuit that has a Thevenin voltage of 10~\text{V} and a Thevenin resistance of 2~\Om. The equivalent circuit can be drawn with a load connected as shown here:
+Let's take a look at an example with values that supports the theory introduced above. Consider a circuit that has a Thevenin voltage of $10~\text{V}$ and a Thevenin resistance of $2~\Omega$. The equivalent circuit can be drawn with a load connected as shown here:
 
 ```{figure} max-power-example.svg
 ---
@@ -1068,11 +1072,11 @@ name: max-power-plot
 ---
 ```
 
-Now we can graphically look at the values of $R_{L}$ and see how they affect the power dissipated by the load, the green plot above. When $R_{L}$ is 0~\Om, the left extreme of the graph, we see the greatest amount of current flowing, 5~\text{A} for this circuit. However, at that same value of $R_{L}$ we see that $V_{RL}$ is 0~\text{V}. Thus the $P_{RL}$ is 0~\text{W} as shown by the green line in the plot above.
+Now we can graphically look at the values of $R_{L}$ and see how they affect the power dissipated by the load, the green plot above. When $R_{L}$ is $0~\Omega$, the left extreme of the graph, we see the greatest amount of current flowing, $5~\text{A}$ for this circuit. However, at that same value of $R_{L}$ we see that $V_{RL}$ is $0~\text{V}$. Thus the $P_{RL}$ is $0~\text{W}$ as shown by the green line in the plot above.
 
-At the other extreme of the domain of $R_{L}$ we can consider, $R_{L}$ is $\infty~\Omega$. Since the paper is not wide enough we'll have to use 26~\Om ~as an approximation of infinity. Notice $P_{RL}$ is asymptotically approaching 0~\text{W} as $I_{RL}$ is asymptotically approaching 0~\text{A}.
+At the other extreme of the domain of $R_{L}$ we can consider, $R_{L}$ is $\infty~\Omega$. Since the paper is not wide enough we'll have to use $26~\Omega$ as an approximation of infinity. Notice $P_{RL}$ is asymptotically approaching $0~\text{W}$ as $I_{RL}$ is asymptotically approaching $0~\text{A}$.
 
-The maximum power is dissipated when $R_{L}$=$R_{TH}$, 2~\Om~for this example. This is evident in the plot above as the green line reaches its maximum value of 12.5~\text{W} when $R_{L}$ is 2~\Om.
+The maximum power is dissipated when $R_{L}$=$R_{TH}$, $2~\Omega$ for this example. This is evident in the plot above as the green line reaches its maximum value of $12.5~\text{W}$ when $R_{L}$ is $2~\Omega$.
 
 
 ````
@@ -1101,7 +1105,7 @@ with schemdraw.Drawing(file='max-power-limit-equivalent.svg') as d:
 
 ````{admonition} Example
 
-Can $R_{L}$ dissipate 50~\text{W} in this circuit?
+Can $R_{L}$ dissipate $50~\text{W}$ in this circuit?
 
 ```{figure} max-power-limit.svg
 ---
@@ -1110,7 +1114,7 @@ name: max-power-limit
 ---
 ```
 
-To answer this we can redraw the circuit the circuit as its Thevenin equivalent. Thevenizing around $R_{L}$ give us a Thevenin voltage of 24~\text{V} and Thevenin resistance of 3~\Om. Take a moment to confirm these values. You're an expert now. You've read the first part of this chapter. The equivalent circuit looks like
+To answer this we can redraw the circuit as its Thevenin equivalent. Thevenizing around $R_{L}$ gives us a Thevenin voltage of $24~\text{V}$ and Thevenin resistance of $3~\Omega$. Take a moment to confirm these values. You're an expert now. You've read the first part of this chapter. The equivalent circuit looks like
 
 ```{figure} max-power-limit-equivalent.svg
 ---
@@ -1119,7 +1123,7 @@ name: max-power-limit-equivalent
 ---
 ```
 
-I've specified the value of $R_{L}$ that we know will result in the maximum power dissipated by that resistor, 3~\Om. In this case we can find $V_{RL}$ as
+I've specified the value of $R_{L}$ that we know will result in the maximum power dissipated by that resistor, $3~\Omega$. In this case we can find $V_{RL}$ as
 
 $$ V_{RL}=24~\text{V}\left[\frac{3~\Omega}{3~\Omega+3~\Omega}\right]=12~\text{V} $$
 
@@ -1127,7 +1131,7 @@ and therefore the maximum power that $R_{L}$ can dissipate will be
 
 $$ P_{RL}=\frac{(12~\text{V})^2}{3~\Omega}=48~\text{W} $$
 
-Any departure from $R_{L}$ being 3~\Om ~will lower the power dissipated by the load. Therefore, there is no value of $R_{L}$ that can dissipate 50~\text{W} in this circuit.
+Any departure from $R_{L}$ being $3~\Omega$ will lower the power dissipated by the load. Therefore, there is no value of $R_{L}$ that can dissipate $50~\text{W}$ in this circuit.
 
 ````
 
@@ -1165,9 +1169,9 @@ name: norton-of-thevenin-current
 
 Calculating the short circuit current is a simple application of Ohm's law
 
-$$ I*N=I*{SC}=\frac{V*{TH}}{R*{TH}} $$
+$$ I_N=I_{SC}=\frac{V_{TH}}{R_{TH}} $$
 
-Finding $R_{N}$ is similarly straight forward. The voltage supply is replaced by a short as shown here
+Finding $R_{N}$ is similarly straightforward. The voltage supply is replaced by a short as shown here
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1191,9 +1195,9 @@ name: norton-of-thevenin-resistance
 
 The relationship between $R_{N}$ and $R_{TH}$ is simple given there is only a single resistor to consider.
 
-$$ R*N=R*{TH} $$
+$$ R_N=R_{TH} $$
 
-While the value is the same the location of the resistance is different in the two equivalent circuits. In series with the supply in the Thevenin equivalent and in parallel with the supply in the Norton equivalent.
+While the value is the same the location of the resistance is different in the two equivalent circuits: in series with the supply in the Thevenin equivalent and in parallel with the supply in the Norton equivalent.
 
 ### Thevenin Equivalent of a Norton Equivalent
 
@@ -1220,11 +1224,11 @@ name: thevenin-of-norton-voltage
 ---
 ```
 
-Finding $V_{OC}$ is once again is a simple application of Ohm's Law.
+Finding $V_{OC}$ is once again a simple application of Ohm's Law.
 
-$$ V*{TH}=V*{OC}=I_NR_N $$
+$$ V_{TH}=V_{OC}=I_NR_N $$
 
-Finding $R_{TH}$ is similarly straight forward. The current supply is replaced by an open as shown here
+Finding $R_{TH}$ is similarly straightforward. The current supply is replaced by an open as shown here
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1251,11 +1255,11 @@ name: thevenin-of-norton-resistance
 
 The relationship between $R_{TH}$ and $R_{N}$ is again simple given there is only a single resistor to consider.
 
-$$ R*{TH}=R*{N} $$
+$$ R_{TH}=R_{N} $$
 
 ### Summary of Conversions
 
-These conversion allow us to move quickly between Thevenin and Norton equivalents. In doing so the goal is to combine resistors and sources in such a way that reduces the complexity of the circuit. Let's keep the conversion shown below in our heads as we further develop this technique.
+These conversions allow us to move quickly between Thevenin and Norton equivalents. In doing so the goal is to combine resistors and sources in such a way that reduces the complexity of the circuit. Let's keep the conversion shown below in our heads as we further develop this technique.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]

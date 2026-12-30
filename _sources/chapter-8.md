@@ -1769,8 +1769,10 @@ name: opamp
 
 **Assumptions about an ideal op-amp:**
 
-- The voltage at the input nodes are equal ($V_+ = V_-$)
+- The voltages at the input nodes are equal ($V_+ = V_-$)
 - No current enters or leaves the inputs ($I_+ = I_- = 0$)
+
+The first assumption is only valid when the circuit has **negative feedback**, meaning a path from the output back to the inverting input ($V_-$), and the output is not saturated (stuck at its maximum or minimum voltage). With negative feedback, the op-amp adjusts its output until the two input voltages match. Without it, the inputs can be at different voltages, so check for negative feedback before setting $V_+ = V_-$.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]

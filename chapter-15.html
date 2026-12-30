@@ -34,7 +34,7 @@
     <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
     <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=9c3e77be" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
-    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
   
@@ -519,9 +519,9 @@
 <div class="math notranslate nohighlight">
 \[ \frac{1}{v_C(t)}dv_C(t)=\frac{-1}{RC}dt \]</div>
 <div class="math notranslate nohighlight">
-\[ \int*{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int*{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
+\[ \int_{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
-\[ \left.\ln~v*C(\mathcal{T})\right|*{v*C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|*{0}^{t} \]</div>
+\[ \left.\ln~v_C(\mathcal{T})\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} \]</div>
 <div class="math notranslate nohighlight">
 \[ \ln~v_C(t)-\ln~v_C(0)=\frac{-t}{RC}-\frac{-0}{RC} \]</div>
 <div class="math notranslate nohighlight">
@@ -556,7 +556,7 @@
 <div class="math notranslate nohighlight">
 \[ dv_C(t)=\frac{(v_C(t)-V_S)dt}{-RC} \]</div>
 <div class="math notranslate nohighlight">
-\[ \int*{v_C(0)}^{v_C(t)}\frac{1}{(v_C(\mathcal{T})-V_S)}dv_C(\mathcal{T})=\int*{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
+\[ \int_{v_C(0)}^{v_C(t)}\frac{1}{(v_C(\mathcal{T})-V_S)}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~\left[v_C(\mathcal{T})-V_S\right]\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} \]</div>
 <div class="math notranslate nohighlight">
@@ -600,9 +600,9 @@
 <div class="math notranslate nohighlight">
 \[ \frac{1}{i_L(t)}di_L(t)=\frac{-1}{\frac{L}{R}}dt \]</div>
 <div class="math notranslate nohighlight">
-\[ \int*{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})}di_L(\mathcal{T})=\int*{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
+\[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
-\[ \left.\ln~i*L(\mathcal{T})\right|*{i*L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|*{0}^{t} \]</div>
+\[ \left.\ln~i_L(\mathcal{T})\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
 <div class="math notranslate nohighlight">
 \[ \ln~i_L(t)-\ln~i_L(0)=\frac{-t}{\frac{L}{R}}-\frac{-0}{\frac{L}{R}} \]</div>
 <div class="math notranslate nohighlight">
@@ -633,7 +633,7 @@
 <div class="math notranslate nohighlight">
 \[ -\frac{L}{R}\frac{di_L(t)}{dt}=i(t)-\frac{V_S}{R} \]</div>
 <div class="math notranslate nohighlight">
-\[ \int*{i_L(0)}^{i_L(t)}\frac{1}{i(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int*{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
+\[ \int_{i_L(0)}^{i_L(t)}\frac{1}{i(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} \]</div>
 <div class="math notranslate nohighlight">
 \[ \left.\ln~\left[i(\mathcal{T})-\frac{V_S}{R}\right]\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} \]</div>
 <div class="math notranslate nohighlight">
@@ -814,9 +814,9 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{A}{s}+\frac{B}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
 <div class="math notranslate nohighlight">
-\[ A=\left.\frac{\frac{V*S}{RC}}{s+\frac{1}{RC}}\right|*{s=0}=\frac{\frac{V_S}{RC}}{\frac{1}{RC}}=V_S \]</div>
+\[ A=\left.\frac{\frac{V_S}{RC}}{s+\frac{1}{RC}}\right|_{s=0}=\frac{\frac{V_S}{RC}}{\frac{1}{RC}}=V_S \]</div>
 <div class="math notranslate nohighlight">
-\[ B=\left.\frac{\frac{V*S}{RC}}{s}\right|*{s=-\frac{1}{RC}}=\frac{\frac{V_S}{RC}}{-\frac{1}{RC}}=-V_S \]</div>
+\[ B=\left.\frac{\frac{V_S}{RC}}{s}\right|_{s=-\frac{1}{RC}}=\frac{\frac{V_S}{RC}}{-\frac{1}{RC}}=-V_S \]</div>
 <div class="math notranslate nohighlight">
 \[ V_C(s)=\frac{V_S}{s}-\frac{V_S}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} \]</div>
 <div class="math notranslate nohighlight">
@@ -894,9 +894,9 @@ Integration&amp;<span class="math notranslate nohighlight">\(\mathcal{L}\left[\i
 <div class="math notranslate nohighlight">
 \[ \frac{A}{s}+\frac{B}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
 <div class="math notranslate nohighlight">
-\[ A=\left.\frac{\frac{V*S}{L}}{s+\frac{R}{L}}\right|*{s=0}=\frac{\frac{V_S}{L}}{\frac{R}{L}}=\frac{V_S}{R} \]</div>
+\[ A=\left.\frac{\frac{V_S}{L}}{s+\frac{R}{L}}\right|_{s=0}=\frac{\frac{V_S}{L}}{\frac{R}{L}}=\frac{V_S}{R} \]</div>
 <div class="math notranslate nohighlight">
-\[ B=\left.\frac{\frac{V*S}{L}}{s}\right|*{s=-\frac{R}{L}}=\frac{\frac{V_S}{L}}{-\frac{R}{L}}=-\frac{V_S}{R} \]</div>
+\[ B=\left.\frac{\frac{V_S}{L}}{s}\right|_{s=-\frac{R}{L}}=\frac{\frac{V_S}{L}}{-\frac{R}{L}}=-\frac{V_S}{R} \]</div>
 <div class="math notranslate nohighlight">
 \[ \frac{\frac{V_S}{R}}{s}-\frac{\frac{V_S}{R}}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) \]</div>
 <div class="math notranslate nohighlight">
@@ -1052,4 +1052,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </body>
 </html>
 
-<!-- ac240c0a840704887eea6be5bc5c2f5bc143335a -->
+<!-- 4cd74e69e06ad1620f705d93fed8d6b766e00004 -->
