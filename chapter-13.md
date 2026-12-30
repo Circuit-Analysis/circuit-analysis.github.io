@@ -1448,7 +1448,7 @@ with schemdraw.Drawing(file='ac-voltage-divider.svg') as d:
     d += elm.Line().left().tox(Vs.start)
 ```
 
-````{admonition} Example
+`````{admonition} Example
 
 
 ```{figure} ac-voltage-divider.svg
@@ -1460,7 +1460,32 @@ name: ac-voltage-divider
 
 Find $v_O(t)$ given that $v_I(t)=4\cos(10000t+45^\circ)~\text{V}$.
 
+````{admonition} Solution
+:class: tip, dropdown
+First, transform the problem to the phasor domain. The amplitude and phase angle of the input voltage become the phasor
+
+$$ V_I=4\angle{45^\circ}~\text{V} $$
+
+The angular frequency is $\omega=10000~\text{rad/s}$. We need it to find the impedance of the inductor
+
+$$ Z_L=j\omega{L}=j(10000~\text{rad/s})(100~\text{mH})=j1000~\Omega $$
+
+The impedance of the resistor is just its resistance, $1000~\Omega$.
+
+Now the circuit is a voltage divider, just like the ones with resistors, except that the arithmetic uses complex numbers
+
+$$ V_O=V_I\left[\frac{Z_L}{R+Z_L}\right]=(4\angle{45^\circ}~\text{V})\left[\frac{j1000}{1000+j1000}\right] $$
+
+Division is easier in polar form, so convert the numerator and the denominator
+
+$$ V_O=(4\angle{45^\circ}~\text{V})\left[\frac{1000\angle{90^\circ}}{1414\angle{45^\circ}}\right]=(4\angle{45^\circ}~\text{V})(0.707\angle{45^\circ})=2.83\angle{90^\circ}~\text{V} $$
+
+Finally, transform back to the time domain. The frequency has not changed.
+
+$$ v_O(t)=2.83\cos(10000t+90^\circ)~\text{V} $$
 ````
+
+`````
 
 ### Current Divider
 
@@ -1479,7 +1504,7 @@ with schemdraw.Drawing(file='ac-current-divider.svg') as d:
     d += elm.Line().left().tox(Is.start)
 ```
 
-````{admonition} Example
+`````{admonition} Example
 
 
 ```{figure} ac-current-divider.svg
@@ -1491,7 +1516,30 @@ name: ac-current-divider
 
 Find $i_O(t)$ given that $i_I(t)=400\cos(1000t-30^\circ)~\text{mA}$.
 
+````{admonition} Solution
+:class: tip, dropdown
+Transform the input current to a phasor
+
+$$ I_I=400\angle{-30^\circ}~\text{mA} $$
+
+The angular frequency is $\omega=1000~\text{rad/s}$, so the impedance of the capacitor is
+
+$$ Z_C=\frac{-j}{\omega{C}}=\frac{-j}{(1000~\text{rad/s})(1~\mu\text{F})}=-j1000~\Omega $$
+
+Use the current divider. As with two resistors, the impedance in the numerator is the one that $I_O$ does *not* flow through
+
+$$ I_O=I_I\left[\frac{R}{R+Z_C}\right]=(400\angle{-30^\circ}~\text{mA})\left[\frac{500}{500-j1000}\right] $$
+
+Convert the denominator to polar form and divide
+
+$$ I_O=(400\angle{-30^\circ}~\text{mA})\left[\frac{500\angle{0^\circ}}{1118\angle{-63.4^\circ}}\right]=(400\angle{-30^\circ}~\text{mA})(0.447\angle{63.4^\circ})=179\angle{33.4^\circ}~\text{mA} $$
+
+Transform back to the time domain
+
+$$ i_O(t)=179\cos(1000t+33.4^\circ)~\text{mA} $$
 ````
+
+`````
 
 ### Mesh Analysis
 
@@ -1512,9 +1560,22 @@ with schemdraw.Drawing(file='ac-mesh-example.svg') as d:
     d += (L := elm.Inductor().right().label('$L$\n$j2~\\Omega$'))
     d += elm.SourceI().up().length(6).at((L.end.x, Vs.start.y)).label('$I_S$\n$4\\angle 90^\\circ$ A', loc='bottom')
     d += elm.Line().at(Vs.start).tox(L.end)
+
+with schemdraw.Drawing(file='ac-mesh-example-currents.svg') as d:
+    d += (Vs := elm.SourceV().up().length(6).label('$V_S$\n$12\\angle 0^\\circ$ V'))
+    d += elm.Resistor().right().label('$R_1$\n$4~\\Omega$')
+    d.push()
+    d += elm.Capacitor().down().label('$C$\n$-j4~\\Omega$', loc='bottom')
+    d += elm.Resistor().down().label('$R_2$\n$2~\\Omega$', loc='bottom').label(['+', '$V_O$', '-'], loc='top')
+    d.pop()
+    d += (L := elm.Inductor().right().label('$L$\n$j2~\\Omega$'))
+    d += elm.SourceI().up().length(6).at((L.end.x, Vs.start.y)).label('$I_S$\n$4\\angle 90^\\circ$ A', loc='bottom')
+    d += elm.Line().at(Vs.start).tox(L.end)
+    d += elm.LoopArrow(direction='cw', width=1.4, height=1.8).at((1.45, 3)).label('$I_1$').color('red')
+    d += elm.LoopArrow(direction='cw', width=1.4, height=1.8).at((4.5, 3)).label('$I_2$').color('blue')
 ```
 
-````{admonition} Example
+`````{admonition} Example
 
 
 ```{figure} ac-mesh-example.svg
@@ -1524,8 +1585,47 @@ name: ac-mesh-example
 ---
 ```
 
+Find $V_O$.
 
+````{admonition} Solution
+:class: tip, dropdown
+The sources and impedances are already given in the phasor domain, so we can go straight to mesh analysis. Assign two clockwise mesh currents, $I_1$ on the left and $I_2$ on the right.
+
+```{figure} ac-mesh-example-currents.svg
+---
+height: 330px
+name: ac-mesh-example-currents
+---
+```
+
+The current supply is only affected by $I_2$. It points up and $I_2$ flows down through it, so
+
+$$ I_2=-I_S=-4\angle{90^\circ}~\text{A}=-j4~\text{A} $$
+
+Write a KVL for the left mesh. Both mesh currents flow through the capacitor and $R_2$, in opposite directions
+
+$$ (12~\text{V})-(4~\Omega)I_1-(2-j4~\Omega)(I_1-I_2)=0 $$
+
+Collect the $I_1$ terms and substitute $I_2=-j4~\text{A}$
+
+$$ (6-j4~\Omega)I_1=(12~\text{V})+(2-j4~\Omega)(-j4~\text{A})=-4-j8~\text{V} $$
+
+Solving for $I_1$
+
+$$ I_1=\frac{-4-j8~\text{V}}{6-j4~\Omega}=0.154-j1.231~\text{A} $$
+
+The current down through $R_2$ is
+
+$$ I_1-I_2=(0.154-j1.231~\text{A})-(-j4~\text{A})=0.154+j2.769~\text{A} $$
+
+and Ohm's law gives the output voltage
+
+$$ V_O=(2~\Omega)(I_1-I_2)=0.308+j5.538~\text{V}=5.55\angle{86.8^\circ}~\text{V} $$
+
+Notice that we did not need the value of the inductor. It is in series with a current supply, so it does not affect the current in that branch.
 ````
+
+`````
 
 ### Nodal Analysis
 
@@ -1544,7 +1644,7 @@ with schemdraw.Drawing(file='ac-nodal-example-1.svg') as d:
     d += elm.Line().left().tox(Vs.start)
 ```
 
-````{admonition} Example
+`````{admonition} Example
 
 
 ```{figure} ac-nodal-example-1.svg
@@ -1554,8 +1654,36 @@ name: ac-nodal-example-1
 ---
 ```
 
+Find $V_O$.
 
+````{admonition} Solution
+:class: tip, dropdown
+The bottom node is the reference. Label the node at the top of the current supply $V_1$. The capacitor and $R_2$ are in series, so we can treat them as a single impedance
+
+$$ Z=2-j1~\Omega $$
+
+Write a KCL at $V_1$ using the currents leaving the node. The current supply points down, away from the node, so its current is positive
+
+$$ \frac{V_1-6}{j2~\Omega}+4\angle{45^\circ}~\text{A}+\frac{V_1}{2-j1~\Omega}=0 $$
+
+Collect the $V_1$ terms on the left
+
+$$ V_1\left[\frac{1}{j2}+\frac{1}{2-j1}\right]=\frac{6}{j2}-4\angle{45^\circ} $$
+
+Addition is easier in rectangular form. Since $\frac{1}{j2}=-j0.5$, $\frac{1}{2-j1}=0.4+j0.2$ and $4\angle{45^\circ}=2.828+j2.828$
+
+$$ V_1(0.4-j0.3)=-2.828-j5.828 $$
+
+Solving for $V_1$
+
+$$ V_1=\frac{-2.828-j5.828}{0.4-j0.3}=2.469-j12.720~\text{V}=12.96\angle{-79.0^\circ}~\text{V} $$
+
+$V_O$ is the voltage across $R_2$, which we can find with a voltage divider
+
+$$ V_O=V_1\left[\frac{2}{2-j1}\right]=(12.96\angle{-79.0^\circ}~\text{V})(0.894\angle{26.6^\circ})=11.59\angle{-52.5^\circ}~\text{V} $$
 ````
+
+`````
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1579,7 +1707,7 @@ with schemdraw.Drawing(file='ac-nodal-example-2.svg') as d:
     d += elm.Line().left().tox(Left.start)
 ```
 
-````{admonition} Example
+`````{admonition} Example
 
 
 ```{figure} ac-nodal-example-2.svg
@@ -1589,8 +1717,36 @@ name: ac-nodal-example-2
 ---
 ```
 
+Find $I_O$.
 
+````{admonition} Solution
+:class: tip, dropdown
+Start with the reference node. The wire on the left connects the bottom of the circuit to the left side of $R_1$ and to the positive side of $V_S$, so all of these are at $0~\text{V}$.
+
+The negative side of $V_S$ is connected to the node on the right. That node must be $12~\text{V}$ below the reference
+
+$$ V_2=-12\angle{0^\circ}~\text{V}=-12~\text{V} $$
+
+The only unknown is the voltage at the node in the middle, where $R_1$, $R_2$ and the capacitor meet. Call it $V_1$ and write a KCL using the currents leaving the node
+
+$$ \frac{V_1}{2~\Omega}+\frac{V_1}{2~\Omega}+\frac{V_1-(-12~\text{V})}{-j2~\Omega}=0 $$
+
+Since $\frac{1}{-j2}=j0.5$ this becomes
+
+$$ V_1(1+j0.5)=-(j0.5)(12)=-j6 $$
+
+Solving for $V_1$
+
+$$ V_1=\frac{-j6}{1+j0.5}=-2.4-j4.8~\text{V} $$
+
+$I_O$ flows up through $R_2$, from the reference to $V_1$, so
+
+$$ I_O=\frac{0-V_1}{2~\Omega}=1.2+j2.4~\text{A}=2.68\angle{63.4^\circ}~\text{A} $$
+
+Notice that $R_3$ and the inductor do not appear in the solution. The voltage supply sets the voltage at the node on the right, so the current through them has no effect on $V_1$.
 ````
+
+`````
 
 ### Superposition
 
