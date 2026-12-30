@@ -3,6 +3,14 @@
 The chapter number comes from the file name, so chapter-7.md gives 7.x and
 chapter-8-prelude.md shares its numbers with chapter-8.md. Boxes are numbered
 when their title is exactly "Example" or "Examples".
+
+To link to an example by number, give it a name and refer to it with {ref}:
+
+    ```{admonition} Example
+    :name: ex:my-example
+    ```
+
+    As we saw in {ref}`ex:my-example`, ...
 """
 import re
 from collections import Counter
@@ -29,6 +37,17 @@ class Numbering(SphinxTransform):
             if title is not None and re.match(r'Examples?$', title.astext()):
                 n += 1
                 title += nodes.Text(' %s.%d' % (m[1], n))
+                box['example_number'] = 'Example %s.%d' % (m[1], n)
+
+
+def label_examples(app, doctree):
+    """Let {ref} show the number of a named Example box."""
+    env = app.env
+    std = env.get_domain('std')
+    for box in doctree.findall(nodes.admonition):
+        if 'example_number' in box:
+            for name in box['names']:
+                std.labels[name] = (env.docname, box['ids'][0], box['example_number'])
 
 
 def by_chapter(app, env):
@@ -45,5 +64,6 @@ def by_chapter(app, env):
 
 def setup(app):
     app.add_transform(Numbering)
+    app.connect('doctree-read', label_examples)
     app.connect('env-check-consistency', by_chapter)
     return {'parallel_read_safe': True}

@@ -1669,6 +1669,7 @@ with schemdraw.Drawing(file='source-conversion-example-00-step-04.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:source-conversion-1
 Find $I_O$ using source conversions.
 
 ```{figure} source-conversion-example-00.svg
@@ -1796,6 +1797,7 @@ with schemdraw.Drawing(file='source-conversion-example-01-step-04.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:source-conversion-2
 Find $I_O$ using source conversions.
 
 ```{figure} source-conversion-example-01.svg
@@ -1907,6 +1909,7 @@ with schemdraw.Drawing(file='source-conversion-example-02-step-03.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:source-conversion-3
 Find $V_O$ using source conversions.
 
 ```{figure} source-conversion-example-02.svg
@@ -2001,6 +2004,7 @@ with schemdraw.Drawing(file='source-conversion-dependent-step-02.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:source-conversion-dependent
 Find $I_x$ using source conversions.
 
 ```{figure} source-conversion-dependent.svg
@@ -2054,10 +2058,10 @@ Take a look at how much simpler these circuits became. The table shows the numbe
 
 | Example | Mesh currents in the original circuit | What was left |
 | :--- | :---: | :--- |
-| [First](source-conversion-example-00) | 2 | Ohm's Law |
-| [Second](source-conversion-example-01) | 5 | Current divider |
-| [Third](source-conversion-example-02) | 3 | Voltage divider |
-| [Dependent supply](source-conversion-dependent) | 2 | Current divider and one equation |
+| {ref}`ex:source-conversion-1` | 2 | Ohm's Law |
+| {ref}`ex:source-conversion-2` | 5 | Current divider |
+| {ref}`ex:source-conversion-3` | 3 | Voltage divider |
+| {ref}`ex:source-conversion-dependent` (dependent supply) | 2 | Current divider and one equation |
 
 ### Strategy for Source Conversions
 
