@@ -133,9 +133,9 @@ name: LABEL_11
 
 %The horrible ways complex numbers are taught
 %complex numbers: an extension of the 1D number line into the 2D complex plane
-The first thing you learned about numbers was how to count: 1,2,3,4,... Then you learned what 0 was and then that there are numbers less than zero: -1,-2,-3,-4,... All of these numbers allow you to locate points on a numbers line. The numbers indicate two things:
+The first thing you learned about numbers was how to count: 1,2,3,4,... Then you learned what 0 was and then that there are numbers less than zero: -1,-2,-3,-4,... All of these numbers allow you to locate points on a number line. The numbers indicate two things:
 
-- How many ``steps'' or units away from the origin, indicated by the magnitude of the number
+- How many "steps" or units away from the origin, indicated by the magnitude of the number
 - The direction away from the origin, indicated by the sign of the number
 
 For instance, the number +2 locates a point on a 1D number line that is 2 units to the right of the origin
@@ -158,11 +158,11 @@ name: LABEL_13
 
 These numbers are often referred to as scalars.
 
-A complex, or ``imaginary'', number accomplishes the same thing as a scalar number. It locates a point in space by giving an indication of the distance from the origin, and the direction away from the origin. However, there is a difference. A scalar locates a point on 1D line and a complex number locates a point on a 2D plane.
+A complex, or "imaginary", number accomplishes the same thing as a scalar number. It locates a point in space by giving an indication of the distance from the origin, and the direction away from the origin. However, there is a difference. A scalar locates a point on 1D line and a complex number locates a point on a 2D plane.
 
-For example, the number +2 can be expressed as a complex number by indicating the distance from the origin and direction in a type of complex number called a polar number. The scalar +2 is equal to (2$\angle$0$^\circ$) in polar form.  The value before the angle symbol indicates the distance from the origin and the angle indicates the direction away from the positive real axis.  A positive angle is measured in the counter-clockwise direction.  (2$\angle$0$^\circ$) is shown on the complex plane below in blue.  -3 can be represented in polar form as (3$\angle$180$^\circ$) and is shown in red.
+For example, the number +2 can be expressed as a complex number by indicating the distance from the origin and direction in a type of complex number called a polar number. The scalar +2 is equal to $2\angle 0^\circ$ in polar form.  The value before the angle symbol indicates the distance from the origin and the angle indicates the direction away from the positive real axis.  A positive angle is measured in the counter-clockwise direction.  $2\angle 0^\circ$ is shown on the complex plane below in blue.  -3 can be represented in polar form as $3\angle 180^\circ$ and is shown in red.
 
-The real advantage of complex numbers is the ability to locate numbers that are not on the real number line. For instance, to locate a point 4 units from the origin in the 125$^\circ$ direction we can draw (4$\angle$125$^\circ$) in orange.
+The real advantage of complex numbers is the ability to locate numbers that are not on the real number line. For instance, to locate a point 4 units from the origin in the 125$^\circ$ direction we can draw $4\angle 125^\circ$ in orange.
 
 ```{figure} logo.png
 ---
@@ -175,7 +175,7 @@ In all instances we are locating a point with a distance from the origin and a d
 
 ### Other Complex Number Forms
 
-The form we have been using so far in this section is known as polar form. There are two other commonly used forms for complex numbers . In all cases the complex number represents a point on the complex plane. So let's pick a point on a plane:
+The form we have been using so far in this section is known as polar form. There are two other commonly used forms for complex numbers. In all cases the complex number represents a point on the complex plane. So let's pick a point on a plane:
 
 ```{figure} logo.png
 ---
@@ -218,7 +218,7 @@ The complex numbers look different but they locate the same point on the plane.
 
 ### Exponential Form
 
-The last form we will discuss if the exponential form. This form shares the same information as polar but in a different format. The format change can be explained by a Swiss mathematician named Euler. I'll restate his identity here. I encourage you to read more about his work if you are interested but will not require you to understand the details of the identity.
+The last form we will discuss is the exponential form. This form shares the same information as polar but in a different format. The format change can be explained by a Swiss mathematician named Euler. I'll restate his identity here. I encourage you to read more about his work if you are interested but will not require you to understand the details of the identity.
 
 $$
 e^{j\theta}=\cos\theta+j\sin\theta
@@ -230,7 +230,7 @@ $$
 Ae^{j\theta}=A\cos\theta+jA\sin\theta
 $$
 
-Euler specified the angle of the complex value using radians rather than degrees. In the example we've been using $36.86^\circ$ is approximately $0.643$~radians. Therefore we can locate the same point on the plane shown below
+Euler specified the angle of the complex value using radians rather than degrees. In the example we've been using $36.86^\circ$ is approximately $0.643$ radians. Therefore we can locate the same point on the plane shown below
 
 ```{figure} logo.png
 ---
@@ -239,7 +239,7 @@ name: LABEL_18
 ---
 ```
 
-Notice that the information contained with in the exponential form $5e^{j0.643}$ contains a distance from the origin and an angle just as in the polar form. We can correctly state that
+Notice that the information contained within the exponential form $5e^{j0.643}$ contains a distance from the origin and an angle just as in the polar form. We can correctly state that
 
 $$
 5\angle 36.86^\circ=5e^{j0.643}
@@ -280,9 +280,9 @@ $$ b=A\sin\theta $$
 
 again respecting the units of $\theta$. (Check your calculator mode!)
 
-### Polar/Exponential to Rectangular
+### Rectangular to Polar/Exponential
 
-if a rectangular value is given as
+If a rectangular value is given as
 
 $$ a+jb $$
 
@@ -298,7 +298,7 @@ and
 
 $$ \theta=\tan^{-1}\frac{b}{a} $$
 
-once more, respecting the units of $\theta$. (Check your calculator mode again... just to be sure!) You must also consider that the angle $\theta$ is measured from the real axis in the counter-clockwise direction. If the complex number is in the second or third quadrant you must find the supplementary angle of theta before writing the converted complex value.
+once more, respecting the units of $\theta$. (Check your calculator mode again... just to be sure!) You must also consider that the angle $\theta$ is measured from the real axis in the counter-clockwise direction. If the complex number is in the second or third quadrant (that is, if $a$ is negative) you must add $180^\circ$ (or $\pi$ radians) to the angle your calculator gives before writing the converted complex value.
 %TODO perhaps an illustrative example of this here.
 
 ### Extending Operations into 2D Plane
@@ -326,17 +326,17 @@ Different operations are easier in different complex forms. When performing oper
 
 ### Addition
 
-With operations we can begin to visualize and represent more realistic problems. Since we're relearning how to add let's revisit some problem you may have heard when you were learning addition the first time such as
-\begin{quote}
-\textit{Colin walks 2 meters in one direction. Now he walks 3 meters in the same direction. How far is Colin from where he started?}
-\end{quote}
-or
-\begin{quote}
-\textit{Lauren has 2 apples and Anna gave her 3 apples. How many apples does Lauren have?}
-\end{quote}
-These problems are simplistic but allows us to illustrate the familiar operations we learned early in life. The problems also hint at the fact that these number represent something; physical distance in the first example and number of apples in the second. This seems natural to us when using scalar numbers. The same is true with complex numbers: the numbers still mean something and should have an appropriate unit assigned. Complex numbers can represent physical distance in the same way as scalars just with another dimension. Complex numbers can also represent voltage, current, force, torque, apples, etc.
+With operations we can begin to visualize and represent more realistic problems. Since we're relearning how to add let's revisit some problems you may have heard when you were learning addition the first time such as
 
-Let's consider the first problem by showing the implied addition operation on a number line. The first move to the right can be represented by +2 and the second can be represent by +3. To add them together (2+3=5) on the number line we draw both vectors placing them ``tip-to-tail''.
+> _Colin walks 2 meters in one direction. Now he walks 3 meters in the same direction. How far is Colin from where he started?_
+
+or
+
+> _Lauren has 2 apples and Anna gave her 3 apples. How many apples does Lauren have?_
+
+These problems are simplistic but allow us to illustrate the familiar operations we learned early in life. The problems also hint at the fact that these numbers represent something; physical distance in the first example and number of apples in the second. This seems natural to us when using scalar numbers. The same is true with complex numbers: the numbers still mean something and should have an appropriate unit assigned. Complex numbers can represent physical distance in the same way as scalars just with another dimension. Complex numbers can also represent voltage, current, force, torque, apples, etc.
+
+Let's consider the first problem by showing the implied addition operation on a number line. The first move to the right can be represented by +2 and the second can be represented by +3. To add them together (2+3=5) on the number line we draw both vectors placing them "tip-to-tail".
 
 ```{figure} logo.png
 ---
@@ -354,7 +354,7 @@ name: LABEL_20
 ---
 ```
 
-If we must express these quantities as complex numbers the imaginary components will be zero indicating that the number are on the real axis. The operation can be described as
+If we must express these quantities as complex numbers the imaginary components will be zero indicating that the numbers are on the real axis. The operation can be described as
 
 ```{list-table} Addition of complex numbers with zero imaginary component.
 :name: table-complex-addition
@@ -451,7 +451,7 @@ we can consider
 
 $$ -(4+j3) $$
 
-I included the parentheses deliberately to emphasis that the negative sign will distribute to both terms. Therefore,
+I included the parentheses deliberately to emphasize that the negative sign will distribute to both terms. Therefore,
 
 $$ -(4+j3)=-4-j3 $$
 
@@ -465,6 +465,7 @@ name: LABEL_24
 ```
 
 We can also see graphically that the negation of the rectangular form matches the negation of the polar form. So
+
 $$ -4-j3=5\angle 216.86^\circ $$
 
 ### Subtraction
@@ -538,7 +539,7 @@ $$
 
 One magnitude is stretched by the other. One angle is rotated by the other.
 
-Lets's multiply two scalars. You were likely taught that a negative times a positive is a negative and a negative time a negative is a positive. This works fine for a single dimension but it is more general if restated as a stretch and a rotate. 2 times -3 can be shown on the number line though the vectors have been labeled in polar form.
+Let's multiply two scalars. You were likely taught that a negative times a positive is a negative and a negative times a negative is a positive. This works fine for a single dimension but it is more general if restated as a stretch and a rotate. 2 times -3 can be shown on the number line though the vectors have been labeled in polar form.
 
 ```{figure} logo.png
 ---
@@ -547,7 +548,7 @@ name: LABEL_28
 ---
 ```
 
-$2\angle 0^\circ$ is stretched to 3 times its length and rotated by $180^\circ$. The result is $6\angle 180^\circ$ also know as -6.
+$2\angle 0^\circ$ is stretched to 3 times its length and rotated by $180^\circ$. The result is $6\angle 180^\circ$ also known as -6.
 
 $$ (2\times 3)\angle (0^\circ +180^\circ)=6\angle 180^\circ=-6 $$
 
@@ -558,7 +559,7 @@ name: LABEL_29
 ---
 ```
 
-This result is consistent with the ``negative times a positive is a negative'' adage you were taught in grade school.
+This result is consistent with the "negative times a positive is a negative" adage you were taught in grade school.
 
 We can examine another case, -2 times -3, shown on the number line below with the value expressed as polar numbers.
 
@@ -569,7 +570,7 @@ name: LABEL_30
 ---
 ```
 
-$2\angle 180^\circ$ is stretched to 3 times its length and rotated by $180^\circ$. The result is $6\angle 360^\circ$ which can be written as $6\angle 0^\circ$ also know as +6.
+$2\angle 180^\circ$ is stretched to 3 times its length and rotated by $180^\circ$. The result is $6\angle 360^\circ$ which can be written as $6\angle 0^\circ$ also known as +6.
 
 $$ (2\times 3)\angle (180^\circ +180^\circ)=6\angle 360^\circ=6\angle 0^\circ=+6 $$
 
@@ -580,7 +581,7 @@ name: LABEL_31
 ---
 ```
 
-This result is consistent with the ``negative times a negative is a positive'' adage you were taught in grade school. So in polar form multiplication looks consistent with what you already know about multiplication of 1D values. The benefit of restating multiplication as stretching and rotating comes from extending it onto the 2D complex plane.
+This result is consistent with the "negative times a negative is a positive" adage you were taught in grade school. So in polar form multiplication looks consistent with what you already know about multiplication of 1D values. The benefit of restating multiplication as stretching and rotating comes from extending it onto the 2D complex plane.
 
 If we consider the example
 
@@ -654,7 +655,7 @@ we invert the second operand and then perform a multiplication
 
 $$ 6\times\frac{1}{2}=3 $$
 
-Let's perform this graphically on a complex example. First invert the second operand and then multiply it by the second. If the complex division is
+Let's perform this graphically on a complex example. First invert the second operand and then multiply it by the first. If the complex division is
 
 $$ (6\angle75^\circ)\div(2\angle10^\circ)=(3\angle65^\circ) $$
 
@@ -686,11 +687,12 @@ name: LABEL_38
 ```
 
 In general, complex division is performed as
+
 $$ (r_1\angle\theta_1)\div(r_2\angle\theta_2)=\frac{r_1}{r_2}\angle(\theta_1-\theta_2) $$
 
 ### So what's the deal with $j=\sqrt{-1}$ ?
 
-You were undoubtedly taught the fact the the square root of a negative number does not exist and therefore it is labeled ``imaginary''. This is one of the greatest disservices that is done in math classrooms. Is it true the $\sqrt{-1}=j$? Yes. Is it the most important fact about imaginary (complex) numbers? No. It is a mere consequence of everything that we've discussed in this section. It is far more important that the operations performed on 1D scalar numbers are the same as the operations performed on 2D complex numbers. This is what should be taught. This should be the one thing most students remember about complex numbers. But it is not.
+You were undoubtedly taught the fact that the square root of a negative number does not exist and therefore it is labeled "imaginary". This is one of the greatest disservices that is done in math classrooms. Is it true that $\sqrt{-1}=j$? Yes. Is it the most important fact about imaginary (complex) numbers? No. It is a mere consequence of everything that we've discussed in this section. It is far more important that the operations performed on 1D scalar numbers are the same as the operations performed on 2D complex numbers. This is what should be taught. This should be the one thing most students remember about complex numbers. But it is not.
 
 I said it was true so I will briefly demonstrate that using the operations and complex forms discussed in this section. But please remember that it is a consequence of the important concepts, not the important concept itself.
 
@@ -737,13 +739,13 @@ So it's true but it is better thought of as a number, an actual number since it 
 
 ## Impedance
 
-I've hopefully impressed upon you that all of circuit analysis is built on the three fundamental laws: Ohm's law, KVL, and KCL. We have to revisit Ohm's law as we begin to consider the new passive circuit elements. Ohm's law relates the voltage and current across and through a resistor. We can develop a similar relationship for capacitors and inductor using complex numbers.
+I've hopefully impressed upon you that all of circuit analysis is built on the three fundamental laws: Ohm's law, KVL, and KCL. We have to revisit Ohm's law as we begin to consider the new passive circuit elements. Ohm's law relates the voltage and current across and through a resistor. We can develop a similar relationship for capacitors and inductors using complex numbers.
 
 ### Resistive Component
 
 Let's consider a sinusoidal voltage placed across a resistor. That voltage takes the form of
 
-$$ v(t)=A\cos(\omega{t}+\theta)~V $$
+$$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 Notice that even though the voltage is a time variant function it still has the appropriate unit of volts assigned to it. The voltage source is connected to the resistor as shown here
 
@@ -754,21 +756,21 @@ name: LABEL_01
 ---
 ```
 
-We need to find i(t) using what we know about the voltage/current relationship of a resistor. Ohm's law can be stated with the two time-variant functions
+We need to find $i(t)$ using what we know about the voltage/current relationship of a resistor. Ohm's law can be stated with the two time-variant functions
 
 $$ v(t)=i(t)R $$
 
-and can be solve for i(t) resulting in
+and can be solved for $i(t)$ resulting in
 
-$$ i(t)=\frac{A\cos(\omega{t}+\theta)}{R}~A $$
+$$ i(t)=\frac{A\cos(\omega{t}+\theta)}{R}~\text{A} $$
 
 Once again notice that a voltage divided by a resistance results in a current with the unit amperes. This new function takes on that unit. Next we can consider the voltage/current relationship since we have functions defined for both. Dividing the voltage by the current is consistent with Ohm's law. It is a bit circular to perform when considering the resistor but we will follow the same pattern as we consider the other passive circuit elements. We can state the voltage/current relationship as
 
-$$ \frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~V}{\frac{A}{R}\cos(\omega{t}+\theta)~A} $$
+$$ \frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~\text{V}}{\frac{A}{R}\cos(\omega{t}+\theta)~\text{A}} $$
 
 The cosines in this case are straightforward and clearly cancel each other as one is in the numerator and one is in the denominator. However, in the interest of showing how we will approach the other passive circuit elements, and to demonstrate the approach is consistent for all elements, we will transform the cosines to phasors resulting in
 
-$$ \frac{v(t)}{i(t)}=\frac{A}{\frac{A}{R}}\frac{(1\angle\theta)~V}{(1\angle\theta)~A} $$
+$$ \frac{v(t)}{i(t)}=\frac{A}{\frac{A}{R}}\frac{(1\angle\theta)~\text{V}}{(1\angle\theta)~\text{A}} $$
 
 Dividing the phasors results in 1. A in the numerator cancels A in the denominator and R ends up in the numerator. We give this value a new name when dealing with sinusoidal voltages and currents. The impedance is the complex relationship between voltage and current
 
@@ -786,7 +788,7 @@ We can now consider the other two passive elements using the same thought proces
 
 Let's consider a sinusoidal voltage placed across a capacitor. That voltage again takes the form of
 
-$$ v(t)=A\cos(\omega{t}+\theta)~V $$
+$$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 The voltage source is connected to the capacitor as shown here
 
@@ -797,7 +799,7 @@ name: LABEL_110
 ---
 ```
 
-We need to find i(t) using what we know about the voltage/current relationship of a capacitor. The capacitor equation can be stated with the two time-variant functions
+We need to find $i(t)$ using what we know about the voltage/current relationship of a capacitor. The capacitor equation can be stated with the two time-variant functions
 
 $$ i(t)=C\frac{dv(t)}{dt} $$
 
@@ -807,19 +809,19 @@ $$ \frac{dv(t)}{dt}={-A}\omega\sin(\omega{t}+\theta) $$
 
 Notice the $\omega$ in the coefficient results from the chain rule. This derivative can be substituted into the capacitor equation
 
-$$ i(t)={-A}\omega{C}\sin(\omega{t}+\theta)~A $$
+$$ i(t)={-A}\omega{C}\sin(\omega{t}+\theta)~\text{A} $$
 
 Next we can consider the voltage/current relationship since we have functions defined for both. Dividing the voltage by the current is consistent with the units of Ohm's law. We will follow the same pattern as we did for the resistor. We can state the voltage/current relationship as
 
-$$ Z_C=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~V}{ {-A}\omega{C}\sin(\omega{t}+\theta) A} $$
+$$ Z_C=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~\text{V}}{ {-A}\omega{C}\sin(\omega{t}+\theta)~\text{A}} $$
 
 This is where phasors prove useful. Without phasors we would have to rely on some esoteric trig identities but let's not do that here. Recall from the section introducing phasors that a sine can be converted to a cosine by shifting the phase angle by ${-90}^\circ$.
 
-$$ Z_C=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~V}{ {-A}\omega{C}\cos(\omega{t}+\theta-90^\circ) A} $$
+$$ Z_C=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~\text{V}}{ {-A}\omega{C}\cos(\omega{t}+\theta-90^\circ)~\text{A}} $$
 
 The cosines can now be transformed to phasors and divided
 
-$$ Z_C=\frac{v(t)}{i(t)}=\frac{A}{ {-A}\omega{C}}\frac{(1\angle\theta)~V}{(1\angle[\theta-90^\circ])~A}=\frac{A}{ {-A}\omega{C}}(1\angle[\theta-(\theta-90^\circ)]~\Omega $$
+$$ Z_C=\frac{v(t)}{i(t)}=\frac{A}{ {-A}\omega{C}}\frac{(1\angle\theta)~\text{V}}{(1\angle[\theta-90^\circ])~\text{A}}=\frac{A}{ {-A}\omega{C}}(1\angle[\theta-(\theta-90^\circ)])~\Omega $$
 
 The amplitude, $A$, of each function cancel each other. Distributing the negative sign into the angle of the denominator leaves only a $+90^\circ$
 
@@ -829,7 +831,7 @@ This result meets our definition of impedance: a complex number that relates a v
 
 $$ Z_C=\frac{v(t)}{i(t)}=\frac{-j}{\omega{C}}~\Omega $$
 
-in some instances you may find the $j$ moved to the denominator. To do this let's consider $j$=$(1\angle{90^\circ}$ and
+In some instances you may find the $j$ moved to the denominator. To do this let's consider $j=1\angle{90^\circ}$ and
 
 $$ \frac{1}{j}=\frac{1\angle{0^\circ}}{1\angle{90^\circ}}=1\angle({-90}^\circ)=-j $$
 
@@ -845,7 +847,7 @@ These forms also match the definition of impedance, a complex number that relate
 
 Last one! Let's consider a sinusoidal voltage placed across an inductor. That voltage again takes the form of
 
-$$ v(t)=A\cos(\omega{t}+\theta)~V $$
+$$ v(t)=A\cos(\omega{t}+\theta)~\text{V} $$
 
 The voltage source is connected to the inductor as shown here
 
@@ -856,7 +858,7 @@ name: LABEL_211
 ---
 ```
 
-We need to find i(t) using what we know about the voltage/current relationship of a inductor. The inductor equation can be stated with the two time-variant functions
+We need to find $i(t)$ using what we know about the voltage/current relationship of an inductor. The inductor equation can be stated with the two time-variant functions
 
 $$
 i(t)=\frac{1}{L}\int v(\tau)d\tau
@@ -870,21 +872,21 @@ $$
 
 Notice the $\omega$ in the coefficient results from u-substitution. This integral can be substituted into the inductor equation
 
-$$ i(t)=\frac{A}{\omega{L}}\sin(\omega{t}+\theta)~A $$
+$$ i(t)=\frac{A}{\omega{L}}\sin(\omega{t}+\theta)~\text{A} $$
 
 Next we can consider the voltage/current relationship since we have functions defined for both. Dividing the voltage by the current is consistent with the units of Ohm's law. We will follow the same pattern as we did for the resistor. We can state the voltage/current relationship as
 
-$$ Z_L=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~V}{\frac{A}{\omega{L}}\sin(\omega{t}+\theta)~A} $$
+$$ Z_L=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~\text{V}}{\frac{A}{\omega{L}}\sin(\omega{t}+\theta)~\text{A}} $$
 
 Again, a sine can be converted to a cosine by shifting the phase angle by ${-90}^\circ$.
 
-$$ Z_L=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~V}{\frac{A}{\omega{L}}\cos(\omega{t}+\theta-90^\circ)~A} $$
+$$ Z_L=\frac{v(t)}{i(t)}=\frac{A\cos(\omega{t}+\theta)~\text{V}}{\frac{A}{\omega{L}}\cos(\omega{t}+\theta-90^\circ)~\text{A}} $$
 
 The cosines can now be transformed to phasors and divided
 
-$$ Z_L=\frac{v(t)}{i(t)}=\frac{A}{\frac{A}{\omega{L}}}\frac{(1\angle\theta)~V}{(1\angle[\theta-90^\circ])~A}=\frac{A}{\frac{A}{\omega{L}}}(1\angle[\theta-(\theta-90^\circ)]~\Omega $$
+$$ Z_L=\frac{v(t)}{i(t)}=\frac{A}{\frac{A}{\omega{L}}}\frac{(1\angle\theta)~\text{V}}{(1\angle[\theta-90^\circ])~\text{A}}=\frac{A}{\frac{A}{\omega{L}}}(1\angle[\theta-(\theta-90^\circ)])~\Omega $$
 
-The amplitude, $A$, of each function cancel each other and $\omega$L moves to the numerator. Distributing the negative sign into the angle of the denominator leaves only a $+90^\circ$.
+The amplitude, $A$, of each function cancel each other and $\omega{L}$ moves to the numerator. Distributing the negative sign into the angle of the denominator leaves only a $+90^\circ$.
 
 $$ Z_L=\frac{v(t)}{i(t)}={\omega{L}}(1\angle90^\circ)~\Omega $$
 
@@ -894,15 +896,13 @@ $$ Z_L=\frac{v(t)}{i(t)}=j\omega{L}~\Omega $$
 
 Notice it is purely imaginary and results in a $90^\circ$ phase shift in the opposite direction as the capacitor.
 
-\begin{tabular}{|c|c|c|rcl|}
-\hline
-&Resistance($\Omega$)&Reactance($\Omega$)&&Impedance($\Omega$)&\\
-\hline
-Resistor&R&0&&R+j0&\\
-Inductor&0&$\omega$L&&0+j$\omega$L&\\
-Capacitor&0&$-\frac{1}{\omega C}$&0-$\frac{j}{\omega C}$&OR&0+$\frac{1}{j\omega C}$\\
-\hline
-\end{tabular}
+The impedances of the three passive elements are summarized in the table below.
+
+| Element | Resistance ($\Omega$) | Reactance ($\Omega$) | Impedance ($\Omega$) |
+| :--- | :---: | :---: | :---: |
+| Resistor | $R$ | $0$ | $R+j0$ |
+| Inductor | $0$ | $\omega{L}$ | $0+j\omega{L}$ |
+| Capacitor | $0$ | $-\frac{1}{\omega{C}}$ | $0-\frac{j}{\omega{C}}=\frac{1}{j\omega{C}}$ |
 
 ## Equivalent Impedances
 
@@ -966,7 +966,7 @@ Solving for $Z_P$ and adding additional impedances
 
 $$ Z_P=\frac{1}{\frac{1}{Z_1}+\frac{1}{Z_2}+\dots+\frac{1}{Z_N}} $$
 
-The value of two inductors in parallel is commonly expressed as
+The value of two impedances in parallel is commonly expressed as
 
 $$ Z_P=\frac{Z_1Z_2}{Z_1+Z_2} $$
 
@@ -997,7 +997,7 @@ name: LABEL_71
 ---
 ```
 
-Find v$_O$(t) given that v$_I$(t)=4~cos(10000t+45$^\circ$)~V
+Find $v_O(t)$ given that $v_I(t)=4\cos(10000t+45^\circ)~\text{V}$.
 
 ````
 
@@ -1013,7 +1013,7 @@ name: LABEL_81
 ---
 ```
 
-Find i$_O$(t) given that i$_I$(t)=400~cos(1000t-30$^\circ$)~mA
+Find $i_O(t)$ given that $i_I(t)=400\cos(1000t-30^\circ)~\text{mA}$.
 
 ````
 
@@ -1068,156 +1068,6 @@ name: LABEL_111
 
 ### Thevenin's Theorem
 
-```{index} Thevenin's Theorem
-
-```
-
-````{admonition} Example
-
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_121
----
-```
-
-Find the Thevenin equivalent of the circuit above.
-
-\Solution
-Find $V\tss{OC}$ first. The load is already removed in this example so there is already an open circuit where the load will connect. Find the voltage across that open.
-
-% Removed picture
-
-We can find I using mesh analysis on the single mesh.
-
-$$ (50\angle{30^\circ}~V)-(j20~\Omega)I-(-j10~\Omega)I=0 $$
-
-so
-
-$$ I=\frac{(50\angle{30^\circ}~V)}{(j10~\Omega)}=(5\angle{-60^\circ}~A) $$
-
-Using $I$ we can find the voltage across the inductor and capacitor
-
-$$ V_L=(5\angle{-60^\circ}~A)(j20~\Omega)=(100\angle{30^\circ}~V)\text{~and~}V_C=(5\angle{-60^\circ}~A)(-j10~\Omega)=(50\angle{-150^\circ}~V) $$
-
-There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltage on the schematic
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_131
----
-```
-
-    Now we can write a KVL that includes the unknown $V_{OC}$. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included $V_{OC}$.
-
-$$ (50\angle{-150^\circ}~V)-(0~V)-V_{OC}=0 $$
-
-which reduces to
-
-$$ V_{OC}=50\angle{-150^\circ}~V=V_{TH} $$
-
-which is the Thevenin voltage.
-
-Next, we find Z\tss{TH}. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method \#1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_141
----
-```
-
-For this circuit
-
-$$ Z\tss{TH}=R+(L||C)=10-j20~\Omega $$
-
-We can now draw the Thevenin equivalent circuit since we have both $V\tss{TH}$ and $Z\tss{TH}$.
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_151
----
-```
-
-
-````
-
-### Norton's Theorem
-
-```{index} Norton's Theorem
-
-```
-
-### Source Conversions
-
-```{index} Source Conversions
-
-```
-
-````{admonition} Example
-
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_161
----
-```
-
-Find $I_O$
-
-\Solution
-First, look for any impedances that are in series/parallel. The $1~\Omega$ resistor on the left and the $j1~\Omega$ inductor are in series. Also, the $1~\Omega$ resistor on the right and the $-j1~\Omega$ capacitor are in series. Both combinations are shown in the schematic below as a generic impedance. They appear as a box with an impedance label.
-
-Second look for, voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_171
----
-```
-
-No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the $1+j1~\Omega$ impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_181
----
-```
-
-Note that the current of the Norton equivalent is $(8+j2~V)/(1+j1~\Omega)$=$(5-j3~A)$
-
-After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The $1+j1~\Omega$ and $1-j1~\Omega$ impedances are in parallel. They are not next to each other but they are connected to the same two nodes.
-
-```{figure} logo.png
----
-height: 300px
-name: LABEL_191
----
-```
-
-Those two impedances combine to a $1~\Omega$ impedance.
-
-From this point we can use a simple current divider to find $I_O$.
-
-$$ I_O=(5-j3~A)\left[\frac{1}{1+1}\right]=2.5-j1.5~A=2.915\angle{-30.96^\circ}~A $$
-
-
-````
-
-# NOTE: Below may be a duplicate of above!
-
-## This is here to stop non-consecutive error.
-
-### Superposition
-
-### Thevenin's Theorem
-
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -1254,7 +1104,7 @@ with schemdraw.Drawing(file='thevenin-differential-equations-voltages.svg') as d
     d.push()
     d += (R := elm.Resistor().right().label(['+', '-']).label('$0 \\angle 0^\circ$ V', loc='bot').dot().label('A', loc='right'))
     d.pop()
-    d += (C := elm.Capacitor().down().label('$50 \\angle 150^\circ$ V', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)).label(['+', '-'], loc='bot'))
+    d += (C := elm.Capacitor().down().label('$50 \\angle -150^\circ$ V', loc='top').label(['+', '$v_{OC}$', '-'], loc='bot', ofst=(0,3)).label(['+', '-'], loc='bot'))
     d.push()
     d += elm.Line().right().dot().label('B', loc='right')
     d.pop()
@@ -1291,23 +1141,23 @@ name: thevenin-differential-equations-mesh
 ---
 ```
 
-We can find I using mesh analysis on the single mesh.
+We can find $I$ using mesh analysis on the single mesh.
 
-$$ (50\angle{30^\circ}~V)-(j20~\Omega)I-(-j10~\Omega)I=0 $$
+$$ (50\angle{30^\circ}~\text{V})-(j20~\Omega)I-(-j10~\Omega)I=0 $$
 
 so
 
-$$ I=\frac{(50\angle{30^\circ}~V)}{(j10~\Omega)}=(5\angle{-60^\circ}~A) $$
+$$ I=\frac{(50\angle{30^\circ}~\text{V})}{(j10~\Omega)}=(5\angle{-60^\circ}~\text{A}) $$
 
 Using $I$ we can find the voltage across the inductor and capacitor
 
-$$ V_L=(5\angle{-60^\circ}~A)(j20~\Omega)=(100\angle{30^\circ}~V) $$
+$$ V_L=(5\angle{-60^\circ}~\text{A})(j20~\Omega)=(100\angle{30^\circ}~\text{V}) $$
 
 and
 
-$$ V_C=(5\angle{-60^\circ}~A)(-j10~\Omega)=(50\angle{-150^\circ}~V) $$
+$$ V_C=(5\angle{-60^\circ}~\text{A})(-j10~\Omega)=(50\angle{-150^\circ}~\text{V}) $$
 
-There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltage on the schematic
+There is no current through the resistor since it is not part of a closed path. Therefore there is no voltage across it. We can label all of these voltages on the schematic
 
 ```{figure} thevenin-differential-equations-voltages.svg
 ---
@@ -1318,11 +1168,11 @@ name: thevenin-differential-equations-voltages
 
 Now we can write a KVL that includes the unknown $V_{OC}$. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included $V_{OC}$.
 
-$$ (50\angle{-150^\circ}~V)-(0~V)-V_{OC}=0 $$
+$$ (50\angle{-150^\circ}~\text{V})-(0~\text{V})-V_{OC}=0 $$
 
 which reduces to
 
-$$ V_{OC}=50\angle{-150^\circ}~V=V_{TH} $$
+$$ V_{OC}=50\angle{-150^\circ}~\text{V}=V_{TH} $$
 
 which is the Thevenin voltage.
 Next, we find $Z\tss{TH}$. There are no dependent supplies in this circuit so we can treat it as an equivalent impedance problem. This is method \#1 presented in the Thevenin section. Replace the voltage supply with its ideal impedance, a short.
@@ -1379,7 +1229,7 @@ Find $I_O$
 :class: tip, dropdown
 First, look for any impedances that are in series/parallel. The $1~\Omega$ resistor on the left and the $j1~\Omega$ inductor are in series. Also, the $1~\Omega$ resistor on the right and the $-j1~\Omega$ capacitor are in series. Both combinations are shown in the schematic below as a generic impedance. They appear as a box with an impedance label.
 
-Second look for, voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.
+Second, look for voltage supplies in series or current supplies in parallel. In this case the two voltage supplies are in series. Their polarities match so they add together. Take a moment to practice these calculations either on your calculator or by hand.
 
 ```{figure} logo.png
 ---
@@ -1397,7 +1247,7 @@ name: LABEL_12A
 ---
 ```
 
-Note that the current of the Norton equivalent is $(8+j2~V)/(1+j1~\Omega)$=$(5-j3~A)$
+Note that the current of the Norton equivalent is $(8+j2~\text{V})/(1+j1~\Omega)=(5-j3~\text{A})$
 
 After the transformation we can again look for impedances in series/parallel, voltage sources in series, or current supplies in parallel. The $1+j1~\Omega$ and $1-j1~\Omega$ impedances are in parallel. They are not next to each other but they are connected to the same two nodes.
 
@@ -1412,7 +1262,7 @@ Those two impedances combine to a $1~\Omega$ impedance.
 
 From this point we can use a simple current divider to find $I_O$.
 
-$$ I_O=(5-j3~A)\left[\frac{1}{1+1}\right]=2.5-j1.5~A=2.915\angle{-30.96^\circ}~A $$
+$$ I_O=(5-j3~\text{A})\left[\frac{1}{1+1}\right]=2.5-j1.5~\text{A}=2.915\angle{-30.96^\circ}~\text{A} $$
 ````
 
 `````
