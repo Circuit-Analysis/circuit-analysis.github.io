@@ -296,3 +296,357 @@ $$ I_{p}=I_{RMS}\sqrt{2}\approx 1.414I_{RMS} $$
 or
 
 $$ V_{p}=V_{RMS}\sqrt{2}\approx 1.414V_{RMS} $$
+
+### Average Power using RMS Values
+
+RMS values also tidy up the equation for average power. Split the 2 in the denominator into $\sqrt{2}\times\sqrt{2}$ and give one to the voltage and one to the current
+
+$$ P=\frac{V_pI_p}{2}\cos(\theta_v-\theta_i)=\frac{V_p}{\sqrt{2}}\frac{I_p}{\sqrt{2}}\cos(\theta_v-\theta_i) $$
+
+Each of these fractions is an RMS value, so
+
+$$ P=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i) $$
+
+For a resistor the voltage and current are in phase and the cosine is 1. That leaves $P=V_{RMS}I_{RMS}$, which looks just like the DC equation. The other forms work too
+
+$$ P=I_{RMS}^2R=\frac{V_{RMS}^2}{R} $$
+
+```{admonition} Peak or RMS?
+:class: warning
+In the {ref}`content:chapter:phasors` chapter the magnitude of a phasor was the **peak** value. From here to the end of this chapter the magnitude is the **RMS** value. This is common when working with power because it removes the factor of $\frac{1}{2}$ from the equations. Impedances, phase angles and all of the analysis methods stay the same. When you read a problem, check which one is being used.
+```
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+with schemdraw.Drawing(file='ac-power-example.svg') as d:
+    d += (Vs := elm.SourceSin().up().label(['-', '$V$\n$120\\angle 0^\\circ$ V', '+'], loc='top'))
+    d += (LineT := elm.Line().right())
+    d += elm.CurrentLabelInline(direction='in', ofst=0).at(LineT).label('$I$')
+    d += elm.Resistor().right().label('$R$\n$8~\\Omega$')
+    d += elm.Inductor().down().label('$L$\n$j6~\\Omega$', loc='bottom')
+    d += elm.Line().left().tox(Vs.start)
+```
+
+`````{admonition} Example
+The supply in this circuit is $120~\text{V}$ RMS. Find the average power it delivers.
+
+```{figure} ac-power-example.svg
+---
+height: 300px
+name: ac-power-example
+---
+```
+
+````{admonition} Solution
+:class: tip, dropdown
+The resistor and inductor are in series, so the load is
+
+$$ Z=8+j6~\Omega=10\angle{36.9^\circ}~\Omega $$
+
+Ohm's law gives the current
+
+$$ I=\frac{V}{Z}=\frac{120\angle{0^\circ}~\text{V}}{10\angle{36.9^\circ}~\Omega}=12\angle{-36.9^\circ}~\text{A} $$
+
+The voltage was given as an RMS value, so this current is an RMS value too. The average power is
+
+$$ P=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)=(120~\text{V})(12~\text{A})\cos(0^\circ-(-36.9^\circ))=1152~\text{W} $$
+
+We can check this. The resistor is the only component that dissipates power, so its power must be the same
+
+$$ P=I_{RMS}^2R=(12~\text{A})^2(8~\Omega)=1152~\text{W} $$
+````
+
+`````
+
+## Reactive Power
+
+```{index} Reactive Power
+
+```
+
+The average power tells us how much power is dissipated. It says nothing about the power that is stored. A capacitor or inductor takes in energy during one part of the cycle and gives it all back during another. On average this adds up to nothing, but the current that carries the energy back and forth is real and the rest of the circuit has to handle it.
+
+To see this, go back to the instantaneous power. Let $\theta=\theta_v-\theta_i$ be the angle between the voltage and the current. With a little trigonometry the instantaneous power can be split into two parts
+
+$$ p(t)=V_{RMS}I_{RMS}\cos\theta\left[1+\cos(2\omega t+2\theta_i)\right]-V_{RMS}I_{RMS}\sin\theta\sin(2\omega t+2\theta_i) $$
+
+The plot below shows the two parts for the circuit in the last example, at a frequency of $60~\text{Hz}$.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+t = np.linspace(0, 1/30, 1000)
+w = 2*np.pi*60
+theta_i = np.radians(-36.87)
+fig, (ax1, ax2) = plt.subplots(2, 1, sharex=True, sharey=True, figsize=(10, 7))
+for ax, power, average, color, name in (
+        (ax1, 1152*(1 + np.cos(2*w*t + 2*theta_i)), 1152, 'g', 'Dissipated by $R$'),
+        (ax2, -864*np.sin(2*w*t + 2*theta_i), 0, 'm', 'Stored and returned by $L$')):
+    ax.plot(1000*t, power, color=color, linewidth=2)
+    ax.fill_between(1000*t, power, color=color, alpha=0.15)
+    ax.axhline(y=0, color='k', linewidth=1)
+    ax.axhline(y=average, color='k', linewidth=1.5, linestyle='--')
+    ax.text(1.01, average, f'Average: {average} W', transform=ax.get_yaxis_transform(),
+            fontsize=16, va='center')
+    ax.set_title(name, fontsize=16)
+    ax.set_ylabel('Power (W)', fontsize=16)
+    ax.grid(True)
+    ax.tick_params(labelsize=14)
+ax2.set_xlabel('Time (ms)', fontsize=16)
+ax2.set_xlim(0, 1000/30)
+fig.savefig('reactive-power-parts.svg', bbox_inches='tight')
+plt.close(fig)
+```
+
+```{figure} reactive-power-parts.svg
+---
+height: 400px
+name: reactive-power-parts
+---
+```
+
+The first part is never negative. Its average is $V_{RMS}I_{RMS}\cos\theta$, which is the average power, $P$. In a series circuit like this one, it is the power dissipated by the resistor.
+
+The second part is positive half of the time and negative the other half, so its average is zero. Here it is the power moving into the inductor and back out again. The size of this swing is called the **reactive power**
+
+$$ Q=V_{RMS}I_{RMS}\sin(\theta_v-\theta_i) $$
+
+Reactive power is not dissipated, so to avoid confusion we don't measure it in watts. The unit is the volt-ampere reactive (VAR).
+
+Look at what happens for each of the passive components
+
+| Component | $\theta_v-\theta_i$ | Average power, $P$ | Reactive power, $Q$ |
+| :--- | :---: | :---: | :---: |
+| Resistor | $0^\circ$ | $I_{RMS}^2R$ | $0$ |
+| Inductor | $90^\circ$ | $0$ | $I_{RMS}^2\omega{L}$ |
+| Capacitor | $-90^\circ$ | $0$ | $-\frac{I_{RMS}^2}{\omega{C}}$ |
+
+The reactive power is positive for an inductor and negative for a capacitor. The sign doesn't mean that one of them is better than the other. When they share the same current, the inductor is taking in energy at the same time as the capacitor is giving it back. They can trade energy with each other instead of with the supply. We will make use of this later.
+
+## Apparent Power and Power Factor
+
+```{index} Apparent Power
+
+```
+
+```{index} Power Factor
+
+```
+
+Suppose you measure the RMS voltage and RMS current at a load with a meter and multiply them together. You get the **apparent power**
+
+$$ |S|=V_{RMS}I_{RMS} $$
+
+It is what the power *appears* to be if you ignore the phase angles. It is measured in volt-amperes (VA). The reason for the absolute value bars will be clear in the next section.
+
+Apparent power is important because wires, transformers and generators have to be large enough for all of the current that flows through them, not just the part that delivers average power. That is why this kind of equipment is usually rated in VA instead of watts.
+
+The **power factor** compares the average power to the apparent power
+
+$$ pf=\frac{P}{|S|}=\frac{V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)}{V_{RMS}I_{RMS}}=\cos(\theta_v-\theta_i) $$
+
+It has no units. For a load made up of resistors, inductors and capacitors it is always between 0 and 1. A resistor has a power factor of 1. An inductor or capacitor by itself has a power factor of 0.
+
+The cosine of a positive angle is the same as the cosine of a negative angle, so the number alone can't tell us which kind of load we have. We add a word to describe what the current is doing compared to the voltage
+
+- **Lagging**: the current is behind the voltage. The angle $\theta_v-\theta_i$ is positive and the load is inductive.
+- **Leading**: the current is ahead of the voltage. The angle $\theta_v-\theta_i$ is negative and the load is capacitive.
+
+`````{admonition} Example
+Find the apparent power and the power factor of the load in the [previous example](ac-power-example). How much current would a load with a power factor of 1 need for the same average power?
+
+````{admonition} Solution
+:class: tip, dropdown
+We already know that the current is $12\angle{-36.9^\circ}~\text{A}$ and the average power is $1152~\text{W}$. The apparent power is
+
+$$ |S|=V_{RMS}I_{RMS}=(120~\text{V})(12~\text{A})=1440~\text{VA} $$
+
+and the power factor is
+
+$$ pf=\frac{P}{|S|}=\frac{1152~\text{W}}{1440~\text{VA}}=0.8~\text{lagging} $$
+
+It is lagging because the angle of the current, $-36.9^\circ$, is behind the angle of the voltage, $0^\circ$. This is what we expect from an inductive load.
+
+With a power factor of 1 the average power is just $V_{RMS}I_{RMS}$, so the current would be
+
+$$ I_{RMS}=\frac{P}{V_{RMS}}=\frac{1152~\text{W}}{120~\text{V}}=9.6~\text{A} $$
+
+The supply and the wires have to carry $12~\text{A}$ to do a job that only needs $9.6~\text{A}$.
+````
+
+`````
+
+## Complex Power
+
+```{index} Complex Power
+
+```
+
+```{index} Power Triangle
+
+```
+
+We now have average power, reactive power, apparent power and power factor, each with its own equation. Complex numbers let us find all of them with one calculation.
+
+Write the voltage and current as RMS phasors
+
+$$ V=V_{RMS}\angle\theta_v\quad\text{and}\quad I=I_{RMS}\angle\theta_i $$
+
+We need the *difference* between the two angles, but multiplying phasors adds the angles. To fix that, we change the sign of the angle of the current before multiplying. This is called the complex conjugate and is written $I^*$
+
+$$ I^*=I_{RMS}\angle{-\theta_i} $$
+
+In rectangular form, the conjugate changes the sign of the imaginary part.
+
+The **complex power** is
+
+$$ S=VI^*=V_{RMS}I_{RMS}\angle(\theta_v-\theta_i) $$
+
+Converting this to rectangular form
+
+$$ S=V_{RMS}I_{RMS}\cos(\theta_v-\theta_i)+jV_{RMS}I_{RMS}\sin(\theta_v-\theta_i) $$
+
+These are the average power and the reactive power
+
+$$ S=P+jQ $$
+
+Everything we need is in this one number
+
+- The real part is the average power, $P$.
+- The imaginary part is the reactive power, $Q$.
+- The magnitude is the apparent power, $|S|$.
+- The cosine of the angle is the power factor.
+
+Drawn on the complex plane, these make a right triangle called the **power triangle**.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+def power_triangle(file, P, Q, labels):
+    """Draw P, Q and S as a triangle. The labels are for P, Q, S and the angle."""
+    fig, ax = plt.subplots(figsize=(8, 6))
+    size, side = np.hypot(P, Q), np.sign(Q)
+    for start, end, color in (((0, 0), (P, 0), 'g'), ((P, 0), (P, Q), 'm'), ((0, 0), (P, Q), 'b')):
+        ax.annotate('', xy=end, xytext=start,
+                    arrowprops=dict(arrowstyle='-|>', color=color, linewidth=2.5,
+                                    mutation_scale=20, shrinkA=0, shrinkB=0))
+    angle = np.arctan2(Q, P)
+    arc = np.linspace(0, angle, 50)
+    ax.plot(0.22*size*np.cos(arc), 0.22*size*np.sin(arc), color='k', linewidth=1.2)
+    ax.text(P/2, -0.05*side*size, labels[0], fontsize=18, ha='center', va='center')
+    ax.text(P + 0.03*size, Q/2, labels[1], fontsize=18, ha='left', va='center')
+    ax.text(P/2 - 0.03*size, Q/2 + 0.04*side*size, labels[2], fontsize=18, ha='right', va='center')
+    ax.text(0.25*size*np.cos(angle/2), 0.25*size*np.sin(angle/2), labels[3], fontsize=18,
+            ha='left', va='center')
+    ax.set_xlim(-0.05*size, P + 0.45*size)
+    ax.set_ylim(min(0, Q) - 0.1*size, max(0, Q) + 0.1*size)
+    ax.set_aspect('equal')
+    ax.axis('off')
+    fig.savefig(file, bbox_inches='tight')
+    plt.close(fig)
+
+
+power_triangle('power-triangle.svg', 4, 3,
+               ['$P$ (W)', '$Q$ (VAR)', '$|S|$ (VA)', r'$\theta_v-\theta_i$'])
+```
+
+```{figure} power-triangle.svg
+---
+height: 300px
+name: power-triangle
+---
+```
+
+Pythagoras' theorem connects the three sides
+
+$$ |S|^2=P^2+Q^2 $$
+
+The triangle points up for an inductive load, as shown here. For a capacitive load $Q$ is negative and the triangle points down.
+
+If you know the impedance of a load you can also find its complex power from only the current or only the voltage. Substituting $V=IZ$ or $I=V/Z$ gives
+
+$$ S=I_{RMS}^2Z=\frac{V_{RMS}^2}{Z^*} $$
+
+Complex power has one more useful property: it is conserved. The complex power delivered by the supplies is equal to the sum of the complex powers of all of the loads. This is true however the loads are connected. Be careful not to add apparent powers, though. The magnitudes don't add up unless all of the angles are the same.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+power_triangle('power-triangle-lagging.svg', 1152, 864,
+               ['$P=1152$ W', '$Q=864$ VAR', '$|S|=1440$ VA', r'$36.9^\circ$'])
+power_triangle('power-triangle-leading.svg', 900, -793.7,
+               ['$P=900$ W', '$Q=-794$ VAR', '$|S|=1200$ VA', r'$-41.4^\circ$'])
+```
+
+`````{admonition} Example
+Find the complex power delivered by the supply in the [same circuit](ac-power-example). Then find the complex power of the resistor and of the inductor, and show that they add up to the same value.
+
+````{admonition} Solution
+:class: tip, dropdown
+The current is $I=12\angle{-36.9^\circ}~\text{A}$, so its conjugate is $I^*=12\angle{36.9^\circ}~\text{A}$. The complex power is
+
+$$ S=VI^*=(120\angle{0^\circ}~\text{V})(12\angle{36.9^\circ}~\text{A})=1440\angle{36.9^\circ}~\text{VA} $$
+
+In rectangular form
+
+$$ S=1152+j864~\text{VA} $$
+
+We can read off all of the results at once: $P=1152~\text{W}$, $Q=864~\text{VAR}$, $|S|=1440~\text{VA}$ and $pf=\cos(36.9^\circ)=0.8$ lagging. The values of $P$, $|S|$ and the power factor match the ones we found earlier.
+
+```{figure} power-triangle-lagging.svg
+---
+height: 300px
+name: power-triangle-lagging
+---
+```
+
+The same current flows through both components, so use $S=I_{RMS}^2Z$ for each one
+
+$$ S_R=(12~\text{A})^2(8~\Omega)=1152~\text{VA} $$
+
+$$ S_L=(12~\text{A})^2(j6~\Omega)=j864~\text{VA} $$
+
+Adding them gives the complex power delivered by the supply
+
+$$ S_R+S_L=1152+j864~\text{VA} $$
+````
+
+`````
+
+`````{admonition} Example
+A capacitive load is connected to a $240~\text{V}$ RMS supply. It draws $5~\text{A}$ RMS and dissipates $900~\text{W}$. Find its power factor, its reactive power and its impedance.
+
+````{admonition} Solution
+:class: tip, dropdown
+Start with the apparent power
+
+$$ |S|=V_{RMS}I_{RMS}=(240~\text{V})(5~\text{A})=1200~\text{VA} $$
+
+The load is capacitive, so the power factor is leading
+
+$$ pf=\frac{P}{|S|}=\frac{900~\text{W}}{1200~\text{VA}}=0.75~\text{leading} $$
+
+Use Pythagoras' theorem to find the size of the reactive power
+
+$$ |Q|=\sqrt{|S|^2-P^2}=\sqrt{1200^2-900^2}=794~\text{VAR} $$
+
+The reactive power of a capacitive load is negative, so $Q=-794~\text{VAR}$ and the triangle points down
+
+```{figure} power-triangle-leading.svg
+---
+height: 300px
+name: power-triangle-leading
+---
+```
+
+The complex power is
+
+$$ S=900-j794~\text{VA} $$
+
+Solve $S=I_{RMS}^2Z$ for the impedance
+
+$$ Z=\frac{S}{I_{RMS}^2}=\frac{900-j794~\text{VA}}{(5~\text{A})^2}=36-j31.7~\Omega $$
+````
+
+`````
