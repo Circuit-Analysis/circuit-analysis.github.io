@@ -45,6 +45,13 @@ sphinx:
   local_extensions:
     numbering: _ext
   config:
+    # These sites refuse automated requests (403) but work in a browser.
+    # The link check skips them, so check them by hand now and then.
+    linkcheck_ignore:
+      - 'https://claude\.ai/'
+      - 'https://electronics\.stackexchange\.com/'
+      - 'https://www\.mitre\.org/'
+      - 'https://www\.nytimes\.com/'
     bibtex_reference_style: author_year
     mathjax3_config:
       tex:
