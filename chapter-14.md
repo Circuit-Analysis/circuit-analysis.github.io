@@ -65,7 +65,7 @@ $$ P=\frac{VI}{T}\int_t^{t+T}~d\tau $$
 
 leading to
 
-$$ P=\left.\frac{VI}{T}~\tau\right|\_t^{t+T} $$
+$$ P=\left.\frac{VI}{T}~\tau\right|_t^{t+T} $$
 
 and
 
@@ -179,67 +179,67 @@ The resistor is constant so I've moved it to the coefficient of the integral.
 
 The DC circuit is a straight-forward application of the power equation
 
-$$ P=I\_{eff}^2R $$
+$$ P=I_{eff}^2R $$
 
 We set the two equal to each to solve for $I_{eff}$
 
-$$ I\_{eff}^2R=\frac{R}{T}\int_0^Ti^2dt $$
+$$ I_{eff}^2R=\frac{R}{T}\int_0^Ti^2dt $$
 
 The first thing I notice is that R cancels out. The value of $I_{eff}$ is not dependent on the resistor.
 
-$$ I\_{eff}^2=\frac{1}{T}\int_0^Ti^2dt $$
+$$ I_{eff}^2=\frac{1}{T}\int_0^Ti^2dt $$
 
 Solving for $I_{eff}$ is then as simple as calculating the square root of both sides.
 
-$$ I\_{eff}=\sqrt{\frac{1}{T}\int_0^Ti^2dt} $$
+$$ I_{eff}=\sqrt{\frac{1}{T}\int_0^Ti^2dt} $$
 
 A similar path can be followed to show that
 
-$$ V\_{eff}=\sqrt{\frac{1}{T}\int_0^Tv^2dt} $$
+$$ V_{eff}=\sqrt{\frac{1}{T}\int_0^Tv^2dt} $$
 
 Looking closely at the previous equation show us where the term ``RMS'' came from. Inside the integral is the **square** of the current. The integral itself is finding the **mean** of that squared current. Lastly, the **root** covers to whole equation. This **root-mean-square** (RMS) formula can be applied to any signal.
 
 \subsection{RMS Voltage and Current for Sinusoidal Signals}
 For the AC case we can find a more compact form that does not involve calculus. Given a current in the form of
 
-$$ i(t)=I\*pcos(\omega t+\theta_i) $$
+$$ i(t)=I_pcos(\omega t+\theta_i) $$
 
 we can setup the integral to find the effective current (which will now be referred to as the RMS current)
 
-$$ I\_{RMS}=\sqrt{\frac{1}{T}\int\*0^T\left[ I_pcos(\omega t+\theta_i) \right]^2dt} $$
+$$ I_{RMS}=\sqrt{\frac{1}{T}\int_0^T\left[ I_pcos(\omega t+\theta_i) \right]^2dt} $$
 
-We can pull $I_p$, along with its exponent, out in fron of the integral as in
+We can pull $I_p$, along with its exponent, out in front of the integral as in
 
-$$ I\_{RMS}=\sqrt{\frac{I\*p^2}{T}\int_0^T\left[ cos(\omega t+\theta_i) \right]^2dt} $$
+$$ I_{RMS}=\sqrt{\frac{I_p^2}{T}\int_0^T\left[ cos(\omega t+\theta_i) \right]^2dt} $$
 
 and integrate
 
-$$ I\_{RMS}=\sqrt{\left.\frac{I\*p^2}{T}\left[\frac{\omega}{2}+\frac{sin(2\theta+2\omega t}{4t}\right]\right|\_0^T} $$
+$$ I_{RMS}=\sqrt{\left.\frac{I_p^2}{T}\left[\frac{t}{2}+\frac{sin(2\theta_i+2\omega t)}{4\omega}\right]\right|_0^T} $$
 
 which reduces to
 
-$$ I\_{RMS}=\sqrt{\frac{I\*p^2}{T}\left[\frac{\pi}{\omega}\right]} $$
+$$ I_{RMS}=\sqrt{\frac{I_p^2}{T}\left[\frac{\pi}{\omega}\right]} $$
 
 Using the fact that $\omega$ is related to $T$ by $T=(2\pi)/\omega$ leads to
 
-$$ I\_{RMS}=\sqrt{\frac{I\*p^2\pi}{T\omega}}=\sqrt{\frac{I_p^2\pi}{\frac{2\pi}{\omega}\omega}} $$
+$$ I_{RMS}=\sqrt{\frac{I_p^2\pi}{T\omega}}=\sqrt{\frac{I_p^2\pi}{\frac{2\pi}{\omega}\omega}} $$
 
 Canceling the $\omega$'s and the $\pi$'s
 
-$$ I\_{RMS}=\sqrt{\frac{I\*p^2}{2}} $$
+$$ I_{RMS}=\sqrt{\frac{I_p^2}{2}} $$
 
 or the more common form
 
-$$ I\_{RMS}=\frac{I\*p}{\sqrt{2}}\approx 0.707I_p $$
+$$ I_{RMS}=\frac{I_p}{\sqrt{2}}\approx 0.707I_p $$
 
 Similar analysis can be done for voltage with a similar result
 
-$$ V\_{RMS}=\frac{I\*p}{\sqrt{2}}\approx 0.707V_p $$
+$$ V_{RMS}=\frac{V_p}{\sqrt{2}}\approx 0.707V_p $$
 
 It is also common to see the equations inverted to solve for the peak values
 
-$$ I*{p}=I*{RMS}\sqrt{2}\approx 1.414I\_{RMS} $$
+$$ I_{p}=I_{RMS}\sqrt{2}\approx 1.414I_{RMS} $$
 
 or
 
-$$ V*{p}=V*{RMS}\sqrt{2}\approx 1.414V\_{RMS} $$
+$$ V_{p}=V_{RMS}\sqrt{2}\approx 1.414V_{RMS} $$

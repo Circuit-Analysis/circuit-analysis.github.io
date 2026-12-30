@@ -54,9 +54,9 @@ $$ RCdv_C(t)=-v_C(t)dt $$
 
 $$ \frac{1}{v_C(t)}dv_C(t)=\frac{-1}{RC}dt $$
 
-$$ \int*{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int*{0}^{t}\frac{-1}{RC}d\mathcal{T} $$
+$$ \int_{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} $$
 
-$$ \left.\ln~v*C(\mathcal{T})\right|*{v*C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|*{0}^{t} $$
+$$ \left.\ln~v_C(\mathcal{T})\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} $$
 
 $$ \ln~v_C(t)-\ln~v_C(0)=\frac{-t}{RC}-\frac{-0}{RC} $$
 
@@ -97,7 +97,7 @@ $$ \frac{dv_C(t)}{dt}=\frac{v_C(t)-V_S}{-RC} $$
 
 $$ dv_C(t)=\frac{(v_C(t)-V_S)dt}{-RC} $$
 
-$$ \int*{v_C(0)}^{v_C(t)}\frac{1}{(v_C(\mathcal{T})-V_S)}dv_C(\mathcal{T})=\int*{0}^{t}\frac{-1}{RC}d\mathcal{T} $$
+$$ \int_{v_C(0)}^{v_C(t)}\frac{1}{(v_C(\mathcal{T})-V_S)}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} $$
 
 $$ \left.\ln~\left[v_C(\mathcal{T})-V_S\right]\right|_{v_C(0)}^{v_C(t)}=\left.\frac{-1}{RC}\mathcal{T}\right|_{0}^{t} $$
 
@@ -146,9 +146,9 @@ $$ \frac{L}{R}di_L(t)=-i_L(t)dt $$
 
 $$ \frac{1}{i_L(t)}di_L(t)=\frac{-1}{\frac{L}{R}}dt $$
 
-$$ \int*{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})}di_L(\mathcal{T})=\int*{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} $$
+$$ \int_{i_L(0)}^{i_L(t)}\frac{1}{i_L(\mathcal{T})}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} $$
 
-$$ \left.\ln~i*L(\mathcal{T})\right|*{i*L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|*{0}^{t} $$
+$$ \left.\ln~i_L(\mathcal{T})\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} $$
 
 $$ \ln~i_L(t)-\ln~i_L(0)=\frac{-t}{\frac{L}{R}}-\frac{-0}{\frac{L}{R}} $$
 
@@ -185,7 +185,7 @@ $$ \frac{V_S}{R}-i(t)-\frac{L}{R}\frac{di_L(t)}{dt}=0 $$
 
 $$ -\frac{L}{R}\frac{di_L(t)}{dt}=i(t)-\frac{V_S}{R} $$
 
-$$ \int*{i_L(0)}^{i_L(t)}\frac{1}{i(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int*{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} $$
+$$ \int_{i_L(0)}^{i_L(t)}\frac{1}{i(\mathcal{T})-\frac{V_S}{R}}di_L(\mathcal{T})=\int_{0}^{t}\frac{-1}{\frac{L}{R}}d\mathcal{T} $$
 
 $$ \left.\ln~\left[i(\mathcal{T})-\frac{V_S}{R}\right]\right|_{i_L(0)}^{i_L(t)}=\left.\frac{-1}{\frac{L}{R}}\mathcal{T}\right|_{0}^{t} $$
 
@@ -409,9 +409,9 @@ $$ V_C(s)=\frac{\frac{V_S}{RC}}{s\left(s+\frac{1}{RC}\right)}+\frac{v_C(0^{-})}{
 
 $$ V_C(s)=\frac{A}{s}+\frac{B}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} $$
 
-$$ A=\left.\frac{\frac{V*S}{RC}}{s+\frac{1}{RC}}\right|*{s=0}=\frac{\frac{V_S}{RC}}{\frac{1}{RC}}=V_S $$
+$$ A=\left.\frac{\frac{V_S}{RC}}{s+\frac{1}{RC}}\right|_{s=0}=\frac{\frac{V_S}{RC}}{\frac{1}{RC}}=V_S $$
 
-$$ B=\left.\frac{\frac{V*S}{RC}}{s}\right|*{s=-\frac{1}{RC}}=\frac{\frac{V_S}{RC}}{-\frac{1}{RC}}=-V_S $$
+$$ B=\left.\frac{\frac{V_S}{RC}}{s}\right|_{s=-\frac{1}{RC}}=\frac{\frac{V_S}{RC}}{-\frac{1}{RC}}=-V_S $$
 
 $$ V_C(s)=\frac{V_S}{s}-\frac{V_S}{s+\frac{1}{RC}}+\frac{v_C(0^{-})}{s+\frac{1}{RC}} $$
 
@@ -501,9 +501,9 @@ $$ \frac{\frac{V_S}{L}}{s(s+\frac{R}{L})}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) 
 
 $$ \frac{A}{s}+\frac{B}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) $$
 
-$$ A=\left.\frac{\frac{V*S}{L}}{s+\frac{R}{L}}\right|*{s=0}=\frac{\frac{V_S}{L}}{\frac{R}{L}}=\frac{V_S}{R} $$
+$$ A=\left.\frac{\frac{V_S}{L}}{s+\frac{R}{L}}\right|_{s=0}=\frac{\frac{V_S}{L}}{\frac{R}{L}}=\frac{V_S}{R} $$
 
-$$ B=\left.\frac{\frac{V*S}{L}}{s}\right|*{s=-\frac{R}{L}}=\frac{\frac{V_S}{L}}{-\frac{R}{L}}=-\frac{V_S}{R} $$
+$$ B=\left.\frac{\frac{V_S}{L}}{s}\right|_{s=-\frac{R}{L}}=\frac{\frac{V_S}{L}}{-\frac{R}{L}}=-\frac{V_S}{R} $$
 
 $$ \frac{\frac{V_S}{R}}{s}-\frac{\frac{V_S}{R}}{s+\frac{R}{L}}+\frac{i_L(0^{-})}{s+\frac{R}{L}}=I(s) $$
 
