@@ -151,6 +151,10 @@ def rotating_vector(file, degrees):
 
 ## Sinusoidal Functions as Rotating Vectors
 
+The voltages and currents in an AC circuit are sinusoidal: they follow the shape of a sine or cosine wave. Working with these functions directly means using calculus and trigonometric identities. There is an easier way, and it starts with a different picture of a sinusoid.
+
+Imagine a vector with one end fixed at the origin, rotating counter-clockwise at a constant speed. The animation below plots the height of its tip as it rotates. The result is a sine wave.
+
 ```{figure} ./animations/media/videos/scene/480p15/SineCurveUnitCircle.gif
 ---
 height: 450px
@@ -162,6 +166,12 @@ Converting from a rotating vector to a sine wave.
 ```{index} Sinusoid
 
 ```
+
+The height of the tip is measured along the vertical, or imaginary, axis. We could just as well follow the tip along the horizontal, or real, axis. We will do that from here on. Don't worry about the names of the axes yet, they are explained in the next section.
+
+The figures below stop the vector at six angles. On the left is the vector, which has a length of 1. Its horizontal part is marked in red. On the right, the horizontal part is plotted against the angle.
+
+At $0^\circ$ the vector points along the real axis, so its horizontal part is the full length of the vector.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -176,6 +186,8 @@ name: rotating-vector-0
 ---
 ```
 
+As the vector rotates, the horizontal part shrinks. At $45^\circ$ it is $\cos 45^\circ=0.707$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -188,6 +200,8 @@ height: 300px
 name: rotating-vector-45
 ---
 ```
+
+At $90^\circ$ the vector points straight up and has no horizontal part.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -202,6 +216,8 @@ name: rotating-vector-90
 ---
 ```
 
+At $180^\circ$ the vector points in the opposite direction from where it started, so the horizontal part is $-1$.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -214,6 +230,8 @@ height: 300px
 name: rotating-vector-180
 ---
 ```
+
+At $270^\circ$ the vector points straight down, and the horizontal part is zero again.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -228,6 +246,8 @@ name: rotating-vector-270
 ---
 ```
 
+At $360^\circ$ the vector is back where it started and the pattern repeats.
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -241,11 +261,120 @@ name: rotating-vector-360
 ---
 ```
 
-%amplitude
-%angular freq
-%phase angle
-%freq
-%period
+The curve on the right is a cosine. The vector and the curve carry the same information, so we can use either one to describe the sinusoid.
+
+### Describing a Sinusoid
+
+```{index} Amplitude
+
+```
+
+```{index} Phase Angle
+
+```
+
+A sinusoidal voltage can be written as
+
+$$ v(t)=A\cos(\omega{t}+\theta) $$
+
+Three numbers describe it completely, and each one describes something about the rotating vector:
+
+- The **amplitude**, $A$, is the largest value the voltage reaches. It is the length of the vector.
+- The **angular frequency**, $\omega$, is how fast the vector rotates, in radians per second.
+- The **phase angle**, $\theta$, is the angle of the vector at $t=0$. It tells us where the vector starts.
+
+Two more quantities are used to describe how quickly a sinusoid repeats:
+
+- The **period**, $T$, is the time the vector takes to complete one rotation, in seconds.
+- The **frequency**, $f$, is the number of rotations completed each second, in hertz (Hz).
+
+```{index} Frequency
+
+```
+
+These are related to each other and to the angular frequency. Since one rotation is $2\pi$ radians
+
+$$ f=\frac{1}{T} $$
+
+and
+
+$$ \omega=2\pi{f}=\frac{2\pi}{T} $$
+
+`````{admonition} Example
+Find the amplitude, angular frequency, phase angle, frequency and period of
+
+$$ v(t)=4\cos(10000t+45^\circ)~\text{V} $$
+
+````{admonition} Solution
+:class: tip, dropdown
+The first three can be read directly from the function: $A=4~\text{V}$, $\omega=10000~\text{rad/s}$ and $\theta=45^\circ$.
+
+The frequency is
+
+$$ f=\frac{\omega}{2\pi}=\frac{10000~\text{rad/s}}{2\pi}=1592~\text{Hz} $$
+
+and the period is
+
+$$ T=\frac{1}{f}=\frac{1}{1592~\text{Hz}}=0.628~\text{ms} $$
+````
+
+`````
+
+Be careful with the units in this function. The phase angle is usually given in degrees, but $\omega{t}$ is in radians. Convert one of them before you add the two together.
+
+### Converting Between Sine and Cosine
+
+A sine and a cosine have the same shape. The only difference is where they start: the sine reaches its peak $90^\circ$ after the cosine does.
+
+```{code-cell} ipython3
+:tags: [remove-input, remove-output]
+
+angle = np.linspace(0, 360, 400)
+fig, ax = plt.subplots(figsize=(9, 4))
+ax.plot(angle, np.cos(np.radians(angle)), color=BLUE, linewidth=2.5, label=r'$\cos(\omega t)$')
+ax.plot(angle, np.sin(np.radians(angle)), color=RED, linewidth=2.5, linestyle='--',
+        label=r'$\sin(\omega t)=\cos(\omega t-90^\circ)$')
+ax.annotate('', xy=(90, 1.12), xytext=(0, 1.12), arrowprops=dict(arrowstyle='<->', color='k'))
+ax.text(45, 1.17, r'$90^\circ$', ha='center', va='bottom', fontsize=15)
+ax.axhline(0, color='k', linewidth=1)
+ax.grid(color='0.88', linewidth=0.8)
+ax.set_xlim(0, 360)
+ax.set_ylim(-1.2, 1.5)
+ax.set_xticks(range(0, 361, 90), [rf'${n}^\circ$' for n in range(0, 361, 90)])
+ax.set_yticks([-1, 0, 1])
+ax.set_xlabel(r'$\omega t$', fontsize=15)
+ax.tick_params(labelsize=13)
+ax.legend(fontsize=14, loc='upper right', bbox_to_anchor=(0.89, 1))
+fig.savefig('sine-cosine-shift.svg', bbox_inches='tight')
+plt.close(fig)
+```
+
+```{figure} sine-cosine-shift.svg
+---
+height: 300px
+name: sine-cosine-shift
+---
+```
+
+We can convert a sine to a cosine by subtracting $90^\circ$ from its phase angle
+
+$$ \sin(\omega{t}+\theta)=\cos(\omega{t}+\theta-90^\circ) $$
+
+In this book we always write a sinusoid as a cosine before turning it into a vector.
+
+### Phasors
+
+When every source in a circuit operates at the same frequency, all of the voltages and currents share that frequency too. All of the vectors rotate at the same speed, so the angles between them never change. The rotation tells us nothing new. We can stop the vectors at $t=0$ and keep only the two numbers that are different for each one: the amplitude and the phase angle.
+
+The stopped vector is called a **phasor**. We write it as the amplitude followed by the phase angle
+
+$$ A\cos(\omega{t}+\theta)\quad\rightarrow\quad A\angle\theta $$
+
+For example, $4\cos(10000t+45^\circ)~\text{V}$ becomes $4\angle{45^\circ}~\text{V}$. A sine is converted to a cosine first, so $4\sin(10000t+45^\circ)~\text{V}$ becomes $4\angle{-45^\circ}~\text{V}$.
+
+To go back to a function of time, use the amplitude and phase angle in a cosine. The frequency is not part of the phasor, so we have to remember it.
+
+Phasors are vectors on a 2D plane. To use them we need to be able to add, subtract, multiply and divide them, and complex numbers let us do exactly that.
 
 ## Review of Complex Numbers
 
