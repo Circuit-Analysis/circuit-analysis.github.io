@@ -32,12 +32,14 @@ html:
   use_issues_button: true
   use_repository_button: true
   favicon: "logo.png"
-  google_analytics_id: G-98DZSDJ29K
+  analytics:
+    google_analytics_id: G-98DZSDJ29K
   extra_footer: |
     <p xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/"><a property="dct:title" rel="cc:attributionURL" href="https://circuit-analysis.github.io">Circuit Analysis</a> by <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/djbrod">David J. Broderick</a> and <a rel="cc:attributionURL dct:creator" property="cc:attributionName" href="https://github.com/kootsoop">Peter J. Kootsookos</a> is licensed under <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>
 
 # Add a bibtex file so that we can create citations
-bibtex_bibfiles: "references.bib"
+bibtex_bibfiles:
+  - references.bib
 
 sphinx:
   extra_extensions:
@@ -52,6 +54,8 @@ sphinx:
       - 'https://electronics\.stackexchange\.com/'
       - 'https://www\.mitre\.org/'
       - 'https://www\.nytimes\.com/'
+    # List links that time out as 'timeout' instead of 'broken'.
+    linkcheck_report_timeouts_as_broken: false
     bibtex_reference_style: author_year
     mathjax3_config:
       tex:
