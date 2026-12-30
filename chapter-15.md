@@ -58,11 +58,19 @@ $$ -i_C(t)-i_R(t)=0 $$
 
 $$ i_C(t)+i_R(t)=0 $$
 
+We know that the capacitor current is $C \frac{dv_C}{dt}$:
+
 $$ i_C(t)=C\frac{dv_C(t)}{dt} $$
+
+so that
 
 $$ i_R(t)=\frac{v_C(t)}{R} $$
 
+Moving all terms to the left-hand side:
+
 $$ C\frac{dv_C(t)}{dt}+\frac{v_C(t)}{R}=0 $$
+
+Getting $v_C(t)$ by itself:
 
 $$ RC\frac{dv_C(t)}{dt}+v_C(t)=0 $$
 
@@ -70,7 +78,11 @@ $$ RC\frac{dv_C(t)}{dt}=-v_C(t) $$
 
 $$ RCdv_C(t)=-v_C(t)dt $$
 
+Rearranging:
+
 $$ \frac{1}{v_C(t)}dv_C(t)=\frac{-1}{RC}dt $$
+
+Integrating:
 
 $$ \int_{v_C(0)}^{v_C(t)}\frac{1}{v_C(\mathcal{T})}dv_C(\mathcal{T})=\int_{0}^{t}\frac{-1}{RC}d\mathcal{T} $$
 
