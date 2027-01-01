@@ -130,8 +130,8 @@ class WhyAreWeInterested(BookScene):
             self.say(line, FadeIn(w, shift=RIGHT*0.3), Write(e))
 
         box = SurroundingRectangle(VGroup(*equations), color=COLORS['y'], buff=0.25)
-        self.say('Now we have three unknowns and three equations: a linear system. '
-                 'Next, we will solve it.', Create(box))
+        self.say('Now we have three unknowns and three equations: a linear system.', Create(box))
+        self.say('Next, we will solve it.')
         self.finish()
 
 
