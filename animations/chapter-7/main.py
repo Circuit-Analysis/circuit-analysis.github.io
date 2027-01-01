@@ -1,0 +1,326 @@
+"""Animations for chapter 7, Mesh Analysis.
+
+One scene for each section. See ../book_scene.py for how to render them.
+"""
+import sys
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
+from book_scene import *  # noqa: E402
+from circuit import *  # noqa: E402
+
+V, OHM, A = r'~\text{V}', r'~\Omega', r'~\text{A}'
+
+
+class MeshCurrents(BookScene):
+    def construct(self):
+        self.title('Relating Circuit Values to Mesh Currents')
+
+        # Left, middle and right of the circuit; bottom, middle and top
+        x0, x1, x2 = -6.2, -3.3, -0.4
+        y0, y1, y2 = -2.5, 0.2, 2.5
+        ra = box([x0, y0], [x0, y1])
+        rb = box([x0, y1], [x1, y1])
+        rc = box([x1, y1], [x2, y1])
+        rd = box([x2, y1], [x2, y0])
+        re = box([x1, y1], [x1, y0])
+        top = (x0 + x2)/2
+        rf = box([top - 1, y2], [top + 1, y2])
+        wires = VGroup(wire([x0, y1], [x0, y2], [top - 1, y2]), wire([top + 1, y2], [x2, y2], [x2, y1]),
+                       wire([x0, y0], [x2, y0]))
+        circuit = VGroup(ra, rb, rc, rd, re, rf, wires)
+        ia = current_arrow(ra, 'I_a', LEFT)
+        ib = current_arrow(rb, 'I_b', UP)
+        ic = current_arrow(rc, 'I_c', UP, reverse=True)
+        i1 = mesh_current([(x0 + x1)/2, (y0 + y1)/2], 'I_1', COLORS['b'], radius=0.7)
+        i2 = mesh_current([(x1 + x2)/2, (y0 + y1)/2], 'I_2', COLORS['r'], radius=0.7)
+        i3 = mesh_current([top, 1.45], 'I_3', COLORS['g'], radius=0.45)
+
+        self.say('This circuit has three meshes.', FadeIn(circuit))
+        self.say('Give each one its own current. Here they all flow clockwise.',
+                 LaggedStart(*[Create(m.arc) for m in (i1, i2, i3)], lag_ratio=0.4),
+                 LaggedStart(*[FadeIn(m.label) for m in (i1, i2, i3)], lag_ratio=0.4), run_time=3)
+        self.say('For now, let us pretend that we already know these mesh currents.')
+        self.say('Then we can use them to find any other current in the circuit.',
+                 LaggedStart(*[FadeIn(i, scale=1.5) for i in (ia, ib, ic)], lag_ratio=0.3))
+
+        questions = VGroup(Tex('1. Does the mesh current touch the arrow?', font_size=34),
+                           Tex('2. Does it go the same way?', font_size=34))
+        questions.arrange(DOWN, aligned_edge=LEFT, buff=0.3).move_to([3.6, 2.1, 0]).to_edge(RIGHT, buff=0.35)
+        self.say('For each mesh current, ask two questions. Does it touch the arrow?',
+                 FadeIn(questions[0], shift=UP*0.2))
+        self.say('And if it does, does it go the same way?', FadeIn(questions[1], shift=UP*0.2))
+
+        a_line = eq('I_a', '=', 'b:I_1', size=52)
+        b_line = eq('I_b', '=', 'b:I_1', 'g:-', 'g:I_3', size=52)
+        c_line = eq('I_c', '=', 'g:I_3', 'r:-', 'r:I_2', size=52)
+        stack(a_line, b_line, c_line, top=0.4, x=2.9, gap=1.1)
+
+        self.say('Start with I sub a.', ia.animate.set_color(COLORS['y']), Write(a_line[:2]))
+        self.say('Only I one touches it, and it goes the same way. So I sub a equals I one.',
+                 Indicate(i1, color=COLORS['b'], scale_factor=1.25), TransformFromCopy(i1.label, a_line[2]))
+        self.say('Now I sub b.', ia.animate.set_color(WHITE), ib.animate.set_color(COLORS['y']),
+                 Write(b_line[:2]))
+        self.say('I one touches it, and goes the same way: plus I one.',
+                 Indicate(i1, color=COLORS['b'], scale_factor=1.25), TransformFromCopy(i1.label, b_line[2]))
+        self.say('I two does not touch it, so we leave it out.',
+                 i2.animate(rate_func=there_and_back).set_opacity(0.2))
+        self.say('I three touches it, but goes the opposite way: minus I three.',
+                 Indicate(i3, color=COLORS['g'], scale_factor=1.25), FadeIn(b_line[3]),
+                 TransformFromCopy(i3.label, b_line[4]))
+        corner = node([x0, y1], color=COLORS['y'])
+        self.say('Writing K C L at this point gives the same answer.', FadeIn(corner, scale=3))
+        self.say('Now try I sub c. Pause here if you need some time.', FadeOut(corner),
+                 ib.animate.set_color(WHITE), ic.animate.set_color(COLORS['y']), Write(c_line[:2]))
+        self.say('I three goes the same way, and I two goes the opposite way.',
+                 Indicate(i3, color=COLORS['g'], scale_factor=1.25),
+                 Indicate(i2, color=COLORS['r'], scale_factor=1.25),
+                 TransformFromCopy(i3.label, c_line[2]), FadeIn(c_line[3]),
+                 TransformFromCopy(i2.label, c_line[4]))
+        self.say('Once we know the mesh currents, every other current follows.',
+                 ic.animate.set_color(WHITE))
+        self.finish()
+
+
+def toy_circuit(x=-6, y=-2, width=2.9, height=3.3):
+    """The 21 V circuit that runs through the first half of the chapter."""
+    x1, x2, top = x + width, x + 2*width, y + height
+    c = VGroup()
+    c.vs = source([x, y], [x, top], 'V_S', '21' + V, side=LEFT, size=32, buff=0.12)
+    c.r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM)
+    c.r2 = resistor([x1, top], [x1, y], 'R_2', '24' + OHM, side=RIGHT, size=29, buff=0.28)
+    c.r3 = resistor([x1, top], [x2, top], 'R_3', '14' + OHM)
+    c.r4 = resistor([x2, top], [x2, y], 'R_4', '10' + OHM, side=RIGHT, size=29)
+    c.bottom = wire([x, y], [x2, y])
+    c.ground = ground([x1, y])
+    c.node = node([x1, top], 'A')
+    c.corners = (x, x1, x2, y, top)
+    c.add(c.vs, c.r1, c.r2, c.r3, c.r4, c.bottom, c.ground, c.node)
+    return c
+
+
+class ToyProblem(BookScene):
+    def construct(self):
+        self.title('Our First Toy Problem')
+
+        c = toy_circuit(x=-5.4)
+        x, x1, x2, y, top = c.corners
+        self.say('Find the voltage at node A. First, we will use the tools we already have.',
+                 FadeIn(c), run_time=2)
+        self.play(Indicate(c.node, color=COLORS['y'], scale_factor=1.5))
+
+        note = lambda *t: eq(*t, size=40)
+        n1 = note('R_3', '+', 'R_4', '=', '14' + OHM, '+', '10' + OHM, '=', 'y:24' + OHM)
+        n2 = note(r'24\,\|\,24', '=', 'y:12' + OHM)
+        n3 = note('V_A', '=', '21' + V, r'\times', r'{12 \over 12 + 6}')
+        n4 = note('V_A', '=', 'r:14' + V)
+        stack(n1, n2, n3, n4, top=1.5, x=2.4, gap=1.1)
+
+        plain = wire([x1, top], [x2, top])
+        r34 = resistor([x2, top], [x2, y], 'R_3 + R_4', '24' + OHM, side=RIGHT, size=30)
+        self.say('R three and R four are in series. Together they make twenty-four ohms.',
+                 ReplacementTransform(VGroup(c.r3, c.r4), VGroup(plain, r34)), Write(n1), run_time=2)
+        r12 = resistor([x1, top], [x1, y], r'R_2 \,\|\, (R_3 + R_4)', '12' + OHM, side=RIGHT,
+                       size=30)
+        short = wire([x, y], [x1, y])
+        self.say('That is in parallel with R two, which is also twenty-four ohms. Half of that is twelve.',
+                 ReplacementTransform(VGroup(c.r2, plain, r34), r12),
+                 ReplacementTransform(c.bottom, short), Write(n2), run_time=2)
+        self.say('What is left is a voltage divider.',
+                 Indicate(c.r1.body, color=COLORS['y']), Indicate(r12.body, color=COLORS['y']))
+        self.say('V sub A is twenty-one volts, times twelve over eighteen.', Write(n3))
+        self.say('That is fourteen volts.', Write(n4))
+        box_ = SurroundingRectangle(n4, color=COLORS['y'], buff=0.2)
+        self.say('Remember that answer. Mesh analysis should give us the same one.', Create(box_))
+        self.say('This way needed a good idea at every step. Mesh analysis uses the same steps every time.')
+        self.finish()
+
+
+STEPS = ('Assign mesh currents', 'Use KVL on each mesh', "Use Ohm's law on each resistor",
+         'Distribute and group like terms', 'Plug in values and solve')
+
+
+class TheSteps(BookScene):
+    def step(self, number):
+        """Show the name of a step above the equations."""
+        new = Tex(rf'Step {number}: {STEPS[number - 1]}', font_size=36, color=COLORS['y'])
+        new.move_to([3.7, 2.4, 0])
+        old, self.step_name = getattr(self, 'step_name', None), new
+        return [FadeIn(new, shift=UP*0.2)] + ([FadeOut(old, shift=UP*0.2)] if old else [])
+
+    def pair(self, first, second, y=1.3, x=6.2, size=34):
+        """The equation for each mesh, one above the other."""
+        return stack(eq(*first, size=size), eq(*second, size=size), top=y, x=x, gap=0.85)
+
+    def move_up(self, old, new):
+        """Put the new pair of equations in place of the old one."""
+        self.play(FadeOut(old, shift=UP*0.4), new.animate.shift(UP*2.1), run_time=0.8)
+
+    def construct(self):
+        self.title('The Steps for Mesh Analysis')
+
+        rows = VGroup(*[Tex(f'{i}. {s}', font_size=46) for i, s in enumerate(STEPS, 1)])
+        for i, row in enumerate(rows):
+            # Line up the numbers, so letters that hang down do not change the spacing
+            row.shift(np.array([-3.6, 1.7 - 0.95*i, 0]) - row[0][0].get_corner(DL))
+        self.say('Mesh analysis has five steps.',
+                 LaggedStart(*[FadeIn(r, shift=RIGHT*0.3) for r in rows], lag_ratio=0.5), run_time=1.5)
+        self.say('Let us use them on the same circuit, and look for the voltage at node A.')
+        self.play(FadeOut(rows), run_time=0.6)
+
+        c = toy_circuit(x=-5.6, y=-2, width=2.6)
+        x, x1, x2, y, top = c.corners
+        mid = (y + top)/2
+        i1 = mesh_current([(x + x1)/2, mid], 'I_1', COLORS['r'], radius=0.45)
+        i2 = mesh_current([x2 - 0.98, mid], 'I_2', COLORS['b'], radius=0.34, size=32)
+        self.play(FadeIn(c), run_time=1)
+        self.say('Step one: give each mesh a current. We will make them both clockwise.',
+                 *self.step(1), Create(i1.arc), FadeIn(i1.label), Create(i2.arc), FadeIn(i2.label),
+                 run_time=2)
+        self.say('The direction is up to you. If you guess wrong, the answer comes out negative.')
+
+        # Step 2: signs for mesh 1 in red, and for mesh 2 in blue
+        red = VGroup(polarity(c.r1, DOWN, COLORS['r']), polarity(c.r2, LEFT, COLORS['r']))
+        blue = VGroup(polarity(c.r3, DOWN, COLORS['b']), polarity(c.r4, LEFT, COLORS['b']),
+                      polarity(c.r2, RIGHT, COLORS['b'], flip=True))
+        self.say('Step two: use K V L on each mesh. First, mark the polarity of each resistor.',
+                 *self.step(2), LaggedStart(FadeIn(red), FadeIn(blue), lag_ratio=0.6), run_time=2.5)
+        self.say('Look at R two. The two currents cross it in opposite directions, '
+                 'so its signs depend on the mesh.',
+                 Circumscribe(VGroup(c.r2.body, red[1], blue[2]), color=COLORS['y']), run_time=2)
+        k = self.pair(('V_S', '-', 'V_{R1}', '-', 'V_{R2}', '=', '0'),
+                      ('-', 'V_{R2}', '-', 'V_{R3}', '-', 'V_{R4}', '=', '0'))
+        names = VGroup(*[Tex(f'Mesh {i}:', font_size=28, color=COLORS[col]).move_to([1.0, e.get_y(), 0])
+                         for i, col, e in ((1, 'r', k[0]), (2, 'b', k[1]))])
+        self.say('Around mesh one we rise through the source, then drop across R one and R two.',
+                 FadeIn(names[0]), Write(k[0]), Indicate(i1, color=COLORS['r'], scale_factor=1.2), run_time=2)
+        self.say('Around mesh two there are only the three resistors.',
+                 FadeIn(names[1]), Write(k[1]), Indicate(i2, color=COLORS['b'], scale_factor=1.2), run_time=2)
+
+        # Step 3
+        o = self.pair(('V_S', '-', 'r:I_1', 'R_1', '-', '(', 'r:I_1', '-', 'b:I_2', ')', 'R_2', '=', '0'),
+                      ('-', '(', 'b:I_2', '-', 'r:I_1', ')', 'R_2', '-', 'b:I_2', 'R_3', '-', 'b:I_2', 'R_4',
+                       '=', '0'), y=-0.8, x=6.35)
+        self.say("Step three: use Ohm's law. R one only carries I one.", *self.step(3),
+                 Write(o[0][:4]))
+        self.say('But R two carries both currents. In mesh one, its current is I one minus I two.',
+                 Indicate(c.r2.body, color=COLORS['y']), Write(o[0][4:]), run_time=2)
+        self.say('In mesh two it is the other way around: I two minus I one.',
+                 Write(o[1][:7]), run_time=2)
+        self.say('R three and R four only carry I two.', Write(o[1][7:]))
+        self.move_up(k, o)
+
+        # Step 4
+        g = self.pair((r'(R_1 + R_2)', 'r:I_1', '-', 'R_2', 'b:I_2', '=', 'V_S'),
+                      ('R_2', 'r:I_1', '-', r'(R_2 + R_3 + R_4)', 'b:I_2', '=', '0'), y=-0.8)
+        self.say('Step four: multiply out, and collect the terms for each current.', *self.step(4),
+                 Write(g[0]), Write(g[1]), run_time=3)
+        self.move_up(o, g)
+
+        # Step 5
+        n = self.pair(('30' + OHM, 'r:I_1', '-', '24' + OHM, 'b:I_2', '=', '21' + V),
+                      ('24' + OHM, 'r:I_1', '-', '48' + OHM, 'b:I_2', '=', '0' + V), y=-0.8, x=5.5, size=38)
+        self.say('Step five: plug in the values. This is a linear system, like the ones in chapter six.',
+                 *self.step(5), Write(n[0]), Write(n[1]), run_time=3)
+        self.move_up(g, n)
+        s = stack(eq('r:I_1', '=', 'r:1.167' + A, size=42),
+                  eq('b:I_2', '=', r'b:583.3~\text{mA}', size=42), top=-0.7, x=2.9, gap=0.75)
+        self.say('Solve it any way you like. I one is one point one six seven amps, '
+                 'and I two is about half of that.', Write(s[0]), Write(s[1]), run_time=2)
+        va = eq('V_A', '=', '(', 'r:I_1', '-', 'b:I_2', ')', 'R_2', '=', 'y:14' + V, size=42)
+        va.shift(np.array([2.9, -2.3, 0]) - va[1].get_center())
+        self.say('V sub A is the voltage across R two, so its current is I one minus I two.',
+                 Indicate(c.r2.body, color=COLORS['y']), Write(va[:8]), run_time=2)
+        self.say('That gives fourteen volts, the same as before.', Write(va[8:]),
+                 Indicate(c.node, color=COLORS['y'], scale_factor=1.5))
+        vb = eq('V_{R4}', '=', 'b:I_2', 'R_4', '=', 'y:5.833' + V, size=42)
+        vb.shift(np.array([2.9, -3.1, 0]) - vb[1].get_center())
+        self.say('And now every other value is easy. The voltage across R four is just I two times R four.',
+                 Indicate(c.r4.body, color=COLORS['y']), Write(vb), run_time=2)
+        self.finish()
+
+
+class MultipleSources(BookScene):
+    def construct(self):
+        self.title('Mesh Analysis with Multiple Sources')
+
+        x, x1, x2, y, top = -5.6, -3, -0.4, -2, 1.3
+        vs1 = source([x, y], [x, top], 'V_{S1}', '12' + V, side=LEFT, size=32, buff=0.1)
+        r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM)
+        r2 = resistor([x1, top], [x1, y], 'R_2', '12' + OHM, side=RIGHT, size=29, buff=0.28)
+        r3 = resistor([x1, top], [x2, top], 'R_3', '12' + OHM)
+        vs2 = source([x2, y], [x2, top], 'V_{S2}', '8' + V, side=RIGHT, size=32, buff=0.1)
+        a = node([x1, top], 'A')
+        c = VGroup(vs1, r1, r2, r3, vs2, wire([x, y], [x2, y]), ground([x1, y]), a)
+        self.say('This circuit has two sources. The steps do not change at all.', FadeIn(c))
+
+        mid = (y + top)/2
+        i1 = mesh_current([(x + x1)/2 + 0.1, mid], 'I_1', COLORS['r'], radius=0.42, size=36)
+        i2 = mesh_current([x2 - 0.97, mid + 0.1], 'I_2', COLORS['b'], radius=0.34, clockwise=False, size=32)
+        self.say('To keep it interesting, I one goes clockwise, but I two goes counterclockwise.',
+                 Create(i1.arc), FadeIn(i1.label), Create(i2.arc), FadeIn(i2.label), run_time=2)
+        red = VGroup(polarity(r1, DOWN, COLORS['r']), polarity(r2, LEFT, COLORS['r']))
+        blue = VGroup(polarity(r3, DOWN, COLORS['b'], flip=True), polarity(r2, RIGHT, COLORS['b']))
+        self.say('Now both currents flow down through R two, so its signs are the same for both meshes.',
+                 FadeIn(red), FadeIn(blue), Indicate(r2.body, color=COLORS['y']), run_time=2)
+
+        e = stack(eq('V_{S1}', '-', 'r:I_1', 'R_1', '-', '(', 'r:I_1', '+', 'b:I_2', ')', 'R_2', '=', '0', size=36),
+                  eq('V_{S2}', '-', 'b:I_2', 'R_3', '-', '(', 'r:I_1', '+', 'b:I_2', ')', 'R_2', '=', '0', size=36),
+                  top=2.1, x=6.3, gap=0.8)
+        self.say('In both equations, the current through R two is I one plus I two.',
+                 Write(e[0]), Write(e[1]), run_time=3)
+        n = stack(eq('18' + OHM, 'r:I_1', '+', '12' + OHM, 'b:I_2', '=', '12' + V, size=40),
+                  eq('12' + OHM, 'r:I_1', '+', '24' + OHM, 'b:I_2', '=', '8' + V, size=40),
+                  top=0.2, x=5.1, gap=0.8)
+        self.say('Group the terms and plug in the values.', Write(n[0]), Write(n[1]), run_time=2)
+        s = stack(eq('r:I_1', '=', r'r:\tfrac{2}{3}' + A, size=42), eq('b:I_2', '=', 'b:0' + A, size=42),
+                  top=-1.4, x=2.6, gap=0.8)
+        self.say('I one is two thirds of an amp, and I two is zero.', Write(s[0]), Write(s[1]))
+        va = eq('V_A', '=', r'\tfrac{2}{3}' + A, r'\times', '12' + OHM, '=', 'y:8' + V, size=42)
+        va.shift(np.array([2.6, -3.0, 0]) - va[1].get_center())
+        self.say('So V sub A is two thirds times twelve: eight volts.', Write(va))
+        self.say('That explains the zero. Both ends of R three are at eight volts, '
+                 'so no current flows through it.',
+                 Indicate(r3.body, color=COLORS['y']), Indicate(vs2.body, color=COLORS['y']), run_time=2)
+        self.clear_all()
+
+        # Three meshes
+        x, x1, x2, y, m, top = -5.9, -3.1, -0.3, -2.8, 0.1, 2.1
+        r1 = resistor([x, y], [x, m], 'R_1', r'9~\text{k}\Omega', side=LEFT, size=28, buff=0.1)
+        v1 = source([x, m], [x1, m], 'V_1', '', side=UP, size=28, buff=0.1)
+        v1.add(MathTex('6' + V, font_size=28).next_to(v1.body, DOWN, buff=0.1))
+        r4 = resistor([x1, m], [x2, m], 'R_4', r'', side=UP, size=28, buff=0.12)
+        r4.add(MathTex(r'6~\text{k}\Omega', font_size=28).next_to(r4.body, DOWN, buff=0.12))
+        r5 = resistor([x2, m], [x2, y], 'R_5', r'12~\text{k}\Omega', side=RIGHT, size=28, buff=0.1)
+        r3 = resistor([x1, m], [x1, y], 'R_3', r'6~\text{k}\Omega', side=RIGHT, size=28, buff=0.12)
+        centre = (x + x2)/2
+        r2 = resistor([centre - 1, top], [centre + 1, top], 'R_2', r'4~\text{k}\Omega', side=UP, size=28,
+                      buff=0.1)
+        wires = VGroup(wire([x, m], [x, top], [centre - 1, top]), wire([centre + 1, top], [x2, top], [x2, m]),
+                       wire([x, y], [x2, y]))
+        c3 = VGroup(r1, v1, r4, r5, r3, r2, wires)
+        low = (y + m)/2 - 0.25
+        m1 = mesh_current([(x + x1)/2, low], 'I_1', COLORS['r'], radius=0.42, size=34)
+        m2 = mesh_current([(x1 + x2)/2 + 0.45, low], 'I_2', COLORS['b'], radius=0.42, size=34)
+        m3 = mesh_current([centre, (m + top)/2], 'I_3', COLORS['o'], radius=0.4, size=34)
+        self.say('What about a bigger circuit? This one has three meshes.', FadeIn(c3))
+        self.say('So we need three mesh currents, and three K V L equations.',
+                 *[Create(q.arc) for q in (m1, m2, m3)], *[FadeIn(q.label) for q in (m1, m2, m3)],
+                 run_time=2)
+        size = 34
+        k = r'~\text{k}\Omega'
+        q = stack(eq('-15' + k, 'r:I_1', '+', '6' + k, 'b:I_2', '=', '-6' + V, size=size),
+                  eq('6' + k, 'r:I_1', '-', '24' + k, 'b:I_2', '+', '6' + k, 'o:I_3', '=', '0' + V, size=size),
+                  eq('6' + k, 'b:I_2', '-', '10' + k, 'o:I_3', '=', '6' + V, size=size),
+                  top=1.9, x=5.6, gap=0.85)
+        self.say('The steps are the same. Each mesh gives one equation.',
+                 LaggedStart(*[Write(row) for row in q], lag_ratio=0.4), run_time=3)
+        ua = r'~\mu\text{A}'
+        r = stack(eq('r:I_1', '=', 'r:373.33' + ua, size=40), eq('b:I_2', '=', 'b:-66.67' + ua, size=40),
+                  eq('o:I_3', '=', 'o:-640.00' + ua, size=40), top=-1.0, x=3.0, gap=0.75)
+        self.say('Three equations, three unknowns, and a matrix does the rest.',
+                 LaggedStart(*[Write(row) for row in r], lag_ratio=0.3), run_time=2)
+        self.say('The minus signs just mean that I two and I three really flow the other way.',
+                 Indicate(r[1], color=COLORS['b']), Indicate(r[2], color=COLORS['o']))
+        self.finish()

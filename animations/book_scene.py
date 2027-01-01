@@ -23,7 +23,8 @@ from introduction.main import CircuitAnalysisBase
 from voice import length, speak
 
 # The book's colors, in shades that show up on a black background
-COLORS = {'g': GREEN_C, 'b': BLUE_C, 'r': RED_C, 'y': YELLOW_C, 'd': GRAY_B}
+COLORS = {'g': GREEN_C, 'b': BLUE_C, 'r': RED_C, 'y': YELLOW_C, 'd': GRAY_B,
+          'o': ORANGE}
 
 WORDS_PER_SECOND = 2.5
 
@@ -49,7 +50,7 @@ def eq(*tokens, size=48):
     """One equation, made of tokens that can be colored and moved separately.
 
     A letter in front of a token gives its color: g for unknowns, b for
-    constants, r for answers, y for emphasis and d for dimmed.
+    constants, r for answers, y for emphasis, d for dimmed and o for orange.
     """
     pairs = [_split(t) for t in tokens]
     equation = MathTex(*[tex for _, tex in pairs], font_size=size)
