@@ -337,6 +337,64 @@ def count(kcl, kvl, unknowns):
               rf'\text{{{unknowns} unknowns}}', size=38)
 
 
+def with_parts(circuit, **parts):
+    """Give a drawing names for its parts, so a scene can point at them."""
+    for name, part in parts.items():
+        setattr(circuit, name, part)
+    return circuit
+
+
+def single_source_circuit():
+    """A 5 A source that only one mesh current flows through."""
+    x, x1, x2, y, top = -5.6, -3, -0.4, -2, 1.3
+    vs = source([x, y], [x, top], 'V_S', '10' + V, side=LEFT, size=32, buff=0.12)
+    r1 = resistor([x, top], [x1, top], 'R_1', '4' + OHM)
+    r2 = resistor([x1, top], [x1, y], 'R_2', '6' + OHM, side=RIGHT, size=29, buff=0.28)
+    r3 = resistor([x1, top], [x2, top], 'R_3', '3' + OHM)
+    cs = current_source([x2, y], [x2, top], 'I_S', '5' + A, side=RIGHT, size=32, buff=0.12)
+    c = VGroup(vs, r1, r2, r3, cs, wire([x, y], [x2, y]))
+    mid = (y + top)/2
+    i1 = mesh_current([(x + x1)/2, mid], 'I_1', COLORS['b'], radius=0.42, size=36)
+    i2 = mesh_current([x2 - 0.97, mid + 0.1], 'I_2', COLORS['r'], radius=0.34, size=32)
+    return with_parts(c, r1=r1, r2=r2, cs=cs, i1=i1, i2=i2)
+
+
+def super_mesh_circuit():
+    """A 6 A source between two meshes, and the loop around both."""
+    x, x1, x2, y, m, top = -5.6, -3, -0.4, -2.5, -0.4, 1.6
+    vs = source([x, y], [x, top], 'V_S', '20' + V, side=LEFT, size=32, buff=0.12)
+    r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM)
+    r3 = resistor([x1, top], [x2, top], 'R_3', '10' + OHM)
+    r4 = resistor([x2, top], [x2, y], 'R_4', '4' + OHM, side=RIGHT, size=29)
+    r2 = resistor([x1, top], [x1, m], 'R_2', '2' + OHM, side=RIGHT, size=27, buff=0.15)
+    cs = current_source([x1, y], [x1, m], 'I_S', '6' + A, side=RIGHT, size=27, buff=0.12)
+    c = VGroup(vs, r1, r2, r3, r4, cs, wire([x, y], [x2, y]))
+    i1 = mesh_current([x + 1.35, -0.4], 'I_1', COLORS['b'], radius=0.42, size=36)
+    i2 = mesh_current([x2 - 1.05, -0.4], 'I_2', COLORS['r'], radius=0.36, size=34)
+    d = 0.38
+    path = loop_path([x + 0.65, y + d], [x + 0.65, top - d], [x2 - d, top - d], [x2 - d, y + d],
+                     [x + 1.1, y + d])
+    return with_parts(c, r1=r1, r3=r3, r4=r4, vs=vs, cs=cs, i1=i1, i2=i2, path=path)
+
+
+def dependent_circuit():
+    """A 3 V_x supply, controlled by the voltage across R2."""
+    x, x1, x2, y, m, top = -5.6, -3, -0.4, -2.5, -0.4, 1.6
+    r1 = resistor([x, y], [x, top], 'R_1', '6' + OHM, side=LEFT, size=29)
+    r2 = resistor([x, top], [x1, top], 'R_2', '2' + OHM)
+    r4 = resistor([x1, top], [x2, top], 'R_4', '8' + OHM)
+    r3 = resistor([x1, top], [x1, m], 'R_3', '4' + OHM, side=RIGHT, size=27, buff=0.15)
+    vs1 = source([x1, y], [x1, m], 'V_{S1}', '12' + V, side=RIGHT, size=27, buff=0.1)
+    r5 = resistor([x2, top], [x2, m], 'R_5', '4' + OHM, side=RIGHT, size=29, buff=0.15)
+    vs2 = source([x2, m], [x2, y], 'V_{S2}', '3V_x', side=RIGHT, size=29, buff=0.1, dependent=True)
+    vx = VGroup(polarity(r2, DOWN, COLORS['y'], distance=0.35),
+                MathTex('V_x', font_size=32, color=COLORS['y']).next_to(r2.body, DOWN, buff=0.14))
+    c = VGroup(r1, r2, r3, r4, r5, vs1, vs2, wire([x, y], [x2, y]), vx)
+    i1 = mesh_current([x + 1.3, -0.5], 'I_1', COLORS['b'], radius=0.42, size=36)
+    i2 = mesh_current([x2 - 1.02, -0.5], 'I_2', COLORS['r'], radius=0.36, size=34)
+    return with_parts(c, r1=r1, r2=r2, r3=r3, r4=r4, r5=r5, vs1=vs1, vs2=vs2, vx=vx, i1=i1, i2=i2)
+
+
 class CurrentSources(BookScene):
     def construct(self):
         self.title('Current Sources in Mesh Analysis')
@@ -355,16 +413,8 @@ class CurrentSources(BookScene):
         self.say('Then we write K V L equations, until there is one equation for each unknown.')
         self.clear_all()
 
-        x, x1, x2, y, top = -5.6, -3, -0.4, -2, 1.3
-        vs = source([x, y], [x, top], 'V_S', '10' + V, side=LEFT, size=32, buff=0.12)
-        r1 = resistor([x, top], [x1, top], 'R_1', '4' + OHM)
-        r2 = resistor([x1, top], [x1, y], 'R_2', '6' + OHM, side=RIGHT, size=29, buff=0.28)
-        r3 = resistor([x1, top], [x2, top], 'R_3', '3' + OHM)
-        cs = current_source([x2, y], [x2, top], 'I_S', '5' + A, side=RIGHT, size=32, buff=0.12)
-        c = VGroup(vs, r1, r2, r3, cs, wire([x, y], [x2, y]))
-        mid = (y + top)/2
-        i1 = mesh_current([(x + x1)/2, mid], 'I_1', COLORS['b'], radius=0.42, size=36)
-        i2 = mesh_current([x2 - 0.97, mid + 0.1], 'I_2', COLORS['r'], radius=0.34, size=32)
+        c = single_source_circuit()
+        r1, r2, cs, i1, i2 = c.r1, c.r2, c.cs, c.i1, c.i2
         self.say('Here is an example, with two mesh currents to find.', FadeIn(c),
                  FadeIn(i1), FadeIn(i2))
         plan = count(1, 1, 2).move_to([3.8, 2.3, 0])
@@ -395,16 +445,8 @@ class SuperMesh(BookScene):
     def construct(self):
         self.title('Super-Meshes')
 
-        x, x1, x2, y, m, top = -5.6, -3, -0.4, -2.5, -0.4, 1.6
-        vs = source([x, y], [x, top], 'V_S', '20' + V, side=LEFT, size=32, buff=0.12)
-        r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM)
-        r3 = resistor([x1, top], [x2, top], 'R_3', '10' + OHM)
-        r4 = resistor([x2, top], [x2, y], 'R_4', '4' + OHM, side=RIGHT, size=29)
-        r2 = resistor([x1, top], [x1, m], 'R_2', '2' + OHM, side=RIGHT, size=27, buff=0.15)
-        cs = current_source([x1, y], [x1, m], 'I_S', '6' + A, side=RIGHT, size=27, buff=0.12)
-        c = VGroup(vs, r1, r2, r3, r4, cs, wire([x, y], [x2, y]))
-        i1 = mesh_current([x + 1.35, -0.4], 'I_1', COLORS['b'], radius=0.42, size=36)
-        i2 = mesh_current([x2 - 1.05, -0.4], 'I_2', COLORS['r'], radius=0.36, size=34)
+        c = super_mesh_circuit()
+        cs, i1, i2, path = c.cs, c.i1, c.i2, c.path
         self.say('This time, the current source is between two meshes.',
                  FadeIn(c), FadeIn(i1), FadeIn(i2), run_time=2)
         plan = count(1, 1, 2).move_to([3.8, 2.3, 0])
@@ -416,9 +458,6 @@ class SuperMesh(BookScene):
         self.say('Now for the K V L. Mesh one contains the source. But so does mesh two.',
                  Indicate(i1, color=COLORS['b'], scale_factor=1.25),
                  Indicate(i2, color=COLORS['r'], scale_factor=1.25))
-        d = 0.38
-        path = loop_path([x + 0.65, y + d], [x + 0.65, top - d], [x2 - d, top - d], [x2 - d, y + d],
-                         [x + 1.1, y + d])
         self.say('So go around both meshes together. This loop misses the source completely.',
                  Create(path[0]), FadeIn(path[1]), run_time=3)
         self.say('The two meshes together are called a super-mesh.')
@@ -481,19 +520,8 @@ class DependentSupplies(BookScene):
     def construct(self):
         self.title('Mesh Analysis with Dependent Supplies')
 
-        x, x1, x2, y, m, top = -5.6, -3, -0.4, -2.5, -0.4, 1.6
-        r1 = resistor([x, y], [x, top], 'R_1', '6' + OHM, side=LEFT, size=29)
-        r2 = resistor([x, top], [x1, top], 'R_2', '2' + OHM)
-        r4 = resistor([x1, top], [x2, top], 'R_4', '8' + OHM)
-        r3 = resistor([x1, top], [x1, m], 'R_3', '4' + OHM, side=RIGHT, size=27, buff=0.15)
-        vs1 = source([x1, y], [x1, m], 'V_{S1}', '12' + V, side=RIGHT, size=27, buff=0.1)
-        r5 = resistor([x2, top], [x2, m], 'R_5', '4' + OHM, side=RIGHT, size=29, buff=0.15)
-        vs2 = source([x2, m], [x2, y], 'V_{S2}', '3V_x', side=RIGHT, size=29, buff=0.1, dependent=True)
-        vx = VGroup(polarity(r2, DOWN, COLORS['y'], distance=0.35),
-                    MathTex('V_x', font_size=32, color=COLORS['y']).next_to(r2.body, DOWN, buff=0.14))
-        c = VGroup(r1, r2, r3, r4, r5, vs1, vs2, wire([x, y], [x2, y]), vx)
-        i1 = mesh_current([x + 1.3, -0.5], 'I_1', COLORS['b'], radius=0.42, size=36)
-        i2 = mesh_current([x2 - 1.02, -0.5], 'I_2', COLORS['r'], radius=0.36, size=34)
+        c = dependent_circuit()
+        vs2, vx, i1, i2 = c.vs2, c.vx, c.i1, c.i2
         self.say('A dependent supply is controlled by a voltage or a current somewhere else in the circuit.',
                  FadeIn(c), run_time=2)
         self.say('The diamond is a voltage supply. It gives three times V sub X, the voltage across R two.',
@@ -594,4 +622,241 @@ class SuperDuperLoop(BookScene):
         self.say('Solve the three equations. I one is two milliamps, I two is six, and I three is two.',
                  LaggedStart(*[Write(q) for q in s], lag_ratio=0.3), run_time=2)
         self.say('As a check, six minus two is four, which is twice I one.', Indicate(k2, color=COLORS['y']))
+        self.finish()
+
+
+class System(VGroup):
+    """A matrix equation that starts empty and is filled in one entry at a time.
+
+    Entries use the same color letters as eq(). Row labels go on the left.
+    """
+
+    def __init__(self, labels, rows, unknowns, constants, at, size=36, h_buff=1.05):
+        super().__init__()
+        self.a = matrix(rows, size=size, h_buff=h_buff, v_buff=0.75)
+        self.x = matrix([[u] for u in unknowns], size=size, v_buff=0.75, align=ORIGIN)
+        self.b = matrix([[c] for c in constants], size=size, v_buff=0.75)
+        self.equal = MathTex('=', font_size=size)
+        line = VGroup(self.a, self.x, self.equal, self.b).arrange(RIGHT, buff=0.15)
+        columns = len(unknowns)
+        self.entries = [self.a.get_entries()[i*columns:(i + 1)*columns] for i in range(len(rows))]
+        self.labels = VGroup(*[Tex(text, font_size=28, color=GRAY_A) for text in labels])
+        for label, row in zip(self.labels, self.entries):
+            label.next_to(self.a, LEFT, buff=0.2).set_y(VGroup(*row).get_y())
+        self.add(line, self.labels)
+        self.move_to(at)
+
+    def empty(self):
+        """What to show before any numbers go in."""
+        return [FadeIn(self.labels), FadeIn(self.a.get_brackets()), FadeIn(self.x), FadeIn(self.equal),
+                FadeIn(self.b.get_brackets())]
+
+    def enter(self, row, column):
+        return FadeIn(self.entries[row][column], scale=1.6)
+
+    def right(self, row):
+        return FadeIn(self.b.get_entries()[row], scale=1.6)
+
+    def row(self, row):
+        return [self.enter(row, i) for i in range(len(self.entries[row]))] + [self.right(row)]
+
+
+def point_at(*parts):
+    """Flash the symbols of some parts in yellow."""
+    return [Indicate(p.body, color=COLORS['y'], scale_factor=1.35) for p in parts]
+
+
+class TheShortcut(BookScene):
+    def construct(self):
+        self.title('The Shortcut')
+
+        c = toy_circuit(x=-5.6, y=-2, width=2.6)
+        x, x1, x2, y, top = c.corners
+        mid = (y + top)/2
+        i1 = mesh_current([(x + x1)/2, mid], 'I_1', COLORS['r'], radius=0.45)
+        i2 = mesh_current([x2 - 0.98, mid], 'I_2', COLORS['b'], radius=0.34, size=32)
+        self.say('With practice, you can skip the algebra, and write the matrix straight from the circuit.',
+                 FadeIn(c), run_time=2)
+        self.say('There is one rule. All the mesh currents must go the same way. Here, both are clockwise.',
+                 Create(i1.arc), FadeIn(i1.label), Create(i2.arc), FadeIn(i2.label), run_time=2)
+        m = System(['KVL $I_1$', 'KVL $I_2$'], [['30', '-24'], ['-24', '48']], ['r:I_1', 'b:I_2'],
+                   ['21', '0'], at=[3.8, 0.9, 0])
+        self.say('We will write two K V L equations, so the matrix has two rows. Each row is one mesh.',
+                 *m.empty())
+
+        def ask(text, old=None):
+            new = Tex(text, font_size=30, color=COLORS['y']).move_to([3.8, 2.4, 0])
+            return new, [FadeIn(new)] + ([FadeOut(old)] if old else [])
+
+        q, show = ask('Resistors in mesh 1 with $I_1$: add them')
+        self.say('Go around mesh one. Which resistors carry I one? R one and R two. '
+                 'Six plus twenty-four is thirty.', *show, *point_at(c.r1, c.r2), m.enter(0, 0), run_time=2.5)
+        q, show = ask('Resistors in mesh 1 with $I_2$: subtract them', q)
+        self.say('Which of them also carry I two? Only R two. This time it is negative: minus twenty-four.',
+                 *show, *point_at(c.r2), m.enter(0, 1), run_time=2.5)
+        q, show = ask('Voltage rises in mesh 1', q)
+        self.say('Then the sources. Going clockwise, V S is a rise, so enter plus twenty-one.',
+                 *show, *point_at(c.vs), m.right(0), run_time=2.5)
+        q, show = ask('The same questions for mesh 2', q)
+        self.say('Now mesh two. It shares R two with I one, so enter minus twenty-four.',
+                 *show, *point_at(c.r2), m.enter(1, 0), run_time=2.5)
+        self.say('R two, R three and R four all carry I two. They add up to forty-eight.',
+                 *point_at(c.r2, c.r3, c.r4), m.enter(1, 1), run_time=2.5)
+        self.say('There are no sources in this mesh, so enter zero.', m.right(1))
+        s = stack(eq('r:I_1', '=', 'r:1.167' + A, size=42), eq('b:I_2', '=', r'b:583.3~\text{mA}', size=42),
+                  top=-1.0, x=3.3, gap=0.8)
+        self.say('Solve it, and the mesh currents are the same as before.', FadeOut(q), Write(s[0]),
+                 Write(s[1]))
+        diagonal = [m.entries[0][0], m.entries[1][1]]
+        others = [m.entries[0][1], m.entries[1][0]]
+        self.say('There is a pattern here. The numbers on the diagonal are positive.',
+                 *[Indicate(e, color=COLORS['y'], scale_factor=1.4) for e in diagonal])
+        self.say('The other two are negative, and they match, because both meshes share R two.',
+                 *[Indicate(e, color=COLORS['y'], scale_factor=1.4) for e in others])
+        self.finish()
+
+
+class ShortcutCurrentSources(BookScene):
+    def construct(self):
+        self.title('The Shortcut with Current Sources')
+
+        c = single_source_circuit()
+        self.say('The shortcut works with current sources too. The questions just change a little.',
+                 FadeIn(c), FadeIn(c.i1), FadeIn(c.i2))
+        m = System(['KVL $I_1$', 'KCL $I_S$'], [['10', '-6'], ['0', '-1']], ['b:I_1', 'r:I_2'],
+                   ['10', '5'], at=[3.8, 1.3, 0])
+        self.say('This circuit needs one K V L and one K C L, so there is a row for each.', *m.empty())
+        self.say('The K V L row is filled in just as before: ten, minus six, and ten volts.',
+                 LaggedStart(*m.row(0), lag_ratio=0.5), run_time=2.5)
+        self.say('For the K C L row, ask: does I one flow through the source? No, so enter zero.',
+                 *point_at(c.cs), m.enter(1, 0), run_time=2)
+        self.say('Does I two? Yes, but it goes against the source, so enter minus one.',
+                 Indicate(c.i2, color=COLORS['r'], scale_factor=1.25), m.enter(1, 1), run_time=2)
+        self.say('On the right, enter the current of the source: five amps.', m.right(1))
+        s = stack(eq('b:I_1', '=', 'b:-2' + A, size=42), eq('r:I_2', '=', 'r:-5' + A, size=42),
+                  top=-0.8, x=3.3, gap=0.8)
+        self.say('I one is minus two amps, and I two is minus five, as before.', Write(s[0]), Write(s[1]))
+        self.clear_all()
+
+        c = super_mesh_circuit()
+        m = System(['Super KVL', 'KCL $I_S$'], [['6', '14'], ['-1', '1']], ['b:I_1', 'r:I_2'],
+                   ['20', '6'], at=[3.8, 1.3, 0])
+        self.say('If two mesh currents share the source, the K V L goes around the super-mesh.',
+                 FadeIn(c), FadeIn(c.i1), FadeIn(c.i2), *m.empty(), run_time=1.5)
+        self.play(Create(c.path[0]), FadeIn(c.path[1]), run_time=1.5)
+        self.say('Follow the loop. R one carries I one, so enter six.',
+                 *point_at(c.r1), m.enter(0, 0))
+        self.say('R three and R four carry I two, so enter fourteen.',
+                 *point_at(c.r3, c.r4), m.enter(0, 1))
+        self.say('Both are positive, because both currents go the same way as the loop.',
+                 *[Indicate(e, color=COLORS['y'], scale_factor=1.4) for e in m.entries[0]])
+        self.say('And the source is a rise of twenty volts.', *point_at(c.vs), m.right(0))
+        self.say('In the K C L row, I one goes against the source, and I two goes with it. '
+                 'So: minus one, plus one, and six amps.', *point_at(c.cs),
+                 LaggedStart(*m.row(1), lag_ratio=0.5), run_time=3)
+        s = stack(eq('b:I_1', '=', 'b:-3.2' + A, size=42), eq('r:I_2', '=', 'r:2.8' + A, size=42),
+                  top=-0.8, x=3.3, gap=0.8)
+        self.say('The answers are the same again: minus three point two amps, and two point eight amps.',
+                 Write(s[0]), Write(s[1]))
+        self.finish()
+
+
+class AdvancedShortcut(BookScene):
+    def construct(self):
+        self.title('The Advanced Shortcut')
+
+        c = dependent_circuit()
+        self.say('With a dependent supply, the shortcut is easier to get wrong. '
+                 'Being right matters more than being fast.', FadeIn(c), FadeIn(c.i1), FadeIn(c.i2),
+                 run_time=2)
+        m = System(['KVL $I_1$', 'KVL $I_2$', '$V_x$'],
+                   [['12', '-4', '0'], ['-4', '16', '-3'], ['2', '0', '-1']],
+                   ['b:I_1', 'r:I_2', 'y:V_x'], ['-12', '12', '0'], at=[3.75, 1.2, 0], size=34, h_buff=0.85).scale(0.9)
+        self.say('There are two ways to do it. The first is to make V sub X a third unknown.', *m.empty(),
+                 Indicate(c.vx, color=COLORS['y']))
+        self.say('The row for mesh one is the usual kind: twelve, minus four, zero, and minus twelve.',
+                 LaggedStart(*m.row(0), lag_ratio=0.5), run_time=3)
+        self.say('In mesh two, the first two numbers are found as usual: minus four, and sixteen.',
+                 m.enter(1, 0), m.enter(1, 1))
+        self.say('The diamond is a rise of three V sub X. On the left side, that becomes minus three.',
+                 *point_at(c.vs2), m.enter(1, 2), run_time=2)
+        self.say('And V S one is a rise of twelve volts.', *point_at(c.vs1), m.right(1))
+        rule = eq('y:V_x', '=', '2', 'b:I_1', r'\quad\Rightarrow\quad', '2', 'b:I_1', '-', 'y:V_x', '=', '0',
+                  size=38).move_to([3.85, -0.7, 0])
+        self.say('The last row says that V sub X is two I one. So: two, zero, minus one, and zero.',
+                 Write(rule), LaggedStart(*m.row(2), lag_ratio=0.5), run_time=3)
+        s = stack(eq('b:I_1', '=', 'b:-947.4' + MA, size=38), eq('r:I_2', '=', 'r:157.9' + MA, size=38),
+                  eq('y:V_x', '=', 'y:-1.895' + V, size=38), top=-1.5, x=3.4, gap=0.65)
+        self.say('Solving the system gives all three unknowns at once.',
+                 *[Write(q) for q in s])
+        self.play(FadeOut(m, rule, s), run_time=0.7)
+
+        m = System(['KVL $I_1$', 'KVL $I_2$'], [['12', '-4'], ['10', '-16']], ['b:I_1', 'r:I_2'],
+                   ['-12', '-12'], at=[3.85, 1.5, 0])
+        self.say('The second way is a hybrid. Use the shortcut, but only where there is no dependent supply.',
+                 *m.empty())
+        self.say('So mesh one is filled in as before.', LaggedStart(*m.row(0), lag_ratio=0.5))
+        e = eq('V_{S1}', '-', '(', 'r:I_2', '-', 'b:I_1', ')', 'R_3', '-', 'r:I_2', 'R_4', '-', 'r:I_2', 'R_5',
+               '+', '3', '(', '2', 'b:I_1', ')', '=', '0', size=31)
+        e.shift(np.array([6.35, -0.4, 0]) - equals(e).get_center())
+        self.say('Write out mesh two by hand, with two I one in place of V sub X.', Write(e), run_time=2)
+        n = eq('10', 'b:I_1', '-', '16', 'r:I_2', '=', '-12', size=38)
+        n.shift(np.array([4.6, -1.15, 0]) - equals(n).get_center())
+        self.say('Group the terms, and copy the numbers into the second row.', Write(n),
+                 LaggedStart(*m.row(1), lag_ratio=0.5), run_time=2.5)
+        s = stack(eq('b:I_1', '=', 'b:-947.4' + MA, size=40), eq('r:I_2', '=', 'r:157.9' + MA, size=40),
+                  top=-2.05, x=3.4, gap=0.75)
+        self.say('The mesh currents are the same. The hybrid is a little slower, but easier to get right.',
+                 Write(s[0]), Write(s[1]))
+        self.finish()
+
+
+class Strategy(BookScene):
+    PLAN = ((0, '1. How many meshes?'),
+            (0, '2. Any current supplies?'),
+            (1, 'In one mesh: KCL instead of its KVL'),
+            (1, 'Between two meshes: KCL, and KVL around the super-mesh'),
+            (0, '3. Any dependent supplies?'),
+            (0, '4. Write the equations'),
+            (0, '5. Solve the system'),
+            (0, '6. Find what you were asked for'),
+            (1, 'A current: add up the mesh currents'),
+            (1, "A resistor's voltage: its current, then Ohm's law"),
+            (1, 'Any other voltage: KVL'))
+
+    def construct(self):
+        self.title('Strategy for Mesh Analysis')
+
+        lines = VGroup()
+        for i, (level, text) in enumerate(self.PLAN):
+            line = Tex(text, font_size=32 if level else 40)
+            start = np.array([-4.6 + 0.8*level, 2.5 - 0.53*i, 0])
+            line.shift(start - line[0][0].get_corner(DL))
+            lines.add(line)
+        self.last = None
+
+        def show(i):
+            old, self.last = self.last, lines[i]
+            color = COLORS['y']
+            return [FadeIn(lines[i].set_color(color), shift=RIGHT*0.3)] + (
+                [old.animate.set_color(WHITE)] if old else [])
+
+        self.say('Before you write anything, look at the circuit and make a plan.')
+        self.say('First, count the meshes. That is how many unknowns you have, '
+                 'and how many equations you need.', *show(0))
+        self.say('Second, look for current supplies. Each one gives you a K C L equation.', *show(1))
+        self.say('If a supply is in just one mesh, skip the K V L for that mesh.', *show(2))
+        self.say('If it is between two meshes, write the K V L around both of them: a super-mesh.', *show(3))
+        self.say('Third, look for dependent supplies. Write what controls them using the mesh currents.',
+                 *show(4))
+        self.say('Fourth, write the equations. Be careful with the signs, and the order of the terms.',
+                 *show(5))
+        self.say('Fifth, solve the system, any way you like.', *show(6))
+        self.say('Last, use the mesh currents to find what you were asked for.', *show(7))
+        self.say('For a current, add up the mesh currents that touch the arrow, with their signs.', *show(8))
+        self.say("For the voltage across a resistor, find its current, then use Ohm's law.", *show(9))
+        self.say('For any other voltage, such as across a current supply, write a K V L equation '
+                 'and solve for it.', *show(10))
+        self.say('It is the same plan every time. That is what makes mesh analysis a method.',
+                 lines[10].animate.set_color(WHITE))
         self.finish()
