@@ -29,6 +29,10 @@ We often refer to mesh analysis as a _method_ of analysis as that is the goal of
 
 ## Relating Circuit Values to Mesh Currents
 
+```{animation} _FAXD-jeSE8
+Relating circuit values to mesh currents
+```
+
 The unknowns in this case are the currents flowing around each mesh of the circuit. Let's take a step back and first use the mesh current to find expressions for other values in the circuit. It's a bit of make-believe to begin with but it will help as we develop the method. Let's pretend we already know the mesh currents and want to use them to determine other currents and voltages in the circuit.
 
 ### Currents
@@ -222,6 +226,10 @@ $$
 
 ## Our First Toy Problem
 
+```{animation} nIaqa3on3h4
+Our first toy problem
+```
+
 Applying the fundamental laws (Ohm's, KVL, KCL) in the haphazard manner demonstrated in Section \ref{sec_MacGyver} leaves the desire for a more methodical approach to circuit analysis. The first of the two methods we consider is Mesh Analysis. We should build off of a simple example as we explore Mesh Analysis. The first example in this section is solvable using previous methods but will serve to increase our confidence in the new method.
 
 Find $V_A$
@@ -308,6 +316,10 @@ $$V_A=V_S\left[\frac{(R_{3}+R_{4})\|R_{2}}{((R_{3}+R_{4})\|R_{2})+R_{1}}\right]=
 Seat of the pants analysis tells us that $V_A$ is $14~\text{V}$. Let's keep this result in mind for the next few sections
 
 ## The Steps
+
+```{animation} HU5ZQ4_g9hM
+The steps of mesh analysis
+```
 
 I'm going to list the steps here as reference. Use these steps as we walk through the next example. [A more complete summary is included at the end of the chapter.](subsection-mesh-strategy)
 
@@ -578,6 +590,10 @@ $$V_B=I_2R_4=(583.3~\text{mA})(10~\Omega)=5.833~\text{V}$$
 
 ## Mesh Analysis with Multiple Sources
 
+```{animation} Fv9FPwj5Bvg
+Mesh analysis with multiple sources
+```
+
 I mentioned before that mesh analysis can be used to analyze circuits with multiple sources. The same steps are applied with no alteration. Let's look at a quick example
 
 ```{code-cell} ipython3
@@ -811,6 +827,10 @@ Let's examine two cases of circuits that have current supplies and perform Mesh 
 
 ### Current Sources with a Single Mesh Current
 
+```{animation} o8WCqDznbz8
+A current source with a single mesh current
+```
+
 The first case is a current supply that is only affected by a single mesh current. But before we write the KCL for that current supply consider the types and quantities of equations that you will write to find the unknown mesh currents. For each current supply write a KCL equation, only one in the case if the next example. A total of 2 equations are required since we have two unknown mesh currents. That leaves 1 KVL to have a fully-determined system.
 
 Let's find the mesh currents in this example circuit:
@@ -909,6 +929,10 @@ $$\left[ \begin{array}{cc}
 
 ### Current Sources with Multiple Mesh Currents
 
+```{animation} QWCN5tjM7jA
+Super-meshes
+```
+
 The case of current supplies that are affected by multiple mesh currents varies only slightly from the previous example where a current supply is affected by a single mesh current. We still write a KCL for this current supply. The change comes while writing the KVL. Neither of the individual meshes will allow you to write a KVL in terms of the unknown mesh currents since both meshes contain the current supply. Therefore you will have to write the KVL around the two meshes taken together. Recall that Kirchhoff stated that the algebraic sum of voltages around a **loop** is zero. The path around the two meshes taken together is a loop and the voltages will sum to zero.
 
 Let's look at an example.
@@ -920,7 +944,7 @@ Let's look at an example.
 
 
 with schemdraw.Drawing(file='mesh-super.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
@@ -937,7 +961,7 @@ with schemdraw.Drawing(file='mesh-super.svg') as d:
 
 
 with schemdraw.Drawing(file='mesh-super-annotated.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω').label(('+','','-'),loc='bottom',color='blue'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω').label(('+','','-'),loc='bottom',color='red'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').label(('+','','-'),loc='top',color='red').length(4))
@@ -1126,6 +1150,10 @@ $$\left[ \begin{array}{ccc}
 `````
 
 ## Mesh Analysis with Dependent Supplies
+
+```{animation} jF6VcbHajgE
+Mesh analysis with a dependent supply
+```
 
 I often describe dependent supplies as the one component we've covered thus far that I cannot pull out of a draw and put in your hands. Nevertheless, dependent supplies play an important role in analysis of modern electronics. Every transistor is modeled with a dependent supply during analysis. If you have a smart phone in your pocket right now, you have between one billion and two billion dependent supplies with you right now. Maybe you're even using them to read this!
 
@@ -1318,6 +1346,10 @@ with schemdraw.Drawing(file='mesh-dependent-supers-annotated-supermesh.svg') as 
 
 Dependent supplies can also affect the KCL equations. Here is an example of that case:
 
+```{animation} 5m_hInjRW2A
+The super-duper loop
+```
+
 `````{admonition} Example
 :name: ex:mesh-dependent-supers
 Find the mesh currents
@@ -1409,6 +1441,10 @@ Mesh Analysis can be performed quickly in some cases. I am not inviting you to f
 We can use mesh analysis on some problems by writing values directly into the matrix. In order to do this we must label all mesh currents in the same direction. I have the habit of marking all mesh currents in the clockwise direction but it works equally well in the counter-clockwise direction. This is not a requirement for Mesh Analysis but it makes this shortcut much less error-prone.
 
 ### Basic Shortcut
+
+```{animation} uukXMWbpomw
+The shortcut
+```
 
 I'm comfortable using the shortcut on problems without dependent supplies. It is not impossible to use the shortcut on circuits with dependent supplies but I tend to slow down and make sure everything ends up in the right place for those circuits. I'll address use of the shortcut for those problems in the next section. Here we'll limit the discussion to those circuits without dependent supplies.
 
@@ -1745,6 +1781,10 @@ $$ \begin{array}{c}
 
 We can handle circuits that have current supplies using a similar approach. Let's start with the circuit from {ref}`ex:mesh-current-supply`, which has a current supply that is **not** a super-mesh.
 
+```{animation} gHXGU2vjtTY
+The shortcut with current sources
+```
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -1822,7 +1862,7 @@ If current supplies are present in a circuit it is possible they create a super-
 
 
 with schemdraw.Drawing(file='mesh-super-shortcut.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
@@ -1840,7 +1880,7 @@ with schemdraw.Drawing(file='mesh-super-shortcut.svg') as d:
 
 
 with schemdraw.Drawing(file='mesh-super-shortcut1.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
@@ -1883,11 +1923,11 @@ name: mesh-super-shortcut1
 ---
 ```
 
-As we fill in the super KVL rwo we only consider components on this path. The KVL questions change form slightly to take into consideration the super-loop.
+As we fill in the super KVL row we only consider components on this path. The KVL questions change form slightly to take into consideration the super-loop.
 
 1. **What passive components does the dotted path cross that have $I_1$ flowing through them?** For this circuit the answer $R_1$. We add the values of the resistors (on in this case) and put the sum in the matrix. Since we are considering the super-KVL and $I_1$ is part of the super-loop we enter it as a positive number. Here we will enter 6.
 2. **What passive components does the dotted path cross that have $I_2$ flowing through them?** For this circuit $R_3$ and $R_4$ meet this criterion. We again add the values and enter it in the matrix. Since we are considering the super-KVL and $I_2$ is part of the super-loop we enter it as a positive number. Here we will enter 14.
-3. **Do we cross any voltage supplies?** } There are no voltage supplies on this mesh. Therefore we enter a +20 in the 2x1 vector.
+3. **Do we cross any voltage supplies?** We cross the 20 V supply, and it is a rise. Therefore we enter a +20 in the 2x1 vector.
 
 $$\begin{array}{c}
 \text{Super KVL}\\
@@ -1899,7 +1939,7 @@ $$\begin{array}{c}
 
 We ask identical questions to fill in the super-KCL. Look back at the KCL questions from the previous examples to convince yourself.
 
-1. Does $I_1$ flow through the current supply?} For this circuit the answer is yes which leads to a follow-up question: **Does the mesh current flow with or against the direction of the current supply?** In this circuit $I_1$ flows against the flow of $I_S$. Since is in the KCL equation the coefficient will have a magnitude of 1. Since it flows against the supply current it will be negative. We enter -1 for this entry.
+1. **Does $I_1$ flow through the current supply?** For this circuit the answer is yes which leads to a follow-up question: **Does the mesh current flow with or against the direction of the current supply?** In this circuit $I_1$ flows against the flow of $I_S$. Since is in the KCL equation the coefficient will have a magnitude of 1. Since it flows against the supply current it will be negative. We enter -1 for this entry.
 2. **Does $I_2$ flow through the current supply?** For this circuit the answer is yes which leads to a follow-up question: **Does the mesh current flow with or against the direction of the current supply?** In this circuit $I_2$ flows with the flow of $I_S$. Since is in the KCL equation the coefficient will have a magnitude of 1. Since it flows with the supply current it will be positive. We enter +1 for this entry.
 
 The right hand side of the KCL is simply the value of the regulated current. Here is the system filled in and ready to solve:
@@ -2039,6 +2079,10 @@ $$\begin{array}{c}
 `````
 
 ### Advanced Shortcut
+
+```{animation} 17y8xLT1F2Q
+The advanced shortcut
+```
 
 I want you to read the word "Advanced" and think to yourself: I could very well screw this up. Our primary goal is to analyze the circuit correctly. Speed is only a secondary goal.
 
@@ -2351,6 +2395,10 @@ More consistent results!  Check against the previous two solutions for this circ
 (subsection-mesh-strategy)=
 
 ## Strategy for Mesh Analysis
+
+```{animation} Jy-staOqEUE
+Strategy for mesh analysis
+```
 
 The examples I've worked are intended to teach you how to deal with the little oddities that arise when performing mesh analysis. If you master these you will be able to analyze most linear electric circuits. I've also shown you how to use the "shortcut" to perform mesh analysis quickly. With practice you may be able to analyze most circuits simply by looking at the circuit and using your calculator to build the system of equations.
 
