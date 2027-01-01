@@ -207,13 +207,13 @@ $$
 ````{admonition} Find $I_b$ quickly and accurately
 :class: tip, dropdown
 1. Does the $I_1$ touch $I_b$? Yes.  Does it travel in the same or opposite direction?  Same.  Therefore, add a $+I_1$ to the expression for $I_b$.
-2. Does the $I_2$ touch $I_b$? No.  Therefore, there is no $I_3$ term in the expression for $I_b$.
+2. Does the $I_2$ touch $I_b$? No.  Therefore, there is no $I_2$ term in the expression for $I_b$.
 3. Does the $I_3$ touch $I_b$? Yes.  Does it travel in the same or opposite direction?  Opposite.  Therefore, add a $-I_3$ to the expression for $I_b$.
 
 Altogether we can write the expression for $I_b$ as
 
 $$
-I_b=I_1-I_2
+I_b=I_1-I_3
 $$
 ````
 
@@ -588,11 +588,11 @@ I mentioned before that mesh analysis can be used to analyze circuits with multi
 
 with schemdraw.Drawing(file='mesh-multiple-sources.svg') as d:
     d.config(unit=4)
-    d += (Vs := elm.SourceV().up().label('$V_S$\n12 V'))
+    d += (Vs := elm.SourceV().up().label('$V_{S1}$\n12 V'))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n12Ω'))
-    d += (R2 := elm.Resistor().at(R1.end).down())
-    d += (R4 := elm.SourceV().at(R3.end).down().label('$I_S$\n8V').reverse())
+    d += (R2 := elm.Resistor().at(R1.end).down().label('$R_2$\n12Ω'))
+    d += (R4 := elm.SourceV().at(R3.end).down().label('$V_{S2}$\n8V').reverse())
     d += elm.Line().left().tox(R1.start)
     d += elm.GroundSignal()
     d += (nodeA := elm.Dot().at(R1.end).label('A',loc='top'))
@@ -607,11 +607,11 @@ with schemdraw.Drawing(file='mesh-multiple-sources.svg') as d:
 
 with schemdraw.Drawing(file='mesh-multiple-sources-annotated.svg') as d:
     d.config(unit=4)
-    d += (Vs := elm.SourceV().up().label('$V_S$\n12 V'))
+    d += (Vs := elm.SourceV().up().label('$V_{S1}$\n12 V'))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω').label(('+','','-'),loc='bottom',color='red'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n12Ω').label(('-','','+'),loc='bottom',color='blue'))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_2$\n12Ω').label(('+','','-'),loc='top',color='red').label(('+','','-'),loc='bottom',color='blue'))
-    d += (R4 := elm.SourceV().at(R3.end).down().label('$I_S$\n8V').reverse())
+    d += (R4 := elm.SourceV().at(R3.end).down().label('$V_{S2}$\n8V').reverse())
     d += elm.Line().left().tox(R1.start)
     d += elm.GroundSignal()
     d += (nodeA := elm.Dot().at(R1.end).label('A',loc='top'))
@@ -689,7 +689,7 @@ $$
 
 or simply a matrix form of Ohm's Law
 
-$$\boldsymbol{VR}^{-1}=\frac{\boldsymbol{V}}{\boldsymbol{R}}=\boldsymbol{I}$$
+$$\boldsymbol{R}^{-1}\boldsymbol{V}=\boldsymbol{I}$$
 
 More complex circuits might have additional meshes. Mesh analysis can be applied in these cases simply by adding additional mesh currents and additional corresponding KVL equations.
 
@@ -1560,11 +1560,11 @@ I'm not going to explicitly state the questions for the next example. Try to use
 
 with schemdraw.Drawing(file='mesh-multiple-sources-shortcut.svg') as d:
     d.config(unit=4)
-    d += (Vs := elm.SourceV().up().label('$V_S$\n12 V'))
+    d += (Vs := elm.SourceV().up().label('$V_{S1}$\n12 V'))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n12Ω'))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_2$\n12Ω'))
-    d += (R4 := elm.SourceV().at(R3.end).down().label('$I_S$\n8V').reverse())
+    d += (R4 := elm.SourceV().at(R3.end).down().label('$V_{S2}$\n8V').reverse())
     d += elm.Line().left().tox(R1.start)
     d += elm.GroundSignal()
     d += (nodeA := elm.Dot().at(R1.end).label('A',loc='top'))
@@ -1581,11 +1581,11 @@ with schemdraw.Drawing(file='mesh-multiple-sources-shortcut.svg') as d:
 
 with schemdraw.Drawing(file='mesh-multiple-sources-shortcut1.svg') as d:
     d.config(unit=4)
-    d += (Vs := elm.SourceV().up().label('$V_S$\n12 V'))
+    d += (Vs := elm.SourceV().up().label('$V_{S1}$\n12 V'))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n12Ω'))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_2$\n12Ω',loc='bottom'))
-    d += (R4 := elm.SourceV().at(R3.end).down().label('$I_S$\n8V').reverse())
+    d += (R4 := elm.SourceV().at(R3.end).down().label('$V_{S2}$\n8V').reverse())
     d += elm.Line().left().tox(R1.start)
     d += elm.GroundSignal()
     d += (nodeA := elm.Dot().at(R1.end).label('A',loc='top'))
@@ -1607,11 +1607,11 @@ with schemdraw.Drawing(file='mesh-multiple-sources-shortcut1.svg') as d:
 
 with schemdraw.Drawing(file='mesh-multiple-sources-shortcut2.svg') as d:
     d.config(unit=4)
-    d += (Vs := elm.SourceV().up().label('$V_S$\n12 V'))
+    d += (Vs := elm.SourceV().up().label('$V_{S1}$\n12 V'))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n12Ω'))
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_2$\n12Ω',loc='top'))
-    d += (R4 := elm.SourceV().at(R3.end).down().label('$I_S$\n8V',loc='bottom').reverse())
+    d += (R4 := elm.SourceV().at(R3.end).down().label('$V_{S2}$\n8V',loc='bottom').reverse())
     d += elm.Line().left().tox(R1.start)
     d += elm.GroundSignal()
     d += (nodeA := elm.Dot().at(R1.end).label('A',loc='top'))
