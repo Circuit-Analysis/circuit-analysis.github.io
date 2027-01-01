@@ -7,12 +7,20 @@ introduction/requirements.txt):
     cd animations/chapter-6
     manim -a main.py            (add -ql for a quick, low quality preview)
 
-The videos go in the chapter's media folder. Next to each video is an .srt
+The videos go in the chapter's media folder. Their names start with the chapter
+and the scene's place in main.py, such as 06_01_WhatIsALinearSystem.mp4, so keep
+the scenes in the order of the book. Next to each video is an .srt
 file with the narration and its timing, for captions or a voice-over script.
+See voice.py for how to add the voice.
 """
+import inspect
+import re
+from pathlib import Path
+
 from manim import *
 
 from introduction.main import CircuitAnalysisBase
+from voice import length, speak
 
 # The book's colors, in shades that show up on a black background
 COLORS = {'g': GREEN_C, 'b': BLUE_C, 'r': RED_C, 'y': YELLOW_C, 'd': GRAY_B}
@@ -95,22 +103,42 @@ def matrix(rows, size=44, h_buff=1.0, v_buff=0.7, align=DR):
 class BookScene(CircuitAnalysisBase):
     """A scene for one section of the book."""
 
+    def __init__(self, *args, **kwargs):
+        config.output_file = self.video_name()
+        super().__init__(*args, **kwargs)
+
+    @classmethod
+    def video_name(cls):
+        """Number the video by chapter and by its place in the chapter's file."""
+        path = Path(inspect.getfile(cls))
+        chapter = path.parent.name.removeprefix('chapter-').zfill(2)
+        scenes = re.findall(r'^class (\w+)\(BookScene\)', path.read_text(encoding='utf-8'), re.M)
+        return f'{chapter}_{scenes.index(cls.__name__) + 1:02d}_{cls.__name__}'
+
     def title(self, text, duration=3.5):
         """Fly the section title in and out, then keep it small at the top."""
         scale = min(1.5, 12/Text(text).width)
         big, blue = self.define_objects(Text, Text, text, scale)
-        self.add_subcaption(text, duration=duration)
+        self.narrate(text, duration)
         self.fly_in(big, blue, duration)
         self.heading = Text(text, font_size=28, color=GRAY_B).to_edge(UP, buff=0.35)
         self.play(FadeIn(self.heading), run_time=0.5)
+
+    def narrate(self, text, duration):
+        """Add the caption, and the voice if there is one. Returns the time it takes."""
+        clip = speak(text)
+        if clip:
+            duration = length(clip)
+            self.add_sound(str(clip))
+        self.add_subcaption(text, duration=duration)
+        return duration
 
     def say(self, text, *animations, run_time=1.5):
         """Play animations while a line of narration is spoken.
 
         The scene waits until there has been time to say the whole line.
         """
-        duration = max(len(text.split())/WORDS_PER_SECOND, 1.5)
-        self.add_subcaption(text, duration=duration)
+        duration = self.narrate(text, max(len(text.split())/WORDS_PER_SECOND, 1.5))
         if animations:
             run_time = min(run_time, duration)
             self.play(*animations, run_time=run_time)
