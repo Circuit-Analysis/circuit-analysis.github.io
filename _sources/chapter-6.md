@@ -27,6 +27,10 @@ kernelspec:
 
 ## What is a linear system?
 
+```{animation} q9mDFXgXUHY
+What is a linear system?
+```
+
 In this book, a linear system is a series of equations. The equations have one or more unknowns (AKA variables). Each unknown probably has a scaling factor (coefficient). And each equation also probably has a constant associated with it.
 
 ````{admonition} Example
@@ -51,6 +55,10 @@ have
 ````
 
 ## Why are we interested?
+
+```{animation} PmLdTMzMv5k
+Why are we interested?
+```
 
 Linear equations like [](eq:lin1) are useful in circuit analysis, because they crop up when applying the Mesh Analysis and Nodal Analysis techniques we will meet shortly in Chapters {ref}`content:chapter:mesh` and {ref}`content:chapter:nodal`.
 
@@ -109,6 +117,10 @@ There are several ways to solve linear systems of simultaneous equations. We wil
 
 ### Substitution
 
+```{animation} 6wfqePIA93Q
+Solving by substitution
+```
+
 Substitution involves manipulating one of the equations so that a single unknown is on the left side of the equation, and all the others are on the right. Then we can replace all instances of this unknown in the remaining equations to reduce their complexity.
 
 %%%%
@@ -155,6 +167,10 @@ And to check that our first equation is satisfied, we can substitute all values 
 ```
 
 ### Elimination
+
+```{animation} QaoPO6_F_XY
+Solving by elimination
+```
 
 Elimination involves adding or subtracting the equations we have so that one or more of the unknowns is eliminated. Once we've eliminated all but one of the unknowns, we can then solve the problem with the remaining single unknown like we did in {ref}`ex:lumber1`.
 
@@ -213,6 +229,10 @@ as in [the substitution example](ex:subst), and we can back substitute into the 
 ```
 
 ### Matrix Inverse
+
+```{animation} WC3IunE5wMw
+Solving with matrices
+```
 
 Matrices and vectors can be used to write linear systems in a shorthand notation.
 
@@ -468,6 +488,10 @@ Then we can solve the equations using any one of the following:
 
 ## Solving Linear Systems with Complex Coefficients on TI-83 / TI-84 Calculators
 
+```{animation} 1STWO3FIhrc
+Complex coefficients on a TI-83 or TI-84
+```
+
 Some calculators, like the TI-83 or TI-84, only allow matrices with real-valued entries. For circuit analysis of capacitive or inductive impedances, we need to work with complex-valued matrices.
 
 It's possible to use these calculators to deal with complex-valued matrices, but we have to use a trick: each complex number must be replaced by a $2 \times 2$ matrix as indicated below.
@@ -485,7 +509,7 @@ For example, let's find the $\tt rref$ of the following complex-valued matrix eq
     \left[ \begin{array}{c} I_1 \\ I_2 \end{array} \right] &= \left[ \begin{array}{c} -8 \angle{55^\circ} \\ 0 \end{array} \right] \\ &= \left[ \begin{array}{c} -4.5886 -\jmath 6.5532 \\ 0 \end{array} \right]
 \end{align*}
 
-To use $\tt rref$ we need to augment the square matrix on the left with the vector on the left.
+To use $\tt rref$ we need to augment the square matrix on the left with the vector on the right.
 
 $
 \left[ \begin{array}{ccc} 7-\jmath10 & -7 & -4.5886 -\jmath 6.5532 \\ -7 & 10+\jmath6 & 0 \end{array} \right]
@@ -506,10 +530,10 @@ The result of the $\tt rref$ of this matrix is then:
 $
 \left[
 \begin{array}{cccccc}
-1.00& 0& 0& 0& 0.3641& 1.5177\\
-0& 1.00& 0& 0& -1.5177& 0.3641\\
-0& 0& 1.00& 0& -0.2813& 0.8936\\
-0& 0& 0& 1.00& -0.8936& -0.2813
+1.00& 0& 0& 0& 0.4903& 0.7979\\
+0& 1.00& 0& 0& -0.7979& 0.4903\\
+0& 0& 1.00& 0& 0.0059& 0.5621\\
+0& 0& 0& 1.00& -0.5621& 0.0059
 \end{array}
 \right]
 $

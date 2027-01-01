@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,11 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d4b576fb" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -452,7 +452,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Review of Solving Linear Systems</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -485,12 +485,14 @@
 <span id="content-chapter-linearsystems"></span><h1>Review of Solving Linear Systems<a class="headerlink" href="#review-of-solving-linear-systems" title="Link to this heading">#</a></h1>
 <section id="what-is-a-linear-system">
 <span id="index-0"></span><h2>What is a linear system?<a class="headerlink" href="#what-is-a-linear-system" title="Link to this heading">#</a></h2>
-<p>In this book, a linear system is a series of equations. The equations have one or more unknowns (AKA variables). Each unknown probably has a scaling factor (coefficient). And each equation also probably has a constant associated with it.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/q9mDFXgXUHY?rel=0"
+ title="Animation: What is a linear system?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>In this book, a linear system is a series of equations. The equations have one or more unknowns (AKA variables). Each unknown probably has a scaling factor (coefficient). And each equation also probably has a constant associated with it.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example 6.1</p>
 <p>For example, the equations:</p>
 <div class="math notranslate nohighlight" id="equation-eq-lin1">
-<span class="eqno">(4)<a class="headerlink" href="#equation-eq-lin1" title="Link to this equation">#</a></span>\[\begin{split}\begin{align*}
+<span class="eqno">(6.1)<a class="headerlink" href="#equation-eq-lin1" title="Link to this equation">#</a></span>\[\begin{split}\begin{align*}
 \green{x} + \green{y} + \green{z} &amp;= \blue{1}\\
 2\green{x} + 3\green{y} + 4\green{z} &amp;= \blue{2}\\
 6\green{x} + 7\green{y} + 8\green{z} &amp;= \blue{3}
@@ -509,7 +511,9 @@
 </section>
 <section id="why-are-we-interested">
 <h2>Why are we interested?<a class="headerlink" href="#why-are-we-interested" title="Link to this heading">#</a></h2>
-<p>Linear equations like <a class="reference internal" href="#equation-eq-lin1">(4)</a> are useful in circuit analysis, because they crop up when applying the Mesh Analysis and Nodal Analysis techniques we will meet shortly in Chapters <a class="reference internal" href="chapter-7.html#content-chapter-mesh"><span class="std std-ref">Mesh Analysis</span></a> and <a class="reference internal" href="chapter-8.html#content-chapter-nodal"><span class="std std-ref">Nodal Analysis</span></a>.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/PmLdTMzMv5k?rel=0"
+ title="Animation: Why are we interested?" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Linear equations like <a class="reference internal" href="#equation-eq-lin1">(6.1)</a> are useful in circuit analysis, because they crop up when applying the Mesh Analysis and Nodal Analysis techniques we will meet shortly in Chapters <a class="reference internal" href="chapter-7.html#content-chapter-mesh"><span class="std std-ref">Mesh Analysis</span></a> and <a class="reference internal" href="chapter-8.html#content-chapter-nodal"><span class="std std-ref">Nodal Analysis</span></a>.</p>
 <p>However, many real world problems (outside of circuit analysis) can be solved by applying linear systems.</p>
 <div class="admonition-example admonition" id="ex-lumber1">
 <p class="admonition-title">Example 6.2</p>
@@ -546,7 +550,9 @@
 <p id="index-1">There are several ways to solve linear systems of simultaneous equations. We will talk about three of them: elimination, substitution, and matrix inverse. The first two can be done using linear algebra and manipulating equations. The third is very useful if you have a calculator capable of doing matrix math.</p>
 <section id="substitution">
 <h3>Substitution<a class="headerlink" href="#substitution" title="Link to this heading">#</a></h3>
-<p>Substitution involves manipulating one of the equations so that a single unknown is on the left side of the equation, and all the others are on the right. Then we can replace all instances of this unknown in the remaining equations to reduce their complexity.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/6wfqePIA93Q?rel=0"
+ title="Animation: Solving by substitution" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Substitution involves manipulating one of the equations so that a single unknown is on the left side of the equation, and all the others are on the right. Then we can replace all instances of this unknown in the remaining equations to reduce their complexity.</p>
 <div class="admonition-example admonition" id="ex-subst">
 <p class="admonition-title">Example 6.4</p>
 <p>Let’s revisit the equations we had in <a class="reference internal" href="#ex-lumber2"><span class="std std-ref">Example 6.3</span></a>.</p>
@@ -580,7 +586,9 @@
 </section>
 <section id="elimination">
 <h3>Elimination<a class="headerlink" href="#elimination" title="Link to this heading">#</a></h3>
-<p>Elimination involves adding or subtracting the equations we have so that one or more of the unknowns is eliminated. Once we’ve eliminated all but one of the unknowns, we can then solve the problem with the remaining single unknown like we did in <a class="reference internal" href="#ex-lumber1"><span class="std std-ref">Example 6.2</span></a>.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/QaoPO6_F_XY?rel=0"
+ title="Animation: Solving by elimination" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Elimination involves adding or subtracting the equations we have so that one or more of the unknowns is eliminated. Once we’ve eliminated all but one of the unknowns, we can then solve the problem with the remaining single unknown like we did in <a class="reference internal" href="#ex-lumber1"><span class="std std-ref">Example 6.2</span></a>.</p>
 <div class="admonition-example admonition" id="ex-elim">
 <p class="admonition-title">Example 6.5</p>
 <p>Let’s revisit the equations we had in <a class="reference internal" href="#ex-lumber2"><span class="std std-ref">Example 6.3</span></a>.</p>
@@ -631,7 +639,9 @@
 </section>
 <section id="matrix-inverse">
 <h3>Matrix Inverse<a class="headerlink" href="#matrix-inverse" title="Link to this heading">#</a></h3>
-<p>Matrices and vectors can be used to write linear systems in a shorthand notation.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/WC3IunE5wMw?rel=0"
+ title="Animation: Solving with matrices" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Matrices and vectors can be used to write linear systems in a shorthand notation.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example 6.6</p>
 <p>As with the elimination technique, we need to get all equations into a similar form with all the unknowns on the left and the constants on the right.</p>
@@ -851,7 +861,9 @@
 </section>
 <section id="solving-linear-systems-with-complex-coefficients-on-ti-83-ti-84-calculators">
 <h2>Solving Linear Systems with Complex Coefficients on TI-83 / TI-84 Calculators<a class="headerlink" href="#solving-linear-systems-with-complex-coefficients-on-ti-83-ti-84-calculators" title="Link to this heading">#</a></h2>
-<p>Some calculators, like the TI-83 or TI-84, only allow matrices with real-valued entries. For circuit analysis of capacitive or inductive impedances, we need to work with complex-valued matrices.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/1STWO3FIhrc?rel=0"
+ title="Animation: Complex coefficients on a TI-83 or TI-84" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>Some calculators, like the TI-83 or TI-84, only allow matrices with real-valued entries. For circuit analysis of capacitive or inductive impedances, we need to work with complex-valued matrices.</p>
 <p>It’s possible to use these calculators to deal with complex-valued matrices, but we have to use a trick: each complex number must be replaced by a <span class="math notranslate nohighlight">\(2 \times 2\)</span> matrix as indicated below.</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}
@@ -866,7 +878,7 @@ a + \jmath b \rightarrow \left[ \begin{array}{cc} a &amp; -b \\ b &amp; a\end{ar
     \end{array} \right]
     \left[ \begin{array}{c} I_1 \\ I_2 \end{array} \right] &amp;= \left[ \begin{array}{c} -8 \angle{55^\circ} \\ 0 \end{array} \right] \\ &amp;= \left[ \begin{array}{c} -4.5886 -\jmath 6.5532 \\ 0 \end{array} \right]
 \end{align*}\]</div>
-<p>To use <span class="math notranslate nohighlight">\(\tt rref\)</span> we need to augment the square matrix on the left with the vector on the left.</p>
+<p>To use <span class="math notranslate nohighlight">\(\tt rref\)</span> we need to augment the square matrix on the left with the vector on the right.</p>
 <p><span class="math notranslate nohighlight">\(
 \left[ \begin{array}{ccc} 7-\jmath10 &amp; -7 &amp; -4.5886 -\jmath 6.5532 \\ -7 &amp; 10+\jmath6 &amp; 0 \end{array} \right]
 \)</span></p>
@@ -882,10 +894,10 @@ a + \jmath b \rightarrow \left[ \begin{array}{cc} a &amp; -b \\ b &amp; a\end{ar
 <p><span class="math notranslate nohighlight">\(
 \left[
 \begin{array}{cccccc}
-1.00&amp; 0&amp; 0&amp; 0&amp; 0.3641&amp; 1.5177\\
-0&amp; 1.00&amp; 0&amp; 0&amp; -1.5177&amp; 0.3641\\
-0&amp; 0&amp; 1.00&amp; 0&amp; -0.2813&amp; 0.8936\\
-0&amp; 0&amp; 0&amp; 1.00&amp; -0.8936&amp; -0.2813
+1.00&amp; 0&amp; 0&amp; 0&amp; 0.4903&amp; 0.7979\\
+0&amp; 1.00&amp; 0&amp; 0&amp; -0.7979&amp; 0.4903\\
+0&amp; 0&amp; 1.00&amp; 0&amp; 0.0059&amp; 0.5621\\
+0&amp; 0&amp; 0&amp; 1.00&amp; -0.5621&amp; 0.0059
 \end{array}
 \right]
 \)</span></p>
@@ -1020,11 +1032,11 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
   <footer class="bd-footer">
   </footer>
   </body>
-</html><!-- cab80d644dc9d95b938669d45346b9f304061ded -->
+</html>
