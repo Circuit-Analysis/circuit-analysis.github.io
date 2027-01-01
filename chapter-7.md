@@ -920,7 +920,7 @@ Let's look at an example.
 
 
 with schemdraw.Drawing(file='mesh-super.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
@@ -937,7 +937,7 @@ with schemdraw.Drawing(file='mesh-super.svg') as d:
 
 
 with schemdraw.Drawing(file='mesh-super-annotated.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω').label(('+','','-'),loc='bottom',color='blue'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω').label(('+','','-'),loc='bottom',color='red'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').label(('+','','-'),loc='top',color='red').length(4))
@@ -1822,7 +1822,7 @@ If current supplies are present in a circuit it is possible they create a super-
 
 
 with schemdraw.Drawing(file='mesh-super-shortcut.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
@@ -1840,7 +1840,7 @@ with schemdraw.Drawing(file='mesh-super-shortcut.svg') as d:
 
 
 with schemdraw.Drawing(file='mesh-super-shortcut1.svg') as d:
-    d += (V1 := elm.SourceV().up().label('$V_S$\n10V').length(4))
+    d += (V1 := elm.SourceV().up().label('$V_S$\n20V').length(4))
     d += (R1 := elm.Resistor().right().label('$R_1$\n6Ω'))
     d += (R3 := elm.Resistor().right().label('$R_3$\n10Ω'))
     d += (R4 := elm.Resistor().down().label('$R_4$\n4Ω',loc='bottom').length(4))
