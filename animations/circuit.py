@@ -60,14 +60,21 @@ def box(a, b, name='', value='', side=UP, size=34, buff=0.2):
     return _part(a, b, symbol, name, value, side, size, buff)
 
 
-def source(a, b, name='', value='', side=LEFT, size=34, buff=0.2):
+def _outline(dependent, r):
+    """A circle, or a diamond for a dependent source."""
+    if dependent:
+        return Square(side_length=r*1.55, color=WHITE, stroke_width=LINE).rotate(PI/4)
+    return Circle(radius=r, color=WHITE, stroke_width=LINE)
+
+
+def source(a, b, name='', value='', side=LEFT, size=34, buff=0.2, dependent=False):
     """A voltage source, positive at b."""
-    r = 0.42
+    r = 0.46 if dependent else 0.42
     sign = dict(stroke_width=LINE)
-    symbol = VGroup(Circle(radius=r, color=WHITE, stroke_width=LINE),
+    symbol = VGroup(_outline(dependent, r),
                     Line([0.1, 0, 0], [0.3, 0, 0], **sign), Line([0.2, -0.1, 0], [0.2, 0.1, 0], **sign),
                     Line([-0.2, -0.1, 0], [-0.2, 0.1, 0], **sign))
-    symbol.half = r
+    symbol.half = r if not dependent else r*1.55/np.sqrt(2)
     return _part(a, b, symbol, name, value, side, size, buff)
 
 
@@ -117,3 +124,24 @@ def ground(at):
         y = top + (0.25 + 0.1*i)*DOWN
         lines.append(Line(y + half*LEFT, y + half*RIGHT, stroke_width=LINE))
     return VGroup(*lines)
+
+
+def current_source(a, b, name='', value='', side=RIGHT, size=34, buff=0.2, dependent=False):
+    """A current source, with its arrow pointing from a to b."""
+    r = 0.46 if dependent else 0.42
+    shaft = Line([-0.24, 0, 0], [0.1, 0, 0], stroke_width=LINE)
+    head = Triangle(color=WHITE, fill_opacity=1, stroke_width=0).scale(0.11).rotate(-PI/2)
+    symbol = VGroup(_outline(dependent, r), shaft, head.move_to([0.17, 0, 0]))
+    symbol.half = r if not dependent else r*1.55/np.sqrt(2)
+    return _part(a, b, symbol, name, value, side, size, buff)
+
+
+def loop_path(*points, color=YELLOW_C):
+    """A dashed path through the points, with an arrow at its end."""
+    line = VMobject().set_points_as_corners([_point(p) for p in points])
+    dashes = DashedVMobject(line, num_dashes=int(line.get_arc_length()/0.2), color=color)
+    dashes.set_stroke(color, 4)
+    end, before = _point(points[-1]), _point(points[-2])
+    head = Triangle(color=color, fill_opacity=1, stroke_width=0).scale(0.15)
+    head.rotate(angle_of_vector(end - before) - PI/2).move_to(end)
+    return VGroup(dashes, head)
