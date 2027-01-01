@@ -20,7 +20,7 @@ from pathlib import Path
 from manim import *
 
 from introduction.main import CircuitAnalysisBase
-from voice import length, speak
+from voice import length, plain, speak
 
 # The book's colors, in shades that show up on a black background
 COLORS = {'g': GREEN_C, 'b': BLUE_C, 'r': RED_C, 'y': YELLOW_C, 'd': GRAY_B,
@@ -131,7 +131,7 @@ class BookScene(CircuitAnalysisBase):
         if clip:
             duration = length(clip)
             self.add_sound(str(clip))
-        self.add_subcaption(text, duration=duration)
+        self.add_subcaption(plain(text), duration=duration)
         return duration
 
     def say(self, text, *animations, run_time=1.5):
@@ -139,7 +139,7 @@ class BookScene(CircuitAnalysisBase):
 
         The scene waits until there has been time to say the whole line.
         """
-        duration = self.narrate(text, max(len(text.split())/WORDS_PER_SECOND, 1.5))
+        duration = self.narrate(text, max(len(plain(text).split())/WORDS_PER_SECOND, 1.5))
         if animations:
             run_time = min(run_time, duration)
             self.play(*animations, run_time=run_time)

@@ -57,10 +57,12 @@ class MeshCurrents(BookScene):
         c_line = eq('I_c', '=', 'g:I_3', 'r:-', 'r:I_2', size=52)
         stack(a_line, b_line, c_line, top=0.4, x=2.9, gap=1.1)
 
-        self.say('Start with I sub a.', ia.animate.set_color(COLORS['y']), Write(a_line[:2]))
-        self.say('Only I one touches it, and it goes the same way. So I sub a equals I one.',
-                 Indicate(i1, color=COLORS['b'], scale_factor=1.25), TransformFromCopy(i1.label, a_line[2]))
-        self.say('Now I sub b.', ia.animate.set_color(WHITE), ib.animate.set_color(COLORS['y']),
+        self.say('Start with I sub A.', ia.animate.set_color(COLORS['y']), Write(a_line[:2]))
+        self.say('Only I one touches it, and it goes the same way.',
+                 Indicate(i1, color=COLORS['b'], scale_factor=1.25))
+        # A small "a" is read as the word, and gets lost. A capital and a pause keep it clear.
+        self.say('So I sub A <break time="0.3s" /> equals I one.', TransformFromCopy(i1.label, a_line[2]))
+        self.say('Now I sub B.', ia.animate.set_color(WHITE), ib.animate.set_color(COLORS['y']),
                  Write(b_line[:2]))
         self.say('I one touches it, and goes the same way: plus I one.',
                  Indicate(i1, color=COLORS['b'], scale_factor=1.25), TransformFromCopy(i1.label, b_line[2]))
@@ -71,7 +73,7 @@ class MeshCurrents(BookScene):
                  TransformFromCopy(i3.label, b_line[4]))
         corner = node([x0, y1], color=COLORS['y'])
         self.say('Writing K C L at this point gives the same answer.', FadeIn(corner, scale=3))
-        self.say('Now try I sub c. Pause here if you need some time.', FadeOut(corner),
+        self.say('Now try I sub C. Pause here if you need some time.', FadeOut(corner),
                  ib.animate.set_color(WHITE), ic.animate.set_color(COLORS['y']), Write(c_line[:2]))
         self.say('I three goes the same way, and I two goes the opposite way.',
                  Indicate(i3, color=COLORS['g'], scale_factor=1.25),
@@ -227,10 +229,10 @@ class TheSteps(BookScene):
         s = stack(eq('r:I_1', '=', 'r:1.167' + A, size=42),
                   eq('b:I_2', '=', r'b:583.3~\text{mA}', size=42), top=-0.7, x=2.9, gap=0.75)
         self.say('Solve it any way you like. I one is one point one six seven amps, '
-                 'and I two is about half of that.', Write(s[0]), Write(s[1]), run_time=2)
+                 'and I two is exactly half of that.', Write(s[0]), Write(s[1]), run_time=2)
         va = eq('V_A', '=', '(', 'r:I_1', '-', 'b:I_2', ')', 'R_2', '=', 'y:14' + V, size=42)
         va.shift(np.array([2.9, -2.3, 0]) - va[1].get_center())
-        self.say('V sub A is the voltage across R two, so its current is I one minus I two.',
+        self.say('V sub A is the voltage across R two, and the current through R two is I one minus I two.',
                  Indicate(c.r2.body, color=COLORS['y']), Write(va[:8]), run_time=2)
         self.say('That gives fourteen volts, the same as before.', Write(va[8:]),
                  Indicate(c.node, color=COLORS['y'], scale_factor=1.5))

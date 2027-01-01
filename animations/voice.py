@@ -9,10 +9,14 @@ Without it the videos are silent. Clips are saved in media/voice and used
 again, so only new or changed lines are sent to the service. Set VOICE_ID to
 the service's id for a voice to use that one instead. ElevenLabs needs ELEVENLABS_API_KEY, and Polly needs the aws
 command line program to be set up.
+
+A line can hold a pause for ElevenLabs, such as <break time="0.3s" />. It is left
+out of the captions, and Polly ignores it.
 """
 import hashlib
 import json
 import os
+import re
 import subprocess
 import urllib.request
 from pathlib import Path
@@ -20,6 +24,11 @@ from pathlib import Path
 VOICES = {'elevenlabs': 'nPczCjzI2devNBz1zQrb', 'polly': 'Matthew'}
 ELEVENLABS_MODEL = 'eleven_multilingual_v2'
 POLLY_ENGINE = 'generative'
+
+
+def plain(text):
+    """A line of narration without its pause marks."""
+    return re.sub(r'\s*<break [^>]*>\s*', ' ', text).strip()
 
 
 def _elevenlabs(text, voice, path):
@@ -35,7 +44,7 @@ def _elevenlabs(text, voice, path):
 def _polly(text, voice, path):
     subprocess.run(['aws', 'polly', 'synthesize-speech', '--region', 'us-east-1',
                     '--engine', POLLY_ENGINE, '--voice-id', voice, '--output-format', 'mp3',
-                    '--text', text, str(path)], check=True, stdout=subprocess.DEVNULL)
+                    '--text', plain(text), str(path)], check=True, stdout=subprocess.DEVNULL)
 
 
 def speak(text):
