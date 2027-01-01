@@ -5,6 +5,10 @@ animations/media/Tex/*
 animations/media/texts/*
 animations/__pycache__/*
 animations/*
+!animations/book_scene.py
+!animations/chapter-*/
+animations/chapter-*/media/
+animations/chapter-*/__pycache__/
 storyboards/*
 __pycache__/*
 _build/*
