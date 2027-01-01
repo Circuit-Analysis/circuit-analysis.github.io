@@ -46,6 +46,7 @@ sphinx:
     - myst_nb
   local_extensions:
     numbering: _ext
+    animation: _ext
   config:
     # These sites refuse automated requests (403) but work in a browser.
     # The link check skips them, so check them by hand now and then.
