@@ -2544,15 +2544,15 @@ name: nodal-opamp-noninverting
 
 
 with schemdraw.Drawing(file='nodal-opamp-shortcut.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1))
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ'))
     d += (R1 := elm.Resistor().left().label('$R_{1}$\n4kΩ'))
     d += (Vs := elm.SourceV().down().label('$V_{S}$\n2V').reverse())
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
