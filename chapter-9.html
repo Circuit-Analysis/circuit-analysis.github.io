@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  <!-- Loaded before other Sphinx assets -->
+  
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -39,9 +39,9 @@
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d4b576fb" />
   
-  <!-- So that users can add custom icons -->
+  
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  <!-- Pre-loaded scripts that we'll load fully later -->
+  
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -452,7 +452,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Superposition</h1>
-    <!-- Table of contents -->
+    
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -478,27 +478,33 @@
 <span id="content-chapter-superposition"></span><h1>Superposition<a class="headerlink" href="#superposition" title="Link to this heading">#</a></h1>
 <p id="index-0">Superposition is the first circuit theorem we will study. It is not an efficient method of circuit analysis but at times it is the only option to analyze a circuit. The examples here could be analyzed as we have in previous chapter and do not require the application of superposition. However, these examples serve as a stepping stone before we consider more complex circuits that do require superposition. Beyond that it is an important theoretical concept for some of the more advanced analysis methods you will learn if you continue your studies.</p>
 <p>The superposition theorem tell us that any voltage or current in a circuit is the algebraic sum of the voltages and currents caused by each independent supply by itself. In practice, this means we have to analyze a circuit once for each independent supply in the circuit. The process is detailed below and then applied to a number of examples.</p>
-<section id="the-steps">
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/uxSVCVizHgY?rel=0"
+ title="Animation: The superposition theorem" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><section id="the-steps">
 <h2>The Steps<a class="headerlink" href="#the-steps" title="Link to this heading">#</a></h2>
-<p>I’m going to list the steps here as reference. Use these steps as we walk through the next example.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/7BfK3Pz8ZeE?rel=0"
+ title="Animation: The steps of superposition" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>I’m going to list the steps here as reference. Use these steps as we walk through the next example.</p>
 <div class="admonition-steps-for-superposition admonition">
 <p class="admonition-title">Steps for Superposition</p>
 <ol class="arabic simple">
 <li><p>Select each independent supply in turn.</p></li>
-<li><p>Replace all other independent sources with their ideal sources.</p></li>
+<li><p>Replace all other independent sources with their ideal sources (ideal resistances).</p></li>
 <li><p>Solve for the desired value using the polarity/direction marked in the original problem.</p></li>
 <li><p>Repeat for each independent source.</p></li>
 <li><p>Algebraically sum the values from each individual supply.</p></li>
 </ol>
 </div>
-<div class="admonition-example admonition">
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/dsxgo9-fu2A?rel=0"
+ title="Animation: Superposition with two voltage supplies" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="admonition-example admonition">
 <p class="admonition-title">Example 9.1</p>
 <p>Find <span class="math notranslate nohighlight">\(I_{O}\)</span> using superposition.</p>
 <figure class="no-caption align-default" id="super-example">
 <a class="reference internal image-reference" href="_images/super-example.svg"><img alt="_images/super-example.svg" src="_images/super-example.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.1 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 142 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -510,7 +516,7 @@ In the first “sub-problem” we consider the effect of <span class="math notra
 <a class="reference internal image-reference" href="_images/super-example-sub1.svg"><img alt="_images/super-example-sub1.svg" src="_images/super-example-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.2 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 143 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now we analyze the circuit using any method that will give us the correct answer. I’ll use the mesh shortcut here.</p>
@@ -531,7 +537,7 @@ In the second “sub-problem” we consider the effect of <span class="math notr
 <a class="reference internal image-reference" href="_images/super-example-sub2.svg"><img alt="_images/super-example-sub2.svg" src="_images/super-example-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.3 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 144 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Again, we analyze the circuit using any method that will give us the correct answer. Again, I’ll use the mesh shortcut here.</p>
@@ -556,13 +562,15 @@ I_O=I_O^{(1)}+I_O^{(2)}=1~\text{A}+2~\text{A}=3~\text{A}
 </div>
 </div>
 <p>The next problem is similar but let’s find a voltage in the circuit. Also, let’s examine how do we treat current supplies when using superposition.</p>
-<div class="admonition-example admonition">
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/56EKSHFdsU4?rel=0"
+ title="Animation: Superposition with a current supply" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="admonition-example admonition">
 <p class="admonition-title">Example 9.2</p>
 <figure class="no-caption align-default" id="super-example-current-supply">
 <a class="reference internal image-reference" href="_images/super-example-current-supply.svg"><img alt="_images/super-example-current-supply.svg" src="_images/super-example-current-supply.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.4 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 145 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -573,7 +581,7 @@ In the first “sub-problem” we consider the effect of <span class="math notra
 <a class="reference internal image-reference" href="_images/super-example-current-supply-sub1.svg"><img alt="_images/super-example-current-supply-sub1.svg" src="_images/super-example-current-supply-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.5 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 146 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>It is possible to use a simple voltage divider to analyze this circuit. For consistency I will write the KVL using the mesh analysis shortcut. This sub-problem only has a single mesh and no current supplies so analysis involves a single KVL. The shortcut only requires a 1x1 matrix and a 1x1 vector. It feels silly… but it works.</p>
@@ -591,7 +599,7 @@ The second sub-problem we consider the effect of <span class="math notranslate n
 <a class="reference internal image-reference" href="_images/super-example-current-supply-sub2.svg"><img alt="_images/super-example-current-supply-sub2.svg" src="_images/super-example-current-supply-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.6 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 147 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -614,14 +622,16 @@ V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 </div>
 </div>
 <p>In the next example I’ll increase the number of supplies. Superposition scales, that is to say we simply increase the number of sub-problems. Three, four, five supplies may be workable by hand as I’ll show here but many more than that and we should consider using a tool such as MATLAB to perform the analysis. There are circuits that require an infinite number of sub-problems to analyze. Often we will use MATLAB to analyze a large number of the sub-problems in order to approximate an infinite number. But let’s not get ahead of ourselves. Let’s solve the next one with three supplies.</p>
-<div class="admonition-example admonition">
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/InQ2IyV7ON8?rel=0"
+ title="Animation: Superposition with three supplies" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="admonition-example admonition">
 <p class="admonition-title">Example 9.3</p>
 <p>Find <span class="math notranslate nohighlight">\(I_{O}\)</span> using superposition.</p>
 <figure class="no-caption align-default" id="super-example-3-supplies">
 <a class="reference internal image-reference" href="_images/super-example-3-supplies.svg"><img alt="_images/super-example-3-supplies.svg" src="_images/super-example-3-supplies.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.7 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 148 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -632,7 +642,7 @@ V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub1.svg"><img alt="_images/super-example-3-supplies-sub1.svg" src="_images/super-example-3-supplies-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.8 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 149 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -651,7 +661,7 @@ I_O^{(1)}=I_1-I_2=3~\text{mA}-1.5~\text{mA}=1.5~\text{mA}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub2.svg"><img alt="_images/super-example-3-supplies-sub2.svg" src="_images/super-example-3-supplies-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.9 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 150 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -659,18 +669,18 @@ I_O^{(1)}=I_1-I_2=3~\text{mA}-1.5~\text{mA}=1.5~\text{mA}
  \left[ \begin{array}{cc}
 8k&amp;-8k\\
 -8k&amp;16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{mA}\\-1.5~\text{mA}\end{array}\right]
 \end{split}\]</div>
 <div class="math notranslate nohighlight">
 \[
-I_O^{(2)}=I_1-I_2=1.5~\text{mA}-1.5~\text{mA}=0~\text{A}
+I_O^{(2)}=I_1-I_2=-1.5~\text{mA}-(-1.5~\text{mA})=0~\text{A}
 \]</div>
 <p><strong>Sub-problem #3</strong></p>
 <figure class="no-caption align-default" id="super-example-3-supplies-sub3">
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub3.svg"><img alt="_images/super-example-3-supplies-sub3.svg" src="_images/super-example-3-supplies-sub3.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.10 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 151 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -696,7 +706,9 @@ I_O=I_O^{(1)}+I_O^{(2)}+I_O^{(3)}=1.5~\text{mA}+0~\text{A}+3~\text{mA}=4.5~\text
 </section>
 <section id="dependent-supplies">
 <h2>Dependent Supplies<a class="headerlink" href="#dependent-supplies" title="Link to this heading">#</a></h2>
-<p>In this last example let’s examine how a dependent supply is treated when using superposition.</p>
+<iframe class="animation" src="https://www.youtube-nocookie.com/embed/eVq4Z9jk3r4?rel=0"
+ title="Animation: Superposition with a dependent supply" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen"
+ allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><p>In this last example let’s examine how a dependent supply is treated when using superposition.</p>
 <div class="admonition-example admonition">
 <p class="admonition-title">Example 9.4</p>
 <p>Find <span class="math notranslate nohighlight">\(I_{O}\)</span> using superposition.</p>
@@ -704,7 +716,7 @@ I_O=I_O^{(1)}+I_O^{(2)}+I_O^{(3)}=1.5~\text{mA}+0~\text{A}+3~\text{mA}=4.5~\text
 <a class="reference internal image-reference" href="_images/super-example-dependent.svg"><img alt="_images/super-example-dependent.svg" src="_images/super-example-dependent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.11 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 152 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -715,7 +727,7 @@ I_O=I_O^{(1)}+I_O^{(2)}+I_O^{(3)}=1.5~\text{mA}+0~\text{A}+3~\text{mA}=4.5~\text
 <a class="reference internal image-reference" href="_images/super-example-dependent-sub1.svg"><img alt="_images/super-example-dependent-sub1.svg" src="_images/super-example-dependent-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.12 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 153 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Let’s start by writing the KVL around the super loop.</p>
@@ -760,13 +772,13 @@ I_O^{(1)}=-I_2=-1.2~\text{A}
 <a class="reference internal image-reference" href="_images/super-example-dependent-sub2.svg"><img alt="_images/super-example-dependent-sub2.svg" src="_images/super-example-dependent-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 9.13 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 154 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>For this sub-problem I’ll write the KVL for the only mesh after the current supply has been replaced by an open.</p>
 <div class="math notranslate nohighlight">
 \[
-2I_O^{(2)}-12I-6I=-12
+2I_O^{(2)}-12I-6I=12
 \]</div>
 <p>The control variable <span class="math notranslate nohighlight">\(I_O^{(2)}\)</span> can be written in terms of the mesh current as</p>
 <div class="math notranslate nohighlight">
@@ -776,28 +788,28 @@ I_O^{(2)}=-I
 <p>and substituted into the KVL.</p>
 <div class="math notranslate nohighlight">
 \[
--2I-12I-6I=-12
+-2I-12I-6I=12
 \]</div>
 <p>Grouping like terms give us</p>
 <div class="math notranslate nohighlight">
 \[
--20I=-12
+-20I=12
 \]</div>
 <p>Solving for I gives us</p>
 <div class="math notranslate nohighlight">
 \[
-I=600~\text{mA}
+I=-600~\text{mA}
 \]</div>
 <p>and using the previous expression for <span class="math notranslate nohighlight">\(I_O^{(2)}\)</span></p>
 <div class="math notranslate nohighlight">
 \[
-I_O^{(2)}=-I=-600~\text{mA}
+I_O^{(2)}=-I=600~\text{mA}
 \]</div>
 <p><strong>Summing the Results</strong>
 Finally we take the results from the sub-problems and algebraically sum them.</p>
 <div class="math notranslate nohighlight">
 \[
-I_O=I_O^{(1)}+I_O^{(2)}=-1.2~\text{A}-600~\text{mA}=-1.8~\text{A}
+I_O=I_O^{(1)}+I_O^{(2)}=-1.2~\text{A}+600~\text{mA}=-600~\text{mA}
 \]</div>
 </div>
 </div>
@@ -923,7 +935,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -931,3 +943,4 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
+<!-- e7ae0499e5a84eb778dcc3020ff3bba316ba4546 -->
