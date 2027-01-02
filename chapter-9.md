@@ -29,7 +29,15 @@ Superposition is the first circuit theorem we will study. It is not an efficient
 
 The superposition theorem tell us that any voltage or current in a circuit is the algebraic sum of the voltages and currents caused by each independent supply by itself. In practice, this means we have to analyze a circuit once for each independent supply in the circuit. The process is detailed below and then applied to a number of examples.
 
+```{animation} uxSVCVizHgY
+The superposition theorem
+```
+
 ## The Steps
+
+```{animation} 7BfK3Pz8ZeE
+The steps of superposition
+```
 
 I'm going to list the steps here as reference. Use these steps as we walk through the next example.
 
@@ -88,6 +96,10 @@ with schemdraw.Drawing(file='super-example-sub2.svg') as d:
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n10Ω', loc='top'))
     d += elm.CurrentLabelInline(direction='in', ofst=0.3).at(R2.end).label('$I_O^{(2)}$')
     d += elm.Dot().color('red').at(R2.start).label('$V_A^{(2)}$')
+```
+
+```{animation} dsxgo9-fu2A
+Superposition with two voltage supplies
 ```
 
 `````{admonition} Example
@@ -206,6 +218,10 @@ with schemdraw.Drawing(file='super-example-current-supply-sub2.svg') as d:
     d += (LineB := elm.Line().left().tox(R1.start))
     d += (GndSig := elm.GroundSignal())
     d += (R2 := elm.Resistor().at(R1.end).down().label('$R_{2}$\n10Ω', loc='top').label(('+','$V_O^{(2)}$','-'),loc='bottom'))
+```
+
+```{animation} 56EKSHFdsU4
+Superposition with a current supply
 ```
 
 `````{admonition} Example
@@ -367,6 +383,10 @@ with schemdraw.Drawing(file='super-example-3-supplies-sub3.svg') as d:
     d += elm.CurrentLabelInline(direction='in', ofst=-1.2).at(R1).label('$I_O^{(3)}$')
 ```
 
+```{animation} InQ2IyV7ON8
+Superposition with three supplies
+```
+
 `````{admonition} Example
 
 Find $I_{O}$ using superposition.
@@ -453,6 +473,10 @@ $$
 `````
 
 ## Dependent Supplies
+
+```{animation} eVq4Z9jk3r4
+Superposition with a dependent supply
+```
 
 In this last example let's examine how a dependent supply is treated when using superposition.
 
