@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,11 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d4b576fb" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -452,7 +452,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Superposition</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -498,7 +498,7 @@
 <a class="reference internal image-reference" href="_images/super-example.svg"><img alt="_images/super-example.svg" src="_images/super-example.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 131 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.1 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -510,7 +510,7 @@ In the first “sub-problem” we consider the effect of <span class="math notra
 <a class="reference internal image-reference" href="_images/super-example-sub1.svg"><img alt="_images/super-example-sub1.svg" src="_images/super-example-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 132 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.2 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now we analyze the circuit using any method that will give us the correct answer. I’ll use the mesh shortcut here.</p>
@@ -531,7 +531,7 @@ In the second “sub-problem” we consider the effect of <span class="math notr
 <a class="reference internal image-reference" href="_images/super-example-sub2.svg"><img alt="_images/super-example-sub2.svg" src="_images/super-example-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 133 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.3 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Again, we analyze the circuit using any method that will give us the correct answer. Again, I’ll use the mesh shortcut here.</p>
@@ -562,7 +562,7 @@ I_O=I_O^{(1)}+I_O^{(2)}=1~\text{A}+2~\text{A}=3~\text{A}
 <a class="reference internal image-reference" href="_images/super-example-current-supply.svg"><img alt="_images/super-example-current-supply.svg" src="_images/super-example-current-supply.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 134 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.4 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -573,7 +573,7 @@ In the first “sub-problem” we consider the effect of <span class="math notra
 <a class="reference internal image-reference" href="_images/super-example-current-supply-sub1.svg"><img alt="_images/super-example-current-supply-sub1.svg" src="_images/super-example-current-supply-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 135 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.5 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>It is possible to use a simple voltage divider to analyze this circuit. For consistency I will write the KVL using the mesh analysis shortcut. This sub-problem only has a single mesh and no current supplies so analysis involves a single KVL. The shortcut only requires a 1x1 matrix and a 1x1 vector. It feels silly… but it works.</p>
@@ -591,7 +591,7 @@ The second sub-problem we consider the effect of <span class="math notranslate n
 <a class="reference internal image-reference" href="_images/super-example-current-supply-sub2.svg"><img alt="_images/super-example-current-supply-sub2.svg" src="_images/super-example-current-supply-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 136 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.6 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-current-supply-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -621,7 +621,7 @@ V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies.svg"><img alt="_images/super-example-3-supplies.svg" src="_images/super-example-3-supplies.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 137 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.7 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -632,7 +632,7 @@ V_O=V_O^{(1)}+V_O^{(2)}=15~\text{V}+15~\text{V}=30~\text{V}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub1.svg"><img alt="_images/super-example-3-supplies-sub1.svg" src="_images/super-example-3-supplies-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 138 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.8 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -651,7 +651,7 @@ I_O^{(1)}=I_1-I_2=3~\text{mA}-1.5~\text{mA}=1.5~\text{mA}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub2.svg"><img alt="_images/super-example-3-supplies-sub2.svg" src="_images/super-example-3-supplies-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 139 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.9 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -670,7 +670,7 @@ I_O^{(2)}=I_1-I_2=1.5~\text{mA}-1.5~\text{mA}=0~\text{A}
 <a class="reference internal image-reference" href="_images/super-example-3-supplies-sub3.svg"><img alt="_images/super-example-3-supplies-sub3.svg" src="_images/super-example-3-supplies-sub3.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 140 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub3" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.10 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-3-supplies-sub3" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="math notranslate nohighlight">
@@ -704,7 +704,7 @@ I_O=I_O^{(1)}+I_O^{(2)}+I_O^{(3)}=1.5~\text{mA}+0~\text{A}+3~\text{mA}=4.5~\text
 <a class="reference internal image-reference" href="_images/super-example-dependent.svg"><img alt="_images/super-example-dependent.svg" src="_images/super-example-dependent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 141 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.11 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -715,7 +715,7 @@ I_O=I_O^{(1)}+I_O^{(2)}+I_O^{(3)}=1.5~\text{mA}+0~\text{A}+3~\text{mA}=4.5~\text
 <a class="reference internal image-reference" href="_images/super-example-dependent-sub1.svg"><img alt="_images/super-example-dependent-sub1.svg" src="_images/super-example-dependent-sub1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 142 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.12 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Let’s start by writing the KVL around the super loop.</p>
@@ -760,7 +760,7 @@ I_O^{(1)}=-I_2=-1.2~\text{A}
 <a class="reference internal image-reference" href="_images/super-example-dependent-sub2.svg"><img alt="_images/super-example-dependent-sub2.svg" src="_images/super-example-dependent-sub2.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 143 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 9.13 </span><span class="caption-text">​</span><a class="headerlink" href="#super-example-dependent-sub2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>For this sub-problem I’ll write the KVL for the only mesh after the current supply has been replaced by an open.</p>
@@ -923,7 +923,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -931,7 +931,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-<!-- 6db8e6c8f78e354cfa8d46de3f769cf895287889 -->

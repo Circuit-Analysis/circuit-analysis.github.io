@@ -99,6 +99,7 @@ with schemdraw.Drawing(file='nodal-first-toy-problem-2.svg') as d:
 ```
 
 `````{admonition} Example
+:name: ex:nodal-first
 
 Find $I_O$ using Nodal Analysis.
 ```{figure} nodal-first-toy-problem-1.svg
@@ -760,6 +761,7 @@ with schemdraw.Drawing(file='voltage-between-non-reference-nodes-currents.svg') 
 ```
 
 `````{admonition} Example
+:name: ex:nodal-super-node
 
 Find $I_O$ using nodal analysis
 ```{figure} voltage-between-non-reference-nodes.svg
@@ -1213,6 +1215,7 @@ with schemdraw.Drawing(file='nodal-analysis-with-dependent-supplies-currents.svg
 ```
 
 `````{admonition} Example
+:name: ex:nodal-dependent
 
 Find $I_O$ using nodal analysis.
 ```{figure} nodal-analysis-with-dependent-supplies.svg
@@ -1851,6 +1854,7 @@ Nodal analysis with an ideal op-amp
 ```
 
 `````{admonition} Example
+:name: ex:nodal-opamp
 
 Find $V_O$ using nodal analysis
 
@@ -2440,9 +2444,22 @@ $$
 
 ## The Shortcut
 
+Nodal Analysis has a shortcut too. Just as with Mesh Analysis, we can skip the algebra and write values directly into the matrix by looking at the circuit. The same warning applies: when I do things quickly I'm less confident in the result. Make sure you can write the equations the long way before you rely on this.
+
+One habit makes the shortcut much less error-prone: use the same sign convention for every node. In this chapter current entering a node is positive and current leaving a node is negative, so that is what I will use here. We don't need to label a current direction for each resistor.
+
+### Basic Shortcut
+
 ```{animation} 1WxkrwhLKKs
 The shortcut
 ```
+
+We'll begin with circuits that have no dependent supplies and no op-amps. I'll address those in the next section.
+
+The system needs one row for each non-reference node. Let's revisit the circuit from {ref}`ex:nodal-first`, the first problem we solved using Nodal Analysis. It has three non-reference nodes so we need a 3x3 matrix and a 3x1 vector.
+
+`````{admonition} Example
+Find the node voltages and $I_O$.
 
 ```{figure} nodal-first-toy-problem-1.svg
 ---
@@ -2451,6 +2468,112 @@ name: nodal-first-toy-problem-1-shortcut
 ---
 ```
 
+````{admonition} Solution
+:class: tip, dropdown
+We begin with an empty matrix and vector, and a plan. There are no voltage supplies in this circuit so we will write three KCL equations, one for each node. A single row of the matrix is dedicated to each. I've labeled the nodes as I did before. You can ignore the current directions this time.
+
+```{figure} nodal-first-toy-problem-2.svg
+---
+height: 300px
+name: nodal-first-toy-problem-2-shortcut
+---
+```
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+~&~&~\\
+~&~&~\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}~\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+We start with the KCL for node A. To fill in this row I ask three questions:
+
+1. **Which resistors touch node A?** For this circuit the answer is $R_1$. We add the values of $\frac{1}{R}$ for those resistors and enter the sum in the $V_A$ column. Since we are considering the KCL for node A and this is the column for $V_A$, we make this value negative. Here we will enter $-\frac{1}{2}$.
+2. **Which resistors connect node A directly to another non-reference node?** $R_1$ connects node A to node B so we enter $\frac{1}{R_1}$ in the $V_B$ column. This time the value is positive. Here we will enter $+\frac{1}{2}$. No resistor connects node A directly to node C so we enter a 0 in the $V_C$ column.
+3. **Do any current supplies touch node A?** One does, and it pushes 6 A into node A. That current belongs on the other side of the equation from the node voltages, so its sign changes. A current supply that points into the node is entered as a negative value in the 3x1 vector, and one that points out of the node is entered as a positive value. Here we will enter -6 A.
+
+Notice that we enter $\frac{1}{R}$ and not $R$. In Mesh Analysis we entered the resistances themselves. It is easy to mix up the two.
+
+Let's pause and look at what the system looks like:
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{2}&\frac{1}{2}&0\\
+~&~&~\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-6~\text{A}\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+We ask the same questions about node B:
+
+1. **Which resistors touch node B?** $R_1$, $R_2$, and $R_3$ all do. The sum is $\frac{1}{2}+\frac{1}{4}+\frac{1}{4}=1$. We enter -1 in the $V_B$ column.
+2. **Which resistors connect node B directly to another non-reference node?** $R_1$ connects to node A so we enter $+\frac{1}{2}$ in the $V_A$ column. $R_3$ connects to node C so we enter $+\frac{1}{4}$ in the $V_C$ column. $R_2$ connects to ground. Ground is 0 V and does not have a column, so there is nothing more to enter for $R_2$.
+3. **Do any current supplies touch node B?** No, so we enter a 0 in the 3x1 vector.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{2}&\frac{1}{2}&0\\
+\frac{1}{2}&-1&\frac{1}{4}\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-6~\text{A}\\0~\text{A}\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+Finally, we ask about node C:
+
+1. **Which resistors touch node C?** $R_3$ and $R_4$ do. The sum is $\frac{1}{4}+\frac{1}{2}=\frac{3}{4}$. We enter $-\frac{3}{4}$ in the $V_C$ column.
+2. **Which resistors connect node C directly to another non-reference node?** $R_3$ connects to node B so we enter $+\frac{1}{4}$ in the $V_B$ column. No resistor connects node C directly to node A so we enter a 0 in the $V_A$ column.
+3. **Do any current supplies touch node C?** No, so we enter a 0 in the 3x1 vector.
+
+Now that the matrix and vector are complete we can solve the system.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{2}&\frac{1}{2}&0\\
+\frac{1}{2}&-1&\frac{1}{4}\\
+0&\frac{1}{4}&-\frac{3}{4}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-6~\text{A}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}26.4~\text{V}\\14.4~\text{V}\\4.8~\text{V}\end{array}\right]
+$$
+
+These are the same matrix and the same node voltages we found in {ref}`ex:nodal-first`.
+
+The shortcut ends here. Once we know the node voltages we find any other value in the same way as before. $I_O$ is the current through $R_2$, from node B to ground.
+
+$$
+I_O=\frac{V_B-0}{R_2}=\frac{14.4~\text{V}}{4~\Omega}=3.6~\text{A}
+$$
+````
+`````
+
+There is a pattern in that matrix that you can use to check your work. The values on the diagonal are negative. All the other values are positive or zero, and they match across the diagonal: the entry in row A, column B is the same as the entry in row B, column A. This makes sense because a resistor between two nodes touches both of them. You will see this pattern whenever every row is the KCL for a single node and there are no dependent supplies.
+
+Some textbooks sum the currents leaving each node instead. That changes the sign of every entry in the matrix and the vector, but the node voltages are the same. Either convention works. Just don't mix them.
+
+I'm not going to explicitly state the questions for the next example. Try to fill in the system yourself before you look at the solution.
+
+`````{admonition} Example
+Find the node voltages and $V_O$.
+
 ```{figure} nodal-problem-2.svg
 ---
 height: 300px
@@ -2458,9 +2581,48 @@ name: nodal-problem-2-shortcut
 ---
 ```
 
+````{admonition} Solution
+:class: tip, dropdown
+This circuit also has three non-reference nodes and no voltage supplies, so the plan does not change. Use these labels for the nodes.
+
+```{figure} nodal-problem-2-current.svg
+---
+height: 300px
+name: nodal-problem-2-current-shortcut
+---
+```
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{4k}&\frac{1}{4k}&0\\
+\frac{1}{4k}&-\frac{1}{1k}&\frac{1}{4k}\\
+0&\frac{1}{4k}&-\frac{1}{4k}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-2~\text{mA}\\0~\text{A}\\6~\text{mA}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}0~\text{V}\\-8~\text{V}\\-32~\text{V}\end{array}\right]
+$$
+
+Pay attention to the signs in the 3x1 vector. $I_{S1}$ points into node A so it is entered as a negative value. $I_{S2}$ points out of node C so it is entered as a positive value.
+
+The positive side of $V_O$ is node B and the negative side is node C.
+
+$$
+V_O=V_B-V_C=-8-(-32)=24~\text{V}
+$$
+````
+`````
+
+We can handle circuits that have voltage supplies using a similar approach. Each voltage supply gives us a KVL row. Let's start with the circuit from {ref}`ex:nodal-grounded-supply`, which has a voltage supply connected to ground.
+
 ```{animation} cKUmTKj97vQ
 The shortcut with voltage sources
 ```
+
+`````{admonition} Example
+Find the node voltages, $V_O$, and $I_O$.
 
 ```{figure} nodal-voltage-source-connected-to-ground.svg
 ---
@@ -2469,12 +2631,167 @@ name: nodal-voltage-source-connected-to-ground-shortcut
 ---
 ```
 
+````{admonition} Solution
+:class: tip, dropdown
+The plan is different for this circuit. We don't know the current through the voltage supply so we can't write a KCL for node C. We write a KVL for the voltage supply instead.
+
+```{figure} nodal-voltage-source-connected-to-ground-nodes.svg
+---
+height: 300px
+name: nodal-voltage-source-connected-to-ground-nodes-shortcut
+---
+```
+
+The rows for nodes A and B are filled in just as before.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KVL $V_S$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{6}&\frac{1}{6}&0\\
+\frac{1}{6}&-\frac{1}{3}&\frac{1}{12}\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-\frac{2}{3}~\text{A}\\0~\text{A}\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+To fill in the KVL row I ask three different questions:
+
+1. **Which node is connected to the positive side of the supply?** Here it is node C so we enter +1 in the $V_C$ column.
+2. **Which node is connected to the negative side of the supply?** If it is a non-reference node we enter -1 in its column. Here it is ground, which does not have a column, so there is nothing to enter. The rest of the row is filled with zeros.
+3. **What is the value of the supply?** We enter it in the 3x1 vector. Here we will enter 8 V.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KVL $V_S$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{1}{6}&\frac{1}{6}&0\\
+\frac{1}{6}&-\frac{1}{3}&\frac{1}{12}\\
+0&0&1\\
+\end{array} \right]^{-1}\left[\begin{array}{r}-\frac{2}{3}~\text{A}\\0~\text{A}\\8~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}12~\text{V}\\8~\text{V}\\8~\text{V}\end{array}\right]
+$$
+
+Once again, these node voltages match those we found previously. We use them to find $V_O$, which is the voltage across $R_3$, and $I_O$, which is the current through $R_2$.
+
+$$
+V_O=V_B-V_C=8-8=0~\text{V}
+$$
+
+$$
+I_O=\frac{V_B-0}{R_2}=\frac{8~\text{V}}{12~\Omega}=666.7~\text{mA}
+$$
+````
+`````
+
+If the voltage supply connects two non-reference nodes then we have a super-node. We need two rows for those two nodes: a KVL for the voltage supply, and a KCL for the super-node. This is the circuit from {ref}`ex:nodal-super-node`.
+
+`````{admonition} Example
+Find the node voltages and $I_O$.
+
 ```{figure} voltage-between-non-reference-nodes.svg
 ---
 height: 300px
 name: voltage-between-non-reference-nodes-shortcut
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+There are four non-reference nodes. Nodes B and C form a super-node. The plan is to write a KVL for the voltage supply, a KCL for the super-node, and KCLs for nodes A and D.
+
+```{figure} voltage-between-non-reference-nodes-currents.svg
+---
+height: 300px
+name: voltage-between-non-reference-nodes-currents-shortcut
+---
+```
+
+Let's start with the KVL. Node B is connected to the positive side of the supply so we enter +1 in the $V_B$ column. Node C is connected to the negative side so we enter -1 in the $V_C$ column. The supply is 8 V.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL Super($B$,$C$)}\\
+\text{KCL $A$}\\
+\text{KCL $D$}\\
+\end{array}\left[ \begin{array}{rrrr}
+0&1&-1&0\\
+~&~&~&~\\
+~&~&~&~\\
+~&~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}8~\text{V}\\~\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}~\\~\\~\\~\end{array}\right]
+$$
+
+For the super-node, we only consider the resistors that cross its boundary. I ask the same questions as I would for a single node, but I ask the first one twice:
+
+1. **Which of these resistors touch node B?** $R_2$ and $R_3$ do. The sum is $\frac{1}{6}+\frac{1}{12}=\frac{1}{4}$. We enter $-\frac{1}{4}$ in the $V_B$ column.
+2. **Which of these resistors touch node C?** $R_4$ and $R_5$ do. The sum is $\frac{1}{4}+\frac{1}{8}=\frac{3}{8}$. We enter $-\frac{3}{8}$ in the $V_C$ column.
+3. **Which of these resistors connect directly to a non-reference node outside of the super-node?** $R_2$ connects to node A so we enter $+\frac{1}{6}$ in the $V_A$ column. $R_5$ connects to node D so we enter $+\frac{1}{8}$ in the $V_D$ column.
+4. **Do any current supplies cross the boundary?** No, so we enter a 0 in the 4x1 vector.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL Super($B$,$C$)}\\
+\text{KCL $A$}\\
+\text{KCL $D$}\\
+\end{array}\left[ \begin{array}{rrrr}
+0&1&-1&0\\
+\frac{1}{6}&-\frac{1}{4}&-\frac{3}{8}&\frac{1}{8}\\
+~&~&~&~\\
+~&~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}8~\text{V}\\0~\text{A}\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}~\\~\\~\\~\end{array}\right]
+$$
+
+Nodes A and D are filled in as usual and then we can solve the system.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL Super($B$,$C$)}\\
+\text{KCL $A$}\\
+\text{KCL $D$}\\
+\end{array}\left[ \begin{array}{rrrr}
+0&1&-1&0\\
+\frac{1}{6}&-\frac{1}{4}&-\frac{3}{8}&\frac{1}{8}\\
+-\frac{1}{2}&\frac{1}{6}&0&0\\
+0&0&\frac{1}{8}&-\frac{13}{40}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}8~\text{V}\\0~\text{A}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}1.67~\text{V}\\5.02~\text{V}\\-2.98~\text{V}\\-1.15~\text{V}\end{array}\right]
+$$
+
+If you compare this to {ref}`ex:nodal-super-node` you'll see the same node voltages.
+
+$I_O$ is the current through the voltage supply. We can't use Ohm's law for that, so we write a KCL for node C instead. $I_O$ enters node C, and the currents through $R_4$ and $R_5$ leave it.
+
+$$
+I_O-\frac{V_C-0}{R_4}-\frac{V_C-V_D}{R_5}=0
+$$
+
+$$
+I_O=\frac{V_C}{4}+\frac{V_C-V_D}{8}=-975.4~\text{mA}
+$$
+
+Use the node voltages from your calculator here, not the rounded values shown above. Otherwise your answer will be slightly different.
+````
+`````
+
+Now the gloves are really off. I'll fill out the next one all at once. Make sure you can replicate the result.
+
+`````{admonition} Example
+Find the node voltages and $V_O$.
 
 ```{figure} voltage-between-non-reference-nodes-2.svg
 ---
@@ -2483,9 +2800,57 @@ name: voltage-between-non-reference-nodes-2-shortcut
 ---
 ```
 
+````{admonition} Solution
+:class: tip, dropdown
+```{figure} voltage-between-non-reference-nodes-2-currents.svg
+---
+height: 300px
+name: voltage-between-non-reference-nodes-2-currents-shortcut
+---
+```
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL Super($B$,$C$)}\\
+\text{KCL $A$}\\
+\text{KCL $D$}\\
+\end{array}\left[ \begin{array}{rrrr}
+0&1&-1&0\\
+\frac{1}{6}&-\frac{1}{4}&-\frac{1}{8}&\frac{1}{8}\\
+-\frac{1}{2}&\frac{1}{6}&0&0\\
+0&0&\frac{1}{8}&-\frac{13}{40}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}8~\text{V}\\0~\text{A}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}755.9~\text{mV}\\2.268~\text{V}\\-5.732~\text{V}\\-2.205~\text{V}\end{array}\right]
+$$
+
+The positive side of $V_O$ is node C and the negative side is ground.
+
+$$
+V_O=V_C-0=-5.732~\text{V}
+$$
+````
+`````
+
+### Advanced Shortcut
+
 ```{animation} sQuV0sB384o
 The advanced shortcut
 ```
+
+Circuits with dependent supplies deserve the same caution here as they did in Mesh Analysis. Our primary goal is to analyze the circuit correctly. Speed is only a secondary goal.
+
+I'll include two solutions for each of the circuits with a dependent supply. The **pure shortcut** adds the control variable to the system as another unknown and fills in everything by looking at the circuit. The **hybrid** uses the shortcut for the rows that do not involve the dependent supply, and writes out the rest in the usual manner. I prefer the hybrid since I have more confidence in the outcome.
+
+Let's revisit the circuit from {ref}`ex:nodal-dependent`.
+
+`````{admonition} Example
+Find the node voltages and $I_O$.
 
 ```{figure} nodal-analysis-with-dependent-supplies.svg
 ---
@@ -2493,6 +2858,158 @@ height: 300px
 name: nodal-analysis-with-dependent-supplies-shortcut
 ---
 ```
+
+````{admonition} Solution - Pure shortcut
+:class: tip, dropdown
+The unknowns are $V_A$, $V_B$, $V_C$, and the control variable, $I_O$.
+
+```{figure} nodal-analysis-with-dependent-supplies-currents.svg
+---
+height: 300px
+name: nodal-analysis-with-dependent-supplies-currents-shortcut
+---
+```
+
+The dependent supply does not touch node A, so its row is typical. $R_1$ and $R_4$ touch node A and $R_4$ connects it to node C. $I_{S1}$ points out of node A so we enter +4 A in the 4x1 vector. There is a 0 in the $I_O$ column.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+I_O\text{ expression}\\
+\end{array}\left[ \begin{array}{rrrr}
+-\frac{9}{8}&0&1&0\\
+~&~&~&~\\
+~&~&~&~\\
+~&~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\~\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\I_O\end{array}\right]=\left[\begin{array}{r}~\\~\\~\\~\end{array}\right]
+$$
+
+The dependent supply touches nodes B and C. We fill in the columns for the node voltages and the 4x1 vector as usual and then consider the $I_O$ column. $I_O$ is an unknown so this entry stays on the same side of the equation as the node voltages. That means its sign does not change: current into the node is positive and current out of the node is negative. The dependent supply takes $2I_O$ out of node B so we enter -2 in that row. It brings $2I_O$ into node C so we enter +2 in that row.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+I_O\text{ expression}\\
+\end{array}\left[ \begin{array}{rrrr}
+-\frac{9}{8}&0&1&0\\
+0&-\frac{1}{2}&0&-2\\
+1&0&-\frac{5}{4}&2\\
+~&~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\I_O\end{array}\right]=\left[\begin{array}{r}~\\~\\~\\~\end{array}\right]
+$$
+
+Finally we need the expression for the control variable. $I_O$ is the current through $R_1$, from node A to ground.
+
+$$
+I_O=\frac{V_A}{8}
+$$
+
+We move all of the unknowns to the same side
+
+$$
+\frac{1}{8}V_A-I_O=0
+$$
+
+which gives us the last row. We can then solve the system.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+I_O\text{ expression}\\
+\end{array}\left[ \begin{array}{rrrr}
+-\frac{9}{8}&0&1&0\\
+0&-\frac{1}{2}&0&-2\\
+1&0&-\frac{5}{4}&2\\
+\frac{1}{8}&0&0&-1\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\I_O\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\I_O\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\24~\text{V}\\-32~\text{V}\\-4~\text{A}\end{array}\right]
+$$
+
+The node voltages are consistent with our earlier result, and $I_O$ comes along for free. It is the last value in the solution, $I_O=-4~\text{A}$.
+````
+
+````{admonition} Solution - Hybrid
+:class: tip, dropdown
+Only the KCL for node A does not involve the dependent supply, so that is the only row I fill in with the shortcut.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{9}{8}&0&1\\
+~&~&~\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\~\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+I then write the KCLs for nodes B and C in the usual manner. The control variable is $I_O=\frac{V_A}{8}$. For node B:
+
+$$
+4-\frac{V_B}{2}-2I_O=0
+$$
+
+$$
+4-\frac{V_B}{2}-2\left(\frac{V_A}{8}\right)=0
+$$
+
+$$
+-\frac{1}{4}V_A-\frac{1}{2}V_B=-4~\text{A}
+$$
+
+For node C:
+
+$$
+\frac{V_A-V_C}{1}+2I_O-\frac{V_C}{4}=0
+$$
+
+$$
+\frac{V_A-V_C}{1}+2\left(\frac{V_A}{8}\right)-\frac{V_C}{4}=0
+$$
+
+$$
+\frac{5}{4}V_A-\frac{5}{4}V_C=0~\text{A}
+$$
+
+Entering these equations into the system gives us
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrr}
+-\frac{9}{8}&0&1\\
+-\frac{1}{4}&-\frac{1}{2}&0\\
+\frac{5}{4}&0&-\frac{5}{4}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\24~\text{V}\\-32~\text{V}\end{array}\right]
+$$
+
+This is the same system we solved in {ref}`ex:nodal-dependent`. This time we need one more step to find $I_O$.
+
+$$
+I_O=\frac{V_A}{8}=\frac{-32~\text{V}}{8~\Omega}=-4~\text{A}
+$$
+````
+`````
+
+The control variable can also be a voltage. Here is another example.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2515,12 +3032,123 @@ with schemdraw.Drawing(file='nodal-dependent-2.svg') as d:
     d += (LineR := elm.Line().down())
 ```
 
+`````{admonition} Example
+Find the node voltages and $V_O$.
+
 ```{figure} nodal-dependent-2.svg
 ---
 height: 300px
 name: nodal-dependent-2
 ---
 ```
+
+````{admonition} Solution - Pure shortcut
+:class: tip, dropdown
+The unknowns are $V_A$, $V_B$, $V_C$, and the control variable, $V_O$.
+
+```{figure} nodal-analysis-with-dependent-supplies-2-currents.svg
+---
+height: 300px
+name: nodal-dependent-2-nodes
+---
+```
+
+The dependent supply pushes $3V_O$ into node A so we enter +3 in the $V_O$ column of that row. It doesn't touch the other two nodes. Notice that both independent current supplies touch node C. They both point into it so together they are -6 A in the 4x1 vector.
+
+The positive side of $V_O$ is node C and the negative side is node B, so
+
+$$
+V_O=V_C-V_B
+$$
+
+$$
+-V_B+V_C-V_O=0
+$$
+
+which gives us the last row.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $A$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+V_O\text{ expression}\\
+\end{array}\left[ \begin{array}{rrrr}
+-\frac{7}{20}&\frac{1}{4}&0&3\\
+\frac{1}{4}&-\frac{19}{20}&\frac{1}{2}&0\\
+0&\frac{1}{2}&-\frac{1}{2}&0\\
+0&-1&1&-1\\
+\end{array} \right]^{-1}\left[\begin{array}{r}2~\text{A}\\0~\text{A}\\-6~\text{A}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_O\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\V_O\end{array}\right]=\left[\begin{array}{r}176.84~\text{V}\\111.58~\text{V}\\123.58~\text{V}\\12~\text{V}\end{array}\right]
+$$
+
+$V_O$ is the last value in the solution, $V_O=12~\text{V}$.
+````
+
+````{admonition} Solution - Hybrid
+:class: tip, dropdown
+Here we can use the shortcut for two of the three rows. I'll put those first.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\text{KCL $A$}\\
+\end{array}\left[ \begin{array}{rrr}
+\frac{1}{4}&-\frac{19}{20}&\frac{1}{2}\\
+0&\frac{1}{2}&-\frac{1}{2}\\
+~&~&~\\
+\end{array} \right]^{-1}\left[\begin{array}{r}0~\text{A}\\-6~\text{A}\\~\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}~\\~\\~\end{array}\right]
+$$
+
+I then write the KCL for node A in the usual manner and substitute the expression for the control variable, $V_O=V_C-V_B$.
+
+$$
+3V_O-\frac{V_A}{10}-\frac{V_A-V_B}{4}-2=0
+$$
+
+$$
+3\left(V_C-V_B\right)-\frac{V_A}{10}-\frac{V_A-V_B}{4}-2=0
+$$
+
+$$
+-\frac{7}{20}V_A-\frac{11}{4}V_B+3V_C=2~\text{A}
+$$
+
+Entering the equation into the system gives us
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\text{KCL $A$}\\
+\end{array}\left[ \begin{array}{rrr}
+\frac{1}{4}&-\frac{19}{20}&\frac{1}{2}\\
+0&\frac{1}{2}&-\frac{1}{2}\\
+-\frac{7}{20}&-\frac{11}{4}&3\\
+\end{array} \right]^{-1}\left[\begin{array}{r}0~\text{A}\\-6~\text{A}\\2~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}176.84~\text{V}\\111.58~\text{V}\\123.58~\text{V}\end{array}\right]
+$$
+
+The order of the rows does not matter as long as each row of the matrix stays with its value in the vector.
+
+Finally, we use the node voltages to find $V_O$.
+
+$$
+V_O=V_C-V_B=123.58-111.58=12~\text{V}
+$$
+````
+`````
+
+Op-amps are easier to include than dependent supplies. Check for negative feedback first, just as before. Then each op-amp gives us a KVL row, since the voltages at its inputs are equal. We don't know the current at the output of an op-amp, so we never write a KCL for the node connected to its output. No current enters or leaves the inputs, so the op-amp adds nothing to the KCL for those nodes.
+
+This is the circuit from {ref}`ex:nodal-opamp`.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2541,12 +3169,53 @@ with schemdraw.Drawing(file='nodal-opamp-inverting.svg') as d:
     d += (GndSig := elm.GroundSignal())
 ```
 
+`````{admonition} Example
+Find the node voltages and $V_O$.
+
 ```{figure} nodal-opamp-inverting.svg
 ---
 height: 300px
 name: nodal-opamp-inverting
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+There are three non-reference nodes. The plan is to write a KVL for the voltage supply, a KVL for the op-amp, and a KCL for node B. Node C is the output of the op-amp so we don't write a KCL there.
+
+```{figure} opamp-dc-gain-currents.svg
+---
+height: 300px
+name: nodal-opamp-inverting-nodes
+---
+```
+
+1. **KVL for the voltage supply:** The positive side of the supply is node A and the negative side is ground. We enter +1 in the $V_A$ column and 10 V in the 3x1 vector.
+2. **KVL for the op-amp:** One input is node B and the other is ground, so $V_B=0$. We enter +1 in the $V_B$ column and 0 V in the 3x1 vector.
+3. **KCL for node B:** The resistors that touch node B are $R_1$ and $R_2$. The sum is $\frac{1}{3\text{k}}+\frac{1}{15\text{k}}=\frac{6}{15\text{k}}$ and it is negative. $R_1$ connects to node A and $R_2$ connects to node C. Those are positive.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KVL op-amp}\\
+\text{KCL $B$}\\
+\end{array}\left[ \begin{array}{rrr}
+1&0&0\\
+0&1&0\\
+\frac{1}{3k}&-\frac{6}{15k}&\frac{1}{15k}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\-50~\text{V}\end{array}\right]
+$$
+
+The positive side of $V_O$ is node C and the negative side is ground.
+
+$$
+V_O=V_C-0=-50~\text{V}
+$$
+````
+`````
+
+See if you can fill in the systems for the remaining circuits before you look at the solutions. In the next one neither input of the op-amp is connected to ground.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2570,12 +3239,47 @@ with schemdraw.Drawing(file='nodal-opamp-noninverting.svg') as d:
 
 ```
 
+`````{admonition} Example
+Find the node voltages and $I_O$.
+
 ```{figure} nodal-opamp-noninverting.svg
 ---
 height: 300px
 name: nodal-opamp-noninverting
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+```{figure} opamp-positive-currents.svg
+---
+height: 300px
+name: nodal-opamp-noninverting-nodes
+---
+```
+
+The inputs of the op-amp are nodes A and B, so the KVL is $V_A-V_B=0$.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KVL op-amp}\\
+\text{KCL $B$}\\
+\end{array}\left[ \begin{array}{rrr}
+1&0&0\\
+1&-1&0\\
+0&-\frac{1}{3}&\frac{1}{12}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\10~\text{V}\\40~\text{V}\end{array}\right]
+$$
+
+$I_O$ is the current through $R_3$, from node C to ground.
+
+$$
+I_O=\frac{V_C-0}{R_3}=\frac{40~\text{V}}{8~\Omega}=5~\text{A}
+$$
+````
+`````
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2602,12 +3306,62 @@ with schemdraw.Drawing(file='nodal-opamp-shortcut.svg') as d:
     d += (vo := elm.Dot(open='True').label('$V_O$',loc='right'))
 ```
 
+`````{admonition} Example
+Find the node voltages, $V_O$, and $I_O$.
+
 ```{figure} nodal-opamp-shortcut.svg
 ---
 height: 300px
 name: nodal-opamp-shortcut
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+```{figure} nodal-opamp-3-currents.svg
+---
+height: 300px
+name: nodal-opamp-shortcut-nodes
+---
+```
+
+The output is connected directly to the negative input, so the KVL for the op-amp is $V_C-V_D=0$. Three resistors touch node B: $\frac{1}{4\text{k}}+\frac{1}{7\text{k}}+\frac{1}{5\text{k}}=\frac{83}{140\text{k}}$.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL $B$}\\
+\text{KCL $C$}\\
+\text{KVL op-amp}\\
+\end{array}\left[ \begin{array}{rrrr}
+1&0&0&0\\
+\frac{1}{4k}&-\frac{83}{140k}&\frac{1}{7k}&\frac{1}{5k}\\
+0&\frac{1}{7k}&-\frac{17}{70k}&0\\
+0&0&1&-1\\
+\end{array} \right]^{-1}\left[\begin{array}{r}2~\text{V}\\0~\text{A}\\0~\text{A}\\0~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}2~\text{V}\\1.278~\text{V}\\751.9~\text{mV}\\751.9~\text{mV}\end{array}\right]
+$$
+
+$V_O$ is the voltage at node D.
+
+$$
+V_O=V_D-0=751.9~\text{mV}
+$$
+
+$I_O$ comes out of the op-amp, so we find it with a KCL for node D. No current enters the input of the op-amp, so all of $I_O$ flows through $R_4$ to node B.
+
+$$
+I_O=\frac{V_D-V_B}{R_4}=\frac{V_D-V_B}{5\text{k}}=-105.3~\text{µA}
+$$
+````
+`````
+
+The last circuit has an op-amp and a super-node.
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -2631,12 +3385,60 @@ with schemdraw.Drawing(file='nodal-opamp-super-shortcut.svg') as d:
     d += elm.CurrentLabelInline(direction='in',ofst=0.2).at(op.out).label('$I_O$')
 ```
 
+`````{admonition} Example
+Find the node voltages and $I_O$.
+
 ```{figure} nodal-opamp-super-shortcut.svg
 ---
 height: 300px
 name: nodal-opamp-super-shortcut
 ---
 ```
+
+````{admonition} Solution
+:class: tip, dropdown
+```{figure} nodal-opamp-example-54-currents.svg
+---
+height: 300px
+name: nodal-opamp-super-shortcut-nodes
+---
+```
+
+The voltage supply connects nodes A and B so they form a super-node. The plan is a KVL for the voltage supply, a KCL for the super-node, a KVL for the op-amp, and a KCL for node C. Node D is the output of the op-amp so we don't write a KCL there.
+
+$$
+\def\arraystretch{1.8}
+\begin{array}{l}
+\text{KVL $V_S$}\\
+\text{KCL Super($A$,$B$)}\\
+\text{KVL op-amp}\\
+\text{KCL $C$}\\
+\end{array}\left[ \begin{array}{rrrr}
+1&-1&0&0\\
+-\frac{1}{6}&-\frac{1}{6}&\frac{1}{18}&0\\
+0&0&1&0\\
+0&\frac{1}{18}&-\frac{5}{72}&\frac{1}{72}\\
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{V}\\0~\text{A}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]
+$$
+
+$$
+\def\arraystretch{1.8}
+\left[\begin{array}{c}V_A\\V_B\\V_C\\V_D\end{array}\right]=\left[\begin{array}{r}2~\text{V}\\-2~\text{V}\\0~\text{V}\\8~\text{V}\end{array}\right]
+$$
+
+$I_O$ also comes out of an op-amp, so we write a KCL for node D. The current through $R_4$ enters node D from node C, and the current through $R_5$ leaves it.
+
+$$
+I_O+\frac{V_C-V_D}{R_4}-\frac{V_D-0}{R_5}=0
+$$
+
+$$
+I_O=\frac{V_D}{12}-\frac{V_C-V_D}{72}=\frac{8}{12}-\frac{0-8}{72}=777.8~\text{mA}
+$$
+````
+`````
+
+Compare your results to the earlier examples and you'll find they are consistent. Speed is good. Accuracy is better. If you get stuck on a row, stop and write the equation for that row the long way.
 
 (subsection-nodal-strategy)=
 

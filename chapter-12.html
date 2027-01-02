@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,11 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d4b576fb" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -452,7 +452,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Alternating Current: Differential Equation Approach</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -493,7 +493,7 @@
 <a class="reference internal image-reference" href="_images/voltage-divider-resistor-inductor.svg"><img alt="_images/voltage-divider-resistor-inductor.svg" src="_images/voltage-divider-resistor-inductor.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 212 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-divider-resistor-inductor" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.1 </span><span class="caption-text">​</span><a class="headerlink" href="#voltage-divider-resistor-inductor" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> given that <span class="math notranslate nohighlight">\(v_I(t)=4 \cos(10000t+45^\circ)~\text{V}\)</span>.</p>
@@ -587,7 +587,7 @@ v_O(t) &amp;= L \frac{d~i(t)}{dt} \\
 <a class="reference internal image-reference" href="_images/current-divider-resistor-capacitor.svg"><img alt="_images/current-divider-resistor-capacitor.svg" src="_images/current-divider-resistor-capacitor.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 213 </span><span class="caption-text">​</span><a class="headerlink" href="#current-divider-resistor-capacitor" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.2 </span><span class="caption-text">​</span><a class="headerlink" href="#current-divider-resistor-capacitor" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400 \cos(1000t-30^\circ)~\text{mA}\)</span>.</p>
@@ -656,7 +656,7 @@ i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 <a class="reference internal image-reference" href="_images/mesh-analysis-differential-equations.svg"><img alt="_images/mesh-analysis-differential-equations.svg" src="_images/mesh-analysis-differential-equations.svg" style="height: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 214 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.3 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -666,7 +666,7 @@ i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 <a class="reference internal image-reference" href="_images/mesh-analysis-differential-equations-meshes.svg"><img alt="_images/mesh-analysis-differential-equations-meshes.svg" src="_images/mesh-analysis-differential-equations-meshes.svg" style="height: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 215 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations-meshes" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.4 </span><span class="caption-text">​</span><a class="headerlink" href="#mesh-analysis-differential-equations-meshes" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong><span class="math notranslate nohighlight">\(I_1\)</span> Mesh</strong></p>
@@ -681,7 +681,7 @@ i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 \end{align*}\]</div>
 <p>yielding</p>
 <div class="math notranslate nohighlight" id="equation-loop-1-mesh">
-<span class="eqno">(19)<a class="headerlink" href="#equation-loop-1-mesh" title="Link to this equation">#</a></span>\[9 I_1(t) + 1000 \int I_1(t) + I_2(t) dt + 5 I_2(t)  = 12\cos( 100 t).\]</div>
+<span class="eqno">(12.1)<a class="headerlink" href="#equation-loop-1-mesh" title="Link to this equation">#</a></span>\[9 I_1(t) + 1000 \int I_1(t) + I_2(t) dt + 5 I_2(t)  = 12\cos( 100 t).\]</div>
 <p><strong><span class="math notranslate nohighlight">\(I_2\)</span> Mesh</strong></p>
 <p>Looking at the <span class="math notranslate nohighlight">\(I_2\)</span> mesh, we see that there is a current source and that <span class="math notranslate nohighlight">\(I_2\)</span> is in the same direction as <span class="math notranslate nohighlight">\(i_S\)</span>.</p>
 <p>This simplifies the analysis because it means</p>
@@ -690,7 +690,7 @@ i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 I_2(t) = i_S(t) = 4 \cos( 100 t + 90^\circ)~\text{A}.
 \]</div>
 <p><strong>Combining the <span class="math notranslate nohighlight">\(I_1\)</span> and <span class="math notranslate nohighlight">\(I_2\)</span> equations</strong></p>
-<p>Substituting this expression for <span class="math notranslate nohighlight">\(I_2\)</span> into <a class="reference internal" href="#equation-loop-1-mesh">(19)</a> gives</p>
+<p>Substituting this expression for <span class="math notranslate nohighlight">\(I_2\)</span> into <a class="reference internal" href="#equation-loop-1-mesh">(12.1)</a> gives</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 9 I_1(t) + 1000 \int I_1(t) &amp;+ 4 \cos( 100 t + 90^\circ) dt \\
@@ -762,7 +762,7 @@ i_S(t) = 4 \cos(100 t + 45^\circ)~\text{A}.
 <a class="reference internal image-reference" href="_images/nodal-analysis-differential-equations.svg"><img alt="_images/nodal-analysis-differential-equations.svg" src="_images/nodal-analysis-differential-equations.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 216 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.5 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip dropdown admonition">
@@ -772,7 +772,7 @@ i_S(t) = 4 \cos(100 t + 45^\circ)~\text{A}.
 <a class="reference internal image-reference" href="_images/nodal-analysis-differential-equations-nodes.svg"><img alt="_images/nodal-analysis-differential-equations-nodes.svg" src="_images/nodal-analysis-differential-equations-nodes.svg" style="height: 400px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 217 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations-nodes" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 12.6 </span><span class="caption-text">​</span><a class="headerlink" href="#nodal-analysis-differential-equations-nodes" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><strong>Inductor Current</strong></p>
@@ -818,7 +818,7 @@ i_L(t) - i_S(t) - i_C(t) &amp;= 0\\
 \end{align*}\]</div>
 <p>Taking the derivative with respect to <span class="math notranslate nohighlight">\(t\)</span> gives</p>
 <div class="math notranslate nohighlight" id="equation-node-y-equation">
-<span class="eqno">(20)<a class="headerlink" href="#equation-node-y-equation" title="Link to this equation">#</a></span>\[\begin{split}&amp;\frac{6}{L}  \cos(100t) - \frac{1}{L} v_Y(t)\\
+<span class="eqno">(12.2)<a class="headerlink" href="#equation-node-y-equation" title="Link to this equation">#</a></span>\[\begin{split}&amp;\frac{6}{L}  \cos(100t) - \frac{1}{L} v_Y(t)\\
 &amp;+ 400 \sin(100 t + 45^\circ)\\
 &amp;- C \frac{d^2}{dt^2} \left( v_Y(t) - v_Z(t) \right) = 0\end{split}\]</div>
 <p><strong>Node <span class="math notranslate nohighlight">\(\color{blue}{\bf Z}\)</span> :</strong></p>
@@ -835,9 +835,9 @@ RC \frac{d}{dt} \left( v_Y(t) - v_Z(t) \right) - v_Z(t) &amp;= 0
 RC \left( v_Y(t) - v_Z(t) \right) - \int v_Z(t) dt + c &amp;= 0
 \end{align*}\]</div>
 <div class="math notranslate nohighlight" id="equation-node-z-equation">
-<span class="eqno">(21)<a class="headerlink" href="#equation-node-z-equation" title="Link to this equation">#</a></span>\[v_Y(t) =  v_Z(t) + \frac{1}{RC} \int v_Z(t) dt + c\]</div>
+<span class="eqno">(12.3)<a class="headerlink" href="#equation-node-z-equation" title="Link to this equation">#</a></span>\[v_Y(t) =  v_Z(t) + \frac{1}{RC} \int v_Z(t) dt + c\]</div>
 <p><strong>Substituting</strong></p>
-<p>Substitution of <a class="reference internal" href="#equation-node-z-equation">(21)</a> into <a class="reference internal" href="#equation-node-y-equation">(20)</a> then yields:</p>
+<p>Substitution of <a class="reference internal" href="#equation-node-z-equation">(12.3)</a> into <a class="reference internal" href="#equation-node-y-equation">(12.2)</a> then yields:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 &amp;\frac{6}{L}  \cos(100t) \\
@@ -939,7 +939,7 @@ B = 50.5^\circ - 48.0^\circ = 2.5^\circ
 v_{Z_p}(t) = 33.04 \cos(100 t + 2.5^\circ)~\text{V}
 \]</div>
 <p><strong>Finding <span class="math notranslate nohighlight">\(v_Y(t)\)</span></strong></p>
-<p>Then we can substitute <span class="math notranslate nohighlight">\(v_{Z_p}(t)\)</span> into <a class="reference internal" href="#equation-node-z-equation">(21)</a> to get</p>
+<p>Then we can substitute <span class="math notranslate nohighlight">\(v_{Z_p}(t)\)</span> into <a class="reference internal" href="#equation-node-z-equation">(12.3)</a> to get</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 v_Y(t) &amp;=  33.04 \cos(100 t + 2.5^\circ) + \frac{1}{RC} \int 33.04 \cos(100 t + 2.5^\circ) dt + c\\
@@ -1107,7 +1107,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1115,7 +1115,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-<!-- 6db8e6c8f78e354cfa8d46de3f769cf895287889 -->

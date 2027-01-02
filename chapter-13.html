@@ -26,7 +26,7 @@
     </style>
   </noscript>
   
-  
+  <!-- Loaded before other Sphinx assets -->
   <link href="_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 <link href="_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
 
@@ -37,11 +37,11 @@
     <link rel="stylesheet" type="text/css" href="_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css?v=8cd3d715" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=2d7f129a" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d4b576fb" />
   
-  
+  <!-- So that users can add custom icons -->
   <script defer src="_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
-  
+  <!-- Pre-loaded scripts that we'll load fully later -->
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
 
@@ -452,7 +452,7 @@
 
 <div id="jb-print-docs-body" class="onlyprint">
     <h1>Alternating Current: Phasors</h1>
-    
+    <!-- Table of contents -->
     <div id="print-main-content">
         <div id="jb-print-toc">
             
@@ -531,7 +531,7 @@
 <a class="reference internal image-reference" href="_images/SineCurveUnitCircle.gif"><img alt="_images/SineCurveUnitCircle.gif" src="_images/SineCurveUnitCircle.gif" style="height: 450px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 218 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.1 </span><span class="caption-text">Converting from a rotating vector to a sine wave.</span><a class="headerlink" href="#sinecurveunitcircle" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p id="index-1">The height of the tip is measured along the vertical, or imaginary, axis. We could just as well follow the tip along the horizontal, or real, axis. We will do that from here on. Don’t worry about the names of the axes yet, they are explained in the next section.</p>
@@ -541,7 +541,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-0.svg"><img alt="_images/rotating-vector-0.svg" src="_images/rotating-vector-0.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 219 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-0" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.2 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-0" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>As the vector rotates, the horizontal part shrinks. At <span class="math notranslate nohighlight">\(45^\circ\)</span> it is <span class="math notranslate nohighlight">\(\cos 45^\circ=0.707\)</span>.</p>
@@ -549,7 +549,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-45.svg"><img alt="_images/rotating-vector-45.svg" src="_images/rotating-vector-45.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 220 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-45" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.3 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-45" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(90^\circ\)</span> the vector points straight up and has no horizontal part.</p>
@@ -557,7 +557,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-90.svg"><img alt="_images/rotating-vector-90.svg" src="_images/rotating-vector-90.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 221 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-90" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.4 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-90" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(180^\circ\)</span> the vector points in the opposite direction from where it started, so the horizontal part is <span class="math notranslate nohighlight">\(-1\)</span>.</p>
@@ -565,7 +565,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-180.svg"><img alt="_images/rotating-vector-180.svg" src="_images/rotating-vector-180.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 222 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-180" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.5 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-180" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(270^\circ\)</span> the vector points straight down, and the horizontal part is zero again.</p>
@@ -573,7 +573,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-270.svg"><img alt="_images/rotating-vector-270.svg" src="_images/rotating-vector-270.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 223 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-270" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.6 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-270" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(360^\circ\)</span> the vector is back where it started and the pattern repeats.</p>
@@ -581,7 +581,7 @@
 <a class="reference internal image-reference" href="_images/rotating-vector-360.svg"><img alt="_images/rotating-vector-360.svg" src="_images/rotating-vector-360.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 224 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-360" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.7 </span><span class="caption-text">​</span><a class="headerlink" href="#rotating-vector-360" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The curve on the right is a cosine. The vector and the curve carry the same information, so we can use either one to describe the sinusoid.</p>
@@ -632,7 +632,7 @@
 <a class="reference internal image-reference" href="_images/sine-cosine-shift.svg"><img alt="_images/sine-cosine-shift.svg" src="_images/sine-cosine-shift.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 225 </span><span class="caption-text">​</span><a class="headerlink" href="#sine-cosine-shift" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.8 </span><span class="caption-text">​</span><a class="headerlink" href="#sine-cosine-shift" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can convert a sine to a cosine by subtracting <span class="math notranslate nohighlight">\(90^\circ\)</span> from its phase angle</p>
@@ -663,7 +663,7 @@
 <a class="reference internal image-reference" href="_images/number-line-positive.svg"><img alt="_images/number-line-positive.svg" src="_images/number-line-positive.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 226 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-positive" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.9 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-positive" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>and the number -3 locates a point that is three units to the left of the origin</p>
@@ -671,7 +671,7 @@
 <a class="reference internal image-reference" href="_images/number-line-negative.svg"><img alt="_images/number-line-negative.svg" src="_images/number-line-negative.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 227 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-negative" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.10 </span><span class="caption-text">​</span><a class="headerlink" href="#number-line-negative" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>These numbers are often referred to as scalars.</p>
@@ -682,7 +682,7 @@
 <a class="reference internal image-reference" href="_images/complex-plane-polar-examples.svg"><img alt="_images/complex-plane-polar-examples.svg" src="_images/complex-plane-polar-examples.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 228 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-examples" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.11 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-examples" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In all instances we are locating a point with a distance from the origin and a direction. This is consistent whether we are locating the point on a number line or the 2D complex plane.</p>
@@ -693,7 +693,7 @@
 <a class="reference internal image-reference" href="_images/complex-plane-point.svg"><img alt="_images/complex-plane-point.svg" src="_images/complex-plane-point.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 229 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-point" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.12 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-point" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can represent the location of the black dot shown on the plane above in three forms.</p>
@@ -705,7 +705,7 @@
 <a class="reference internal image-reference" href="_images/complex-plane-polar-form.svg"><img alt="_images/complex-plane-polar-form.svg" src="_images/complex-plane-polar-form.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 230 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-form" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.13 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-polar-form" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -716,7 +716,7 @@
 <a class="reference internal image-reference" href="_images/complex-plane-rectangular-form.svg"><img alt="_images/complex-plane-rectangular-form.svg" src="_images/complex-plane-rectangular-form.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 231 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-rectangular-form" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.14 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-rectangular-form" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The same type of information is included in this form: direction and distance. Direction is taken from the real and imaginary axes and distance is specified as scalar values. Ultimately we use this new form to locate the same point on the complex plane. Therefore we can correctly state that</p>
@@ -743,7 +743,7 @@ Ae^{j\theta}=A\cos\theta+jA\sin\theta
 <a class="reference internal image-reference" href="_images/complex-plane-exponential-form.svg"><img alt="_images/complex-plane-exponential-form.svg" src="_images/complex-plane-exponential-form.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 232 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-exponential-form" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.15 </span><span class="caption-text">​</span><a class="headerlink" href="#complex-plane-exponential-form" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Notice that the information contained within the exponential form <span class="math notranslate nohighlight">\(5e^{j0.643}\)</span> contains a distance from the origin and an angle just as in the polar form. We can correctly state that</p>
@@ -802,7 +802,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <p>Now that we can locate points on a 2D plane instead of a simple 1D number line we should reconsider the operations we perform on these new numbers. What we will find is that the operations are the same regardless of the type of number we are using. Stated differently, the scalar operations reviewed below are equivalent to complex operations on a 2D plane.</p>
 <p>Different operations are easier in different complex forms. When performing operations by hand I suggest converting the number to the following forms:</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-operations">
-<caption><span class="caption-number">Table 10 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.1 </span><span class="caption-text">Operations and form of complex numbers.</span><a class="headerlink" href="#table-operations" title="Link to this table">#</a></caption>
 <thead>
 <tr class="row-odd"><th class="head"><p>Rectangular</p></th>
 <th class="head"><p>Polar or Exponential</p></th>
@@ -841,7 +841,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/addition-number-line.svg"><img alt="_images/addition-number-line.svg" src="_images/addition-number-line.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 233 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.16 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The result of the operation is the location that the combination points to, in this case +5.</p>
@@ -849,12 +849,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/addition-number-line-result.svg"><img alt="_images/addition-number-line-result.svg" src="_images/addition-number-line-result.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 234 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.17 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-number-line-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>If we must express these quantities as complex numbers the imaginary components will be zero indicating that the numbers are on the real axis. The operation can be described as</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition">
-<caption><span class="caption-number">Table 11 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.2 </span><span class="caption-text">Addition of complex numbers with zero imaginary component.</span><a class="headerlink" href="#table-complex-addition" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>2+j0</p></td>
@@ -874,12 +874,12 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/addition-complex-plane.svg"><img alt="_images/addition-complex-plane.svg" src="_images/addition-complex-plane.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 235 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-complex-plane" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.18 </span><span class="caption-text">​</span><a class="headerlink" href="#addition-complex-plane" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The result is shown in orange on the plane and is equal to a vector with value 2+j4. We can arrive at this result mathematically rather than relying on the picture. In this case the real components add separately from the imaginary components.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-addition-non-zero">
-<caption><span class="caption-number">Table 12 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.3 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-addition-non-zero" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>4+j3</p></td>
@@ -895,7 +895,7 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>This operation is straight-forward if the complex values are in rectangular form. That is less true if they are in polar or exponential form. The plot above does not change but the calculation is less clear</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-operations">
-<caption><span class="caption-number">Table 13 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.4 </span><span class="caption-text">Addition of complex numbers.</span><a class="headerlink" href="#table-complex-operations" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p><span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span></p></td>
@@ -919,7 +919,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/negation-number-line.svg"><img alt="_images/negation-number-line.svg" src="_images/negation-number-line.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 236 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.19 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can also consider these numbers in polar form. We are constrained to the real numbers for now. The negative sign can be replaced with the angle as we would if the numbers were not constrained to the real axis.</p>
@@ -927,7 +927,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/negation-number-line-polar.svg"><img alt="_images/negation-number-line-polar.svg" src="_images/negation-number-line-polar.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 237 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line-polar" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.20 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-number-line-polar" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>So <span class="math notranslate nohighlight">\(-2\angle 0^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> and <span class="math notranslate nohighlight">\(-2\angle 180^\circ\)</span> is equivalent to <span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span>. This rotation by <span class="math notranslate nohighlight">\(180^\circ\)</span> extends to the complex plane. Negating <span class="math notranslate nohighlight">\(5\angle 36.86^\circ\)</span> is shown graphically here resulting in <span class="math notranslate nohighlight">\(5\angle 216.86^\circ\)</span></p>
@@ -935,7 +935,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/negation-complex-plane-polar.svg"><img alt="_images/negation-complex-plane-polar.svg" src="_images/negation-complex-plane-polar.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 238 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane-polar" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.21 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane-polar" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Mathematically we can find the negative of a complex number in either form. In polar form, we rotate by <span class="math notranslate nohighlight">\(180^\circ\)</span> modulo 360 (never exceeding a magnitude of the angle of <span class="math notranslate nohighlight">\(360^\circ\)</span>). So</p>
@@ -958,7 +958,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/negation-complex-plane.svg"><img alt="_images/negation-complex-plane.svg" src="_images/negation-complex-plane.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 239 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.22 </span><span class="caption-text">​</span><a class="headerlink" href="#negation-complex-plane" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can also see graphically that the negation of the rectangular form matches the negation of the polar form. So</p>
@@ -969,7 +969,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <h3>Subtraction<a class="headerlink" href="#subtraction" title="Link to this heading">#</a></h3>
 <p>Subtraction is a simple combination of negation and addition. For instance to perform</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction">
-<caption><span class="caption-number">Table 14 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.5 </span><span class="caption-text">Subtraction of complex numbers.</span><a class="headerlink" href="#table-complex-subtraction" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -985,7 +985,7 @@ Either of those two forms can be converted to the rectangular form</p>
 </div>
 <p>Recall that the negative sign distributes to both terms before an addition is performed.</p>
 <div class="pst-scrollable-table-container"><table class="table" id="table-complex-subtraction-distributes">
-<caption><span class="caption-number">Table 15 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Link to this table">#</a></caption>
+<caption><span class="caption-number">Table 13.6 </span><span class="caption-text">Subtraction distributes.</span><a class="headerlink" href="#table-complex-subtraction-distributes" title="Link to this table">#</a></caption>
 <tbody>
 <tr class="row-odd"><td></td>
 <td><p>1+j4</p></td>
@@ -1005,7 +1005,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/subtraction-second-operand.svg"><img alt="_images/subtraction-second-operand.svg" src="_images/subtraction-second-operand.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 240 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-second-operand" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.23 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-second-operand" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Next, negate it.</p>
@@ -1013,7 +1013,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/subtraction-negate.svg"><img alt="_images/subtraction-negate.svg" src="_images/subtraction-negate.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 241 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-negate" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.24 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-negate" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Finally, add the first operand, <span class="math notranslate nohighlight">\(1+j4\)</span> in this case, by placing the vectors tip-to-tail.</p>
@@ -1021,7 +1021,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/subtraction-result.svg"><img alt="_images/subtraction-result.svg" src="_images/subtraction-result.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 242 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.25 </span><span class="caption-text">​</span><a class="headerlink" href="#subtraction-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The result is shown in orange on the previous plot, <span class="math notranslate nohighlight">\(-2+j2\)</span>.</p>
@@ -1039,7 +1039,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/multiplication-positive-negative.svg"><img alt="_images/multiplication-positive-negative.svg" src="_images/multiplication-positive-negative.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 243 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.26 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 0^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 180^\circ\)</span> also known as -6.</p>
@@ -1049,7 +1049,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/multiplication-positive-negative-result.svg"><img alt="_images/multiplication-positive-negative-result.svg" src="_images/multiplication-positive-negative-result.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 244 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.27 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-positive-negative-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This result is consistent with the “negative times a positive is a negative” adage you were taught in grade school.</p>
@@ -1058,7 +1058,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/multiplication-negative-negative.svg"><img alt="_images/multiplication-negative-negative.svg" src="_images/multiplication-negative-negative.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 245 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.28 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p><span class="math notranslate nohighlight">\(2\angle 180^\circ\)</span> is stretched to 3 times its length and rotated by <span class="math notranslate nohighlight">\(180^\circ\)</span>. The result is <span class="math notranslate nohighlight">\(6\angle 360^\circ\)</span> which can be written as <span class="math notranslate nohighlight">\(6\angle 0^\circ\)</span> also known as +6.</p>
@@ -1068,7 +1068,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/multiplication-negative-negative-result.svg"><img alt="_images/multiplication-negative-negative-result.svg" src="_images/multiplication-negative-negative-result.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 246 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.29 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-negative-negative-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>This result is consistent with the “negative times a negative is a positive” adage you were taught in grade school. So in polar form multiplication looks consistent with what you already know about multiplication of 1D values. The benefit of restating multiplication as stretching and rotating comes from extending it onto the 2D complex plane.</p>
@@ -1083,7 +1083,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/multiplication-complex-plane.svg"><img alt="_images/multiplication-complex-plane.svg" src="_images/multiplication-complex-plane.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 247 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-complex-plane" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.30 </span><span class="caption-text">​</span><a class="headerlink" href="#multiplication-complex-plane" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1097,7 +1097,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/inverse-number-line.svg"><img alt="_images/inverse-number-line.svg" src="_images/inverse-number-line.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 248 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.31 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>results in</p>
@@ -1105,7 +1105,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/inverse-number-line-result.svg"><img alt="_images/inverse-number-line-result.svg" src="_images/inverse-number-line-result.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 249 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.32 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-number-line-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>when multiplied together.</p>
@@ -1120,7 +1120,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/inverse-complex-plane.svg"><img alt="_images/inverse-complex-plane.svg" src="_images/inverse-complex-plane.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 250 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-complex-plane" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.33 </span><span class="caption-text">​</span><a class="headerlink" href="#inverse-complex-plane" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Once again, the operation is consistent whether performed on a 1D number line or 2D complex plane.</p>
@@ -1141,7 +1141,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/division-second-operand.svg"><img alt="_images/division-second-operand.svg" src="_images/division-second-operand.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 251 </span><span class="caption-text">​</span><a class="headerlink" href="#division-second-operand" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.34 </span><span class="caption-text">​</span><a class="headerlink" href="#division-second-operand" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Invert it.</p>
@@ -1149,7 +1149,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/division-invert.svg"><img alt="_images/division-invert.svg" src="_images/division-invert.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 252 </span><span class="caption-text">​</span><a class="headerlink" href="#division-invert" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.35 </span><span class="caption-text">​</span><a class="headerlink" href="#division-invert" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Finally, multiply it by the first operand</p>
@@ -1157,7 +1157,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/division-result.svg"><img alt="_images/division-result.svg" src="_images/division-result.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 253 </span><span class="caption-text">​</span><a class="headerlink" href="#division-result" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.36 </span><span class="caption-text">​</span><a class="headerlink" href="#division-result" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>In general, complex division is performed as</p>
@@ -1173,7 +1173,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/j-rectangular.svg"><img alt="_images/j-rectangular.svg" src="_images/j-rectangular.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 254 </span><span class="caption-text">​</span><a class="headerlink" href="#j-rectangular" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.37 </span><span class="caption-text">​</span><a class="headerlink" href="#j-rectangular" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>To locate that same point we can express it as <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span></p>
@@ -1181,7 +1181,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/j-polar.svg"><img alt="_images/j-polar.svg" src="_images/j-polar.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 255 </span><span class="caption-text">​</span><a class="headerlink" href="#j-polar" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.38 </span><span class="caption-text">​</span><a class="headerlink" href="#j-polar" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Squaring that value we find</p>
@@ -1192,7 +1192,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/j-squared.svg"><img alt="_images/j-squared.svg" src="_images/j-squared.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 256 </span><span class="caption-text">​</span><a class="headerlink" href="#j-squared" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.39 </span><span class="caption-text">​</span><a class="headerlink" href="#j-squared" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Reverting back to using <span class="math notranslate nohighlight">\(j\)</span> for <span class="math notranslate nohighlight">\(1\angle90^\circ\)</span> and -1 for <span class="math notranslate nohighlight">\(1\angle180^\circ\)</span> we can state that</p>
@@ -1217,7 +1217,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/ac-resistor.svg"><img alt="_images/ac-resistor.svg" src="_images/ac-resistor.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 257 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-resistor" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.40 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-resistor" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of a resistor. Ohm’s law can be stated with the two time-variant functions</p>
@@ -1250,7 +1250,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/ac-capacitor.svg"><img alt="_images/ac-capacitor.svg" src="_images/ac-capacitor.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 258 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-capacitor" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.41 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-capacitor" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of a capacitor. The capacitor equation can be stated with the two time-variant functions</p>
@@ -1295,7 +1295,7 @@ Either of those two forms can be converted to the rectangular form</p>
 <a class="reference internal image-reference" href="_images/ac-inductor.svg"><img alt="_images/ac-inductor.svg" src="_images/ac-inductor.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 259 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-inductor" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.42 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-inductor" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We need to find <span class="math notranslate nohighlight">\(i(t)\)</span> using what we know about the voltage/current relationship of an inductor. The inductor equation can be stated with the two time-variant functions</p>
@@ -1367,7 +1367,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/impedance-series.svg"><img alt="_images/impedance-series.svg" src="_images/impedance-series.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 260 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.43 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>When two impedances are in series they can be redrawn as a single impedance</p>
@@ -1375,7 +1375,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/impedance-series-equivalent.svg"><img alt="_images/impedance-series-equivalent.svg" src="_images/impedance-series-equivalent.svg" style="height: 120px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 261 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.44 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-series-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </section>
@@ -1386,7 +1386,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/impedance-parallel.svg"><img alt="_images/impedance-parallel.svg" src="_images/impedance-parallel.svg" style="height: 240px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 262 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.45 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>When two impedances are in parallel they can be redrawn as a single impedance</p>
@@ -1394,7 +1394,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/impedance-parallel-equivalent.svg"><img alt="_images/impedance-parallel-equivalent.svg" src="_images/impedance-parallel-equivalent.svg" style="height: 240px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 263 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.46 </span><span class="caption-text">​</span><a class="headerlink" href="#impedance-parallel-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p id="index-5">The admittances add. Admittance is defined as the complex inverse of impedance</p>
@@ -1417,7 +1417,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/phasor-domain-flowchart.svg"><img alt="_images/phasor-domain-flowchart.svg" src="_images/phasor-domain-flowchart.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 264 </span><span class="caption-text">​</span><a class="headerlink" href="#phasor-domain-flowchart" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.47 </span><span class="caption-text">​</span><a class="headerlink" href="#phasor-domain-flowchart" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="voltage-divider">
@@ -1428,7 +1428,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-voltage-divider.svg"><img alt="_images/ac-voltage-divider.svg" src="_images/ac-voltage-divider.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 265 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-voltage-divider" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.48 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-voltage-divider" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(v_O(t)\)</span> given that <span class="math notranslate nohighlight">\(v_I(t)=4\cos(10000t+45^\circ)~\text{V}\)</span>.</p>
@@ -1461,7 +1461,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-current-divider.svg"><img alt="_images/ac-current-divider.svg" src="_images/ac-current-divider.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 266 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-current-divider" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.49 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-current-divider" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(i_O(t)\)</span> given that <span class="math notranslate nohighlight">\(i_I(t)=400\cos(1000t-30^\circ)~\text{mA}\)</span>.</p>
@@ -1493,7 +1493,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-mesh-example.svg"><img alt="_images/ac-mesh-example.svg" src="_images/ac-mesh-example.svg" style="height: 330px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 267 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.50 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span>.</p>
@@ -1504,7 +1504,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-mesh-example-currents.svg"><img alt="_images/ac-mesh-example-currents.svg" src="_images/ac-mesh-example-currents.svg" style="height: 330px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 268 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example-currents" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.51 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-mesh-example-currents" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The current supply is only affected by <span class="math notranslate nohighlight">\(I_2\)</span>. It points up and <span class="math notranslate nohighlight">\(I_2\)</span> flows down through it, so</p>
@@ -1537,7 +1537,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-nodal-example-1.svg"><img alt="_images/ac-nodal-example-1.svg" src="_images/ac-nodal-example-1.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 269 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-1" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.52 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-1" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(V_O\)</span>.</p>
@@ -1569,7 +1569,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-nodal-example-2.svg"><img alt="_images/ac-nodal-example-2.svg" src="_images/ac-nodal-example-2.svg" style="height: 330px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 270 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-2" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.53 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-nodal-example-2" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span>.</p>
@@ -1608,7 +1608,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-superposition-voltage.svg"><img alt="_images/ac-superposition-voltage.svg" src="_images/ac-superposition-voltage.svg" style="height: 330px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 271 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-voltage" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.54 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-voltage" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>No current flows through the inductor. That leaves a voltage divider made up of <span class="math notranslate nohighlight">\(R_1\)</span>, the capacitor and <span class="math notranslate nohighlight">\(R_2\)</span></p>
@@ -1619,7 +1619,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/ac-superposition-current.svg"><img alt="_images/ac-superposition-current.svg" src="_images/ac-superposition-current.svg" style="height: 330px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 272 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-current" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.55 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-superposition-current" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>The current from the supply splits between <span class="math notranslate nohighlight">\(R_1\)</span> and the branch with the capacitor and <span class="math notranslate nohighlight">\(R_2\)</span>. Use a current divider to find the current through <span class="math notranslate nohighlight">\(R_2\)</span> and Ohm’s law to find the voltage</p>
@@ -1642,7 +1642,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations.svg"><img alt="_images/thevenin-differential-equations.svg" src="_images/thevenin-differential-equations.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 273 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.56 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find the Thevenin equivalent of the circuit above.</p>
@@ -1653,7 +1653,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-mesh.svg"><img alt="_images/thevenin-differential-equations-mesh.svg" src="_images/thevenin-differential-equations-mesh.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 274 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-mesh" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.57 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-mesh" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can find <span class="math notranslate nohighlight">\(I\)</span> using mesh analysis on the single mesh.</p>
@@ -1673,7 +1673,7 @@ i(t)=\frac{1}{L}\int v(\tau)d\tau
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-voltages.svg"><img alt="_images/thevenin-differential-equations-voltages.svg" src="_images/thevenin-differential-equations-voltages.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 275 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-voltages" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.58 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-voltages" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Now we can write a KVL that includes the unknown <span class="math notranslate nohighlight">\(V_{OC}\)</span>. I chose to move over the capacitor, resistor, and open since it is the shortest loop that included <span class="math notranslate nohighlight">\(V_{OC}\)</span>.</p>
@@ -1688,7 +1688,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-impedance.svg"><img alt="_images/thevenin-differential-equations-impedance.svg" src="_images/thevenin-differential-equations-impedance.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 276 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-impedance" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.59 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-impedance" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>For this circuit</p>
@@ -1699,7 +1699,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/thevenin-differential-equations-equivalent.svg"><img alt="_images/thevenin-differential-equations-equivalent.svg" src="_images/thevenin-differential-equations-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 277 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.60 </span><span class="caption-text">​</span><a class="headerlink" href="#thevenin-differential-equations-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 </div>
@@ -1718,7 +1718,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-norton-short-circuit.svg"><img alt="_images/ac-norton-short-circuit.svg" src="_images/ac-norton-short-circuit.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 278 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-short-circuit" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.61 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-short-circuit" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Write a KCL at <span class="math notranslate nohighlight">\(V_1\)</span> using the currents leaving the node. With the short in place, <span class="math notranslate nohighlight">\(R\)</span> is connected between <span class="math notranslate nohighlight">\(V_1\)</span> and the reference</p>
@@ -1741,7 +1741,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-norton-equivalent.svg"><img alt="_images/ac-norton-equivalent.svg" src="_images/ac-norton-equivalent.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 279 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-equivalent" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.62 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-norton-equivalent" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>We can check this result against the Thevenin equivalent. The two are related by Ohm’s law</p>
@@ -1758,7 +1758,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-source-conversion.svg"><img alt="_images/ac-source-conversion.svg" src="_images/ac-source-conversion.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 280 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.63 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Find <span class="math notranslate nohighlight">\(I_O\)</span></p>
@@ -1770,7 +1770,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-source-conversion-combined.svg"><img alt="_images/ac-source-conversion-combined.svg" src="_images/ac-source-conversion-combined.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 281 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-combined" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.64 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-combined" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>No more impedances or sources can be combined yet. Now we consider if we can perform any source transformations. There are no current sources so there are no Norton equivalents to consider. There is a voltage source so we can consider whether it is a Thevenin equivalent. Does it have an impedance in series? Yes, the <span class="math notranslate nohighlight">\(1+j1~\Omega\)</span> impedance. Those two components can be transformed into a Norton equivalent and reconnected to the rest of the circuit as the load.</p>
@@ -1778,7 +1778,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-source-conversion-norton.svg"><img alt="_images/ac-source-conversion-norton.svg" src="_images/ac-source-conversion-norton.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 282 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-norton" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.65 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-norton" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Note that the current of the Norton equivalent is <span class="math notranslate nohighlight">\((8+j2~\text{V})/(1+j1~\Omega)=(5-j3~\text{A})\)</span></p>
@@ -1787,7 +1787,7 @@ Next, we find <span class="math notranslate nohighlight">\(Z\tss{TH}\)</span>. T
 <a class="reference internal image-reference" href="_images/ac-source-conversion-parallel.svg"><img alt="_images/ac-source-conversion-parallel.svg" src="_images/ac-source-conversion-parallel.svg" style="height: 300px;" />
 </a>
 <figcaption>
-<p><span class="caption-number">Fig. 283 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-parallel" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 13.66 </span><span class="caption-text">​</span><a class="headerlink" href="#ac-source-conversion-parallel" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Those two impedances combine to a <span class="math notranslate nohighlight">\(1~\Omega\)</span> impedance.</p>
@@ -1966,7 +1966,7 @@ By David J. Broderick &amp; Peter J. Kootsookos
     </div>
   </div>
   
-  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
   <script defer src="_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
 <script defer src="_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
 
@@ -1974,7 +1974,3 @@ By David J. Broderick &amp; Peter J. Kootsookos
   </footer>
   </body>
 </html>
-
-
-
-<!-- 6db8e6c8f78e354cfa8d46de3f769cf895287889 -->
