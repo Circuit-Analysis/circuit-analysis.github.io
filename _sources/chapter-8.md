@@ -29,6 +29,10 @@ Nodal Analysis is another methodical application of KVL, KCL, and Ohm's law that
 
 ## The Steps
 
+```{animation} G88W1qaqEM4
+The steps of nodal analysis
+```
+
 I'm going to list the steps here as reference. Use these steps as we walk through the next example.
 
 ```{admonition} Steps for Nodal Analysis
@@ -42,6 +46,10 @@ I'm going to list the steps here as reference. Use these steps as we walk throug
 These steps give us a starting point for the first example. [We'll develop what to do with special circumstances in more complex circuits.](subsection-nodal-strategy)
 
 ## Our First Toy Problem
+
+```{animation} mXKYqTStDAY
+Our first toy problem
+```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -476,6 +484,10 @@ Just as current sources create special cases for mesh analysis, voltage sources 
 
 ### Voltage Sources Connected to Ground
 
+```{animation} Y1ZtLd22FeQ
+Voltage sources connected to ground
+```
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -674,6 +686,10 @@ $$
 `````
 
 ### Voltage Sources Connected to Two Non-ground Nodes
+
+```{animation} vnlV8bIkf3Y
+Super-nodes
+```
 
 When a voltage supply connects two non-reference nodes we call it a "supernode". We treat the voltage supply in a similar manner as the previous example. We write a KVL that includes that voltage supply. The problem we face is then writing a sufficient number of KCL equations to complete the system. Kirchhoff's Current law can be stated more broadly to address this problem. Rather than stating that the algebraic sum of current entering a **node** is zero, we say that the algebraic sum of currents entering a **bounded region** is zero. Therefore, we can draw the bounded region around the voltage supply including the two nodes it connects to and write a KCL for this "super node". Let's look at an example.
 
@@ -1076,19 +1092,19 @@ $$
 Last one!
 
 $$
-I_{R5}-I_{R6}=0
+I_{R4}-I_{R5}=0
 $$
 
 and use Ohm's law where we can to rewrite the currents in terms of the node voltages
 
 $$
-\frac{V_C-V_D}{R_5}-\frac{V_D-0}{R_6}=0
+\frac{V_C-V_D}{R_4}-\frac{V_D-0}{R_5}=0
 $$
 
 A bit of algebra give us an equation with values and unknown know voltages; suitable for inclusion in the system of equations
 
 $$
-\frac{V_C}{R_5}+\left[-\frac{1}{R_5}-\frac{1}{R_6}\right]V_D=0
+\frac{V_C}{R_4}+\left[-\frac{1}{R_4}-\frac{1}{R_5}\right]V_D=0
 $$
 
 or with values
@@ -1134,6 +1150,10 @@ The negative side won't always be connected to ground as it is here. In that cas
 `````
 
 ### Nodal Analysis with Dependent Supplies
+
+```{animation} 362TY5-C31w
+Nodal analysis with a dependent supply
+```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1285,7 +1305,7 @@ $$
 
 **KCL for Node C**
 
-Node B involves the dependent supply so we will use the expression for the control variable we wrote earlier. Other than that substitution, we approach the KCL equation in the same manner. We start with the three currents entering or leaving the node
+Node C involves the dependent supply so we will use the expression for the control variable we wrote earlier. Other than that substitution, we approach the KCL equation in the same manner. We start with the three currents entering or leaving the node
 
 $$
 I_{R4}+I_{S2}-I_{R3}=0
@@ -1331,7 +1351,7 @@ $$
 -\frac{9}{8}&0&1\\
 -\frac{1}{4}&-\frac{1}{2}&0\\
 \frac{5}{4}&0&-\frac{5}{4}
-\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\80~\text{V}\\-32~\text{V}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\24~\text{V}\\-32~\text{V}\end{array}\right]
 $$
 
 
@@ -1665,7 +1685,7 @@ $$
 
 
 $$
--V_A-\frac{2}{3}V_B+\frac{1}{3}V_C=0
+-V_A+\frac{2}{3}V_B+\frac{1}{3}V_C=0
 $$
 
 
@@ -1715,7 +1735,7 @@ $$
 Let's gather the results of the three equations written above
 
 \begin{alignat}{3}
-  -V_A&-\frac{2}{3}V_B&+\frac{1}{3}V_C&=0~\text{A}\nonumber\\
+  -V_A&+\frac{2}{3}V_B&+\frac{1}{3}V_C&=0~\text{V}\nonumber\\
   -\frac{1}{6}V_A&-\frac{1}{4}V_B&+\frac{5}{24}V_C&=0~\text{A}\nonumber\\
   &&V_C&=15~\text{V}\nonumber%alignment
 \end{alignat}
@@ -1724,10 +1744,10 @@ and put them in matrix form
 
 $$
  \left[ \begin{array}{rrr}
-    -1&-\frac{2}{3}&\frac{1}{3}\\
+    -1&\frac{2}{3}&\frac{1}{3}\\
     -\frac{1}{6}&-\frac{1}{4}&\frac{5}{24}\\
     0&0&1
-    \end{array} \right]^{-1}\left[\begin{array}{r}0~\text{A}\\0~\text{A}\\15~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-6~\text{V}\\16.5~\text{V}\\15~\text{V}\end{array}\right]
+    \end{array} \right]^{-1}\left[\begin{array}{r}0~\text{V}\\0~\text{A}\\15~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}9.231~\text{V}\\6.346~\text{V}\\15~\text{V}\end{array}\right]
 $$
 
 
@@ -1735,7 +1755,7 @@ $$
 
 
 $$
-I_x=\frac{16.5-15}{12}=125~\text{mA}
+I_x=\frac{6.346-15}{12}=-721.2~\text{mA}
 $$
 
 
@@ -1743,6 +1763,10 @@ $$
 `````
 
 ### Nodal Analysis with an Ideal Operational Amplifier
+
+```{animation} 4tG4FjTW1es
+The ideal operational amplifier
+```
 
 ```{index} Opamp
 
@@ -1820,6 +1844,10 @@ with schemdraw.Drawing(file='opamp-dc-gain-currents.svg') as d:
     d += elm.Arrow().length(1).color('blue').right()
     d.move_from(R2.end, -1, -0.5)
     d += elm.Arrow().length(1).color('blue').down()
+```
+
+```{animation} ZpJya5PJhZ4
+Nodal analysis with an ideal op-amp
 ```
 
 `````{admonition} Example
@@ -2040,7 +2068,7 @@ $$
 1&0&0\\
 1&-1&0\\
 0&-\frac{1}{3}&\frac{1}{12}
-\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\40~\text{V}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\10~\text{V}\\40~\text{V}\end{array}\right]
 $$
 
 
@@ -2059,15 +2087,15 @@ $$
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-3.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1))
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ'))
     d += (R1 := elm.Resistor().left().label('$R_{1}$\n4kΩ'))
     d += (Vs := elm.SourceV().down().label('$V_{S}$\n2V').reverse())
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
@@ -2081,8 +2109,8 @@ with schemdraw.Drawing(file='nodal-opamp-3.svg') as d:
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-3-currents.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1).label('C', ofst=(0.25,-0.25)))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1).label('C', ofst=(0.25,-0.25)))
     d += elm.Dot().color('red')
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ').label('B', loc='left', ofst=(0.25,-0.5)))
     d += elm.Dot().color('red')
@@ -2092,7 +2120,7 @@ with schemdraw.Drawing(file='nodal-opamp-3-currents.svg') as d:
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
@@ -2237,8 +2265,8 @@ How will this change if we connect a load resistor to the output?
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-example-54.svg') as d:
-    d += (op := elm.Opamp(leads=True).flip())
-    d += (R1 := elm.Resistor().at(op.in2).left().label('$18~\Omega$'))
+    d += (op := elm.Opamp(leads=True))
+    d += (R1 := elm.Resistor().at(op.in1).left().label('$18~\Omega$'))
     d.push()
     d += (R2 := elm.Resistor().down().label('$9~\Omega$'))
     d.pop()
@@ -2252,15 +2280,15 @@ with schemdraw.Drawing(file='nodal-opamp-example-54.svg') as d:
     d += elm.Line().up()
     d += (R5 := elm.Resistor().left().label('$72~\Omega$').length(5))
     d += elm.Line().down().length(2.3)
-    d += elm.Line().down().length(1.75).at(op.in1)
+    d += elm.Line().down().length(1.75).at(op.in2)
 ```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-example-54-currents.svg') as d:
-    d += (op := elm.Opamp(leads=True).flip())
-    d += (R1 := elm.Resistor().at(op.in2).left().label('$18~\Omega$'))
+    d += (op := elm.Opamp(leads=True))
+    d += (R1 := elm.Resistor().at(op.in1).left().label('$18~\Omega$'))
     d.push()
     d += (R2 := elm.Resistor().down().label('$9~\Omega$'))
     d.pop()
@@ -2274,9 +2302,9 @@ with schemdraw.Drawing(file='nodal-opamp-example-54-currents.svg') as d:
     d += elm.Line().up()
     d += (R5 := elm.Resistor().left().label('$72~\Omega$').length(5))
     d += elm.Line().down().length(2.3)
-    d += elm.Line().down().length(1.75).at(op.in1)
-    d += elm.Dot().at(op.in2).color('red')
-    d += elm.Label().at(op.in2).label('C', ofst=(-0.5,-0.5))
+    d += elm.Line().down().length(1.75).at(op.in2)
+    d += elm.Dot().at(op.in1).color('red')
+    d += elm.Label().at(op.in1).label('C', ofst=(-0.5,-0.5))
     d += elm.Dot().at(V1.start).color('red')
     d += elm.Label().at(V1.start).label('B', ofst=(-0.5,0))
     d += elm.Dot().at(V1.end).color('red')
@@ -2412,6 +2440,10 @@ $$
 
 ## The Shortcut
 
+```{animation} 1WxkrwhLKKs
+The shortcut
+```
+
 ```{figure} nodal-first-toy-problem-1.svg
 ---
 height: 300px
@@ -2424,6 +2456,10 @@ name: nodal-first-toy-problem-1-shortcut
 height: 300px
 name: nodal-problem-2-shortcut
 ---
+```
+
+```{animation} cKUmTKj97vQ
+The shortcut with voltage sources
 ```
 
 ```{figure} nodal-voltage-source-connected-to-ground.svg
@@ -2445,6 +2481,10 @@ name: voltage-between-non-reference-nodes-shortcut
 height: 300px
 name: voltage-between-non-reference-nodes-2-shortcut
 ---
+```
+
+```{animation} sQuV0sB384o
+The advanced shortcut
 ```
 
 ```{figure} nodal-analysis-with-dependent-supplies.svg
@@ -2544,15 +2584,15 @@ name: nodal-opamp-noninverting
 
 
 with schemdraw.Drawing(file='nodal-opamp-shortcut.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1))
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ'))
     d += (R1 := elm.Resistor().left().label('$R_{1}$\n4kΩ'))
     d += (Vs := elm.SourceV().down().label('$V_{S}$\n2V').reverse())
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
@@ -2602,6 +2642,10 @@ name: nodal-opamp-super-shortcut
 
 ## Strategy for Nodal Analysis
 
+```{animation} aRveQDotGK0
+Strategy for nodal analysis
+```
+
 The examples I've worked are intended to teach you how to deal with the little oddities that arise when performing nodal analysis. If you master these you will be able to analyze any linear electric circuits. I've also shown you how to use the "shortcut" to perform nodal analysis quickly. With practice you may be able to analyze most circuits simply by looking at the circuit and using your calculator to build the system of equations.
 
 Not all circuits require you to use the techniques introduced here. When I first begin analysis of a circuit I look for certain conditions and I make a plan to deal with them. I will do my best to summarize the strategy I use when analyzing a circuit.
@@ -2611,7 +2655,7 @@ Not all circuits require you to use the techniques introduced here. When I first
     1. **Is the voltage supply grounded on one side?** This is the simpler of the two conditions created by voltage supplies in the circuit. Just write a KVL for the voltage supply and skip the KCL for the node connected to the other side of the voltage supply.
     2. **Does the voltage supply connected to two non-reference nodes?** This condition creates a "super-node". The KVL is written in the same way as the previous case. The difference here is found in how you will write one of the KCLs. Rather than writing a KCL for a single node you will write a KCL for the region that bounds the two nodes on either side of the voltage supply.
 3.  **Are there any operational amplifiers?** We use the two assumptions about ideal op-amps to complete the system of equations in this case. The first is that the voltages on the **inputs** of the op-amp are equal. This is included in the system as a KVL equation. This KVL replaces one of the KCL equations needed to complete the system. You'll still need to write enough KCL equations to complete the system. Find nodes that are not connected to 1) voltage supplies and 2) the **output** of the op-amp. Nodes connected to the inputs of the op-amp are fair game since we assume no current enters or leaves those inputs.
-4.  **Are there any dependent supplies?** Look for diamond shaped supplies. It does not matter whether they are voltage or current supplies. Locate the control variable on the schematic and write an expression for it in terms of the unknown mesh currents. This expression is written in a similar manner to finding the output values of the analysis. You should use this expression anytime the control variable shows up in the system of equations.
+4.  **Are there any dependent supplies?** Look for diamond shaped supplies. It does not matter whether they are voltage or current supplies. Locate the control variable on the schematic and write an expression for it in terms of the unknown node voltages. This expression is written in a similar manner to finding the output values of the analysis. You should use this expression anytime the control variable shows up in the system of equations.
 5.  **Write the equations** If you've answered the questions above you should know which equations you will include in the system. Write them carefully and use good practice with regards to the signs and order of coefficients.
 6.  **Solve the system** Matrix inversion works. So does row-reduced echelon form. If you'd like use software like MATLAB to solve the system. Just find the answer.
 7.  **Find output of analysis** Once you know the node voltages you can find any other value in the circuit. The output of the analysis may take a few different forms.

@@ -25,6 +25,10 @@ Before proceeding to Nodal Analysis let's look at nodes, node voltages and how t
 
 ## Locating Non-reference Nodes
 
+```{animation} g4MXiDEdngw
+Locating non-reference nodes
+```
+
 ```{tip}
 If you don't need to cross a component between two of your labeled nodes than they are, in fact, one node.
 ```
@@ -122,6 +126,10 @@ with schemdraw.Drawing(file='nodal-example-3.svg') as d:
 
 ### Component Voltages and Node Voltages
 
+```{animation} a-jUiR-jsxs
+Component voltages and node voltages
+```
+
 Try the following quiz questions to see if you can find the relationship between the component voltages and the node voltages $V_A$, $V_B$, and $V_C$.
 
 ```{figure} nodal-example-1.svg
@@ -140,6 +148,10 @@ display_quiz("questions/nodal_question_one.json")
 ```
 
 ### Component Currents and Node Voltages
+
+```{animation} 0M6oJLxVVag
+Component currents and node voltages
+```
 
 Try the following quiz questions to see if you can find the relationship between the component **currents** and the node voltages $V_A$, $V_B$, and $V_C$.
 
