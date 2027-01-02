@@ -13,3 +13,10 @@
 - Amend or force-push a published commit only when explicitly asked. Use `--force-with-lease`
   pinned to the old commit, and never on `main` without confirming first.
 - Keep the `Co-Authored-By` trailer on commits Claude makes.
+
+## Animations
+- Voice new or changed videos straight away, and hand over the voiced versions for review. Don't stop for a
+  silent-preview review. Check the pictures, captions and sound first.
+- Always render at 30 FPS (1080p30), for silent and voiced videos. The chapter's `manim.cfg` sets this, so run
+  `manim main.py SceneName` from the chapter's folder with no quality flag: `-qh` overrides it with 60 FPS.
+- Before handing over, confirm the frame rate with `ffprobe`; the folder name alone doesn't prove it.
