@@ -145,3 +145,17 @@ def loop_path(*points, color=YELLOW_C):
     head = Triangle(color=color, fill_opacity=1, stroke_width=0).scale(0.15)
     head.rotate(angle_of_vector(end - before) - PI/2).move_to(end)
     return VGroup(dashes, head)
+
+
+def opamp(at, height=1.7):
+    """An op-amp centered on a point, with its inputs on the left and the minus input on top.
+
+    The ends of its inputs and output are .minus, .plus and .out.
+    """
+    at, h, w = _point(at), height/2, height*0.43
+    body = Polygon(at + [-w, h, 0], at + [-w, -h, 0], at + [w, 0, 0], color=WHITE, stroke_width=LINE)
+    amp = VGroup(body)
+    amp.minus, amp.plus, amp.out = at + [-w, h/2, 0], at + [-w, -h/2, 0], at + [w, 0, 0]
+    for tex, end in (('-', amp.minus), ('+', amp.plus)):
+        amp.add(MathTex(tex, font_size=34).move_to(end + 0.25*RIGHT))
+    return amp

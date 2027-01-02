@@ -14,11 +14,11 @@ from circuit import *  # noqa: E402
 V, OHM, A = r'~\text{V}', r'~\Omega', r'~\text{A}'
 
 # Each node keeps its color in every scene
-NODES = {'A': COLORS['b'], 'B': COLORS['r'], 'C': COLORS['g']}
+NODES = {'A': COLORS['b'], 'B': COLORS['r'], 'C': COLORS['g'], 'D': PURPLE_B}
 
 
 def node_eq(*tokens, size=36):
-    """An equation like eq(), with node voltages colored inside fractions too.
+    """An equation like eq(), with every node voltage colored, inside fractions too.
 
     A fraction is one token, such as r'{V_A - V_B \\over R_1}'.
     """
@@ -26,10 +26,12 @@ def node_eq(*tokens, size=36):
     for part, token in zip(equation, tokens):
         if r'\over' in token:
             glyph = 0
-            for term in re.findall(r'V_[ABC]|0|-', token.split(r'\over')[0]):
+            for term in re.findall(r'V_[A-D]|0|-', token.split(r'\over')[0]):
                 if term[0] == 'V':
                     part[glyph:glyph + 2].set_color(NODES[term[2]])
                 glyph += 2 if term[0] == 'V' else 1
+        elif re.fullmatch(r'V_[A-D]', token):
+            part.set_color(NODES[token[2]])
     return equation
 
 
@@ -333,3 +335,364 @@ class ToyProblem(BookScene):
         self.play(FadeOut(old, shift=UP*0.4), new.animate.shift(up),
                   *[tag.animate.set_y((equals(row).get_center() + up)[1]) for tag, row in zip(tags, new)],
                   run_time=0.8)
+
+
+def coef(p, q):
+    """A small fraction, for a coefficient."""
+    return rf'\tfrac{{{p}}}{{{q}}}'
+
+
+def tag_rows(names, rows, x=0.75):
+    """A colored label in front of each equation: a node's letter, or other text in yellow."""
+    return VGroup(*[Tex(f'{name}:', font_size=32, color=NODES.get(name, COLORS['y']))
+                    .move_to([x, equals(row).get_y(), 0]) for name, row in zip(names, rows)])
+
+
+def solved(values, top, x=3.4, gap=0.6, size=38):
+    """The node voltages, one under the other."""
+    rows = [node_eq(f'V_{name}', '=', value + V, size=size) for name, value in values]
+    for (name, _), row in zip(values, rows):
+        row[2].set_color(NODES[name])
+    return stack(*rows, top=top, x=x, gap=gap)
+
+
+class SourcesToGround(BookScene):
+    def construct(self):
+        self.title('Voltage Sources Connected to Ground')
+
+        x, x1, x2, y, top = -5.8, -3.35, -0.9, -2.2, 1.5
+        small = dict(size=29, buff=0.12)
+        cs = current_source([x, y], [x, top], 'I_S', r'\tfrac{2}{3}' + A, side=LEFT, **small)
+        r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM, size=32)
+        r2 = resistor([x1, top], [x1, y], 'R_2', '12' + OHM, side=LEFT, **small)
+        r3 = resistor([x1, top], [x2, top], 'R_3', '12' + OHM, size=32)
+        vs = source([x2, y], [x2, top], 'V_S', '8' + V, side=RIGHT, **small)
+        io = current_arrow(r2, 'I_O', LEFT, at=0.87, size=30)
+        vo = VGroup(polarity(r3, DOWN, distance=0.38),
+                    MathTex('V_O', font_size=30).move_to(r3.middle + 0.38*DOWN))
+        c = VGroup(cs, r1, r2, r3, vs, wire([x, y], [x2, y]), ground([x, y]), io, vo)
+        self.say('This circuit has a voltage supply with one side connected to ground. We want V sub O and I sub O.',
+                 FadeIn(c), run_time=2)
+
+        nodes = [node([at, top], name, UP, color=NODES[name]) for at, name in ((x, 'A'), (x1, 'B'), (x2, 'C'))]
+        flows = [flow(r1, 'I_{R1}', DOWN), flow(r2, 'I_{R2}', RIGHT), flow(r3, 'I_{R3}', DOWN, distance=0.8)]
+        self.say('We start the same way, with the nodes and the currents. Three nodes means three equations.',
+                 LaggedStart(*[FadeIn(m, scale=1.5) for m in nodes + flows], lag_ratio=0.2), run_time=2.5)
+        self.say("But look at node C. It touches the voltage supply. K C L needs the current through the supply, "
+                 "and Ohm's law can't give us that.", Indicate(nodes[2], color=NODES['C'], scale_factor=1.5),
+                 Indicate(vs.body, color=COLORS['y'], scale_factor=1.3), run_time=2)
+
+        ab = r'{V_A - V_B \over R_1}'
+        e = stack(node_eq('V_C', '-', '0', '=', '8' + V, size=38), node_eq('I_S', '-', ab, '=', '0', size=33),
+                  node_eq(ab, '-', r'{V_B \over R_2}', '-', r'{V_B - V_C \over R_3}', '=', '0', size=33),
+                  top=1.5, x=5.7, gap=1.1)
+        tags = tag_rows('CAB', e)
+        kinds = VGroup(*[Tex(kind, font_size=32, color=color).next_to(tag, RIGHT, buff=0.2)
+                         for kind, color, tag in zip(('KVL', 'KCL', 'KCL'), (COLORS['y'], WHITE, WHITE), tags)])
+        self.say('So for each voltage supply, we write a K V L instead of a K C L.',
+                 FadeIn(tags), FadeIn(kinds))
+        self.say('Here is a quick way to do it. Take the node at the plus sign, subtract the node at the minus sign, '
+                 'and set that equal to the supply.', Write(e[0]), run_time=2)
+        short = node_eq('V_C', '=', '8' + V, size=38)
+        short.shift(equals(e[0]).get_center() - equals(short).get_center())
+        self.say('So V sub C is eight volts. We already have one of the answers.',
+                 TransformMatchingTex(e[0], short))
+        self.say("Nodes A and B get the usual K C L, and Ohm's law.", FadeOut(kinds[1:]), Write(e[1]), Write(e[2]),
+                 run_time=2.5)
+
+        n = stack(node_eq('V_C', '=', '8', size=38),
+                  node_eq('-', coef(1, 6), 'V_A', '+', coef(1, 6), 'V_B', '=', '-', coef(2, 3), size=38),
+                  node_eq(coef(1, 6), 'V_A', '-', coef(1, 3), 'V_B', '+', coef(1, 12), 'V_C', '=', '0', size=38),
+                  top=2.0, x=5.4, gap=0.8)
+        self.say('Group the terms, and plug in the values.', FadeOut(kinds[0]), FadeOut(short), FadeOut(e[1:]),
+                 FadeIn(n), *[t.animate.set_y(equals(row).get_y()) for t, row in zip(tags, n)])
+        s = solved((('A', '12'), ('B', '8'), ('C', '8')), top=-0.5)
+        self.say('Solve the system. V sub A is twelve volts, and the other two are both eight.',
+                 LaggedStart(*[Write(row) for row in s], lag_ratio=0.4), run_time=2)
+        answers = stack(node_eq('V_O', '=', 'V_B', '-', 'V_C', '=', 'y:0' + V, size=38),
+                        node_eq('I_O', '=', r'{V_B \over R_2}', '=', r'y:\tfrac{2}{3}' + A, size=38),
+                        top=-2.45, x=2.0, gap=0.85)
+        self.say('V sub O is V sub B minus V sub C. That is zero volts, so there is no current in R three.',
+                 vo.animate.set_color(COLORS['y']), Write(answers[0]), run_time=2)
+        self.say('I sub O is V sub B over R two. That is two thirds of an amp, which is everything the current '
+                 'source supplies.', io.animate.set_color(COLORS['y']), Write(answers[1]), run_time=2)
+        self.finish()
+
+
+class SuperNode(BookScene):
+    def construct(self):
+        self.title('Voltage Sources Between Two Nodes')
+
+        xs, y, top = (-6.5, -4.45, -2.4, -0.35), -2.4, 0.9
+        small = dict(size=28, buff=0.12)
+        r1 = resistor([xs[0], top], [xs[0], y], 'R_1', '3' + OHM, side=RIGHT, **small)
+        r2 = resistor([xs[0], top], [xs[1], top], 'R_2', '6' + OHM, **small)
+        r3 = resistor([xs[1], top], [xs[1], y], 'R_3', '12' + OHM, side=LEFT, **small)
+        vs = source([xs[2], top], [xs[1], top], 'V_S', '8' + V, side=UP, **small)
+        r4 = resistor([xs[2], top], [xs[2], y], 'R_4', '4' + OHM, side=LEFT, **small)
+        r5 = resistor([xs[2], top], [xs[3], top], 'R_5', '8' + OHM, **small)
+        r6 = resistor([xs[3], top], [xs[3], y], 'R_6', '5' + OHM, side=LEFT, **small)
+        io = current_arrow(vs, 'I_O', DOWN, reverse=True, at=0.83, size=28)
+        c = VGroup(r1, r2, r3, vs, r4, r5, r6, wire([xs[0], y], [xs[3], y]), ground([xs[0], y]), io)
+        self.say('This time the supply is between two nodes, and neither one is ground. '
+                 'We want I sub O, the current through the supply.', FadeIn(c), run_time=2)
+        nodes = {name: node([at, top], name, UP, color=NODES[name]) for at, name in zip(xs, 'ABCD')}
+        self.say('There are four non-reference nodes: A, B, C, and D. So we need four equations.',
+                 LaggedStart(*[FadeIn(n, scale=2) for n in nodes.values()], lag_ratio=0.3), run_time=2)
+
+        kvl = node_eq('V_B', '-', 'V_C', '=', '8' + V, size=38)
+        cut = node_eq('I_{R2}', '-', 'I_{R3}', '-', 'I_{R4}', '-', 'I_{R5}', '=', '0', size=38)
+        ohm = node_eq(r'{V_A - V_B \over R_2}', '-', r'{V_B \over R_3}', '-', r'{V_C \over R_4}', '-',
+                      r'{V_C - V_D \over R_5}', '=', '0', size=35)
+        for row, at in ((kvl, [5.9, 2.2, 0]), (cut, [5.9, 1.2, 0]), (ohm, [6.35, 0.1, 0])):
+            row.shift(np.array(at) - equals(row).get_center())
+        self.say('The K V L works the same way. B is at the plus sign, and C is at the minus sign. '
+                 'So V sub B minus V sub C is eight volts.', Indicate(vs.body, color=COLORS['y'], scale_factor=1.3),
+                 Write(kvl), run_time=2)
+        self.say('But K C L at node B is a problem, because we do not know the current through the supply. '
+                 'Node C has the same problem.', *[Indicate(nodes[n], color=NODES[n], scale_factor=1.6) for n in 'BC'],
+                 run_time=2)
+        region = Rectangle(width=2.75, height=1.95, color=ORANGE, stroke_width=4)
+        region.move_to([(xs[1] + xs[2])/2, top + 0.28, 0])
+        name = Tex('Super-node', font_size=32, color=ORANGE).next_to(region, UP, buff=0.12)
+        self.say('So we draw a boundary around the supply and both of its nodes. This is called a super-node.',
+                 Create(region), FadeIn(name), run_time=2)
+        self.say('K C L works for a whole region too. What flows in has to flow out. '
+                 'I sub O stays inside the boundary, so we do not need it.', Indicate(io, color=COLORS['y']),
+                 Indicate(region, color=ORANGE, scale_factor=1.05), run_time=2)
+        flows = [flow(r2, 'I_{R2}', DOWN), flow(r3, 'I_{R3}', RIGHT, distance=0.36),
+                 flow(r4, 'I_{R4}', RIGHT, distance=0.36), flow(r5, 'I_{R5}', DOWN)]
+        self.say('Four currents cross the boundary. I R two flows in, and the other three flow out.',
+                 LaggedStart(*[FadeIn(f) for f in flows], lag_ratio=0.3), Write(cut), run_time=2.5)
+        self.say("Now use Ohm's law, and watch which node each resistor touches. "
+                 'R two and R three touch node B. R four and R five touch node C.', Write(ohm), run_time=2.5)
+
+        n = stack(node_eq('V_B', '-', 'V_C', '=', '8', size=35),
+                  node_eq(coef(1, 6), 'V_A', '-', coef(1, 4), 'V_B', '-', coef(3, 8), 'V_C', '+', coef(1, 8),
+                          'V_D', '=', '0', size=35),
+                  node_eq('-', coef(1, 2), 'V_A', '+', coef(1, 6), 'V_B', '=', '0', size=35),
+                  node_eq(coef(1, 8), 'V_C', '-', coef(13, 40), 'V_D', '=', '0', size=35),
+                  top=2.3, x=6.2, gap=0.72)
+        tags = tag_rows(('KVL', 'BC', 'A', 'D'), n, x=0.9)
+        tags[1].set_color(ORANGE)
+        self.say('Nodes A and D get the usual K C L. With the values in, that makes four equations.',
+                 FadeOut(cut), FadeOut(ohm), ReplacementTransform(kvl, n[0]), FadeIn(tags),
+                 LaggedStart(*[FadeIn(row) for row in n[1:]], lag_ratio=0.3), run_time=2.5)
+        s = solved((('A', '1.67'), ('B', '5.02'), ('C', '-2.98'), ('D', '-1.15')), top=-0.75, x=2.0, gap=0.55, size=35)
+        # Two columns, to leave room for the answer
+        s[2:].shift(RIGHT*2.9 + UP*1.1)
+        self.say('Solve the system. V sub B is about five volts, and V sub C is about negative three. '
+                 'They are eight volts apart, as they should be.',
+                 LaggedStart(*[Write(row) for row in s], lag_ratio=0.3), run_time=2)
+        answer = node_eq('I_O', '=', r'{V_C \over R_4}', '+', r'{V_C - V_D \over R_5}', '=',
+                         r'y:-975~\text{mA}', size=35)
+        answer.shift(np.array([1.5, -2.5, 0]) - equals(answer).get_center())
+        self.say("Ohm's law does not work on a supply. So to find I sub O, use K C L at node C. "
+                 'I sub O flows in, and the other two flow out.', Indicate(nodes['C'], color=NODES['C'],
+                                                                         scale_factor=1.6),
+                 Write(answer[:5]), run_time=2)
+        self.say('It is about negative nine hundred seventy-five milliamps. The minus sign means that the current '
+                 'really flows from C to B.', io.animate.set_color(COLORS['y']), Write(answer[5:]))
+        self.finish()
+
+
+class DependentSupplies(BookScene):
+    def construct(self):
+        self.title('Nodal Analysis with Dependent Supplies')
+
+        x, x1, x2, y, mid, top = -6.0, -3.6, -1.2, -2.6, 0.1, 2.1
+        small = dict(size=28, buff=0.12)
+        r1 = resistor([x, mid], [x, y], 'R_1', '8' + OHM, side=LEFT, **small)
+        is1 = current_source([x, mid], [x1, mid], 'I_{S1}', '4' + A, side=UP, **small)
+        r2 = resistor([x1, mid], [x1, y], 'R_2', '2' + OHM, side=LEFT, **small)
+        is2 = current_source([x1, mid], [x2, mid], 'I_{S2}', '2I_O', side=UP, dependent=True, **small)
+        r3 = resistor([x2, mid], [x2, y], 'R_3', '4' + OHM, side=LEFT, **small)
+        r4 = resistor([x, top], [x2, top], 'R_4', '1' + OHM, **small)
+        io = current_arrow(r1, 'I_O', LEFT, at=0.16, size=30)
+        c = VGroup(r1, is1, r2, is2, r3, r4, wire([x, mid], [x, top]), wire([x2, top], [x2, mid]),
+                   wire([x, y], [x2, y]), ground([x, y]), io)
+        self.say('This circuit has a dependent supply. The diamond is a current supply, '
+                 'and it gives two times I sub O.', FadeIn(c), run_time=2)
+        self.say('I sub O is the current down through R one. So the supply depends on something that we do not know yet.',
+                 Indicate(io, color=COLORS['y'], scale_factor=1.4), Indicate(r1.body, color=COLORS['y']), run_time=2)
+        nodes = [node([x, mid], 'A', LEFT, color=NODES['A']), node([x1, mid], 'B', UP, color=NODES['B']),
+                 node([x2, mid], 'C', RIGHT, color=NODES['C'])]
+        flows = [flow(r1, 'I_{R1}', RIGHT), flow(r2, 'I_{R2}', RIGHT), flow(r3, 'I_{R3}', RIGHT),
+                 flow(r4, 'I_{R4}', DOWN)]
+        self.say('There are no voltage supplies, so all three equations are K C L.',
+                 LaggedStart(*[FadeIn(m, scale=1.5) for m in nodes + flows], lag_ratio=0.2), run_time=2.5)
+
+        control = node_eq('I_O', '=', r'{V_A \over R_1}', size=38)
+        control.shift(np.array([3.6, 2.3, 0]) - equals(control).get_center())
+        frame = SurroundingRectangle(control, color=COLORS['y'], buff=0.15, stroke_width=2)
+        self.say('First, write the control variable using the node voltages. I sub O flows from node A to ground, '
+                 'so it is V sub A over R one.', Write(control), run_time=2)
+        self.say('Always use the arrow that is drawn on the schematic for this, not one that you picked yourself.',
+                 Create(frame), Indicate(io, color=COLORS['y'], scale_factor=1.4))
+
+        ac = r'{V_A - V_C \over R_4}'
+        k = stack(node_eq('-', r'{V_A \over R_1}', '-', 'I_{S1}', '-', ac, '=', '0', size=35),
+                  node_eq('I_{S1}', '-', r'{V_B \over R_2}', '-', '2', 'y:I_O', '=', '0', size=35),
+                  node_eq(ac, '+', '2', 'y:I_O', '-', r'{V_C \over R_3}', '=', '0', size=35),
+                  top=0.9, x=5.8, gap=1.1)
+        tags = tag_rows('ABC', k)
+        self.say('Node A does not touch the diamond, so its K C L is nothing new.', FadeIn(tags[0]), Write(k[0]),
+                 run_time=2)
+        self.say('Node B does touch it. I S one flows in. I R two and the diamond flow out.',
+                 Indicate(is2.body, color=COLORS['y'], scale_factor=1.3), FadeIn(tags[1]), Write(k[1]), run_time=2)
+        self.say('Node C is similar, but here the diamond flows in.',
+                 Indicate(is2.body, color=COLORS['y'], scale_factor=1.3), FadeIn(tags[2]), Write(k[2]), run_time=2)
+        swapped = stack(k[0].copy(), node_eq('I_{S1}', '-', r'{V_B \over R_2}', '-', '2', r'{V_A \over R_1}', '=', '0',
+                                             size=35),
+                        node_eq(ac, '+', '2', r'{V_A \over R_1}', '-', r'{V_C \over R_3}', '=', '0', size=35),
+                        top=0.9, x=5.8, gap=1.1)
+        self.say('Now replace I sub O with V sub A over R one. The only unknowns left are the node voltages.',
+                 *[ReplacementTransform(a, b) for a, b in zip(k[1], swapped[1])],
+                 *[ReplacementTransform(a, b) for a, b in zip(k[2], swapped[2])], run_time=2)
+        n = stack(node_eq('-', coef(9, 8), 'V_A', '+', 'V_C', '=', '4', size=38),
+                  node_eq('-', coef(1, 4), 'V_A', '-', coef(1, 2), 'V_B', '=', '-4', size=38),
+                  node_eq(coef(5, 4), 'V_A', '-', coef(5, 4), 'V_C', '=', '0', size=38), top=1.1, x=4.6, gap=0.75)
+        self.say('Group the terms, and plug in the values.', FadeOut(k[0]), FadeOut(swapped[1:]), FadeIn(n),
+                 *[t.animate.set_y(equals(row).get_y()) for t, row in zip(tags, n)])
+        s = solved((('A', '-32'), ('B', '24'), ('C', '-32')), top=-1.1, x=3.0, gap=0.55)
+        self.say('Solve the system. V sub A and V sub C are both negative thirty-two volts, '
+                 'and V sub B is twenty-four.', LaggedStart(*[Write(row) for row in s], lag_ratio=0.4), run_time=2)
+        answer = node_eq('I_O', '=', r'{V_A \over R_1}', '=', 'y:-4' + A, size=38)
+        answer.shift(np.array([2.3, -3.1, 0]) - equals(answer).get_center())
+        self.say('To find I sub O, use the control variable equation again. V sub A over R one is negative four amps.',
+                 io.animate.set_color(COLORS['y']), TransformFromCopy(control, answer[:3]), FadeIn(answer[3:]),
+                 run_time=2)
+        self.finish()
+
+
+class IdealOpAmp(BookScene):
+    def construct(self):
+        self.title('The Ideal Operational Amplifier')
+
+        amp = opamp([-3.1, -0.4], height=2.8)
+        leads = VGroup(wire(amp.minus, amp.minus + LEFT*1.8), wire(amp.plus, amp.plus + LEFT*1.8),
+                       wire(amp.out, amp.out + RIGHT*1.1))
+        volts = VGroup(MathTex('V_-', font_size=38).next_to(leads[0], LEFT, buff=0.15),
+                       MathTex('V_+', font_size=38).next_to(leads[1], LEFT, buff=0.15))
+        out = Tex('output', font_size=32, color=GRAY_A).next_to(leads[2], DOWN, buff=0.12).shift(RIGHT*0.2)
+        self.say('An operational amplifier, or op-amp, has two inputs and one output.',
+                 FadeIn(amp), FadeIn(leads), FadeIn(volts), FadeIn(out), run_time=2)
+        names = VGroup(Tex('inverting', font_size=28, color=GRAY_A).next_to(leads[0], UP, buff=0.1),
+                       Tex('non-inverting', font_size=28, color=GRAY_A).next_to(leads[1], DOWN, buff=0.1))
+        self.say('The input with the minus sign is called the inverting input. '
+                 'The one with the plus sign is the non-inverting input.',
+                 LaggedStart(*[FadeIn(n) for n in names], lag_ratio=0.8), run_time=3)
+
+        one = VGroup(Tex('1. The input voltages are equal', font_size=36), MathTex('V_+ = V_-', font_size=44))
+        two = VGroup(Tex('2. No current in the inputs', font_size=36), MathTex('I_+ = I_- = 0', font_size=44))
+        for rule, at in ((one, 2.0), (two, 0.3)):
+            rule.arrange(DOWN, buff=0.25)
+            rule.move_to([0, at, 0]).shift(RIGHT*(1.0 - rule[0].get_left()[0]))
+            rule[1].set_color(COLORS['y'])
+        self.say('For an ideal op-amp, we assume two things. First, the two input voltages are equal.',
+                 Write(one), Indicate(volts, color=COLORS['y']), run_time=2)
+        arrows = VGroup(*[Triangle(color=WHITE, fill_opacity=1, stroke_width=0).scale(0.13).rotate(-PI/2)
+                          .move_to(p + LEFT*0.3) for p in (amp.minus, amp.plus)])
+        zeros = VGroup(*[Tex('0 A', font_size=26, color=COLORS['y']).next_to(a, side, buff=0.08)
+                         for a, side in zip(arrows, (DOWN, UP))])
+        self.say('Second, no current flows into or out of the inputs.', Write(two), FadeIn(arrows), FadeIn(zeros),
+                 run_time=2)
+
+        # The path back from the output
+        left, right, high = amp.minus + LEFT*0.75, amp.out + RIGHT*0.75, 2.2
+        at = (left[0] + right[0])/2
+        part = box([at - 1, high], [at + 1, high])
+        path = VGroup(wire(right, [right[0], high], [at + 1, high]), part, wire([at - 1, high], [left[0], high], left))
+        path.set_color(COLORS['y'])
+        loop = Tex('negative feedback', font_size=30, color=COLORS['y']).next_to(part, UP, buff=0.15)
+        warn = VGroup(*[Tex(t, font_size=34) for t in ('Assumption 1 needs', 'negative feedback')])
+        warn[1].set_color(COLORS['y'])
+        warn.arrange(RIGHT, buff=0.15).move_to([0, -1.3, 0]).shift(RIGHT*(1.0 - warn.get_left()[0]))
+        warn[1].align_to(warn[0], UP)
+        self.say('But be careful with the first one. It needs negative feedback: '
+                 'a path from the output back to the inverting input.',
+                 FadeOut(names[0]), LaggedStart(*[Create(p) for p in path], lag_ratio=0.7), FadeIn(loop), FadeIn(warn),
+                 run_time=3)
+        self.say('With that path, the op-amp adjusts its output until the two inputs match.',
+                 Indicate(out, color=COLORS['y']), Indicate(volts, color=COLORS['y']), run_time=2)
+        self.say('Without it, the inputs can be at different voltages. That also happens if the output is stuck '
+                 'at its maximum or minimum.')
+        uses = VGroup(Tex('Write a KVL for each op-amp', font_size=34),
+                      Tex('No KCL at the output', font_size=34)).arrange(DOWN, buff=0.3, aligned_edge=LEFT)
+        uses.move_to([0, -2.5, 0]).shift(RIGHT*(1.0 - uses.get_left()[0]))
+        self.say('In nodal analysis, the first assumption gives us a K V L. We write one for each op-amp.',
+                 FadeIn(uses[0], shift=UP*0.2))
+        self.say('But we do not write K C L at the output. There is a current there, and we do not know what it is.',
+                 FadeIn(uses[1], shift=UP*0.2), Indicate(leads[2], color=COLORS['y']))
+        self.finish()
+
+
+class OpAmpExample(BookScene):
+    def construct(self):
+        self.title('Nodal Analysis with an Ideal Op-Amp')
+
+        xa, xb, xc, y, high = -6.5, -4.2, -1.2, -2.6, 2.1
+        amp = opamp([-2.75, 0], height=1.7)
+        row, out = amp.minus[1], amp.out[1]
+        small = dict(size=28, buff=0.12)
+        K = r'~\text{k}\Omega'
+        vs = source([xa, y], [xa, row], '', '10' + V, side=RIGHT, **small)
+        r3k = resistor([xa, row], [xb, row], '', '3' + K, side=DOWN, **small)
+        r15k = resistor([xb, high], [xc, high], '', '15' + K, **small)
+        r5k = resistor([xc, out], [xc, y], '', '5' + K, side=RIGHT, **small)
+        vo = VGroup(polarity(r5k, LEFT, distance=0.35), MathTex('V_O', font_size=30).move_to(r5k.middle + 0.42*LEFT))
+        back = [wire([xc, out], [xc, high]), wire([xb, high], [xb, row])]
+        plus = wire(amp.plus, [xb + 0.3, amp.plus[1]], [xb + 0.3, y])
+        c = VGroup(vs, r3k, r15k, r5k, amp, *back, plus, wire([xb, row], amp.minus), wire(amp.out, [xc, out]),
+                   wire([xa, y], [xc, y]), ground([xa, y]), vo)
+        self.say('Find V sub O. This circuit has one voltage supply, and one op-amp.', FadeIn(c), run_time=2)
+        self.say('First, check for negative feedback. This path goes from the output to the inverting input, '
+                 'so the two inputs are at the same voltage.',
+                 Succession(*[Indicate(p, color=COLORS['y'], scale_factor=1) for p in
+                              (back[0], r15k.body, back[1])]), run_time=3)
+        nodes = [node([xa, row], 'A', UP, color=NODES['A']), node([xb, row], 'B', UL, color=NODES['B']),
+                 node([xc, out], 'C', RIGHT, color=NODES['C'])]
+        self.say('There are three non-reference nodes, so we need three equations.',
+                 LaggedStart(*[FadeIn(n, scale=2) for n in nodes], lag_ratio=0.4))
+
+        e = stack(node_eq('V_A', '=', '10' + V, size=38), node_eq('V_B', '=', '0' + V, size=38),
+                  node_eq(r'{V_A - V_B \over 3\text{k}}', '-', r'{V_B - V_C \over 15\text{k}}', '=', '0', size=38),
+                  top=2.2, x=5.4, gap=0.95)
+        tags = VGroup(*[Tex(t, font_size=30, color=GRAY_A) for t in ('KVL, supply', 'KVL, op-amp', 'KCL, B')])
+        for tag, r in zip(tags, e):
+            tag.move_to([0, equals(r).get_y(), 0]).shift(RIGHT*(0.35 - tag.get_left()[0]))
+        self.say('The voltage supply gives us the first one. V sub A is ten volts.',
+                 Indicate(vs.body, color=COLORS['y'], scale_factor=1.3), FadeIn(tags[0]), Write(e[0]))
+        self.say('The op-amp gives us the second one. Its plus input is connected to ground, '
+                 'so V sub B is zero volts.', Indicate(amp, color=COLORS['y'], scale_factor=1.1),
+                 Indicate(plus, color=COLORS['y'], scale_factor=1), FadeIn(tags[1]), Write(e[1]), run_time=2)
+        self.say('Node B is not wired to ground. The op-amp is what keeps it at zero volts.',
+                 Indicate(nodes[1], color=NODES['B'], scale_factor=1.6))
+        flows = [flow(r3k, 'I', UP)[0], flow(r15k, 'I', DOWN)[0]]
+        self.say('The third one is K C L at node B. No current flows into the op-amp, '
+                 'so there are only two resistors to think about.', *[FadeIn(f) for f in flows],
+                 FadeIn(tags[2]), Write(e[2]), run_time=2.5)
+        self.say('We do not write K C L at node C, because we do not know the current from the op-amp.',
+                 Indicate(nodes[2], color=NODES['C'], scale_factor=1.6))
+        put = node_eq(r'{10 \over 3\text{k}}', '+', r'{V_C \over 15\text{k}}', '=', '0', size=38)
+        vc = node_eq('V_C', '=', '-50' + V, size=38)
+        vc[2].set_color(NODES['C'])
+        stack(put, vc, top=-0.95, x=5.4, gap=0.85)
+        self.say('Put in the two values that we know, and solve for V sub C. It is negative fifty volts.',
+                 Write(put), FadeIn(vc, shift=DOWN*0.2), run_time=2.5)
+        answer = node_eq('V_O', '=', 'V_C', '-', '0', '=', 'y:-50' + V, size=38)
+        answer.shift(np.array([3.3, -2.45, 0]) - equals(answer).get_center())
+        self.say('V sub O is V sub C minus ground. So it is negative fifty volts too.',
+                 vo.animate.set_color(COLORS['y']), Write(answer))
+        gain = node_eq(r'\text{Gain}', '=', r'{V_O \over V_A}', '=', '-', r'{15\text{k} \over 3\text{k}}', '=', 'y:-5',
+                       size=38)
+        gain[2][3:].set_color(NODES['A'])
+        gain.shift(np.array([2.4, -3.3, 0]) - equals(gain).get_center())
+        self.say('The gain is the output divided by the input. Here it is the fifteen k resistor divided by '
+                 'the three k resistor, times negative one. So the gain is negative five.',
+                 Indicate(r15k.body, color=COLORS['y']), Indicate(r3k.body, color=COLORS['y']), Write(gain),
+                 run_time=3)
+        self.say('The minus sign means that the output has the opposite sign from the input. '
+                 'That is why this circuit is called an inverting amplifier.',
+                 Indicate(gain[4], color=COLORS['y'], scale_factor=1.6))
+        self.finish()
