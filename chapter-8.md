@@ -1076,19 +1076,19 @@ $$
 Last one!
 
 $$
-I_{R5}-I_{R6}=0
+I_{R4}-I_{R5}=0
 $$
 
 and use Ohm's law where we can to rewrite the currents in terms of the node voltages
 
 $$
-\frac{V_C-V_D}{R_5}-\frac{V_D-0}{R_6}=0
+\frac{V_C-V_D}{R_4}-\frac{V_D-0}{R_5}=0
 $$
 
 A bit of algebra give us an equation with values and unknown know voltages; suitable for inclusion in the system of equations
 
 $$
-\frac{V_C}{R_5}+\left[-\frac{1}{R_5}-\frac{1}{R_6}\right]V_D=0
+\frac{V_C}{R_4}+\left[-\frac{1}{R_4}-\frac{1}{R_5}\right]V_D=0
 $$
 
 or with values
@@ -1285,7 +1285,7 @@ $$
 
 **KCL for Node C**
 
-Node B involves the dependent supply so we will use the expression for the control variable we wrote earlier. Other than that substitution, we approach the KCL equation in the same manner. We start with the three currents entering or leaving the node
+Node C involves the dependent supply so we will use the expression for the control variable we wrote earlier. Other than that substitution, we approach the KCL equation in the same manner. We start with the three currents entering or leaving the node
 
 $$
 I_{R4}+I_{S2}-I_{R3}=0
@@ -1665,7 +1665,7 @@ $$
 
 
 $$
--V_A-\frac{2}{3}V_B+\frac{1}{3}V_C=0
+-V_A+\frac{2}{3}V_B+\frac{1}{3}V_C=0
 $$
 
 
@@ -1715,7 +1715,7 @@ $$
 Let's gather the results of the three equations written above
 
 \begin{alignat}{3}
-  -V_A&-\frac{2}{3}V_B&+\frac{1}{3}V_C&=0~\text{A}\nonumber\\
+  -V_A&+\frac{2}{3}V_B&+\frac{1}{3}V_C&=0~\text{V}\nonumber\\
   -\frac{1}{6}V_A&-\frac{1}{4}V_B&+\frac{5}{24}V_C&=0~\text{A}\nonumber\\
   &&V_C&=15~\text{V}\nonumber%alignment
 \end{alignat}
@@ -1724,10 +1724,10 @@ and put them in matrix form
 
 $$
  \left[ \begin{array}{rrr}
-    -1&-\frac{2}{3}&\frac{1}{3}\\
+    -1&\frac{2}{3}&\frac{1}{3}\\
     -\frac{1}{6}&-\frac{1}{4}&\frac{5}{24}\\
     0&0&1
-    \end{array} \right]^{-1}\left[\begin{array}{r}0~\text{A}\\0~\text{A}\\15~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-6~\text{V}\\16.5~\text{V}\\15~\text{V}\end{array}\right]
+    \end{array} \right]^{-1}\left[\begin{array}{r}0~\text{V}\\0~\text{A}\\15~\text{V}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}9.231~\text{V}\\6.346~\text{V}\\15~\text{V}\end{array}\right]
 $$
 
 
@@ -1735,7 +1735,7 @@ $$
 
 
 $$
-I_x=\frac{16.5-15}{12}=125~\text{mA}
+I_x=\frac{6.346-15}{12}=-721.2~\text{mA}
 $$
 
 
@@ -2611,7 +2611,7 @@ Not all circuits require you to use the techniques introduced here. When I first
     1. **Is the voltage supply grounded on one side?** This is the simpler of the two conditions created by voltage supplies in the circuit. Just write a KVL for the voltage supply and skip the KCL for the node connected to the other side of the voltage supply.
     2. **Does the voltage supply connected to two non-reference nodes?** This condition creates a "super-node". The KVL is written in the same way as the previous case. The difference here is found in how you will write one of the KCLs. Rather than writing a KCL for a single node you will write a KCL for the region that bounds the two nodes on either side of the voltage supply.
 3.  **Are there any operational amplifiers?** We use the two assumptions about ideal op-amps to complete the system of equations in this case. The first is that the voltages on the **inputs** of the op-amp are equal. This is included in the system as a KVL equation. This KVL replaces one of the KCL equations needed to complete the system. You'll still need to write enough KCL equations to complete the system. Find nodes that are not connected to 1) voltage supplies and 2) the **output** of the op-amp. Nodes connected to the inputs of the op-amp are fair game since we assume no current enters or leaves those inputs.
-4.  **Are there any dependent supplies?** Look for diamond shaped supplies. It does not matter whether they are voltage or current supplies. Locate the control variable on the schematic and write an expression for it in terms of the unknown mesh currents. This expression is written in a similar manner to finding the output values of the analysis. You should use this expression anytime the control variable shows up in the system of equations.
+4.  **Are there any dependent supplies?** Look for diamond shaped supplies. It does not matter whether they are voltage or current supplies. Locate the control variable on the schematic and write an expression for it in terms of the unknown node voltages. This expression is written in a similar manner to finding the output values of the analysis. You should use this expression anytime the control variable shows up in the system of equations.
 5.  **Write the equations** If you've answered the questions above you should know which equations you will include in the system. Write them carefully and use good practice with regards to the signs and order of coefficients.
 6.  **Solve the system** Matrix inversion works. So does row-reduced echelon form. If you'd like use software like MATLAB to solve the system. Just find the answer.
 7.  **Find output of analysis** Once you know the node voltages you can find any other value in the circuit. The output of the analysis may take a few different forms.
