@@ -85,6 +85,16 @@ def channel_videos(youtube):
     return videos
 
 
+def find_video(videos, srt):
+    """The (id, title) of the one video named after a file, or None after saying why not."""
+    found = videos.get(key(srt.stem), [])
+    if len(found) == 1:
+        return found[0]
+    print(f'{srt.stem}: ' + ('no video has this title' if not found else
+          'more than one video has this title: ' + ', '.join(v for v, _ in found)))
+    return None
+
+
 def has_captions(youtube, video):
     """Whether a video has English captions that YouTube didn't make by itself."""
     tracks = youtube.captions().list(part='snippet', videoId=video).execute()['items']
@@ -105,13 +115,11 @@ def run(youtube, files, upload):
     videos = channel_videos(youtube)
     ready = problems = 0
     for srt in files:
-        found = videos.get(key(srt.stem), [])
-        if len(found) != 1:
+        found = find_video(videos, srt)
+        if not found:
             problems += 1
-            print(f'{srt.stem}: ' + ('no video has this title' if not found else
-                  'more than one video has this title: ' + ', '.join(v for v, _ in found)))
             continue
-        video, title = found[0]
+        video, title = found
         place = f'{srt.stem} -> "{title}" https://youtu.be/{video}'
         if has_captions(youtube, video):
             print(f'{place}: already has captions, skipped')
@@ -126,10 +134,11 @@ def run(youtube, files, upload):
     return problems
 
 
-def main():
-    parser = argparse.ArgumentParser(description='Add the .srt files to the YouTube videos as English captions.')
+def command(description, flag, flag_help, run):
+    """Read the command line, sign in, and run. publish_videos.py uses it too."""
+    parser = argparse.ArgumentParser(description=description)
     parser.add_argument('chapters', nargs='+', help='folders in animations, such as chapter-8')
-    parser.add_argument('--upload', action='store_true', help='add the captions, not just list them')
+    parser.add_argument(flag, dest='change', action='store_true', help=flag_help)
     args = parser.parse_args()
     files = []
     for chapter in args.chapters:
@@ -143,7 +152,7 @@ def main():
     except ImportError as error:
         sys.exit(f'{error}. Run: pip install -r requirements.txt')
     try:
-        problems = run(youtube, files, args.upload)
+        problems = run(youtube, files, args.change)
     except HttpError as error:
         sys.exit(f'YouTube refused: {error.reason}\n'
                  'If this is the daily limit, run the same command again tomorrow.')
@@ -151,4 +160,5 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    command('Add the .srt files to the YouTube videos as English captions.',
+            '--upload', 'add the captions, not just list them', run)

@@ -9,6 +9,7 @@ animations/*
 !animations/circuit.py
 !animations/voice.py
 !animations/upload_captions.py
+!animations/publish_videos.py
 !animations/chapter-*/
 animations/chapter-*/media/
 animations/chapter-*/__pycache__/
