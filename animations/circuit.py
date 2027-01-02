@@ -159,3 +159,25 @@ def opamp(at, height=1.7):
     for tex, end in (('-', amp.minus), ('+', amp.plus)):
         amp.add(MathTex(tex, font_size=34).move_to(end + 0.25*RIGHT))
     return amp
+
+
+def battery(a, b, name='', value='', side=LEFT, size=34, buff=0.2):
+    """A battery, positive at b, where the longer line is."""
+    plates = [Line([x, -half, 0], [x, half, 0], stroke_width=LINE)
+              for x, half in ((-0.24, 0.18), (-0.08, 0.36), (0.08, 0.18), (0.24, 0.36))]
+    symbol = VGroup(*plates)
+    symbol.half = 0.24
+    return _part(a, b, symbol, name, value, side, size, buff)
+
+
+def shorted(part, color=WHITE):
+    """What is left of a voltage source that is switched off: a plain wire."""
+    ends = [part.middle + s*0.45*part.along for s in (-1, 1)]
+    return VGroup(wire(part.a, part.b, color=color), *[Dot(p, radius=0.07, color=color) for p in ends])
+
+
+def opened(part, color=WHITE):
+    """What is left of a current source that is switched off: a gap."""
+    ends = [part.middle + s*0.45*part.along for s in (-1, 1)]
+    return VGroup(wire(part.a, ends[0], color=color), wire(ends[1], part.b, color=color),
+                  *[Dot(p, radius=0.07, color=color) for p in ends])
