@@ -35,7 +35,7 @@ I'm going to list the steps here as reference. Use these steps as we walk throug
 
 ```{admonition} Steps for Superposition
 1.  Select each independent supply in turn.
-1.  Replace all other independent sources with their ideal sources.
+1.  Replace all other independent sources with their ideal sources (ideal resistances).
 1.  Solve for the desired value using the polarity/direction marked in the original problem.
 1.  Repeat for each independent source.
 1.  Algebraically sum the values from each individual supply.
@@ -415,11 +415,11 @@ $$
  \left[ \begin{array}{cc}
 8k&-8k\\
 -8k&16k\\
-\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}1.5~\text{mA}\\1.5~\text{mA}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{c}0~\text{V}\\-12~\text{V}\end{array}\right]=\left[\begin{array}{c}I_1\\I_2\end{array}\right]=\left[\begin{array}{c}-1.5~\text{mA}\\-1.5~\text{mA}\end{array}\right]
 $$
 
 $$
-I_O^{(2)}=I_1-I_2=1.5~\text{mA}-1.5~\text{mA}=0~\text{A}
+I_O^{(2)}=I_1-I_2=-1.5~\text{mA}-(-1.5~\text{mA})=0~\text{A}
 $$
 
 **Sub-problem \#3**
@@ -584,7 +584,7 @@ name: super-example-dependent-sub2
 For this sub-problem I'll write the KVL for the only mesh after the current supply has been replaced by an open.
 
 $$
-2I_O^{(2)}-12I-6I=-12
+2I_O^{(2)}-12I-6I=12
 $$
 
 The control variable $I_O^{(2)}$ can be written in terms of the mesh current as
@@ -596,32 +596,32 @@ $$
 and substituted into the KVL.
 
 $$
--2I-12I-6I=-12
+-2I-12I-6I=12
 $$
 
 Grouping like terms give us
 
 $$
--20I=-12
+-20I=12
 $$
 
 Solving for I gives us
 
 $$
-I=600~\text{mA}
+I=-600~\text{mA}
 $$
 
 and using the previous expression for $I_O^{(2)}$
 
 $$
-I_O^{(2)}=-I=-600~\text{mA}
+I_O^{(2)}=-I=600~\text{mA}
 $$
 
 **Summing the Results**
 Finally we take the results from the sub-problems and algebraically sum them.
 
 $$
-I_O=I_O^{(1)}+I_O^{(2)}=-1.2~\text{A}-600~\text{mA}=-1.8~\text{A}
+I_O=I_O^{(1)}+I_O^{(2)}=-1.2~\text{A}+600~\text{mA}=-600~\text{mA}
 $$
 
 ````
