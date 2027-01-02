@@ -1331,7 +1331,7 @@ $$
 -\frac{9}{8}&0&1\\
 -\frac{1}{4}&-\frac{1}{2}&0\\
 \frac{5}{4}&0&-\frac{5}{4}
-\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\80~\text{V}\\-32~\text{V}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{r}4~\text{A}\\-4~\text{A}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}-32~\text{V}\\24~\text{V}\\-32~\text{V}\end{array}\right]
 $$
 
 
@@ -2040,7 +2040,7 @@ $$
 1&0&0\\
 1&-1&0\\
 0&-\frac{1}{3}&\frac{1}{12}
-\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\40~\text{V}\end{array}\right]
+\end{array} \right]^{-1}\left[\begin{array}{r}10~\text{V}\\0~\text{V}\\0~\text{A}\end{array}\right]=\left[\begin{array}{c}V_A\\V_B\\V_C\end{array}\right]=\left[\begin{array}{r}10~\text{V}\\10~\text{V}\\40~\text{V}\end{array}\right]
 $$
 
 
@@ -2059,15 +2059,15 @@ $$
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-3.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1))
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ'))
     d += (R1 := elm.Resistor().left().label('$R_{1}$\n4kΩ'))
     d += (Vs := elm.SourceV().down().label('$V_{S}$\n2V').reverse())
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
@@ -2081,8 +2081,8 @@ with schemdraw.Drawing(file='nodal-opamp-3.svg') as d:
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-3-currents.svg') as d:
-    d += (op := elm.Opamp(leads=True))
-    d += (LineOpIn1 := elm.Line().at(op.in1).left().length(1).label('C', ofst=(0.25,-0.25)))
+    d += (op := elm.Opamp(leads=True).flip())
+    d += (LineOpIn1 := elm.Line().at(op.in2).left().length(1).label('C', ofst=(0.25,-0.25)))
     d += elm.Dot().color('red')
     d += (R2 := elm.Resistor().left().label('$R_{2}$\n7kΩ').label('B', loc='left', ofst=(0.25,-0.5)))
     d += elm.Dot().color('red')
@@ -2092,7 +2092,7 @@ with schemdraw.Drawing(file='nodal-opamp-3-currents.svg') as d:
     d += (GndSig := elm.GroundSignal())
     d += (R3 := elm.Resistor().at(R2.start).down().label('$R_{3}$\n10kΩ'))
     d += (LineBL := elm.Line().left().tox(R1.end))
-    d += (LineOpIn2 := elm.Line().at(op.in2).down().toy(Vs.end))
+    d += (LineOpIn2 := elm.Line().at(op.in1).down().toy(Vs.end))
     d += (R4 := elm.Resistor().at(R2.end).up().label('$R_{4}$\n5kΩ'))
     d += (LineT := elm.Line().right().tox(op.out))
     d += (LineR := elm.Line().down().toy(R3.end))
@@ -2237,8 +2237,8 @@ How will this change if we connect a load resistor to the output?
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-example-54.svg') as d:
-    d += (op := elm.Opamp(leads=True).flip())
-    d += (R1 := elm.Resistor().at(op.in2).left().label('$18~\Omega$'))
+    d += (op := elm.Opamp(leads=True))
+    d += (R1 := elm.Resistor().at(op.in1).left().label('$18~\Omega$'))
     d.push()
     d += (R2 := elm.Resistor().down().label('$9~\Omega$'))
     d.pop()
@@ -2252,15 +2252,15 @@ with schemdraw.Drawing(file='nodal-opamp-example-54.svg') as d:
     d += elm.Line().up()
     d += (R5 := elm.Resistor().left().label('$72~\Omega$').length(5))
     d += elm.Line().down().length(2.3)
-    d += elm.Line().down().length(1.75).at(op.in1)
+    d += elm.Line().down().length(1.75).at(op.in2)
 ```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
 with schemdraw.Drawing(file='nodal-opamp-example-54-currents.svg') as d:
-    d += (op := elm.Opamp(leads=True).flip())
-    d += (R1 := elm.Resistor().at(op.in2).left().label('$18~\Omega$'))
+    d += (op := elm.Opamp(leads=True))
+    d += (R1 := elm.Resistor().at(op.in1).left().label('$18~\Omega$'))
     d.push()
     d += (R2 := elm.Resistor().down().label('$9~\Omega$'))
     d.pop()
@@ -2274,9 +2274,9 @@ with schemdraw.Drawing(file='nodal-opamp-example-54-currents.svg') as d:
     d += elm.Line().up()
     d += (R5 := elm.Resistor().left().label('$72~\Omega$').length(5))
     d += elm.Line().down().length(2.3)
-    d += elm.Line().down().length(1.75).at(op.in1)
-    d += elm.Dot().at(op.in2).color('red')
-    d += elm.Label().at(op.in2).label('C', ofst=(-0.5,-0.5))
+    d += elm.Line().down().length(1.75).at(op.in2)
+    d += elm.Dot().at(op.in1).color('red')
+    d += elm.Label().at(op.in1).label('C', ofst=(-0.5,-0.5))
     d += elm.Dot().at(V1.start).color('red')
     d += elm.Label().at(V1.start).label('B', ofst=(-0.5,0))
     d += elm.Dot().at(V1.end).color('red')
