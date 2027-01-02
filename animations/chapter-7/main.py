@@ -625,47 +625,6 @@ class SuperDuperLoop(BookScene):
         self.finish()
 
 
-class System(VGroup):
-    """A matrix equation that starts empty and is filled in one entry at a time.
-
-    Entries use the same color letters as eq(). Row labels go on the left.
-    """
-
-    def __init__(self, labels, rows, unknowns, constants, at, size=36, h_buff=1.05):
-        super().__init__()
-        self.a = matrix(rows, size=size, h_buff=h_buff, v_buff=0.75)
-        self.x = matrix([[u] for u in unknowns], size=size, v_buff=0.75, align=ORIGIN)
-        self.b = matrix([[c] for c in constants], size=size, v_buff=0.75)
-        self.equal = MathTex('=', font_size=size)
-        line = VGroup(self.a, self.x, self.equal, self.b).arrange(RIGHT, buff=0.15)
-        columns = len(unknowns)
-        self.entries = [self.a.get_entries()[i*columns:(i + 1)*columns] for i in range(len(rows))]
-        self.labels = VGroup(*[Tex(text, font_size=28, color=GRAY_A) for text in labels])
-        for label, row in zip(self.labels, self.entries):
-            label.next_to(self.a, LEFT, buff=0.2).set_y(VGroup(*row).get_y())
-        self.add(line, self.labels)
-        self.move_to(at)
-
-    def empty(self):
-        """What to show before any numbers go in."""
-        return [FadeIn(self.labels), FadeIn(self.a.get_brackets()), FadeIn(self.x), FadeIn(self.equal),
-                FadeIn(self.b.get_brackets())]
-
-    def enter(self, row, column):
-        return FadeIn(self.entries[row][column], scale=1.6)
-
-    def right(self, row):
-        return FadeIn(self.b.get_entries()[row], scale=1.6)
-
-    def row(self, row):
-        return [self.enter(row, i) for i in range(len(self.entries[row]))] + [self.right(row)]
-
-
-def point_at(*parts):
-    """Flash the symbols of some parts in yellow."""
-    return [Indicate(p.body, color=COLORS['y'], scale_factor=1.35) for p in parts]
-
-
 class TheShortcut(BookScene):
     def construct(self):
         self.title('The Shortcut')

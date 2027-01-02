@@ -236,6 +236,20 @@ def flow(part, name, side, length=0.75, distance=0.42):
     return VGroup(arrow, MathTex(name, font_size=28, color=COLORS['y']).next_to(arrow, side, buff=0.1))
 
 
+def toy_circuit():
+    x, x1, x2, y, top = -5.7, -3.1, -0.5, -2.0, 1.3
+    cs = current_source([x, y], [x, top], 'I_S', '6' + A, side=LEFT, size=32, buff=0.12)
+    r1 = resistor([x, top], [x1, top], 'R_1', '2' + OHM)
+    r2 = resistor([x1, top], [x1, y], 'R_2', '4' + OHM, side=RIGHT, size=29)
+    r3 = resistor([x1, top], [x2, top], 'R_3', '4' + OHM)
+    r4 = resistor([x2, top], [x2, y], 'R_4', '2' + OHM, side=RIGHT, size=29)
+    io = current_arrow(r2, 'I_O', LEFT, at=0.87)
+    c = VGroup(cs, r1, r2, r3, r4, wire([x, y], [x2, y]), ground([x, y]), io)
+    c.cs, c.r1, c.r2, c.r3, c.r4, c.io = cs, r1, r2, r3, r4, io
+    c.nodes = {name: node([at, top], name, UP, color=NODES[name]) for at, name in zip((x, x1, x2), 'ABC')}
+    return c
+
+
 class ToyProblem(BookScene):
     def step(self, number):
         """Show the name of a step above the equations."""
@@ -247,18 +261,12 @@ class ToyProblem(BookScene):
     def construct(self):
         self.title('Our First Toy Problem')
 
-        x, x1, x2, y, top = -5.7, -3.1, -0.5, -2.0, 1.3
-        cs = current_source([x, y], [x, top], 'I_S', '6' + A, side=LEFT, size=32, buff=0.12)
-        r1 = resistor([x, top], [x1, top], 'R_1', '2' + OHM)
-        r2 = resistor([x1, top], [x1, y], 'R_2', '4' + OHM, side=RIGHT, size=29)
-        r3 = resistor([x1, top], [x2, top], 'R_3', '4' + OHM)
-        r4 = resistor([x2, top], [x2, y], 'R_4', '2' + OHM, side=RIGHT, size=29)
-        io = current_arrow(r2, 'I_O', LEFT, at=0.87)
-        c = VGroup(cs, r1, r2, r3, r4, wire([x, y], [x2, y]), ground([x, y]), io)
+        c = toy_circuit()
+        r1, r2, r3, r4, io = c.r1, c.r2, c.r3, c.r4, c.io
         self.say('We want I sub O, the current down through R two. We will use nodal analysis.',
                  FadeIn(c), run_time=2)
 
-        a, b, d = (node([at, top], name, UP, color=NODES[name]) for at, name in ((x, 'A'), (x1, 'B'), (x2, 'C')))
+        a, b, d = c.nodes.values()
         self.say('Step one. There are three non-reference nodes: A, B, and C.', *self.step(1),
                  LaggedStart(*[FadeIn(n, scale=2) for n in (a, b, d)], lag_ratio=0.4), run_time=2)
         i1, i2, i3, i4 = (flow(r, f'I_{{R{i}}}', side) for i, r, side in
@@ -356,25 +364,33 @@ def solved(values, top, x=3.4, gap=0.6, size=38):
     return stack(*rows, top=top, x=x, gap=gap)
 
 
+def grounded_circuit():
+    x, x1, x2, y, top = -5.8, -3.35, -0.9, -2.2, 1.5
+    small = dict(size=29, buff=0.12)
+    cs = current_source([x, y], [x, top], 'I_S', r'\tfrac{2}{3}' + A, side=LEFT, **small)
+    r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM, size=32)
+    r2 = resistor([x1, top], [x1, y], 'R_2', '12' + OHM, side=LEFT, **small)
+    r3 = resistor([x1, top], [x2, top], 'R_3', '12' + OHM, size=32)
+    vs = source([x2, y], [x2, top], 'V_S', '8' + V, side=RIGHT, **small)
+    io = current_arrow(r2, 'I_O', LEFT, at=0.87, size=30)
+    vo = VGroup(polarity(r3, DOWN, distance=0.38),
+                MathTex('V_O', font_size=30).move_to(r3.middle + 0.38*DOWN))
+    c = VGroup(cs, r1, r2, r3, vs, wire([x, y], [x2, y]), ground([x, y]), io, vo)
+    c.cs, c.r1, c.r2, c.r3, c.vs, c.io, c.vo = cs, r1, r2, r3, vs, io, vo
+    c.nodes = {name: node([at, top], name, UP, color=NODES[name]) for at, name in zip((x, x1, x2), 'ABC')}
+    return c
+
+
 class SourcesToGround(BookScene):
     def construct(self):
         self.title('Voltage Sources Connected to Ground')
 
-        x, x1, x2, y, top = -5.8, -3.35, -0.9, -2.2, 1.5
-        small = dict(size=29, buff=0.12)
-        cs = current_source([x, y], [x, top], 'I_S', r'\tfrac{2}{3}' + A, side=LEFT, **small)
-        r1 = resistor([x, top], [x1, top], 'R_1', '6' + OHM, size=32)
-        r2 = resistor([x1, top], [x1, y], 'R_2', '12' + OHM, side=LEFT, **small)
-        r3 = resistor([x1, top], [x2, top], 'R_3', '12' + OHM, size=32)
-        vs = source([x2, y], [x2, top], 'V_S', '8' + V, side=RIGHT, **small)
-        io = current_arrow(r2, 'I_O', LEFT, at=0.87, size=30)
-        vo = VGroup(polarity(r3, DOWN, distance=0.38),
-                    MathTex('V_O', font_size=30).move_to(r3.middle + 0.38*DOWN))
-        c = VGroup(cs, r1, r2, r3, vs, wire([x, y], [x2, y]), ground([x, y]), io, vo)
+        c = grounded_circuit()
+        r1, r2, r3, vs, io, vo = c.r1, c.r2, c.r3, c.vs, c.io, c.vo
         self.say('This circuit has a voltage supply with one side connected to ground. We want V sub O and I sub O.',
                  FadeIn(c), run_time=2)
 
-        nodes = [node([at, top], name, UP, color=NODES[name]) for at, name in ((x, 'A'), (x1, 'B'), (x2, 'C'))]
+        nodes = list(c.nodes.values())
         flows = [flow(r1, 'I_{R1}', DOWN), flow(r2, 'I_{R2}', RIGHT), flow(r3, 'I_{R3}', DOWN, distance=0.8)]
         self.say('We start the same way, with the nodes and the currents. Three nodes means three equations.',
                  LaggedStart(*[FadeIn(m, scale=1.5) for m in nodes + flows], lag_ratio=0.2), run_time=2.5)
@@ -419,24 +435,35 @@ class SourcesToGround(BookScene):
         self.finish()
 
 
+def super_node_circuit():
+    xs, y, top = (-6.5, -4.45, -2.4, -0.35), -2.4, 0.9
+    small = dict(size=28, buff=0.12)
+    r1 = resistor([xs[0], top], [xs[0], y], 'R_1', '3' + OHM, side=RIGHT, **small)
+    r2 = resistor([xs[0], top], [xs[1], top], 'R_2', '6' + OHM, **small)
+    r3 = resistor([xs[1], top], [xs[1], y], 'R_3', '12' + OHM, side=LEFT, **small)
+    vs = source([xs[2], top], [xs[1], top], 'V_S', '8' + V, side=UP, **small)
+    r4 = resistor([xs[2], top], [xs[2], y], 'R_4', '4' + OHM, side=LEFT, **small)
+    r5 = resistor([xs[2], top], [xs[3], top], 'R_5', '8' + OHM, **small)
+    r6 = resistor([xs[3], top], [xs[3], y], 'R_6', '5' + OHM, side=LEFT, **small)
+    io = current_arrow(vs, 'I_O', DOWN, reverse=True, at=0.83, size=28)
+    c = VGroup(r1, r2, r3, vs, r4, r5, r6, wire([xs[0], y], [xs[3], y]), ground([xs[0], y]), io)
+    region = Rectangle(width=2.75, height=1.95, color=ORANGE, stroke_width=4)
+    region.move_to([(xs[1] + xs[2])/2, top + 0.28, 0])
+    name = Tex('Super-node', font_size=32, color=ORANGE).next_to(region, UP, buff=0.12)
+    c.r1, c.r2, c.r3, c.vs, c.r4, c.r5, c.r6, c.io = r1, r2, r3, vs, r4, r5, r6, io
+    c.region = VGroup(region, name)
+    c.nodes = {name: node([at, top], name, UP, color=NODES[name]) for at, name in zip(xs, 'ABCD')}
+    return c
+
+
 class SuperNode(BookScene):
     def construct(self):
         self.title('Voltage Sources Between Two Nodes')
 
-        xs, y, top = (-6.5, -4.45, -2.4, -0.35), -2.4, 0.9
-        small = dict(size=28, buff=0.12)
-        r1 = resistor([xs[0], top], [xs[0], y], 'R_1', '3' + OHM, side=RIGHT, **small)
-        r2 = resistor([xs[0], top], [xs[1], top], 'R_2', '6' + OHM, **small)
-        r3 = resistor([xs[1], top], [xs[1], y], 'R_3', '12' + OHM, side=LEFT, **small)
-        vs = source([xs[2], top], [xs[1], top], 'V_S', '8' + V, side=UP, **small)
-        r4 = resistor([xs[2], top], [xs[2], y], 'R_4', '4' + OHM, side=LEFT, **small)
-        r5 = resistor([xs[2], top], [xs[3], top], 'R_5', '8' + OHM, **small)
-        r6 = resistor([xs[3], top], [xs[3], y], 'R_6', '5' + OHM, side=LEFT, **small)
-        io = current_arrow(vs, 'I_O', DOWN, reverse=True, at=0.83, size=28)
-        c = VGroup(r1, r2, r3, vs, r4, r5, r6, wire([xs[0], y], [xs[3], y]), ground([xs[0], y]), io)
+        c = super_node_circuit()
+        r2, r3, vs, r4, r5, io, nodes = c.r2, c.r3, c.vs, c.r4, c.r5, c.io, c.nodes
         self.say('This time the supply is between two nodes, and neither one is ground. '
                  'We want I sub O, the current through the supply.', FadeIn(c), run_time=2)
-        nodes = {name: node([at, top], name, UP, color=NODES[name]) for at, name in zip(xs, 'ABCD')}
         self.say('There are four non-reference nodes: A, B, C, and D. So we need four equations.',
                  LaggedStart(*[FadeIn(n, scale=2) for n in nodes.values()], lag_ratio=0.3), run_time=2)
 
@@ -452,9 +479,7 @@ class SuperNode(BookScene):
         self.say('But K C L at node B is a problem, because we do not know the current through the supply. '
                  'Node C has the same problem.', *[Indicate(nodes[n], color=NODES[n], scale_factor=1.6) for n in 'BC'],
                  run_time=2)
-        region = Rectangle(width=2.75, height=1.95, color=ORANGE, stroke_width=4)
-        region.move_to([(xs[1] + xs[2])/2, top + 0.28, 0])
-        name = Tex('Super-node', font_size=32, color=ORANGE).next_to(region, UP, buff=0.12)
+        region, name = c.region
         self.say('So we draw a boundary around the supply and both of its nodes. This is called a super-node.',
                  Create(region), FadeIn(name), run_time=2)
         self.say('K C L works for a whole region too. What flows in has to flow out. '
@@ -496,27 +521,35 @@ class SuperNode(BookScene):
         self.finish()
 
 
+def dependent_circuit():
+    x, x1, x2, y, mid, top = -6.0, -3.6, -1.2, -2.6, 0.1, 2.1
+    small = dict(size=28, buff=0.12)
+    r1 = resistor([x, mid], [x, y], 'R_1', '8' + OHM, side=LEFT, **small)
+    is1 = current_source([x, mid], [x1, mid], 'I_{S1}', '4' + A, side=UP, **small)
+    r2 = resistor([x1, mid], [x1, y], 'R_2', '2' + OHM, side=LEFT, **small)
+    is2 = current_source([x1, mid], [x2, mid], 'I_{S2}', '2I_O', side=UP, dependent=True, **small)
+    r3 = resistor([x2, mid], [x2, y], 'R_3', '4' + OHM, side=LEFT, **small)
+    r4 = resistor([x, top], [x2, top], 'R_4', '1' + OHM, **small)
+    io = current_arrow(r1, 'I_O', LEFT, at=0.16, size=30)
+    c = VGroup(r1, is1, r2, is2, r3, r4, wire([x, mid], [x, top]), wire([x2, top], [x2, mid]),
+               wire([x, y], [x2, y]), ground([x, y]), io)
+    c.r1, c.is1, c.r2, c.is2, c.r3, c.r4, c.io = r1, is1, r2, is2, r3, r4, io
+    c.nodes = {'A': node([x, mid], 'A', LEFT, color=NODES['A']), 'B': node([x1, mid], 'B', UP, color=NODES['B']),
+               'C': node([x2, mid], 'C', RIGHT, color=NODES['C'])}
+    return c
+
+
 class DependentSupplies(BookScene):
     def construct(self):
         self.title('Nodal Analysis with Dependent Supplies')
 
-        x, x1, x2, y, mid, top = -6.0, -3.6, -1.2, -2.6, 0.1, 2.1
-        small = dict(size=28, buff=0.12)
-        r1 = resistor([x, mid], [x, y], 'R_1', '8' + OHM, side=LEFT, **small)
-        is1 = current_source([x, mid], [x1, mid], 'I_{S1}', '4' + A, side=UP, **small)
-        r2 = resistor([x1, mid], [x1, y], 'R_2', '2' + OHM, side=LEFT, **small)
-        is2 = current_source([x1, mid], [x2, mid], 'I_{S2}', '2I_O', side=UP, dependent=True, **small)
-        r3 = resistor([x2, mid], [x2, y], 'R_3', '4' + OHM, side=LEFT, **small)
-        r4 = resistor([x, top], [x2, top], 'R_4', '1' + OHM, **small)
-        io = current_arrow(r1, 'I_O', LEFT, at=0.16, size=30)
-        c = VGroup(r1, is1, r2, is2, r3, r4, wire([x, mid], [x, top]), wire([x2, top], [x2, mid]),
-                   wire([x, y], [x2, y]), ground([x, y]), io)
+        c = dependent_circuit()
+        r1, r2, is2, r3, r4, io = c.r1, c.r2, c.is2, c.r3, c.r4, c.io
         self.say('This circuit has a dependent supply. The diamond is a current supply, '
                  'and it gives two times I sub O.', FadeIn(c), run_time=2)
         self.say('I sub O is the current down through R one. So the supply depends on something that we do not know yet.',
                  Indicate(io, color=COLORS['y'], scale_factor=1.4), Indicate(r1.body, color=COLORS['y']), run_time=2)
-        nodes = [node([x, mid], 'A', LEFT, color=NODES['A']), node([x1, mid], 'B', UP, color=NODES['B']),
-                 node([x2, mid], 'C', RIGHT, color=NODES['C'])]
+        nodes = list(c.nodes.values())
         flows = [flow(r1, 'I_{R1}', RIGHT), flow(r2, 'I_{R2}', RIGHT), flow(r3, 'I_{R3}', RIGHT),
                  flow(r4, 'I_{R4}', DOWN)]
         self.say('There are no voltage supplies, so all three equations are K C L.',
@@ -627,31 +660,39 @@ class IdealOpAmp(BookScene):
         self.finish()
 
 
+def opamp_circuit():
+    xa, xb, xc, y, high = -6.5, -4.2, -1.2, -2.6, 2.1
+    amp = opamp([-2.75, 0], height=1.7)
+    row, out = amp.minus[1], amp.out[1]
+    small = dict(size=28, buff=0.12)
+    K = r'~\text{k}\Omega'
+    vs = source([xa, y], [xa, row], '', '10' + V, side=RIGHT, **small)
+    r3k = resistor([xa, row], [xb, row], '', '3' + K, side=DOWN, **small)
+    r15k = resistor([xb, high], [xc, high], '', '15' + K, **small)
+    r5k = resistor([xc, out], [xc, y], '', '5' + K, side=RIGHT, **small)
+    vo = VGroup(polarity(r5k, LEFT, distance=0.35), MathTex('V_O', font_size=30).move_to(r5k.middle + 0.42*LEFT))
+    back = [wire([xc, out], [xc, high]), wire([xb, high], [xb, row])]
+    plus = wire(amp.plus, [xb + 0.3, amp.plus[1]], [xb + 0.3, y])
+    c = VGroup(vs, r3k, r15k, r5k, amp, *back, plus, wire([xb, row], amp.minus), wire(amp.out, [xc, out]),
+               wire([xa, y], [xc, y]), ground([xa, y]), vo)
+    c.vs, c.r3k, c.r15k, c.amp, c.back, c.plus, c.vo = vs, r3k, r15k, amp, back, plus, vo
+    c.nodes = {'A': node([xa, row], 'A', UP, color=NODES['A']), 'B': node([xb, row], 'B', UL, color=NODES['B']),
+               'C': node([xc, out], 'C', RIGHT, color=NODES['C'])}
+    return c
+
+
 class OpAmpExample(BookScene):
     def construct(self):
         self.title('Nodal Analysis with an Ideal Op-Amp')
 
-        xa, xb, xc, y, high = -6.5, -4.2, -1.2, -2.6, 2.1
-        amp = opamp([-2.75, 0], height=1.7)
-        row, out = amp.minus[1], amp.out[1]
-        small = dict(size=28, buff=0.12)
-        K = r'~\text{k}\Omega'
-        vs = source([xa, y], [xa, row], '', '10' + V, side=RIGHT, **small)
-        r3k = resistor([xa, row], [xb, row], '', '3' + K, side=DOWN, **small)
-        r15k = resistor([xb, high], [xc, high], '', '15' + K, **small)
-        r5k = resistor([xc, out], [xc, y], '', '5' + K, side=RIGHT, **small)
-        vo = VGroup(polarity(r5k, LEFT, distance=0.35), MathTex('V_O', font_size=30).move_to(r5k.middle + 0.42*LEFT))
-        back = [wire([xc, out], [xc, high]), wire([xb, high], [xb, row])]
-        plus = wire(amp.plus, [xb + 0.3, amp.plus[1]], [xb + 0.3, y])
-        c = VGroup(vs, r3k, r15k, r5k, amp, *back, plus, wire([xb, row], amp.minus), wire(amp.out, [xc, out]),
-                   wire([xa, y], [xc, y]), ground([xa, y]), vo)
+        c = opamp_circuit()
+        vs, r3k, r15k, amp, back, plus, vo = c.vs, c.r3k, c.r15k, c.amp, c.back, c.plus, c.vo
         self.say('Find V sub O. This circuit has one voltage supply, and one op-amp.', FadeIn(c), run_time=2)
         self.say('First, check for negative feedback. This path goes from the output to the inverting input, '
                  'so the two inputs are at the same voltage.',
                  Succession(*[Indicate(p, color=COLORS['y'], scale_factor=1) for p in
                               (back[0], r15k.body, back[1])]), run_time=3)
-        nodes = [node([xa, row], 'A', UP, color=NODES['A']), node([xb, row], 'B', UL, color=NODES['B']),
-                 node([xc, out], 'C', RIGHT, color=NODES['C'])]
+        nodes = list(c.nodes.values())
         self.say('There are three non-reference nodes, so we need three equations.',
                  LaggedStart(*[FadeIn(n, scale=2) for n in nodes], lag_ratio=0.4))
 
@@ -695,4 +736,241 @@ class OpAmpExample(BookScene):
         self.say('The minus sign means that the output has the opposite sign from the input. '
                  'That is why this circuit is called an inverting amplifier.',
                  Indicate(gain[4], color=COLORS['y'], scale_factor=1.6))
+        self.finish()
+
+
+def nodal_system(labels, rows, constants, unknowns='ABC', extra=(), at=(3.8, 1.1, 0), size=34, h_buff=0.95):
+    """An empty matrix equation for node voltages, narrow enough to fit beside a circuit."""
+    m = System(labels, rows, [f'V_{name}' for name in unknowns] + list(extra), constants, at=at, size=size,
+               h_buff=h_buff)
+    for name, entry in zip(unknowns, m.x.get_entries()):
+        entry.set_color(NODES[name])
+    # Center each row, since a fraction is taller than a whole number
+    for unknown, row, constant, label in zip(m.x.get_entries(), m.entries, m.b.get_entries(), m.labels):
+        for part in (*row, constant, label):
+            part.set_y(unknown.get_y())
+    if m.width > 6.1:
+        m.scale(6.1/m.width)
+    return m
+
+
+class TheShortcut(BookScene):
+    def construct(self):
+        self.title('The Shortcut')
+
+        c = toy_circuit()
+        nodes = VGroup(*c.nodes.values())
+        self.say('With practice, you can skip the algebra here too, and write the matrix straight from the circuit.',
+                 FadeIn(c), FadeIn(nodes), run_time=2)
+        half, quarter = coef(1, 2), coef(1, 4)
+        m = nodal_system(['KCL A', 'KCL B', 'KCL C'],
+                         [['-' + half, half, '0'], [half, '-1', quarter], ['0', quarter, '-' + coef(3, 4)]],
+                         ['-6', '0', '0'])
+        self.say('There are three nodes, and no voltage supplies. So we need three K C L rows, one for each node.',
+                 *m.empty())
+
+        def ask(text, old=None):
+            new = Tex(text, font_size=30, color=COLORS['y']).move_to([3.85, 2.65, 0])
+            return new, [FadeIn(new)] + ([FadeOut(old)] if old else [])
+
+        q, show = ask(r'Resistors that touch A: add up $\tfrac{1}{R}$, negative')
+        self.say('Start with node A. Which resistors touch it? Only R one. Enter one over R, and make it negative: '
+                 'minus one half.', *show, *point_at(c.r1), m.enter(0, 0), run_time=2.5)
+        q, show = ask(r'Resistors between A and B: $\tfrac{1}{R}$, positive', q)
+        self.say('Which resistors are between A and B? R one again. This time it is positive: one half.',
+                 *show, *point_at(c.r1), m.enter(0, 1), run_time=2.5)
+        self.say('No resistor goes straight from A to C, so enter zero.', m.enter(0, 2))
+        q, show = ask('Current sources into A, negative', q)
+        self.say('Then the sources. Six amps flow into node A. That moves to the other side of the equation, '
+                 'so enter minus six.', *show, *point_at(c.cs), m.right(0), run_time=2.5)
+        q, show = ask('The same questions for B', q)
+        self.say('Now node B. R one, R two and R three all touch it. One half, plus one quarter, plus one quarter '
+                 'is one. So enter minus one.', *show, *point_at(c.r1, c.r2, c.r3), m.enter(1, 1), run_time=2.5)
+        self.say('R one goes to A, so enter one half. R three goes to C, so enter one quarter.',
+                 *point_at(c.r1, c.r3), m.enter(1, 0), m.enter(1, 2), run_time=2.5)
+        self.say('R two goes to ground. That is zero volts, so it has no column. '
+                 'And no source touches B, so enter zero.', *point_at(c.r2), m.right(1), run_time=2)
+        q, show = ask('The same questions for C', q)
+        self.say('Last, node C. R three and R four touch it. One quarter plus one half is three quarters, '
+                 'and it is negative.', *show, *point_at(c.r3, c.r4), m.enter(2, 2), run_time=2.5)
+        self.say('R three goes to B, so enter one quarter. The other two are zero.',
+                 *point_at(c.r3), m.enter(2, 1), m.enter(2, 0), m.right(2), run_time=2)
+        s = solved((('A', '26.4'), ('B', '14.4'), ('C', '4.8')), top=-1.1, x=3.4)
+        self.say('Solve it, and the node voltages are the same as before.', FadeOut(q),
+                 *[Write(row) for row in s])
+        self.say('There is a pattern to help you check. The numbers on the diagonal are negative.',
+                 *[Indicate(m.entries[i][i], color=COLORS['y'], scale_factor=1.4) for i in range(3)])
+        self.say('The others are positive or zero, and they match across the diagonal, because a resistor '
+                 'between two nodes touches both of them.',
+                 *[Indicate(m.entries[i][j], color=COLORS['y'], scale_factor=1.4)
+                   for i in range(3) for j in range(3) if i != j], run_time=2)
+        self.finish()
+
+
+class ShortcutVoltageSources(BookScene):
+    def construct(self):
+        self.title('The Shortcut with Voltage Sources')
+
+        c = grounded_circuit()
+        sixth = coef(1, 6)
+        m = nodal_system(['KCL A', 'KCL B', 'KVL $V_S$'],
+                         [['-' + sixth, sixth, '0'], [sixth, '-' + coef(1, 3), coef(1, 12)], ['0', '0', '1']],
+                         ['-' + coef(2, 3), '0', '8'])
+        self.say('The shortcut works with voltage supplies too. Each supply gets a K V L row.',
+                 FadeIn(c), FadeIn(VGroup(*c.nodes.values())), *m.empty(), run_time=2)
+        self.say('The rows for nodes A and B are filled in just as before.',
+                 LaggedStart(*m.row(0), *m.row(1), lag_ratio=0.4), run_time=3)
+        self.say('For the K V L row, which node is at the plus sign of the supply? Node C, so enter one.',
+                 *point_at(c.vs), Indicate(c.nodes['C'], color=NODES['C'], scale_factor=1.5), m.enter(2, 2),
+                 run_time=2)
+        self.say('The minus sign is at ground, which has no column. So the other two are zero.',
+                 m.enter(2, 0), m.enter(2, 1))
+        self.say('On the right, enter the voltage of the supply: eight volts.', *point_at(c.vs), m.right(2))
+        s = solved((('A', '12'), ('B', '8'), ('C', '8')), top=-1.1, x=3.4)
+        self.say('The answers are twelve, eight, and eight volts, as before.', *[Write(row) for row in s])
+        self.clear_all()
+
+        c = super_node_circuit()
+        eighth = coef(1, 8)
+        m = nodal_system(['KVL $V_S$', 'KCL BC', 'KCL A', 'KCL D'],
+                         [['0', '1', '-1', '0'], [sixth, '-' + coef(1, 4), '-' + coef(3, 8), eighth],
+                          ['-' + coef(1, 2), sixth, '0', '0'], ['0', '0', eighth, '-' + coef(13, 40)]],
+                         ['8', '0', '0', '0'], unknowns='ABCD')
+        m.labels[1].set_color(ORANGE)
+        self.say('If the supply is between two nodes, there is a K V L row for the supply, '
+                 'and a K C L row for the super-node.', FadeIn(c), FadeIn(VGroup(*c.nodes.values())),
+                 FadeIn(c.region), *m.empty(), run_time=2)
+        self.say('K V L first. B is at the plus sign, so enter one. C is at the minus sign, so enter minus one. '
+                 'The supply is eight volts.', *point_at(c.vs), LaggedStart(*m.row(0), lag_ratio=0.4), run_time=3)
+        self.say('For the super-node, look at the resistors that cross the boundary.',
+                 Indicate(c.region[0], color=ORANGE, scale_factor=1.05), *point_at(c.r2, c.r3, c.r4, c.r5),
+                 run_time=2)
+        self.say('R two and R three touch B. One sixth plus one twelfth is one quarter, so enter minus one quarter.',
+                 *point_at(c.r2, c.r3), m.enter(1, 1), run_time=2.5)
+        self.say('R four and R five touch C. One quarter plus one eighth is three eighths, and it is negative too.',
+                 *point_at(c.r4, c.r5), m.enter(1, 2), run_time=2.5)
+        self.say('At the other end, R two goes to A, and R five goes to D. Those are positive: '
+                 'one sixth, and one eighth.', *point_at(c.r2, c.r5), m.enter(1, 0), m.enter(1, 3), m.right(1),
+                 run_time=2.5)
+        self.say('Nodes A and D are filled in as usual.',
+                 LaggedStart(*m.row(2), *m.row(3), lag_ratio=0.3), run_time=2.5)
+        s = solved((('A', '1.67'), ('B', '5.02'), ('C', '-2.98'), ('D', '-1.15')), top=-1.4, x=2.0, size=35)
+        s[2:].shift(RIGHT*2.9 + UP*1.2)
+        self.say('Solve it, and the answers are the same again.', *[Write(row) for row in s])
+        self.finish()
+
+
+class AdvancedShortcut(BookScene):
+    def construct(self):
+        self.title('The Advanced Shortcut')
+
+        c = dependent_circuit()
+        self.say('With a dependent supply, slow down. It is easy to put a number in the wrong place.',
+                 FadeIn(c), FadeIn(VGroup(*c.nodes.values())), run_time=2)
+        m = nodal_system(['KCL A', 'KCL B', 'KCL C', '$I_O$'],
+                         [['-' + coef(9, 8), '0', '1', '0'], ['0', '-' + coef(1, 2), '0', '-2'],
+                          ['1', '0', '-' + coef(5, 4), '2'], [coef(1, 8), '0', '0', '-1']],
+                         ['4', '-4', '0', '0'], extra=['y:I_O'], at=(3.8, 1.3, 0))
+        self.say('One way to do it is to make I sub O a fourth unknown, with a row of its own.', *m.empty(),
+                 Indicate(c.io, color=COLORS['y'], scale_factor=1.4))
+        self.say('For the node voltages, fill in the K C L rows as usual.',
+                 LaggedStart(*[m.enter(i, j) for i in range(3) for j in range(3)], lag_ratio=0.3), run_time=3)
+        self.say('The right side is the usual kind too. I S one flows out of A, so enter four. '
+                 'It flows into B, so enter minus four.', *point_at(c.is1),
+                 LaggedStart(*[m.right(i) for i in range(3)], lag_ratio=0.5), run_time=3)
+        self.say('Now the diamond. It takes two I sub O out of node B, so enter minus two. '
+                 'It brings two I sub O into node C, so enter two.', *point_at(c.is2),
+                 LaggedStart(*[m.enter(i, 3) for i in range(3)], lag_ratio=0.5), run_time=3)
+        rule = node_eq('y:I_O', '=', coef(1, 8), 'V_A', r'\quad\Rightarrow\quad', coef(1, 8), 'V_A', '-', 'y:I_O', '=',
+                       '0', size=36).move_to([3.85, -0.75, 0])
+        self.say('The last row says that I sub O is V sub A over eight. So: one eighth, zero, zero, and minus one.',
+                 *point_at(c.r1), Write(rule), LaggedStart(*m.row(3), lag_ratio=0.4), run_time=3)
+        s = solved((('A', '-32'), ('B', '24'), ('C', '-32')), top=-1.6, x=2.1, size=36)
+        io = eq('y:I_O', '=', 'y:-4' + A, size=36)
+        io.shift(np.array([5.3, s[1].get_y(), 0]) - equals(io).get_center())
+        self.say('Solving the system gives the node voltages and I sub O at once.',
+                 *[Write(row) for row in s], Write(io))
+        hybrid = Tex('Hybrid: shortcut for A; by hand for B and C', font_size=29, color=COLORS['y'])
+        hybrid.move_to([3.8, -3.5, 0])
+        self.say('Or use the hybrid from mesh analysis. Take the shortcut for node A, '
+                 'and write out the nodes that touch the diamond by hand.', FadeIn(hybrid),
+                 Indicate(c.nodes['B'], color=NODES['B'], scale_factor=1.5),
+                 Indicate(c.nodes['C'], color=NODES['C'], scale_factor=1.5))
+        self.clear_all()
+
+        c = opamp_circuit()
+        over = lambda p, q: rf'\tfrac{{{p}}}{{{q}\text{{k}}}}'
+        m = nodal_system(['KVL supply', 'KVL op-amp', 'KCL B'],
+                         [['1', '0', '0'], ['0', '1', '0'], [over(1, 3), '-' + over(6, 15), over(1, 15)]],
+                         ['10', '0', '0'])
+        self.say('An op-amp adds a K V L row too. This circuit has two of those, and one K C L row.',
+                 FadeIn(c), FadeIn(VGroup(*c.nodes.values())), *m.empty(), run_time=2)
+        self.say('The supply row says that V sub A is ten volts: one, zero, zero, and ten.',
+                 *point_at(c.vs), LaggedStart(*m.row(0), lag_ratio=0.4), run_time=2.5)
+        self.say('The op-amp keeps its inputs equal, and the plus input is at ground. So V sub B is zero volts: '
+                 'zero, one, zero, and zero.', Indicate(c.amp, color=COLORS['y'], scale_factor=1.1),
+                 LaggedStart(*m.row(1), lag_ratio=0.4), run_time=2.5)
+        self.say('At node B, no current flows into the op-amp. So only count the two resistors: '
+                 'one over three k, plus one over fifteen k, is six over fifteen k. It is negative.',
+                 *point_at(c.r3k, c.r15k), m.enter(2, 1), run_time=2.5)
+        self.say('The three k goes to A, and the fifteen k goes to C. Those are positive.',
+                 *point_at(c.r3k, c.r15k), m.enter(2, 0), m.enter(2, 2), m.right(2), run_time=2.5)
+        self.say('There is no K C L row for node C, because it is the output of the op-amp.',
+                 Indicate(c.nodes['C'], color=NODES['C'], scale_factor=1.6))
+        s = solved((('A', '10'), ('B', '0'), ('C', '-50')), top=-1.1, x=3.4)
+        self.say('The answers are ten, zero, and negative fifty volts, just as before.', *[Write(row) for row in s])
+        self.finish()
+
+
+class Strategy(BookScene):
+    PLAN = ((0, '1. How many non-reference nodes?'),
+            (0, '2. Any voltage supplies?'),
+            (1, "To ground: KVL instead of that node's KCL"),
+            (1, 'Between two nodes: KVL, and KCL for the super-node'),
+            (0, '3. Any op-amps?'),
+            (1, 'KVL for the inputs, and no KCL at the output'),
+            (0, '4. Any dependent supplies?'),
+            (0, '5. Write the equations'),
+            (0, '6. Solve the system'),
+            (0, '7. Find what you were asked for'),
+            (1, 'A voltage: subtract the node voltages'),
+            (1, "A resistor's current: Ohm's law"),
+            (1, 'The current in a voltage supply or an op-amp output: KCL'))
+
+    def construct(self):
+        self.title('Strategy for Nodal Analysis')
+
+        lines = VGroup()
+        for i, (level, text) in enumerate(self.PLAN):
+            line = Tex(text, font_size=30 if level else 37)
+            start = np.array([-4.6 + 0.8*level, 2.55 - 0.475*i, 0])
+            # Line up the capitals and numbers, so letters that hang down do not matter
+            line.shift(start - line[0][0].get_corner(DL))
+            lines.add(line)
+        self.last = None
+
+        def show(i):
+            old, self.last = self.last, lines[i]
+            return [FadeIn(lines[i].set_color(COLORS['y']), shift=RIGHT*0.3)] + (
+                [old.animate.set_color(WHITE)] if old else [])
+
+        self.say('Before you write anything, look at the circuit and make a plan.')
+        self.say('First, count the non-reference nodes. That is how many unknowns you have, '
+                 'and how many equations you need.', *show(0))
+        self.say('Second, look for voltage supplies. Each one gives you a K V L equation.', *show(1))
+        self.say('If one side is connected to ground, skip the K C L for the node on the other side.', *show(2))
+        self.say('If it is between two nodes, write the K C L for both of them together: a super-node.', *show(3))
+        self.say('Third, look for op-amps.', *show(4))
+        self.say('With negative feedback, the inputs are equal, and that gives you a K V L. '
+                 'Do not write K C L at the output.', *show(5))
+        self.say('Fourth, look for dependent supplies. Write what controls them using the node voltages.', *show(6))
+        self.say('Fifth, write the equations. Be careful with the signs, and the order of the terms.', *show(7))
+        self.say('Sixth, solve the system, any way you like.', *show(8))
+        self.say('Last, use the node voltages to find what you were asked for.', *show(9))
+        self.say('For a voltage, take the node at the plus sign, minus the node at the minus sign.', *show(10))
+        self.say("For the current in a resistor, use Ohm's law.", *show(11))
+        self.say("For the current in a voltage supply, or from an op-amp, Ohm's law does not work. "
+                 'Use K C L at a node next to it.', *show(12))
+        self.say('It is the same plan every time. That is what makes nodal analysis a method.',
+                 lines[12].animate.set_color(WHITE))
         self.finish()
