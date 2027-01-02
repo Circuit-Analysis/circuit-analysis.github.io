@@ -29,6 +29,10 @@ Nodal Analysis is another methodical application of KVL, KCL, and Ohm's law that
 
 ## The Steps
 
+```{animation} G88W1qaqEM4
+The steps of nodal analysis
+```
+
 I'm going to list the steps here as reference. Use these steps as we walk through the next example.
 
 ```{admonition} Steps for Nodal Analysis
@@ -42,6 +46,10 @@ I'm going to list the steps here as reference. Use these steps as we walk throug
 These steps give us a starting point for the first example. [We'll develop what to do with special circumstances in more complex circuits.](subsection-nodal-strategy)
 
 ## Our First Toy Problem
+
+```{animation} mXKYqTStDAY
+Our first toy problem
+```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -476,6 +484,10 @@ Just as current sources create special cases for mesh analysis, voltage sources 
 
 ### Voltage Sources Connected to Ground
 
+```{animation} Y1ZtLd22FeQ
+Voltage sources connected to ground
+```
+
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
 
@@ -674,6 +686,10 @@ $$
 `````
 
 ### Voltage Sources Connected to Two Non-ground Nodes
+
+```{animation} vnlV8bIkf3Y
+Super-nodes
+```
 
 When a voltage supply connects two non-reference nodes we call it a "supernode". We treat the voltage supply in a similar manner as the previous example. We write a KVL that includes that voltage supply. The problem we face is then writing a sufficient number of KCL equations to complete the system. Kirchhoff's Current law can be stated more broadly to address this problem. Rather than stating that the algebraic sum of current entering a **node** is zero, we say that the algebraic sum of currents entering a **bounded region** is zero. Therefore, we can draw the bounded region around the voltage supply including the two nodes it connects to and write a KCL for this "super node". Let's look at an example.
 
@@ -1134,6 +1150,10 @@ The negative side won't always be connected to ground as it is here. In that cas
 `````
 
 ### Nodal Analysis with Dependent Supplies
+
+```{animation} 362TY5-C31w
+Nodal analysis with a dependent supply
+```
 
 ```{code-cell} ipython3
 :tags: [remove-input, remove-output]
@@ -1744,6 +1764,10 @@ $$
 
 ### Nodal Analysis with an Ideal Operational Amplifier
 
+```{animation} 4tG4FjTW1es
+The ideal operational amplifier
+```
+
 ```{index} Opamp
 
 ```
@@ -1820,6 +1844,10 @@ with schemdraw.Drawing(file='opamp-dc-gain-currents.svg') as d:
     d += elm.Arrow().length(1).color('blue').right()
     d.move_from(R2.end, -1, -0.5)
     d += elm.Arrow().length(1).color('blue').down()
+```
+
+```{animation} ZpJya5PJhZ4
+Nodal analysis with an ideal op-amp
 ```
 
 `````{admonition} Example
@@ -2412,6 +2440,10 @@ $$
 
 ## The Shortcut
 
+```{animation} 1WxkrwhLKKs
+The shortcut
+```
+
 ```{figure} nodal-first-toy-problem-1.svg
 ---
 height: 300px
@@ -2424,6 +2456,10 @@ name: nodal-first-toy-problem-1-shortcut
 height: 300px
 name: nodal-problem-2-shortcut
 ---
+```
+
+```{animation} cKUmTKj97vQ
+The shortcut with voltage sources
 ```
 
 ```{figure} nodal-voltage-source-connected-to-ground.svg
@@ -2445,6 +2481,10 @@ name: voltage-between-non-reference-nodes-shortcut
 height: 300px
 name: voltage-between-non-reference-nodes-2-shortcut
 ---
+```
+
+```{animation} sQuV0sB384o
+The advanced shortcut
 ```
 
 ```{figure} nodal-analysis-with-dependent-supplies.svg
@@ -2601,6 +2641,10 @@ name: nodal-opamp-super-shortcut
 (subsection-nodal-strategy)=
 
 ## Strategy for Nodal Analysis
+
+```{animation} aRveQDotGK0
+Strategy for nodal analysis
+```
 
 The examples I've worked are intended to teach you how to deal with the little oddities that arise when performing nodal analysis. If you master these you will be able to analyze any linear electric circuits. I've also shown you how to use the "shortcut" to perform nodal analysis quickly. With practice you may be able to analyze most circuits simply by looking at the circuit and using your calculator to build the system of equations.
 
