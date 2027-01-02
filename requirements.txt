@@ -7,3 +7,5 @@ jupyterquiz
 docutils<0.22
 qrcode
 ghp-import
+google-api-python-client
+google-auth-oauthlib

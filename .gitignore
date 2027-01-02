@@ -8,6 +8,7 @@ animations/*
 !animations/book_scene.py
 !animations/circuit.py
 !animations/voice.py
+!animations/upload_captions.py
 !animations/chapter-*/
 animations/chapter-*/media/
 animations/chapter-*/__pycache__/
